@@ -1,1 +1,56 @@
 @import "tailwindcss";
+
+/*
+ * Contraste WCAG AA verificado (texto normal ≥ 4,5:1):
+ *  - primary sobre blanco 11,56 · blanco sobre primary 11,56
+ *  - ink sobre blanco 17,85 · sobre neutral 17,06
+ *  - gray-text sobre blanco 7,58 · sobre neutral 7,24
+ *  - gray-muted sobre blanco 4,76 · sobre neutral 4,55
+ *  - brand-red sobre blanco 5,01 · sobre neutral 4,79
+ *  - secondary sobre blanco 4,10 y sobre neutral 3,91: NO cumple para texto.
+ *    Úsalo solo en elementos no textuales (relleno, ícono decorativo) y nunca
+ *    como fondo de texto blanco (blanco sobre secondary = 4,10).
+ */
+@theme {
+  --color-primary: #0a3871;
+  --color-secondary: #0284c7;
+  --color-brand-red: #d62828;
+  --color-neutral: #f8fafc;
+  --color-ink: #0f172a;
+  --color-white: #ffffff;
+  /* Grises: texto secundario, texto atenuado y bordes. */
+  --color-gray-text: #475569;
+  --color-gray-muted: #64748b;
+  --color-gray-line: #e2e8f0;
+}
+
+/* inline: la variable --font-jakarta la define next/font en <html>. */
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  /* Foco visible en todo elemento interactivo; sobre fondos oscuros se
+     sobrescribe con outline-white. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Quien pide menos movimiento no recibe transiciones ni animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

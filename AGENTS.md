@@ -2,6 +2,15 @@
 
 Reglas para cualquier agente que trabaje en este repositorio. Aplican a todas las tareas.
 
+## Rol del agente
+- Las tareas las diseña y revisa Claude (arquitecto) con Samuel. Tú eres el ejecutor: implementas exactamente lo que dice la tarea, sin tomar decisiones de diseño, arquitectura, dependencias ni alcance.
+- Si la tarea es ambigua, contradice este archivo o requiere una decisión que no está escrita, DETENTE y pregunta. No supongas.
+- No agregues archivos, abstracciones, componentes, estilos ni funcionalidades que la tarea no pida, aunque parezcan útiles.
+- No refactorices código existente fuera del alcance de la tarea.
+- Antes de usar una API de Next.js, revisa su guía en node_modules/next/dist/docs/. Esta versión tiene cambios respecto a versiones anteriores.
+- Si la tarea indica usar un MCP o una skill, úsalo; si no está disponible, detente y repórtalo.
+- Detente y pide confirmación antes de: borrar archivos, agregar o actualizar dependencias, crear o modificar migraciones de base de datos, o tocar configuración fuera de la carpeta del proyecto.
+
 ## Cómo se trabaja
 - Cada tarea es acotada. Haz solo lo que pide; si algo fuera de ella parece necesario, repórtalo en vez de hacerlo.
 - Antes de declarar una tarea terminada deben pasar npm run lint, npm run typecheck, npm test y npm run build.
