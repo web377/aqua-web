@@ -8,7 +8,7 @@ import { InfoMenu } from "./InfoMenu";
 import { SearchForm } from "./SearchForm";
 
 const navLink =
-  "inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold text-primary hover:underline";
+  "inline-flex min-h-11 items-center rounded-md px-1 text-sm font-semibold text-primary hover:underline";
 
 export function Header() {
   return (
@@ -43,7 +43,7 @@ export function Header() {
 
       <nav
         aria-label="Principal"
-        className="hidden border-t border-gray-line lg:block"
+        className="hidden border-t border-gray-line xl:block"
       >
         <ul className="flex flex-wrap items-center justify-center px-2">
           <li>

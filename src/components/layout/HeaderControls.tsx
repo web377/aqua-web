@@ -10,7 +10,8 @@ import { SearchForm } from "./SearchForm";
 const iconButton =
   "inline-flex size-11 items-center justify-center rounded-md text-primary hover:bg-neutral";
 
-// Botones del encabezado: búsqueda y menú (solo celular) y carrito (siempre).
+// Botones del encabezado: búsqueda (menos de 1024 px), menú (menos de 1280 px)
+// y carrito (siempre).
 export function HeaderControls() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,18 +20,24 @@ export function HeaderControls() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  // Si la ventana pasa a escritorio con el panel abierto, se cierra: un
-  // <dialog> modal oculto dejaría el resto de la página inerte.
+  // Si la ventana crece con un panel abierto, se cierra: un <dialog> modal
+  // oculto dejaría el resto de la página inerte. El buscador de celular se
+  // oculta desde 1024 px y el menú lateral desde 1280 px.
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 1024px)");
-    function onChange(event: MediaQueryListEvent) {
-      if (event.matches) {
-        dialogRef.current?.close();
-        setSearchOpen(false);
-      }
+    const searchQuery = window.matchMedia("(min-width: 1024px)");
+    const menuQuery = window.matchMedia("(min-width: 1280px)");
+    function onSearchChange(event: MediaQueryListEvent) {
+      if (event.matches) setSearchOpen(false);
     }
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    function onMenuChange(event: MediaQueryListEvent) {
+      if (event.matches) dialogRef.current?.close();
+    }
+    searchQuery.addEventListener("change", onSearchChange);
+    menuQuery.addEventListener("change", onMenuChange);
+    return () => {
+      searchQuery.removeEventListener("change", onSearchChange);
+      menuQuery.removeEventListener("change", onMenuChange);
+    };
   }, []);
 
   function openMenu() {
@@ -68,7 +75,7 @@ export function HeaderControls() {
         aria-expanded={menuOpen}
         aria-haspopup="dialog"
         onClick={openMenu}
-        className={`${iconButton} lg:hidden`}
+        className={`${iconButton} xl:hidden`}
       >
         <Menu aria-hidden="true" className="size-6" />
       </button>
@@ -99,7 +106,7 @@ export function HeaderControls() {
         onClick={(event) => {
           if (event.target === event.currentTarget) closeMenu();
         }}
-        className="fixed inset-y-0 left-0 m-0 hidden h-full max-h-none w-[85%] max-w-sm flex-col overscroll-contain bg-white p-0 text-ink backdrop:bg-ink/50 open:flex lg:hidden"
+        className="fixed inset-y-0 left-0 m-0 hidden h-full max-h-none w-[85%] max-w-sm flex-col overscroll-contain bg-white p-0 text-ink backdrop:bg-ink/50 open:flex xl:hidden"
       >
         <div className="flex items-center justify-between border-b border-gray-line px-4 py-2">
           <span className="font-bold text-primary">Menú</span>

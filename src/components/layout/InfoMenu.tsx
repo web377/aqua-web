@@ -47,7 +47,7 @@ export function InfoMenu() {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-sm font-semibold text-primary hover:underline"
+        className="inline-flex min-h-11 items-center gap-1 rounded-md px-1 text-sm font-semibold text-primary hover:underline"
       >
         Información
         <ChevronDown
