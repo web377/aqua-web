@@ -1,0 +1,1058 @@
+"use client";
+
+import Link from "next/link";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+import { business, whatsappUrl } from "@content/business";
+import ciudades from "../../../data/ciudades-ribi.json";
+import type { LineaCarrito } from "@/lib/carrito/carrito";
+import { useCarrito } from "@/lib/carrito/useCarrito";
+import type { RespuestaValidacion } from "@/lib/carrito/validar";
+import { formatCOP } from "@/lib/format";
+import { mensajeWhatsappPedido } from "@/lib/pedidos/mensaje-whatsapp";
+import { validarEntradaPedido } from "@/lib/pedidos/validar-entrada";
+
+type Metodo = "recoger_en_tienda" | "envio_otra_ciudad";
+
+type Valores = {
+  tipoDocumento: string;
+  numeroDocumento: string;
+  nombre: string;
+  email: string;
+  telefono: string;
+  metodoEntrega: Metodo;
+  departamentoId: string;
+  ciudadId: string;
+  direccion: string;
+  indicaciones: string;
+  autorizaDatos: boolean;
+};
+
+type Confirmacion = {
+  numero: string;
+  totalCop: number;
+  metodo: Metodo;
+  ciudad?: string;
+  departamento?: string;
+};
+
+type Errores = Partial<Record<string, string>>;
+
+const VALORES_INICIALES: Valores = {
+  tipoDocumento: "CC",
+  numeroDocumento: "",
+  nombre: "",
+  email: "",
+  telefono: "",
+  metodoEntrega: "recoger_en_tienda",
+  departamentoId: "",
+  ciudadId: "",
+  direccion: "",
+  indicaciones: "",
+  autorizaDatos: false,
+};
+
+// Villavicencio (Meta) tiene domicilio propio; no entra en "otra ciudad".
+const DEPARTAMENTO_META = "50";
+const CIUDAD_VILLAVICENCIO = "001";
+
+// Orden en que aparecen los campos: el foco va al primero con error.
+const CAMPOS_EN_ORDEN = [
+  "tipoDocumento",
+  "numeroDocumento",
+  "nombre",
+  "email",
+  "telefono",
+  "departamentoId",
+  "ciudadId",
+  "direccion",
+  "indicaciones",
+  "autorizaDatos",
+  "turnstileToken",
+] as const;
+
+const CAMPOS_DE_ENVIO = new Set(["departamentoId", "ciudadId", "direccion", "indicaciones"]);
+
+function mensajeDeError(campo: string, tipoDocumento: string): string {
+  switch (campo) {
+    case "tipoDocumento":
+      return "Selecciona el tipo de documento.";
+    case "numeroDocumento":
+      return tipoDocumento === "NIT"
+        ? "Escribe el NIT solo con números, sin guion ni dígito de verificación."
+        : "Escribe solo números, entre 5 y 15 dígitos.";
+    case "nombre":
+      return "Escribe tu nombre completo, entre 3 y 120 caracteres.";
+    case "email":
+      return "Escribe un correo válido, por ejemplo nombre@correo.com.";
+    case "telefono":
+      return "Escribe tu celular de 10 dígitos.";
+    case "departamentoId":
+      return "Selecciona el departamento.";
+    case "ciudadId":
+      return "Selecciona la ciudad.";
+    case "direccion":
+      return "Escribe la dirección completa, entre 5 y 200 caracteres.";
+    case "indicaciones":
+      return "Las indicaciones pueden tener hasta 300 caracteres.";
+    case "autorizaDatos":
+      return "Debes autorizar el tratamiento de tus datos para continuar.";
+    case "turnstileToken":
+      return "Completa la verificación para continuar.";
+    default:
+      return "Revisa los datos e intenta de nuevo.";
+  }
+}
+
+// Valores válidos de relleno: sirven para comprobar un campo a la vez con
+// validarEntradaPedido (que solo informa el primer campo con error) y así
+// mostrar todos los errores juntos, cada uno bajo su campo.
+const BASE_VALIDA = {
+  tipoDocumento: "CC",
+  numeroDocumento: "12345",
+  nombre: "Nombre válido",
+  email: "a@b.co",
+  telefono: "3000000000",
+  departamentoId: "11",
+  ciudadId: "001",
+  direccion: "Calle 1 # 2-3",
+  indicaciones: "",
+  lineas: [{ codigo: "X", cantidad: 1 }],
+  autorizaDatos: true,
+  turnstileToken: "x",
+  claveIdempotencia: "00000000-0000-4000-8000-000000000000",
+};
+
+function armarCuerpo(
+  v: Valores,
+  lineas: LineaCarrito[],
+  turnstileToken: string,
+  claveIdempotencia: string,
+) {
+  return {
+    tipoDocumento: v.tipoDocumento,
+    numeroDocumento: v.numeroDocumento,
+    nombre: v.nombre,
+    email: v.email,
+    telefono: v.telefono,
+    metodoEntrega: v.metodoEntrega,
+    // En recoger en tienda no se envía dirección.
+    ...(v.metodoEntrega === "envio_otra_ciudad"
+      ? {
+          departamentoId: v.departamentoId,
+          ciudadId: v.ciudadId,
+          direccion: v.direccion,
+          indicaciones: v.indicaciones,
+        }
+      : {}),
+    lineas,
+    autorizaDatos: v.autorizaDatos,
+    turnstileToken,
+    claveIdempotencia,
+  };
+}
+
+function erroresDe(
+  v: Valores,
+  lineas: LineaCarrito[],
+  turnstileToken: string,
+  clave: string,
+): { errores: Errores; completo: ReturnType<typeof validarEntradaPedido> } {
+  const real: Record<string, unknown> = armarCuerpo(v, lineas, turnstileToken, clave);
+  const errores: Errores = {};
+  for (const campo of CAMPOS_EN_ORDEN) {
+    if (v.metodoEntrega === "recoger_en_tienda" && CAMPOS_DE_ENVIO.has(campo)) continue;
+    const prueba = {
+      ...BASE_VALIDA,
+      metodoEntrega: v.metodoEntrega,
+      [campo]: real[campo],
+      // La ciudad depende del departamento: se prueban juntos.
+      ...(campo === "ciudadId" ? { departamentoId: real.departamentoId } : {}),
+    };
+    const r = validarEntradaPedido(prueba);
+    if (!r.ok && r.campo === campo) {
+      errores[campo] = mensajeDeError(campo, v.tipoDocumento);
+    }
+  }
+  return { errores, completo: validarEntradaPedido(real) };
+}
+
+// ---------------------------------------------------------------------------
+// Turnstile
+// ---------------------------------------------------------------------------
+
+type OpcionesTurnstile = {
+  sitekey: string;
+  language: string;
+  theme: "light";
+  callback: (token: string) => void;
+  "expired-callback": () => void;
+  "error-callback": () => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (contenedor: HTMLElement, opciones: OpcionesTurnstile) => string;
+      reset: (id?: string) => void;
+      remove: (id: string) => void;
+    };
+  }
+}
+
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+let promesaScript: Promise<void> | null = null;
+
+// El script se agrega una sola vez por página, aunque el formulario se monte
+// varias veces (por ejemplo, en desarrollo con StrictMode).
+function cargarTurnstile(): Promise<void> {
+  if (window.turnstile) return Promise.resolve();
+  promesaScript ??= new Promise<void>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.onload = () => resolve();
+    script.onerror = () => {
+      promesaScript = null;
+      script.remove();
+      reject(new Error("turnstile_no_cargo"));
+    };
+    document.head.appendChild(script);
+  });
+  return promesaScript;
+}
+
+function useTurnstile() {
+  const contenedor = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+  const [token, setToken] = useState("");
+  const [fallo, setFallo] = useState(false);
+
+  useEffect(() => {
+    if (!SITE_KEY) return;
+    let activo = true;
+    cargarTurnstile()
+      .then(() => {
+        if (!activo || !contenedor.current || !window.turnstile) return;
+        widgetId.current = window.turnstile.render(contenedor.current, {
+          sitekey: SITE_KEY,
+          language: "es",
+          theme: "light",
+          callback: (t) => {
+            setToken(t);
+            setFallo(false);
+          },
+          // El token vence a los pocos minutos: se pide uno nuevo.
+          "expired-callback": () => {
+            setToken("");
+            if (widgetId.current) window.turnstile?.reset(widgetId.current);
+          },
+          "error-callback": () => {
+            setToken("");
+            setFallo(true);
+          },
+        });
+      })
+      .catch(() => {
+        if (activo) setFallo(true);
+      });
+    return () => {
+      activo = false;
+      if (widgetId.current) window.turnstile?.remove(widgetId.current);
+      widgetId.current = null;
+    };
+  }, []);
+
+  // Un token sirve una sola vez: se reinicia después de cualquier envío que no
+  // termine en 201.
+  const reiniciar = useCallback(() => {
+    setToken("");
+    if (widgetId.current) window.turnstile?.reset(widgetId.current);
+  }, []);
+
+  return { contenedor, token, fallo: fallo || !SITE_KEY, reiniciar };
+}
+
+// ---------------------------------------------------------------------------
+// Estilos
+// ---------------------------------------------------------------------------
+
+const tarjeta = "rounded-lg border border-gray-line bg-white p-4 sm:p-6";
+const enlace =
+  "inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 hover:no-underline";
+const botonPrincipal =
+  "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-80";
+// Mínimo 16 px (text-base) para que el celular no haga zoom al enfocar.
+const control =
+  "min-h-11 w-full rounded-md border bg-white px-3 text-base text-ink disabled:cursor-not-allowed disabled:bg-neutral disabled:text-gray-muted";
+
+function claseControl(error: string | undefined) {
+  return `${control} ${error ? "border-brand-red" : "border-gray-muted"}`;
+}
+
+type PropsControl = {
+  id: string;
+  "aria-invalid": boolean;
+  "aria-describedby": string | undefined;
+};
+
+function Campo({
+  campo,
+  etiqueta,
+  ayuda,
+  error,
+  children,
+}: {
+  campo: string;
+  etiqueta: string;
+  ayuda?: string;
+  error?: string;
+  children: (props: PropsControl) => ReactNode;
+}) {
+  const id = `campo-${campo}`;
+  const describedby =
+    [ayuda ? `${id}-ayuda` : "", error ? `${id}-error` : ""].filter(Boolean).join(" ") ||
+    undefined;
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1 block font-semibold text-ink">
+        {etiqueta}
+      </label>
+      {children({ id, "aria-invalid": Boolean(error), "aria-describedby": describedby })}
+      {ayuda && (
+        <p id={`${id}-ayuda`} className="mt-1 text-sm text-gray-text">
+          {ayuda}
+        </p>
+      )}
+      {error && (
+        <p id={`${id}-error`} className="mt-1 text-sm font-semibold text-brand-red">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Componente principal: valida el carrito y decide qué mostrar
+// ---------------------------------------------------------------------------
+
+type Resultado = { clave: string; datos?: RespuestaValidacion; error?: true };
+
+export function FormularioCheckout() {
+  const { lineas, vaciar } = useCarrito();
+  // false en el servidor y en la hidratación, para no parpadear "carrito vacío".
+  const hidratado = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const [resultado, setResultado] = useState<Resultado | null>(null);
+  // Sube para volver a validar (reintentar o tras un 409) aunque las líneas sean las mismas.
+  const [intento, setIntento] = useState(0);
+  const [confirmacion, setConfirmacion] = useState<Confirmacion | null>(null);
+
+  const clave = JSON.stringify(lineas);
+
+  useEffect(() => {
+    if (!hidratado || lineas.length === 0) return;
+    const controlador = new AbortController();
+    fetch("/api/carrito/validar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lineas }),
+      cache: "no-store",
+      signal: controlador.signal,
+    })
+      .then((respuesta) => {
+        if (!respuesta.ok) throw new Error("validacion_fallida");
+        return respuesta.json() as Promise<RespuestaValidacion>;
+      })
+      .then((datos) => setResultado({ clave: JSON.stringify(lineas), datos }))
+      .catch((error: unknown) => {
+        if (error instanceof Error && error.name === "AbortError") return;
+        setResultado({ clave: JSON.stringify(lineas), error: true });
+      });
+    return () => controlador.abort();
+  }, [hidratado, lineas, intento]);
+
+  // La confirmación va primero: al crear el pedido el carrito se vacía y, sin
+  // esto, se vería "Tu carrito está vacío".
+  if (confirmacion) return <ConfirmacionPedido confirmacion={confirmacion} />;
+
+  if (!hidratado) return <Esqueleto />;
+
+  if (lineas.length === 0) {
+    return (
+      <div className="py-8">
+        <p className="mb-4 text-lg">Tu carrito está vacío.</p>
+        <Link href="/catalogo" className={enlace}>
+          Ver productos
+        </Link>
+      </div>
+    );
+  }
+
+  const vigente = resultado?.clave === clave;
+  if (resultado?.error && vigente) {
+    return (
+      <div className="py-8">
+        <p role="alert" className="mb-4 text-lg">
+          No pudimos revisar tu carrito. Intenta de nuevo.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setResultado(null);
+            setIntento((n) => n + 1);
+          }}
+          className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
+        >
+          Reintentar
+        </button>
+      </div>
+    );
+  }
+
+  const datos = resultado?.datos;
+  if (!datos || !vigente) return <Esqueleto />;
+
+  const cantidadLocal = new Set(lineas.map((l) => l.codigo));
+  const filas = datos.lineas.filter((l) => cantidadLocal.has(l.codigo));
+  if (filas.some((l) => l.estado !== "ok")) {
+    return (
+      <div className="py-8">
+        <p role="alert" className="mb-4 text-lg">
+          Algunos productos de tu carrito cambiaron de disponibilidad. Revisa el
+          carrito antes de continuar.
+        </p>
+        <Link href="/carrito" className={enlace}>
+          Volver al carrito
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <Formulario
+      lineas={lineas}
+      filas={filas}
+      subtotalCop={datos.subtotalCop}
+      onRevalidar={() => setIntento((n) => n + 1)}
+      onCreado={(c) => {
+        setConfirmacion(c);
+        vaciar();
+      }}
+    />
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Formulario
+// ---------------------------------------------------------------------------
+
+function Formulario({
+  lineas,
+  filas,
+  subtotalCop,
+  onRevalidar,
+  onCreado,
+}: {
+  lineas: LineaCarrito[];
+  filas: RespuestaValidacion["lineas"];
+  subtotalCop: number;
+  onRevalidar: () => void;
+  onCreado: (c: Confirmacion) => void;
+}) {
+  const [valores, setValores] = useState<Valores>(VALORES_INICIALES);
+  const [errores, setErrores] = useState<Errores>({});
+  const [aviso, setAviso] = useState<{ texto: string; carrito?: boolean } | null>(null);
+  const [enviando, setEnviando] = useState(false);
+  const { contenedor: contenedorTurnstile, token: tokenTurnstile, fallo: falloTurnstile, reiniciar: reiniciarTurnstile } = useTurnstile();
+  // Una clave por intento de compra: se reutiliza en los reintentos y solo se
+  // cambia si cambia el carrito.
+  const claveRef = useRef<{ carrito: string; id: string } | null>(null);
+
+  const envio = valores.metodoEntrega === "envio_otra_ciudad";
+  const departamento = ciudades.departamentos.find((d) => d.id === valores.departamentoId);
+  const opcionesCiudad = (departamento?.ciudades ?? []).filter(
+    (c) => !(departamento?.id === DEPARTAMENTO_META && c.id === CIUDAD_VILLAVICENCIO),
+  );
+
+  function cambiar<K extends keyof Valores>(campo: K, valor: Valores[K]) {
+    setValores((v) => ({ ...v, [campo]: valor }));
+    setErrores((e) => ({ ...e, [campo]: undefined }));
+  }
+
+  function enfocar(campo: string) {
+    document.getElementById(`campo-${campo}`)?.focus();
+  }
+
+  // Cuando Turnstile entrega el token, su error deja de tener sentido.
+  const errorTurnstile = tokenTurnstile ? undefined : errores.turnstileToken;
+
+  async function enviar(evento: React.FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    if (enviando) return;
+
+    const carritoClave = JSON.stringify(lineas);
+    if (claveRef.current?.carrito !== carritoClave) {
+      claveRef.current = { carrito: carritoClave, id: crypto.randomUUID() };
+    }
+    const claveIdempotencia = claveRef.current.id;
+
+    const { errores: nuevos, completo } = erroresDe(
+      valores,
+      lineas,
+      tokenTurnstile,
+      claveIdempotencia,
+    );
+    const primero = CAMPOS_EN_ORDEN.find((c) => nuevos[c]);
+    if (primero || !completo.ok) {
+      setErrores(nuevos);
+      setAviso(
+        primero
+          ? { texto: "Revisa los campos marcados." }
+          : { texto: "Revisa los datos e intenta de nuevo." },
+      );
+      if (primero) enfocar(primero);
+      return;
+    }
+
+    setErrores({});
+    setAviso(null);
+    setEnviando(true);
+    const cuerpo = armarCuerpo(valores, lineas, tokenTurnstile, claveIdempotencia);
+
+    let respuesta: Response;
+    try {
+      respuesta = await fetch("/api/pedidos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cuerpo),
+        cache: "no-store",
+      });
+    } catch {
+      reiniciarTurnstile();
+      setEnviando(false);
+      setAviso({ texto: "No pudimos crear tu pedido. Intenta de nuevo." });
+      return;
+    }
+
+    let json: unknown = null;
+    try {
+      json = await respuesta.json();
+    } catch {
+      // Sin cuerpo legible: se trata según el código HTTP.
+    }
+
+    if (respuesta.status === 201) {
+      const r = json as { numero?: unknown; totalCop?: unknown } | null;
+      if (typeof r?.numero === "string" && typeof r.totalCop === "number") {
+        const entrega = completo.datos.entrega;
+        onCreado({
+          numero: r.numero,
+          totalCop: r.totalCop,
+          metodo: entrega.metodo,
+          ...(entrega.metodo === "envio_otra_ciudad"
+            ? { ciudad: entrega.ciudad, departamento: entrega.departamento }
+            : {}),
+        });
+        return;
+      }
+    }
+
+    // Cualquier otra respuesta: el token ya se gastó.
+    reiniciarTurnstile();
+    setEnviando(false);
+
+    if (respuesta.status === 400) {
+      const campo = (json as { campo?: unknown } | null)?.campo;
+      if (typeof campo === "string" && CAMPOS_EN_ORDEN.some((c) => c === campo)) {
+        setErrores({ [campo]: mensajeDeError(campo, valores.tipoDocumento) });
+        setAviso({ texto: "Revisa los campos marcados." });
+        enfocar(campo);
+        return;
+      }
+      setAviso({ texto: "Revisa los datos e intenta de nuevo." });
+    } else if (respuesta.status === 403) {
+      setAviso({ texto: "No pudimos verificar el envío. Intenta de nuevo." });
+    } else if (respuesta.status === 409) {
+      setAviso({ texto: "Algunos productos cambiaron de disponibilidad.", carrito: true });
+      onRevalidar();
+    } else {
+      setAviso({ texto: "No pudimos crear tu pedido. Intenta de nuevo." });
+    }
+  }
+
+  return (
+    <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
+      <form onSubmit={enviar} noValidate className="space-y-6">
+        <section aria-labelledby="titulo-datos" className={tarjeta}>
+          <h2 id="titulo-datos" className="mb-4 text-xl font-bold text-primary">
+            Tus datos
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Campo campo="tipoDocumento" etiqueta="Tipo de documento" error={errores.tipoDocumento}>
+              {(p) => (
+                <select
+                  {...p}
+                  name="tipoDocumento"
+                  value={valores.tipoDocumento}
+                  onChange={(e) => cambiar("tipoDocumento", e.target.value)}
+                  className={claseControl(errores.tipoDocumento)}
+                >
+                  <option value="CC">Cédula de ciudadanía</option>
+                  <option value="CE">Cédula de extranjería</option>
+                  <option value="NIT">NIT</option>
+                </select>
+              )}
+            </Campo>
+            <Campo
+              campo="numeroDocumento"
+              etiqueta="Número de documento"
+              ayuda={valores.tipoDocumento === "NIT" ? "Sin dígito de verificación" : undefined}
+              error={errores.numeroDocumento}
+            >
+              {(p) => (
+                <input
+                  {...p}
+                  name="numeroDocumento"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={valores.numeroDocumento}
+                  onChange={(e) => cambiar("numeroDocumento", e.target.value)}
+                  className={claseControl(errores.numeroDocumento)}
+                />
+              )}
+            </Campo>
+            <div className="sm:col-span-2">
+              <Campo campo="nombre" etiqueta="Nombre completo" error={errores.nombre}>
+                {(p) => (
+                  <input
+                    {...p}
+                    name="nombre"
+                    type="text"
+                    autoComplete="name"
+                    value={valores.nombre}
+                    onChange={(e) => cambiar("nombre", e.target.value)}
+                    className={claseControl(errores.nombre)}
+                  />
+                )}
+              </Campo>
+            </div>
+            <Campo campo="email" etiqueta="Correo electrónico" error={errores.email}>
+              {(p) => (
+                <input
+                  {...p}
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  value={valores.email}
+                  onChange={(e) => cambiar("email", e.target.value)}
+                  className={claseControl(errores.email)}
+                />
+              )}
+            </Campo>
+            <Campo campo="telefono" etiqueta="Celular" ayuda="10 dígitos" error={errores.telefono}>
+              {(p) => (
+                <input
+                  {...p}
+                  name="telefono"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  value={valores.telefono}
+                  onChange={(e) => cambiar("telefono", e.target.value)}
+                  className={claseControl(errores.telefono)}
+                />
+              )}
+            </Campo>
+          </div>
+        </section>
+
+        <fieldset className={tarjeta}>
+          <legend className="float-left mb-4 w-full text-xl font-bold text-primary">Entrega</legend>
+          <div className="clear-both space-y-3">
+            <OpcionEntrega
+              valor="recoger_en_tienda"
+              seleccionada={valores.metodoEntrega === "recoger_en_tienda"}
+              onSeleccionar={() => cambiar("metodoEntrega", "recoger_en_tienda")}
+              titulo="Recoger en tienda"
+              detalle={`${business.address.street}, ${business.address.city}`}
+            />
+            <OpcionEntrega
+              valor="domicilio"
+              deshabilitada
+              titulo="Domicilio en Villavicencio"
+              detalle="Disponible muy pronto"
+            />
+            <OpcionEntrega
+              valor="envio_otra_ciudad"
+              seleccionada={envio}
+              onSeleccionar={() => cambiar("metodoEntrega", "envio_otra_ciudad")}
+              titulo="Envío a otra ciudad"
+              detalle="Despachamos a otras ciudades del país."
+            />
+          </div>
+
+          {envio && (
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <Campo campo="departamentoId" etiqueta="Departamento" error={errores.departamentoId}>
+                {(p) => (
+                  <select
+                    {...p}
+                    name="departamentoId"
+                    autoComplete="address-level1"
+                    value={valores.departamentoId}
+                    onChange={(e) => {
+                      setValores((v) => ({ ...v, departamentoId: e.target.value, ciudadId: "" }));
+                      setErrores((er) => ({ ...er, departamentoId: undefined, ciudadId: undefined }));
+                    }}
+                    className={claseControl(errores.departamentoId)}
+                  >
+                    <option value="">Selecciona…</option>
+                    {ciudades.departamentos.map((d) => (
+                      <option key={d.id} value={d.id}>
+                        {d.nombre}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Campo>
+              <Campo campo="ciudadId" etiqueta="Ciudad" error={errores.ciudadId}>
+                {(p) => (
+                  <select
+                    {...p}
+                    name="ciudadId"
+                    autoComplete="address-level2"
+                    disabled={!departamento}
+                    value={valores.ciudadId}
+                    onChange={(e) => cambiar("ciudadId", e.target.value)}
+                    className={claseControl(errores.ciudadId)}
+                  >
+                    <option value="">
+                      {departamento ? "Selecciona…" : "Primero elige el departamento"}
+                    </option>
+                    {opcionesCiudad.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.nombre}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Campo>
+              <div className="sm:col-span-2">
+                <Campo campo="direccion" etiqueta="Dirección" error={errores.direccion}>
+                  {(p) => (
+                    <input
+                      {...p}
+                      name="direccion"
+                      type="text"
+                      autoComplete="street-address"
+                      value={valores.direccion}
+                      onChange={(e) => cambiar("direccion", e.target.value)}
+                      className={claseControl(errores.direccion)}
+                    />
+                  )}
+                </Campo>
+              </div>
+              <div className="sm:col-span-2">
+                <Campo
+                  campo="indicaciones"
+                  etiqueta="Indicaciones (opcional)"
+                  error={errores.indicaciones}
+                >
+                  {(p) => (
+                    <textarea
+                      {...p}
+                      name="indicaciones"
+                      rows={3}
+                      maxLength={300}
+                      value={valores.indicaciones}
+                      onChange={(e) => cambiar("indicaciones", e.target.value)}
+                      className={`${claseControl(errores.indicaciones)} py-2`}
+                    />
+                  )}
+                </Campo>
+              </div>
+              <p className="rounded-md bg-neutral p-3 text-sm text-gray-text sm:col-span-2">
+                El flete lo pagas tú y lo coordinamos contigo por WhatsApp. Aqua no lo cobra en la
+                tienda en línea.
+              </p>
+            </div>
+          )}
+        </fieldset>
+
+        <section className={tarjeta}>
+          <div>
+            <div className="flex items-start gap-3">
+              <input
+                id="campo-autorizaDatos"
+                type="checkbox"
+                name="autorizaDatos"
+                checked={valores.autorizaDatos}
+                onChange={(e) => cambiar("autorizaDatos", e.target.checked)}
+                aria-invalid={Boolean(errores.autorizaDatos)}
+                aria-describedby={errores.autorizaDatos ? "campo-autorizaDatos-error" : undefined}
+                className="mt-1 size-5 shrink-0 accent-primary"
+              />
+              <label htmlFor="campo-autorizaDatos" className="py-1">
+                Autorizo el tratamiento de mis datos personales según la{" "}
+                <Link
+                  href="/politica-de-datos"
+                  target="_blank"
+                  rel="noopener"
+                  className="font-semibold text-primary underline underline-offset-2 hover:no-underline"
+                >
+                  Política de tratamiento de datos
+                </Link>
+                .
+              </label>
+            </div>
+            {errores.autorizaDatos && (
+              <p
+                id="campo-autorizaDatos-error"
+                className="mt-1 text-sm font-semibold text-brand-red"
+              >
+                {errores.autorizaDatos}
+              </p>
+            )}
+          </div>
+
+          <div className="mt-5">
+            <div
+              id="campo-turnstileToken"
+              tabIndex={-1}
+              aria-describedby={errorTurnstile ? "campo-turnstileToken-error" : undefined}
+              className="min-h-[65px]"
+            >
+              <div ref={contenedorTurnstile} />
+            </div>
+            {falloTurnstile && (
+              <p className="mt-1 text-sm font-semibold text-brand-red">
+                No pudimos cargar la verificación. Recarga la página e intenta de nuevo.
+              </p>
+            )}
+            {errorTurnstile && (
+              <p
+                id="campo-turnstileToken-error"
+                className="mt-1 text-sm font-semibold text-brand-red"
+              >
+                {errorTurnstile}
+              </p>
+            )}
+          </div>
+
+          {/* Avisos asíncronos: la región existe siempre para que se anuncien. */}
+          <div aria-live="polite" className="mt-4">
+            {aviso && (
+              <p className="font-semibold text-brand-red">
+                {aviso.texto}
+                {aviso.carrito && (
+                  <>
+                    {" "}
+                    <Link href="/carrito" className="underline underline-offset-2 hover:no-underline">
+                      Revisar el carrito
+                    </Link>
+                  </>
+                )}
+              </p>
+            )}
+          </div>
+
+          <p className="mt-4 text-sm text-gray-text">
+            Al confirmar, te llevamos a WhatsApp para enviarte el link de pago. Tienes 24 horas para
+            pagar.
+          </p>
+          <button type="submit" disabled={enviando} className={`${botonPrincipal} mt-3`}>
+            {enviando ? (
+              <>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="size-5 motion-safe:animate-spin"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                >
+                  <circle cx="12" cy="12" r="9" opacity="0.3" />
+                  <path d="M21 12a9 9 0 0 0-9-9" strokeLinecap="round" />
+                </svg>
+                Creando pedido…
+              </>
+            ) : (
+              "Confirmar pedido"
+            )}
+          </button>
+        </section>
+      </form>
+
+      <aside
+        aria-labelledby="resumen-checkout"
+        className={`${tarjeta} lg:sticky lg:top-24`}
+      >
+        <h2 id="resumen-checkout" className="mb-3 text-xl font-bold text-primary">
+          Resumen
+        </h2>
+        <ul className="divide-y divide-gray-line border-y border-gray-line">
+          {filas.map((l) => (
+            <li key={l.codigo} className="flex items-start justify-between gap-3 py-3">
+              <div className="min-w-0">
+                <p className="font-semibold">{l.producto?.nombre ?? `Código ${l.codigo}`}</p>
+                <p className="text-sm text-gray-text">
+                  {[l.presentacion, l.aroma].filter(Boolean).join(" · ")}
+                  {" · "}Cantidad: {l.cantidad}
+                </p>
+              </div>
+              <p className="shrink-0 font-bold tabular-nums">
+                <span className="sr-only">Subtotal: </span>
+                {formatCOP(l.subtotalCop as number)}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <dl className="mt-3 space-y-2">
+          <div className="flex items-baseline justify-between gap-2">
+            <dt>Subtotal</dt>
+            <dd className="font-semibold tabular-nums">{formatCOP(subtotalCop)}</dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-2">
+            <dt>{envio ? "Flete" : "Recoges en tienda"}</dt>
+            <dd className="font-semibold tabular-nums">
+              {envio ? "por coordinar" : formatCOP(0)}
+            </dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-2 border-t border-gray-line pt-2">
+            <dt className="font-semibold">Total</dt>
+            <dd className="text-2xl font-bold tabular-nums text-primary">
+              {formatCOP(subtotalCop)}
+            </dd>
+          </div>
+        </dl>
+        <Link href="/carrito" className={`${enlace} mt-3`}>
+          Modificar carrito
+        </Link>
+      </aside>
+    </div>
+  );
+}
+
+function OpcionEntrega({
+  valor,
+  seleccionada = false,
+  deshabilitada = false,
+  onSeleccionar,
+  titulo,
+  detalle,
+}: {
+  valor: string;
+  seleccionada?: boolean;
+  deshabilitada?: boolean;
+  onSeleccionar?: () => void;
+  titulo: string;
+  detalle: string;
+}) {
+  return (
+    <label
+      className={`flex min-h-11 items-start gap-3 rounded-lg border p-4 ${
+        deshabilitada
+          ? "cursor-not-allowed border-gray-line bg-neutral text-gray-text"
+          : seleccionada
+            ? "cursor-pointer border-primary bg-neutral ring-1 ring-primary"
+            : "cursor-pointer border-gray-line"
+      }`}
+    >
+      <input
+        type="radio"
+        name="metodoEntrega"
+        value={valor}
+        checked={seleccionada}
+        disabled={deshabilitada}
+        onChange={onSeleccionar}
+        className="mt-1 size-5 shrink-0 accent-primary"
+      />
+      <span>
+        <span className="block font-semibold">{titulo}</span>
+        <span className="block text-sm text-gray-text">{detalle}</span>
+      </span>
+    </label>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Confirmación y esqueleto
+// ---------------------------------------------------------------------------
+
+function ConfirmacionPedido({ confirmacion }: { confirmacion: Confirmacion }) {
+  const titulo = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    titulo.current?.focus();
+  }, []);
+
+  const mensaje = mensajeWhatsappPedido(confirmacion);
+  const entrega =
+    confirmacion.metodo === "recoger_en_tienda"
+      ? `Recoger en tienda (${business.address.street}, ${business.address.city})`
+      : `Envío a ${[confirmacion.ciudad, confirmacion.departamento].filter(Boolean).join(", ")}`;
+
+  return (
+    <section aria-labelledby="titulo-confirmacion" className={`${tarjeta} max-w-2xl`}>
+      <h2
+        id="titulo-confirmacion"
+        ref={titulo}
+        tabIndex={-1}
+        className="mb-4 text-2xl font-bold text-primary"
+      >
+        Pedido {confirmacion.numero} creado
+      </h2>
+      <dl className="mb-4 space-y-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <dt>Total en productos</dt>
+          <dd className="text-xl font-bold tabular-nums text-primary">
+            {formatCOP(confirmacion.totalCop)}
+          </dd>
+        </div>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <dt>Entrega</dt>
+          <dd className="font-semibold">{entrega}</dd>
+        </div>
+      </dl>
+      <p className="mb-4 text-gray-text">
+        Continúa en WhatsApp para recibir el link de pago. Tienes 24 horas para pagar.
+      </p>
+      <a href={whatsappUrl(mensaje)} className={botonPrincipal}>
+        Continuar en WhatsApp
+      </a>
+    </section>
+  );
+}
+
+function Esqueleto() {
+  return (
+    <div>
+      <p role="status" className="sr-only">
+        Cargando tu pedido
+      </p>
+      <div aria-hidden="true" className="grid gap-8 lg:grid-cols-[1fr_24rem]">
+        <div className="space-y-4">
+          {[0, 1].map((i) => (
+            <div key={i} className="h-40 animate-pulse rounded-lg bg-neutral" />
+          ))}
+        </div>
+        <div className="h-48 animate-pulse rounded-lg bg-neutral" />
+      </div>
+    </div>
+  );
+}

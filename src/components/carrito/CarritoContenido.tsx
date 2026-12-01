@@ -124,6 +124,10 @@ export function CarritoContenido() {
 
   const cantidadLocal = new Map(lineas.map((l) => [l.codigo, l.cantidad]));
   const filas = datos.lineas.filter((l) => cantidadLocal.has(l.codigo));
+  // Se continúa solo si todas las líneas están "ok" y los precios están al día.
+  const hayLineasConProblema = filas.some((l) => l.estado !== "ok");
+  const puedeContinuar =
+    filas.length > 0 && !hayLineasConProblema && !actualizando;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_20rem]" aria-busy={actualizando}>
@@ -212,22 +216,37 @@ export function CarritoContenido() {
           </dd>
         </dl>
         <p className="mt-2 text-sm text-gray-text">
-          El costo del domicilio se calcula en el siguiente paso.
+          El envío se define en el siguiente paso.
         </p>
         {actualizando && (
           <p className="mt-2 text-sm text-gray-text">Actualizando precios…</p>
         )}
         <div className="mt-4 flex flex-col gap-3">
           <div>
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              className="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-md bg-gray-line px-5 font-semibold text-gray-text"
-            >
-              Continuar con el pedido
-            </button>
-            <p className="mt-1 text-sm text-gray-text">Próximamente</p>
+            {puedeContinuar ? (
+              <Link
+                href="/checkout"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
+              >
+                Continuar con el pedido
+              </Link>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-md bg-gray-line px-5 font-semibold text-gray-text"
+                >
+                  Continuar con el pedido
+                </button>
+                {hayLineasConProblema && (
+                  <p className="mt-1 text-sm text-gray-text">
+                    Quita o ajusta los productos marcados para continuar
+                  </p>
+                )}
+              </>
+            )}
           </div>
           <Link href="/catalogo" className={enlace}>
             Seguir comprando
