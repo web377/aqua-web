@@ -1,0 +1,90 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { crearClientePublico } from "@/lib/supabase/publico";
+import type { Linea, Producto, Variante } from "./tipos";
+
+type FilaVariante = {
+  codigo_ribi: string;
+  presentacion: string;
+  aroma: string | null;
+  precio_cop: number | null;
+  disponible: boolean;
+  orden: number;
+};
+
+type FilaProducto = {
+  slug: string;
+  nombre: string;
+  descripcion: string | null;
+  imagen_path: string | null;
+  variantes: FilaVariante[];
+};
+
+type FilaLinea = {
+  slug: string;
+  nombre: string;
+  orden: number;
+  productos: FilaProducto[];
+};
+
+export async function obtenerCatalogo(): Promise<{
+  lineas: Linea[];
+  productos: Producto[];
+}> {
+  "use cache";
+  cacheLife("hours");
+  // El script de precios y el panel invalidarán la etiqueta "catalogo" en
+  // tareas posteriores, para no esperar a que venza la hora.
+  cacheTag("catalogo");
+
+  const supabase = crearClientePublico();
+  // Una sola consulta anidada: las políticas RLS ya dejan solo líneas activas,
+  // productos publicados y sus variantes.
+  const { data, error } = await supabase
+    .from("lineas")
+    .select(
+      "slug, nombre, orden, productos(slug, nombre, descripcion, imagen_path, variantes(codigo_ribi, presentacion, aroma, precio_cop, disponible, orden))",
+    )
+    .order("orden")
+    .order("nombre", { referencedTable: "productos" })
+    .order("orden", { referencedTable: "productos.variantes" });
+
+  // Un error no se convierte en listas vacías: la página mostraría un
+  // catálogo vacío como si fuera cierto.
+  if (error) {
+    throw new Error(`No se pudo leer el catálogo: ${error.message}`);
+  }
+
+  const filas = data as unknown as FilaLinea[];
+  const lineas: Linea[] = filas.map(({ slug, nombre, orden }) => ({
+    slug,
+    nombre,
+    orden,
+  }));
+  const productos: Producto[] = filas
+    .flatMap((linea) =>
+      linea.productos.map(
+        (producto): Producto => ({
+          slug: producto.slug,
+          nombre: producto.nombre,
+          descripcion: producto.descripcion,
+          imagenPath: producto.imagen_path,
+          linea: { slug: linea.slug, nombre: linea.nombre },
+          variantes: producto.variantes.map(
+            (variante): Variante => ({
+              codigo: variante.codigo_ribi,
+              presentacion: variante.presentacion,
+              aroma: variante.aroma,
+              precioCop: variante.precio_cop,
+              disponible: variante.disponible,
+              orden: variante.orden,
+            }),
+          ),
+        }),
+      ),
+    )
+    // Orden global por nombre, no solo dentro de cada línea.
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+
+  return { lineas, productos };
+}
