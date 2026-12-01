@@ -1,0 +1,6037 @@
+{
+  "version": 1,
+  "generadoEl": "2026-11-30",
+  "fuente": "plantilla-catalogo-aqua-suministros-v2 (hoja Catálogo). Precios: no incluidos; se toman de la lista 1 de Ribisoft.",
+  "notas": "Una imagen por producto. Las variantes combinan presentación y, cuando aplica, aroma. Cada variante es un código de Ribisoft.",
+  "productos": [
+    {
+      "slug": "acople-rapido",
+      "nombre": "Acople rápido",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Acople rápido de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC002",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACOPLE RAPIDO"
+        }
+      ]
+    },
+    {
+      "slug": "aerojet-o-t-blower-1",
+      "nombre": "Aerojet o t blower 1\"",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Aerojet o t blower 1\" de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC004",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "AEROJET O T BLOWER  1\""
+        }
+      ]
+    },
+    {
+      "slug": "alguicida-hiclor",
+      "nombre": "Alguicida Hiclor",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Alguicida Hiclor de la línea Piscinas y accesorios. Presentaciones: Litro.",
+      "variantes": [
+        {
+          "codigo": "PSC111",
+          "presentacion": "Litro",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALGUICIDA BOLSA LITRO HICLOR"
+        }
+      ]
+    },
+    {
+      "slug": "alguicida-pqp",
+      "nombre": "Alguicida PQP",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Alguicida PQP de la línea Piscinas y accesorios. Presentaciones: Litro.",
+      "variantes": [
+        {
+          "codigo": "PSC005",
+          "presentacion": "Litro",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALGUICIDA   PQP LITRO"
+        }
+      ]
+    },
+    {
+      "slug": "alkadur",
+      "nombre": "Alkadur",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Alkadur de la línea Piscinas y accesorios. Presentaciones: Balde 3 kg y Caneca 15 kg.",
+      "variantes": [
+        {
+          "codigo": "BS006",
+          "presentacion": "Balde 3 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALKADUR BALDE X 3 KILOS"
+        },
+        {
+          "codigo": "BS005",
+          "presentacion": "Caneca 15 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALKADUR CANECA X 15 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "alkalino",
+      "nombre": "Alkalino",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Alkalino de la línea Piscinas y accesorios. Presentaciones: Kilo.",
+      "variantes": [
+        {
+          "codigo": "BS004",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALKALINO   KILO"
+        }
+      ]
+    },
+    {
+      "slug": "alkalino-plus",
+      "nombre": "Alkalino plus",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Alkalino plus de la línea Piscinas y accesorios. Presentaciones: Balde 4 kg.",
+      "variantes": [
+        {
+          "codigo": "BS007",
+          "presentacion": "Balde 4 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALKALINO PLUS BALDE X 4 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "alkalos-corrector-de-ph",
+      "nombre": "Alkalos corrector de pH+",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Alkalos corrector de pH+ de la línea Piscinas y accesorios. Presentaciones: Kilo, Balde 5 kg y Tambor 25 kg.",
+      "variantes": [
+        {
+          "codigo": "BS020",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALKALOS CORRECTOR DE PH+  KILO BOLSA"
+        },
+        {
+          "codigo": "BS021",
+          "presentacion": "Balde 5 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALKALOS CORRECTOR DE PH+  BALDE X 5 KILOS"
+        },
+        {
+          "codigo": "BS019",
+          "presentacion": "Tambor 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALKALOS CORRECTOR DE PH+  GRANEL TAMBOR 25 KL"
+        }
+      ]
+    },
+    {
+      "slug": "asesponja-caja-x-2",
+      "nombre": "Asesponja (caja x 2)",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Asesponja (caja x 2) de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC044",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ASESPONJA CAJA X 2 UNIDADES"
+        }
+      ]
+    },
+    {
+      "slug": "aspiradora-8-ruedas",
+      "nombre": "Aspiradora 8 ruedas",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Aspiradora 8 ruedas de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC008",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ASPIRADORA 8 RUEDAS"
+        }
+      ]
+    },
+    {
+      "slug": "aspiradora-triangular-lyner",
+      "nombre": "Aspiradora triangular Lyner",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Aspiradora triangular Lyner de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC010",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ASPIRADORA TRIANGULAR LYNER"
+        }
+      ]
+    },
+    {
+      "slug": "blower-1-hp-a-220-v-domestico",
+      "nombre": "Blower 1 HP a 220 V doméstico",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Blower 1 HP a 220 V doméstico de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC184",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BLOWER 1 HP A 220V DOMESTICO"
+        }
+      ]
+    },
+    {
+      "slug": "blower-2-hp-a-110-v-air-supply-domestico",
+      "nombre": "Blower 2 HP a 110 V air supply doméstico",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Blower 2 HP a 110 V air supply doméstico de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC176",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BLOWER 2 HP A 110V AIR SUPPLY DOMESTICO"
+        }
+      ]
+    },
+    {
+      "slug": "blower-2-hp-domestico-220-v",
+      "nombre": "Blower 2 HP doméstico 220 V",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Blower 2 HP doméstico 220 V de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC177",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BLOWER 2HP DOMESTICO 220V"
+        }
+      ]
+    },
+    {
+      "slug": "blower-industrial-1-0-hp-220-v",
+      "nombre": "Blower industrial 1.0 HP 220 V",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Blower industrial 1.0 HP 220 V de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC011",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BLOWER INDUSTRIAL 1.0 HP 220V"
+        }
+      ]
+    },
+    {
+      "slug": "bomba-1-0-hp-110-v-con-trampa-y-prefiltro",
+      "nombre": "Bomba 1.0 HP 110 V con trampa y prefiltro",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Bomba 1.0 HP 110 V con trampa y prefiltro de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC013",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BOMBA 1.0 HP 110V CON TRAMPA CON TRAMPA Y PRE FLITRO"
+        }
+      ]
+    },
+    {
+      "slug": "bomba-1-0-hp-230-v-con-trampa",
+      "nombre": "Bomba 1.0 HP 230 V con trampa",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Bomba 1.0 HP 230 V con trampa de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC014",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BOMBA 1.0 HP 230V CON TRAMPA"
+        }
+      ]
+    },
+    {
+      "slug": "bomba-1-5-hp-110-v-aquapack-con-trampa-de-cabellos-prefiltro",
+      "nombre": "Bomba 1.5 HP 110 V Aquapack con trampa de cabellos prefiltro",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Bomba 1.5 HP 110 V Aquapack con trampa de cabellos prefiltro de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC012",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BOMBA  1.5 HP   110V  AQUAPACK CON TRAMPA DE CABELLOS  PRE FILTRO"
+        }
+      ]
+    },
+    {
+      "slug": "bomba-1-5-hp-220-v-aquapak-silver-con-trampa-de-cabellos-y-prefiltro",
+      "nombre": "Bomba 1.5 HP 220 V Aquapak Silver con trampa de cabellos y prefiltro",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Bomba 1.5 HP 220 V Aquapak Silver con trampa de cabellos y prefiltro de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC163",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BOMBA 1.5 HP 220V AQUAPAK  SILVER CON TRAMPA DE CABELLOS Y PREFILTRO"
+        }
+      ]
+    },
+    {
+      "slug": "bomba-1-5-hp-a-230-v-aquapack-supra-con-trampa-y-prefiltro",
+      "nombre": "Bomba 1.5 HP a 230 V Aquapack Supra con trampa y prefiltro",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Bomba 1.5 HP a 230 V Aquapack Supra con trampa y prefiltro de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC015",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BOMBA 1.5 HP A 230V AQUAPACK SUPRA  CON TRAMPÁ Y PREFILTRO"
+        }
+      ]
+    },
+    {
+      "slug": "bomba-2-hp-a-220-v-con-trampa-aquapack-supra",
+      "nombre": "Bomba 2 HP a 220 V con trampa Aquapack Supra",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Bomba 2 HP a 220 V con trampa Aquapack Supra de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC019",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BOMBA 2 HP A 220V CON TRAMPA AQUAPACK SUPRA"
+        }
+      ]
+    },
+    {
+      "slug": "bomba-2-5-hp-aquapack-supra-a-220-v",
+      "nombre": "Bomba 2.5 HP Aquapack Supra a 220 V",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Bomba 2.5 HP Aquapack Supra a 220 V de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC180",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BOMBA 2.5 HP  AQUAPACK SUPRA A  220V"
+        }
+      ]
+    },
+    {
+      "slug": "bomba-3-hp-a-230-v-supra-con-prefiltro",
+      "nombre": "Bomba 3 HP a 230 V Supra con prefiltro",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Bomba 3 HP a 230 V Supra con prefiltro de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC183",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BOMBA 3 HP A 230V SUPRA  CON PREFILTRO"
+        }
+      ]
+    },
+    {
+      "slug": "bomba-3-4-0-75-hp-110-v-aquapack-con-trampa-de-cabellos-y-prefiltro",
+      "nombre": "Bomba 3/4 0.75 HP 110 V Aquapack con trampa de cabellos y prefiltro",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Bomba 3/4 0.75 HP 110 V Aquapack con trampa de cabellos y prefiltro de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PCS173",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BOMBA 3/4 (0.75)  HP 110V AQUQA PACK CON TRAMPA DE CABELLOS Y PRE FILTRO"
+        }
+      ]
+    },
+    {
+      "slug": "bomba-3-4-hp-220-v-aquapack",
+      "nombre": "Bomba 3/4 HP 220 V Aquapack",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Bomba 3/4 HP 220 V Aquapack de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC020",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": false,
+          "nombreRibi": "BOMBA 3/4HP 220V V AQUAPACK"
+        }
+      ]
+    },
+    {
+      "slug": "boquilla-de-succion-lisa-para-aspirar",
+      "nombre": "Boquilla de succión lisa para aspirar",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Boquilla de succión lisa para aspirar de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC175",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOQUILLA SUCCION 7 RONA DE ASPIRAR LISA"
+        }
+      ]
+    },
+    {
+      "slug": "boquilla-inyector-3-8",
+      "nombre": "Boquilla inyector 3/8",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Boquilla inyector 3/8 de la línea Piscinas y accesorios. Presentaciones: Con escudo y Sin escudo.",
+      "variantes": [
+        {
+          "codigo": "PSC025",
+          "presentacion": "Con escudo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOQUILLA / INYECTOR  3/8 CON  ESCUDO"
+        },
+        {
+          "codigo": "PSC026",
+          "presentacion": "Sin escudo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOQUILLA / INYECTOR 3/8 SIN ESCUDO"
+        }
+      ]
+    },
+    {
+      "slug": "boquilla-o-toma-control-de-aire",
+      "nombre": "Boquilla o toma control de aire",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Boquilla o toma control de aire de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC024",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOQUILLA  O TOMA CONTROL DE AIRE"
+        }
+      ]
+    },
+    {
+      "slug": "caja-de-anden",
+      "nombre": "Caja de andén",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Caja de andén de la línea Piscinas y accesorios. Presentaciones: Cuadrada y Redonda plástica.",
+      "variantes": [
+        {
+          "codigo": "PSC037",
+          "presentacion": "Cuadrada",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CAJA DE ANDEN CUADRADA"
+        },
+        {
+          "codigo": "PSC036",
+          "presentacion": "Redonda plástica",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CAJA DE ANDEN  REDONDA PLASTICA"
+        }
+      ]
+    },
+    {
+      "slug": "canastilla-bomba-supra-1-5-hp-prefiltro",
+      "nombre": "Canastilla bomba Supra 1.5 HP prefiltro",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Canastilla bomba Supra 1.5 HP prefiltro de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC160",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CANASTILLA BOMBA SUPRA 1.5 HP (PREFILTRO )"
+        }
+      ]
+    },
+    {
+      "slug": "canastilla-de-trampa-super",
+      "nombre": "Canastilla de trampa Super",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Canastilla de trampa Super de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "VR016",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CANSTILLA DE TRAMPA SUPER"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-curvo-nylon-18-con-refuerzo",
+      "nombre": "Cepillo curvo nylon 18\" con refuerzo",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Cepillo curvo nylon 18\" con refuerzo de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC052",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO CURVO NYLON 18\" CON REFUERZO"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-de-acero-10-reforzado-metalico",
+      "nombre": "Cepillo de acero 10\" reforzado metálico",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Cepillo de acero 10\" reforzado metálico de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC051",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO ACERO 10 \" REFO METALICO"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-esquinero",
+      "nombre": "Cepillo esquinero",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Cepillo esquinero de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC086",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO ESQUINERO"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-mixto-nylon-acero-18-reforzado",
+      "nombre": "Cepillo mixto nylon-acero 18\" reforzado",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Cepillo mixto nylon-acero 18\" reforzado de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC054",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO MIXTO (NEGRO) CERDAS  NYLON- ACERO 18\" REFORZADO"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-nylon-10-estandar",
+      "nombre": "Cepillo nylon 10\" estándar",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Cepillo nylon 10\" estándar de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC050",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO NYLON 10\" STANDAR"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-nylon-18-estandar-sin-refuerzo",
+      "nombre": "Cepillo nylon 18\" estándar sin refuerzo",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Cepillo nylon 18\" estándar sin refuerzo de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC055",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO NYLON 18\" STANDAR SIN REFUERZO"
+        }
+      ]
+    },
+    {
+      "slug": "clarin",
+      "nombre": "Clarín",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Clarín de la línea Piscinas y accesorios. Presentaciones: Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "PSC042",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CLARIN MEDIO GALON 2.15KL"
+        },
+        {
+          "codigo": "PSC040",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CLARIN GALON 4.3KL"
+        },
+        {
+          "codigo": "PSC041",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CLARIN GARRAFA 21.5KL"
+        }
+      ]
+    },
+    {
+      "slug": "cloro-granulado-70",
+      "nombre": "Cloro granulado 70 %",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Cloro granulado 70 % de la línea Piscinas y accesorios. Presentaciones: 125 g, 250 g, Libra, Kilo y Tambor 45 kg.",
+      "variantes": [
+        {
+          "codigo": "CL007",
+          "presentacion": "125 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CLORO GRANULADO 70%  125 GRAMOS"
+        },
+        {
+          "codigo": "CL008",
+          "presentacion": "250 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CLORO GRANULADO 70% 250 GRAMOS"
+        },
+        {
+          "codigo": "CL010",
+          "presentacion": "Libra",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CLORO GRANULADO 70% LIBRA"
+        },
+        {
+          "codigo": "CL009",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CLORO GRANULADO 70% KILO"
+        },
+        {
+          "codigo": "CL005",
+          "presentacion": "Tambor 45 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CLORO GRANULADO  70% X 45 KILO GRANEL (TAMBOR)"
+        }
+      ]
+    },
+    {
+      "slug": "control-para-reflector-led-9-v",
+      "nombre": "Control para Reflector LED 9 V",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Control para Reflector LED 9 V de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC173",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CONTROL PARA REFLECTOR LED 9V"
+        }
+      ]
+    },
+    {
+      "slug": "desengrasante-piscina-ultra-kleer-4-en-1",
+      "nombre": "Desengrasante piscina Ultra Kleer 4 en 1",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Desengrasante piscina Ultra Kleer 4 en 1 de la línea Piscinas y accesorios. Presentaciones: Litro.",
+      "variantes": [
+        {
+          "codigo": "BS0022",
+          "presentacion": "Litro",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE PISCINA ULTRA KLEER 4 EN 1 LITRO"
+        }
+      ]
+    },
+    {
+      "slug": "desnatador-astral-grande",
+      "nombre": "Desnatador Astral grande",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Desnatador Astral grande de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC059",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESNATADOR ASTRAL  GRANDE"
+        }
+      ]
+    },
+    {
+      "slug": "desnatador-nacional",
+      "nombre": "Desnatador nacional",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Desnatador nacional de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC060",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESNATADOR NACIONAL"
+        }
+      ]
+    },
+    {
+      "slug": "dispensador-de-pastillas-de-cloro",
+      "nombre": "Dispensador de pastillas de cloro",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Dispensador de pastillas de cloro de la línea Piscinas y accesorios. Presentaciones: 7\" y 9\" grande.",
+      "variantes": [
+        {
+          "codigo": "PSC063",
+          "presentacion": "7\"",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DISPENSADOR PASTILLAS CLORO  7\""
+        },
+        {
+          "codigo": "PSC061",
+          "presentacion": "9\" grande",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DISPENSADOR PASTILLA DE CLORO 9\" GRANDE"
+        }
+      ]
+    },
+    {
+      "slug": "espuma-para-jacuzzi",
+      "nombre": "Espuma para jacuzzi",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Espuma para jacuzzi de la línea Piscinas y accesorios. Presentaciones: 1.000 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "PSC068",
+          "presentacion": "1.000 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPUMA PARA JACUZZI 1.000 ML"
+        },
+        {
+          "codigo": "PSC071",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPUMA PARA JACUZZI MEDIO GALON"
+        },
+        {
+          "codigo": "PSC069",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPUMA PARA JACUZZI GALON"
+        },
+        {
+          "codigo": "PSC070",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPUMA PARA JACUZZI GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "filtro-para-piscina-con-valvula",
+      "nombre": "Filtro para piscina con válvula",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Filtro para piscina con válvula de la línea Piscinas y accesorios. Presentaciones: 16\" (válvula Panda), 19\" (válvula Panda), 24\", 26\" (válvula de 6 vías) y 31\".",
+      "variantes": [
+        {
+          "codigo": "PSC072",
+          "presentacion": "16\" (válvula Panda)",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "FILTRO 16\" CON VALVULA PANDA"
+        },
+        {
+          "codigo": "PSC073",
+          "presentacion": "19\" (válvula Panda)",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "FILTRO 19\" CON VALVULA PANDA"
+        },
+        {
+          "codigo": "PSC074",
+          "presentacion": "24\"",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "FILTRO 24\" CON VALVULA"
+        },
+        {
+          "codigo": "PSC075",
+          "presentacion": "26\" (válvula de 6 vías)",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "FILTRO 26\"CON VALV/6 VIAS"
+        },
+        {
+          "codigo": "PSC076",
+          "presentacion": "31\"",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "FILTRO 31\" CON VALVULA"
+        }
+      ]
+    },
+    {
+      "slug": "hidrojet",
+      "nombre": "Hidrojet",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Hidrojet de la línea Piscinas y accesorios. Presentaciones: 1 ½\" x 1\" y 1\" x 1\".",
+      "variantes": [
+        {
+          "codigo": "PSC085",
+          "presentacion": "1 ½\" x 1\"",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HIDROJET 1 1/2\"X 1\""
+        },
+        {
+          "codigo": "PSC181",
+          "presentacion": "1\" x 1\"",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HIDROJET 1X1\""
+        }
+      ]
+    },
+    {
+      "slug": "kit-comparador-de-ph-y-cloro-2-pasos",
+      "nombre": "Kit comparador de pH y cloro 2 pasos",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Kit comparador de pH y cloro 2 pasos de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC089",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "KIT COMPARADOR DE PH Y CLORO 2 PASOS"
+        }
+      ]
+    },
+    {
+      "slug": "kit-comparador-de-ph-y-cloro-5-pasos",
+      "nombre": "Kit comparador de pH y cloro 5 pasos",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Kit comparador de pH y cloro 5 pasos de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC128",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "KIT COMPRADOR 5 PASOS"
+        }
+      ]
+    },
+    {
+      "slug": "limpiador-de-bordes-piscina-borde-cleaner",
+      "nombre": "Limpiador de bordes piscina borde cleaner",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Limpiador de bordes piscina borde cleaner de la línea Piscinas y accesorios. Presentaciones: Litro.",
+      "variantes": [
+        {
+          "codigo": "PSC001",
+          "presentacion": "Litro",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIADOR DE  BORDES PISCINA BORDE CLEANER LITRO"
+        }
+      ]
+    },
+    {
+      "slug": "manguera-para-aspirar",
+      "nombre": "Manguera para aspirar",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Manguera para aspirar de la línea Piscinas y accesorios. Presentaciones: 10,5 m, 12 m, 15 m y 7,5 m.",
+      "variantes": [
+        {
+          "codigo": "PSC100",
+          "presentacion": "10,5 m",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "MANGUERA ASPIRAR X 10.5   METROS"
+        },
+        {
+          "codigo": "PSC097",
+          "presentacion": "12 m",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "MANGUERA ASPIRAR X 12 METROS"
+        },
+        {
+          "codigo": "PSC099",
+          "presentacion": "15 m",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "MANGUERA ASPIRAR X  15 METROS"
+        },
+        {
+          "codigo": "PSC095",
+          "presentacion": "7,5 m",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "MANGUERA ASPIRAR X 7.5 METROS"
+        }
+      ]
+    },
+    {
+      "slug": "manguera-para-jacuzzi-15-m",
+      "nombre": "Manguera para jacuzzi 15 m",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Manguera para jacuzzi 15 m de la línea Piscinas y accesorios. Presentaciones: 1 ½\" y 1\".",
+      "variantes": [
+        {
+          "codigo": "PSC102",
+          "presentacion": "1 ½\"",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "MANGUERA JACUZZI 1 1/2\" X 15 MTS"
+        },
+        {
+          "codigo": "PSC101",
+          "presentacion": "1\"",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "MANGUERA JACUZZI 1\" X 15 MTS"
+        }
+      ]
+    },
+    {
+      "slug": "manguito-aspiradora-plastico",
+      "nombre": "Manguito aspiradora plástico",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Manguito aspiradora plástico de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC104",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "MANGUITO ASPIRADORA PLASTICO"
+        }
+      ]
+    },
+    {
+      "slug": "nasa-americana-grande",
+      "nombre": "Nasa americana grande",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Nasa americana grande de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC108",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "NASA AMERICANA GRANDE"
+        }
+      ]
+    },
+    {
+      "slug": "nasa-con-fondo-grande",
+      "nombre": "Nasa con fondo grande",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Nasa con fondo grande de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC109",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "NASA CON FONDO  GRANDE"
+        }
+      ]
+    },
+    {
+      "slug": "nasa-normal",
+      "nombre": "Nasa normal",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Nasa normal de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC110",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "NASA NORMAL"
+        }
+      ]
+    },
+    {
+      "slug": "pac-policloruro-de-aluminio",
+      "nombre": "PAC policloruro de aluminio",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "PAC policloruro de aluminio de la línea Piscinas y accesorios. Presentaciones: Kilo y Bulto 25 kg.",
+      "variantes": [
+        {
+          "codigo": "BS012",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "PAC KILO"
+        },
+        {
+          "codigo": "BS011",
+          "presentacion": "Bulto 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "PAC POLICLORURO DE ALUMINIO  BULTO X25KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "pastillas-dpd1-sobre-x-10",
+      "nombre": "Pastillas DPD1 (sobre x 10)",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Pastillas DPD1 (sobre x 10) de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC188",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SOBRES  DE PASTILLAS DPD1 * 10 UND"
+        }
+      ]
+    },
+    {
+      "slug": "reactivo-cloro-para-piscina-amarillo",
+      "nombre": "Reactivo cloro para piscina amarillo",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reactivo cloro para piscina amarillo de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC117",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REACTIVO CLORO PARA PISCINA AMARILLO"
+        }
+      ]
+    },
+    {
+      "slug": "reactivo-ph-para-piscina-rojo",
+      "nombre": "Reactivo pH para piscina rojo",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reactivo pH para piscina rojo de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC118",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REACTIVO PH PARA PISCINA ROJO"
+        }
+      ]
+    },
+    {
+      "slug": "reductor-de-ph-ph",
+      "nombre": "Reductor de pH (pH–)",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reductor de pH (pH–) de la línea Piscinas y accesorios. Presentaciones: Kilo.",
+      "variantes": [
+        {
+          "codigo": "PSC187",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REDUCTOR DE PH MENOS BOLSA KILO"
+        }
+      ]
+    },
+    {
+      "slug": "reflector-18-w-luz-blanca-ultra-ref-7092-sobreponer-6500k",
+      "nombre": "Reflector 18 W luz blanca Ultra ref 7092 sobreponer 6500k",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reflector 18 W luz blanca Ultra ref 7092 sobreponer 6500k de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC120",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REFLECTOR 18W LUZ BLANCA ULTRA REF 7092 SOBREPONER 6500K"
+        }
+      ]
+    },
+    {
+      "slug": "reflector-18-w-s-poner-rgb-colores-ref-6735-con-control-remoto",
+      "nombre": "Reflector 18 W s/poner RGB colores ref 6735 con control remoto",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reflector 18 W s/poner RGB colores ref 6735 con control remoto de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC121",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REFLECTOR 18W S/PONER RGB COLORES REF 6735  CON CONTROL REMOTO"
+        }
+      ]
+    },
+    {
+      "slug": "reflector-36-w-luz-blanca-sobreponer-colores",
+      "nombre": "Reflector 36 W luz blanca sobreponer colores",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reflector 36 W luz blanca sobreponer colores de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PCS164",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REFLECTOR 36W LUZ BLANCA  SOBREPONER  COLORES"
+        }
+      ]
+    },
+    {
+      "slug": "reflector-9-w-led-blanca-plana-12-5-cm-9242",
+      "nombre": "Reflector 9 W LED blanca plana 12.5 cm 9242",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reflector 9 W LED blanca plana 12.5 cm 9242 de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC172",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REFLECTOR 9W LED BLANCA PLANA 12.5 CM  9242"
+        }
+      ]
+    },
+    {
+      "slug": "reflector-9-w-rgb-colores-sin-control",
+      "nombre": "Reflector 9 W RGB colores sin control",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reflector 9 W RGB colores sin control de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC171",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REFLECTOR 9W RGB COLORES SIN CONTROL"
+        }
+      ]
+    },
+    {
+      "slug": "reflector-p50-led-blanca-emaux",
+      "nombre": "Reflector p50 LED blanca Emaux",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reflector p50 LED blanca Emaux de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC130",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REFLECTOR P50 LED BLANCA EMAUX"
+        }
+      ]
+    },
+    {
+      "slug": "reflector-p50-led-color-emaux",
+      "nombre": "Reflector p50 LED color Emaux",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reflector p50 LED color Emaux de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC129",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REFLECTOR P50 LED  COLOR EMAUX"
+        }
+      ]
+    },
+    {
+      "slug": "reflector-s-poner-18-w-ref-9238-aro-plateado",
+      "nombre": "Reflector s/poner 18 W ref 9238 aro plateado",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Reflector s/poner 18 W ref 9238 aro plateado de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC131",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REFLECTOR S/PONER 18W REF 9238 ARO PLATEADO"
+        }
+      ]
+    },
+    {
+      "slug": "rejilla-de-fondo-7-3-4-antientrampamiento",
+      "nombre": "Rejilla de fondo 7 3/4 antientrampamiento",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Rejilla de fondo 7 3/4 antientrampamiento de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC133",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REJILLA DE FONDO 7 3/4 HAY ANTIENTRAMPAMIENTO"
+        }
+      ]
+    },
+    {
+      "slug": "terminal-de-manguera-1-1-2",
+      "nombre": "Terminal de manguera 1 1/2",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Terminal de manguera 1 1/2 de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC144",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TERMINAL DE MANGUERA 1 1/2"
+        }
+      ]
+    },
+    {
+      "slug": "transformador-de-100-a-12-v",
+      "nombre": "Transformador de 100 a 12 V",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Transformador de 100 a 12 V de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC146",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRANSFORMADOR DE 100 A 12V"
+        }
+      ]
+    },
+    {
+      "slug": "transformador-de-200-a-12-v",
+      "nombre": "Transformador de 200 a 12 V",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Transformador de 200 a 12 V de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC170",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRANSFORMADOR DE 200 A 12V"
+        }
+      ]
+    },
+    {
+      "slug": "transformador-de-50-a-12-v",
+      "nombre": "Transformador de 50 a 12 V",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Transformador de 50 a 12 V de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC148",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRANSFORMADOR DE 50 A 12V"
+        }
+      ]
+    },
+    {
+      "slug": "tubo-telescopico-3-a-4-8-metros",
+      "nombre": "Tubo telescópico 3 a 4.8 metros",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Tubo telescópico 3 a 4.8 metros de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC151",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TUBO TELESCOPICO  3 A 4.8 METROS AZUL"
+        }
+      ]
+    },
+    {
+      "slug": "tubo-telescopico-3-6-m-aluminio",
+      "nombre": "Tubo telescópico 3-6 m aluminio",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Tubo telescópico 3-6 m aluminio de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC149",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TUBO TELESCOPIO 3-6 M ALUM."
+        }
+      ]
+    },
+    {
+      "slug": "valvula-multiport-1-1-2-astral",
+      "nombre": "Válvula multiport 1 1/2 Astral",
+      "linea": "piscinas-y-accesorios",
+      "descripcion": "Válvula multiport 1 1/2 Astral de la línea Piscinas y accesorios.",
+      "variantes": [
+        {
+          "codigo": "PSC155",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VALVULA MULTIPORT 1 1/2 ASTRAL"
+        }
+      ]
+    },
+    {
+      "slug": "ambientador-para-pisos",
+      "nombre": "Ambientador para pisos",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Ambientador para pisos de la línea Aseo hogar e institucional. Disponible en los aromas Brisa marina, Canela, Citronela, Floral, Lavanda, Maracuyá y Pino limón. Presentaciones: Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "AMB007",
+          "presentacion": "Medio galón",
+          "aroma": "Brisa marina",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO BRISA M MEDIO GALON"
+        },
+        {
+          "codigo": "AMB002",
+          "presentacion": "Galón",
+          "aroma": "Brisa marina",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO  BRISA MARINA GALON"
+        },
+        {
+          "codigo": "AMB006",
+          "presentacion": "Garrafa",
+          "aroma": "Brisa marina",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO BRISA M GARRAFA"
+        },
+        {
+          "codigo": "AMB009",
+          "presentacion": "Medio galón",
+          "aroma": "Canela",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO CANELA MEDIO GALON"
+        },
+        {
+          "codigo": "AMB001",
+          "presentacion": "Galón",
+          "aroma": "Canela",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR  PISO  CANELA GALON"
+        },
+        {
+          "codigo": "AMB008",
+          "presentacion": "Garrafa",
+          "aroma": "Canela",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO CANELA GARRAFA"
+        },
+        {
+          "codigo": "AMB011",
+          "presentacion": "Medio galón",
+          "aroma": "Citronela",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO CITRONELA MEDIO GALON"
+        },
+        {
+          "codigo": "AMB003",
+          "presentacion": "Galón",
+          "aroma": "Citronela",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO  CITRONELA GALON"
+        },
+        {
+          "codigo": "AMB010",
+          "presentacion": "Garrafa",
+          "aroma": "Citronela",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO CITRONELA GARRAFA"
+        },
+        {
+          "codigo": "AMB013",
+          "presentacion": "Medio galón",
+          "aroma": "Floral",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO FLORAL MEDIO  GALON"
+        },
+        {
+          "codigo": "AMB004",
+          "presentacion": "Galón",
+          "aroma": "Floral",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO  FLORAL GALON"
+        },
+        {
+          "codigo": "AMB012",
+          "presentacion": "Garrafa",
+          "aroma": "Floral",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO FLORAL GARRAFA"
+        },
+        {
+          "codigo": "AMB015",
+          "presentacion": "Medio galón",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO LAVANDA MEDIO GALON"
+        },
+        {
+          "codigo": "AMB005",
+          "presentacion": "Galón",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO  LAVANDA GALON"
+        },
+        {
+          "codigo": "AMB014",
+          "presentacion": "Garrafa",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO LAVANDA GARRAFA"
+        },
+        {
+          "codigo": "AMB027",
+          "presentacion": "Medio galón",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO MARACUYA  MEDIO GALON"
+        },
+        {
+          "codigo": "AMB028",
+          "presentacion": "Galón",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO MARACUYA GALON"
+        },
+        {
+          "codigo": "AMB029",
+          "presentacion": "Garrafa",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO MARACUYA GARRAFA"
+        },
+        {
+          "codigo": "AMB035",
+          "presentacion": "Medio galón",
+          "aroma": "Pino limón",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO PINO LIMON MEDIO GALON"
+        },
+        {
+          "codigo": "AMB036",
+          "presentacion": "Galón",
+          "aroma": "Pino limón",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO PINO LIMON  GALON"
+        },
+        {
+          "codigo": "AMB037",
+          "presentacion": "Garrafa",
+          "aroma": "Pino limón",
+          "disponible": true,
+          "nombreRibi": "AMBIENTADOR PISO PINO LIMON GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "bolsas-ecologicas-aqua",
+      "nombre": "Bolsas ecológicas Aqua",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Bolsas ecológicas Aqua de la línea Aseo hogar e institucional.",
+      "variantes": [
+        {
+          "codigo": "VR020",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOLSAS ECOLOGICAS AQUA"
+        }
+      ]
+    },
+    {
+      "slug": "desengrasante-de-cocina-total",
+      "nombre": "Desengrasante de cocina Total",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Desengrasante de cocina Total de la línea Aseo hogar e institucional. Presentaciones: 600 ml con atomizador, 600 ml repuesto, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "DES001",
+          "presentacion": "600 ml con atomizador",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE COCINA TOTAL 600ML ATOMIZADOR"
+        },
+        {
+          "codigo": "DES002",
+          "presentacion": "600 ml repuesto",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE COCINA TOTAL 600ML REPUESTO"
+        },
+        {
+          "codigo": "DES004",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE COCINA TOTAL MEDIO GALON"
+        },
+        {
+          "codigo": "DES003",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE COCINA TOTAL GALON"
+        },
+        {
+          "codigo": "DES005",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE COCINA TOTAL GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "desengrasante-domestico",
+      "nombre": "Desengrasante doméstico",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Desengrasante doméstico de la línea Aseo hogar e institucional. Presentaciones: 1.000 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "DES006",
+          "presentacion": "1.000 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE DOMESTICO 1000 ML"
+        },
+        {
+          "codigo": "DES008",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE DOMESTICO MEDIO GALON"
+        },
+        {
+          "codigo": "DES007",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE DOMESTICO GALON"
+        },
+        {
+          "codigo": "DES009",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE DOMESTICO GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "desengrasante-industrial",
+      "nombre": "Desengrasante industrial",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Desengrasante industrial de la línea Aseo hogar e institucional. Presentaciones: 1.000 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "DES010",
+          "presentacion": "1.000 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE INDUSTRIAL 1000 ML"
+        },
+        {
+          "codigo": "DES012",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE INDUSTRIAL MEDIO GALON"
+        },
+        {
+          "codigo": "DES011",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE INDUSTRIAL GALON"
+        },
+        {
+          "codigo": "DES013",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESENGRASANTE INDUSTRIAL GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "destapacanerias-en-polvo",
+      "nombre": "Destapacañerías en polvo",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Destapacañerías en polvo de la línea Aseo hogar e institucional. Presentaciones: 250 g y 375 g.",
+      "variantes": [
+        {
+          "codigo": "SD008",
+          "presentacion": "250 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESTAPA CAÑERIA 250 GR"
+        },
+        {
+          "codigo": "SD009",
+          "presentacion": "375 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESTAPA CAÑERIA 375 GR"
+        }
+      ]
+    },
+    {
+      "slug": "destapacanerias-liquido",
+      "nombre": "Destapacañerías líquido",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Destapacañerías líquido de la línea Aseo hogar e institucional. Presentaciones: 500 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "SD010",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESTAPA CAÑERIA LIQUIDO  500 CC"
+        },
+        {
+          "codigo": "SD013",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESTAPA CAÑERIA LIQUIDO MEDIO GALON * 2.7 KILOS"
+        },
+        {
+          "codigo": "SD011",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESTAPA CAÑERIA LIQUIDO GALON * 5.4 KILOS"
+        },
+        {
+          "codigo": "SD012",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DESTAPA CAÑERIA LIQUIDO GARRAFA X 27 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "detergente-en-polvo",
+      "nombre": "Detergente en polvo",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Detergente en polvo de la línea Aseo hogar e institucional. Presentaciones: Floral · Kilo y Neutro · Kilo.",
+      "variantes": [
+        {
+          "codigo": "RP018",
+          "presentacion": "Floral · Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DETERGENTE  POLVO FLORAL * KILO BOLSA TRANS"
+        },
+        {
+          "codigo": "RP005",
+          "presentacion": "Neutro · Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DETERGENTE  POLVO NEUTRO KILO"
+        }
+      ]
+    },
+    {
+      "slug": "detergente-en-polvo-dersa-bicarbonato-rey",
+      "nombre": "Detergente en polvo Dersa bicarbonato / Rey",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Detergente en polvo Dersa bicarbonato / Rey de la línea Aseo hogar e institucional. Presentaciones: Kilo.",
+      "variantes": [
+        {
+          "codigo": "RP008",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DETERGENTE POLVO DERSA BICARBONATO /REY  KILO"
+        }
+      ]
+    },
+    {
+      "slug": "detergente-liquido-para-ropa",
+      "nombre": "Detergente líquido para ropa",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Detergente líquido para ropa de la línea Aseo hogar e institucional. Presentaciones: 1.000 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "RP001",
+          "presentacion": "1.000 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DETERGENTE LIQUIDO PARA ROPA 1000 ML"
+        },
+        {
+          "codigo": "RP002",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DETERGENTE LIQUIDO PARA ROPA MEDIO GALON"
+        },
+        {
+          "codigo": "RP003",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DETERGENTE LIQUIDO PARA ROPA GALON"
+        },
+        {
+          "codigo": "RP004",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DETERGENTE LIQUIDO PARA ROPA GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "diablo-rojo",
+      "nombre": "Diablo Rojo",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Diablo Rojo de la línea Aseo hogar e institucional. Presentaciones: 250 g y 375 g.",
+      "variantes": [
+        {
+          "codigo": "SD016",
+          "presentacion": "250 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DIABLO ROJO X 250 GR"
+        },
+        {
+          "codigo": "SD015",
+          "presentacion": "375 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DIABLO ROJO X  375 GR"
+        }
+      ]
+    },
+    {
+      "slug": "emulcrema-protector-de-madera",
+      "nombre": "Emulcrema protector de madera",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Emulcrema protector de madera de la línea Aseo hogar e institucional. Presentaciones: Medio galón.",
+      "variantes": [
+        {
+          "codigo": "ASE120",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "EMULCREMA  PROTECTOR DE  MADERA MEDIO GALON"
+        }
+      ]
+    },
+    {
+      "slug": "hipoclorito-de-sodio-15",
+      "nombre": "Hipoclorito de sodio 15 %",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Hipoclorito de sodio 15 % de la línea Aseo hogar e institucional. Presentaciones: 2 L, Galón 3,8 L y Garrafa 25 kg.",
+      "variantes": [
+        {
+          "codigo": "RP013",
+          "presentacion": "2 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HIPOCLORITO SODIO 15% 2 LITROS"
+        },
+        {
+          "codigo": "RP014",
+          "presentacion": "Galón 3,8 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HIPOCLORITO SODIO 15% GALON X 3.8 LITROS"
+        },
+        {
+          "codigo": "RP015",
+          "presentacion": "Garrafa 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HIPOCLORITO SODIO 15% GARRAFA AZUL  25  KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "hipoclorito-de-sodio-5-25",
+      "nombre": "Hipoclorito de sodio 5,25 %",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Hipoclorito de sodio 5,25 % de la línea Aseo hogar e institucional. Presentaciones: Litro, Medio galón, Galón 3,8 L y Garrafa 20 L.",
+      "variantes": [
+        {
+          "codigo": "RP016",
+          "presentacion": "Litro",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HIPOCLORITO SODIO 5.25% LITRO"
+        },
+        {
+          "codigo": "RP010",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HIPOCLORITO SODIO 5.25% 1.9 ML (MEDIO GALON)"
+        },
+        {
+          "codigo": "RP011",
+          "presentacion": "Galón 3,8 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HIPOCLORITO SODIO 5.25%   GALON X 3.8 LITROS"
+        },
+        {
+          "codigo": "RP012",
+          "presentacion": "Garrafa 20 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HIPOCLORITO SODIO 5.25% 20 LITROS GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "jabon-rey-en-barra",
+      "nombre": "Jabón Rey en barra",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Jabón Rey en barra de la línea Aseo hogar e institucional.",
+      "variantes": [
+        {
+          "codigo": "JBM063",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON REY BARRA UNIDAD"
+        }
+      ]
+    },
+    {
+      "slug": "jabon-de-loza-en-crema-platon",
+      "nombre": "Jabón de loza en crema (platón)",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Jabón de loza en crema (platón) de la línea Aseo hogar e institucional. Presentaciones: 500 g, 800 g y 1.500 g.",
+      "variantes": [
+        {
+          "codigo": "JBL006",
+          "presentacion": "500 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON LOZA PLATON *500 GR"
+        },
+        {
+          "codigo": "JBL007",
+          "presentacion": "800 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON LOZA PLATON *800 GR"
+        },
+        {
+          "codigo": "JBL008",
+          "presentacion": "1.500 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON LOZAPLATON *1500 GR"
+        }
+      ]
+    },
+    {
+      "slug": "jabon-de-loza-inodoro-e-incoloro",
+      "nombre": "Jabón de loza inodoro e incoloro",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Jabón de loza inodoro e incoloro de la línea Aseo hogar e institucional. Presentaciones: 500 g y 1.000 ml.",
+      "variantes": [
+        {
+          "codigo": "JBL009",
+          "presentacion": "500 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON DE LOZA INODORO E INCOLORO 500GR"
+        },
+        {
+          "codigo": "JBL010",
+          "presentacion": "1.000 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON  DE LOZA INODORO E INCOLORO  1000ML"
+        }
+      ]
+    },
+    {
+      "slug": "jabon-de-loza-liquido",
+      "nombre": "Jabón de loza líquido",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Jabón de loza líquido de la línea Aseo hogar e institucional. Presentaciones: 500 ml, 1.000 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "JBL001",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON LOZA 500 ML"
+        },
+        {
+          "codigo": "JBL002",
+          "presentacion": "1.000 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON LOZA 1000ML"
+        },
+        {
+          "codigo": "JBL003",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON LOZA MEDIO GALON"
+        },
+        {
+          "codigo": "JBL004",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON LOZA GALON"
+        },
+        {
+          "codigo": "JBL005",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON LOZA  GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "jabon-de-loza-neutro",
+      "nombre": "Jabón de loza neutro",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Jabón de loza neutro de la línea Aseo hogar e institucional. Presentaciones: Galón 4 L y Garrafa 20 L.",
+      "variantes": [
+        {
+          "codigo": "JBL011",
+          "presentacion": "Galón 4 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON  LOZA NEUTRO GALON X 4 LITROS"
+        },
+        {
+          "codigo": "JBM031",
+          "presentacion": "Garrafa 20 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON  LOZA NEUTRO GARRAFA X 20 LITROS"
+        }
+      ]
+    },
+    {
+      "slug": "jabon-en-polvo-free-floral",
+      "nombre": "Jabón en polvo Free floral",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Jabón en polvo Free floral de la línea Aseo hogar e institucional. Presentaciones: Bulto 20 kg.",
+      "variantes": [
+        {
+          "codigo": "RP020",
+          "presentacion": "Bulto 20 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "JABON POLVO  FREE FLORAL X 20 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "limpiajuntas",
+      "nombre": "Limpiajuntas",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Limpiajuntas de la línea Aseo hogar e institucional. Presentaciones: 1.000 ml con atomizador, 1.000 ml repuesto, Medio galón, Galón y Garrafa 20 L.",
+      "variantes": [
+        {
+          "codigo": "LP001",
+          "presentacion": "1.000 ml con atomizador",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAJUNTAS 1000 ML ATOMIZADOR"
+        },
+        {
+          "codigo": "LP002",
+          "presentacion": "1.000 ml repuesto",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAJUNTAS 1000 ML REPUESTO"
+        },
+        {
+          "codigo": "LP004",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAJUNTAS  MEDIO GALON"
+        },
+        {
+          "codigo": "LP003",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAJUNTAS GALON"
+        },
+        {
+          "codigo": "LP005",
+          "presentacion": "Garrafa 20 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAJUNTAS GARRAFA x 20 litros"
+        }
+      ]
+    },
+    {
+      "slug": "limpiavidrios",
+      "nombre": "Limpiavidrios",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Limpiavidrios de la línea Aseo hogar e institucional. Presentaciones: 600 ml con atomizador, 600 ml repuesto, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "LP006",
+          "presentacion": "600 ml con atomizador",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAVIDRIOS 600ML ATOMIZADOR"
+        },
+        {
+          "codigo": "LP007",
+          "presentacion": "600 ml repuesto",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAVIDRIOS 600ML REPUESTO"
+        },
+        {
+          "codigo": "LP009",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAVIDRIOS MEDIO GALON"
+        },
+        {
+          "codigo": "LP008",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAVIDRIOS GALON"
+        },
+        {
+          "codigo": "LP010",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAVIDRIOS GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "oxigeno-activo",
+      "nombre": "Oxígeno activo",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Oxígeno activo de la línea Aseo hogar e institucional. Presentaciones: Tarro 1.000 g, Tarro 400 g, Kilo y Bulto 25 kg.",
+      "variantes": [
+        {
+          "codigo": "RP019",
+          "presentacion": "Tarro 1.000 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "OXIGENO ACTIVO TARRO  X 1000GR (desmanchador  de ropa )"
+        },
+        {
+          "codigo": "RP009",
+          "presentacion": "Tarro 400 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "OXIGENO ACTIVO TARRO  X 400 GR (desmanchador  de ropa )"
+        },
+        {
+          "codigo": "BS010",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "OXIGENO ACTIVO KILO"
+        },
+        {
+          "codigo": "BS009",
+          "presentacion": "Bulto 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "OXIGENO ACTIVO 25 KILOS GRANEL"
+        }
+      ]
+    },
+    {
+      "slug": "quita-manchas",
+      "nombre": "Quita manchas",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Quita manchas de la línea Aseo hogar e institucional. Presentaciones: Onza y 500 g.",
+      "variantes": [
+        {
+          "codigo": "QUI001",
+          "presentacion": "Onza",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "QUITA MANCHAS ONZA"
+        },
+        {
+          "codigo": "QUI010",
+          "presentacion": "500 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "QUITA MANCHAS 500GR"
+        }
+      ]
+    },
+    {
+      "slug": "quita-tinta",
+      "nombre": "Quita tinta",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Quita tinta de la línea Aseo hogar e institucional. Presentaciones: Onza y 500 g.",
+      "variantes": [
+        {
+          "codigo": "QUI007",
+          "presentacion": "Onza",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "QUITA TINTA ONZA"
+        },
+        {
+          "codigo": "QUI006",
+          "presentacion": "500 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "QUITA TINTA 500GR"
+        }
+      ]
+    },
+    {
+      "slug": "quita-oxido",
+      "nombre": "Quita óxido",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Quita óxido de la línea Aseo hogar e institucional. Presentaciones: Onza, 500 g, Kilo y Galón.",
+      "variantes": [
+        {
+          "codigo": "QUI005",
+          "presentacion": "Onza",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "QUITA OXIDO ONZA"
+        },
+        {
+          "codigo": "QUI004",
+          "presentacion": "500 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "QUITA OXIDO 500GR"
+        },
+        {
+          "codigo": "QUI003",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "QUITA OXIDO KILO"
+        },
+        {
+          "codigo": "QUI002",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "QUITA OXIDO GALON"
+        }
+      ]
+    },
+    {
+      "slug": "ropa-color-liquido",
+      "nombre": "Ropa color líquido",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Ropa color líquido de la línea Aseo hogar e institucional. Presentaciones: 500 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "RP037",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ROPA COLOR LIQUIDO 500 ML"
+        },
+        {
+          "codigo": "RP039",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ROPA COLOR LIQUIDO  MEDIO GALON"
+        },
+        {
+          "codigo": "RP038",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ROPA COLOR LIQUIDO GALON"
+        },
+        {
+          "codigo": "RP040",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ROPA COLOR LIQUIDO GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "sellante-para-piso",
+      "nombre": "Sellante para piso",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Sellante para piso de la línea Aseo hogar e institucional. Presentaciones: Galón.",
+      "variantes": [
+        {
+          "codigo": "ASE119",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SELLANTE PARA PISO * GALON"
+        }
+      ]
+    },
+    {
+      "slug": "suavizante-para-ropa",
+      "nombre": "Suavizante para ropa",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Suavizante para ropa de la línea Aseo hogar e institucional. Presentaciones: Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "RP042",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SUAVIZANTE PARA ROPA MEDIO GALON"
+        },
+        {
+          "codigo": "RP043",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SUAVIZANTE PARA ROPA GALON"
+        },
+        {
+          "codigo": "RP044",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SUAVIZANTE PARA ROPA GARRAFA X 18 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "super-pega-gold-silver-8-g-x-12",
+      "nombre": "Super Pega Gold Silver 8 g x 12",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Super Pega Gold Silver 8 g x 12 de la línea Aseo hogar e institucional.",
+      "variantes": [
+        {
+          "codigo": "VR012",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SUPER PEGA GOLD SILVER 8GR X 12 UNIDADES"
+        }
+      ]
+    },
+    {
+      "slug": "varsol",
+      "nombre": "Varsol",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Varsol de la línea Aseo hogar e institucional. Presentaciones: 150 ml, 500 ml, 800 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "VAR001",
+          "presentacion": "150 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL 150 CC"
+        },
+        {
+          "codigo": "VAR002",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL 500 CC"
+        },
+        {
+          "codigo": "VAR003",
+          "presentacion": "800 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL 800 CC"
+        },
+        {
+          "codigo": "VAR005",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL MEDIO GALON"
+        },
+        {
+          "codigo": "VAR004",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL GALON *(2.8 KL)"
+        },
+        {
+          "codigo": "VAR006",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL GARRAFA (14 KL) CON ENV.NUEVO"
+        }
+      ]
+    },
+    {
+      "slug": "varsol-biodegradable",
+      "nombre": "Varsol biodegradable",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Varsol biodegradable de la línea Aseo hogar e institucional. Presentaciones: 150 ml, 500 ml, 800 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "VAR018",
+          "presentacion": "150 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRADABLE 150ML"
+        },
+        {
+          "codigo": "VAR019",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRADABLE 500ML"
+        },
+        {
+          "codigo": "VAR020",
+          "presentacion": "800 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRADABLE 800ML"
+        },
+        {
+          "codigo": "VAR022",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRADABLE MEDIO GALON"
+        },
+        {
+          "codigo": "VAR021",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRADABLE GALON"
+        },
+        {
+          "codigo": "VAR023",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRADABLE GARRAFA 20 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "varsol-biodegradable-maracuya",
+      "nombre": "Varsol biodegradable maracuyá",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Varsol biodegradable maracuyá de la línea Aseo hogar e institucional. Presentaciones: 150 ml, 500 ml, 800 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "VAR030",
+          "presentacion": "150 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRA MARACUYA 150 ML"
+        },
+        {
+          "codigo": "VAR025",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRA MARACUYA 500 ML"
+        },
+        {
+          "codigo": "VAR026",
+          "presentacion": "800 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRA MARACUYA 800ML"
+        },
+        {
+          "codigo": "VAR027",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRA MARACUYA MEDIO  GALON"
+        },
+        {
+          "codigo": "VAR028",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRA MARACUYA GALON"
+        },
+        {
+          "codigo": "VAR029",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL BIODEGRADABLE MARACUYA  GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "varsol-con-aroma",
+      "nombre": "Varsol con aroma",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Varsol con aroma de la línea Aseo hogar e institucional. Presentaciones: 150 ml, 500 ml, 800 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "VAR010",
+          "presentacion": "150 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL CON AROMA 150 ML"
+        },
+        {
+          "codigo": "VAR011",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL CON AROMA 500 ML"
+        },
+        {
+          "codigo": "VAR012",
+          "presentacion": "800 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL CON AROMA 800 ML"
+        },
+        {
+          "codigo": "VAR015",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL CON AROMA MEDIO GALON"
+        },
+        {
+          "codigo": "VAR013",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL CON AROMA GALON"
+        },
+        {
+          "codigo": "VAR014",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VARSOL CON AROMA GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "vinagre-industrial-8",
+      "nombre": "Vinagre industrial 8 %",
+      "linea": "aseo-hogar-e-institucional",
+      "descripcion": "Vinagre industrial 8 % de la línea Aseo hogar e institucional. Presentaciones: Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "ALC035",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VINAGRE INDUSTRIAL 8% MEDIO GALON"
+        },
+        {
+          "codigo": "ALC034",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VINAGRE INDUSTRIAL 8% GALON"
+        },
+        {
+          "codigo": "ALC036",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "VINAGRE INDUSTRIAL 8% GARRAFA 20 LTS"
+        }
+      ]
+    },
+    {
+      "slug": "balde",
+      "nombre": "Balde",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Balde de la línea Implementos de aseo. Presentaciones: 10 L y 12 L.",
+      "variantes": [
+        {
+          "codigo": "ASE109",
+          "presentacion": "10 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BALDE 10 LITROS"
+        },
+        {
+          "codigo": "ASE101",
+          "presentacion": "12 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BALDE X 12 LITROS"
+        }
+      ]
+    },
+    {
+      "slug": "bolsa-jumbo-de-color-x-6-70-96-cm",
+      "nombre": "Bolsa jumbo de color x 6 (70 × 96 cm)",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Bolsa jumbo de color x 6 (70 × 96 cm) de la línea Implementos de aseo. Presentaciones: Blanca, Roja y Verde.",
+      "variantes": [
+        {
+          "codigo": "ASE131",
+          "presentacion": "Blanca",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOLSA BLANCA JUMBO X 6 70*96 CM"
+        },
+        {
+          "codigo": "ASE130",
+          "presentacion": "Roja",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOLSA ROJA  JUMBO X 6 70*96 CM"
+        },
+        {
+          "codigo": "ASE118",
+          "presentacion": "Verde",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOLSA JUMBO VERDE X 6  (70*96 CM)"
+        }
+      ]
+    },
+    {
+      "slug": "bolsa-papelera-x-100-40-55-cm",
+      "nombre": "Bolsa papelera x 100 (40 × 55 cm)",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Bolsa papelera x 100 (40 × 55 cm) de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE116",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOLSA PAPELERA PAQUETE *100 UND ( 40*55CM)"
+        }
+      ]
+    },
+    {
+      "slug": "bolsa-para-basura",
+      "nombre": "Bolsa para basura",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Bolsa para basura de la línea Implementos de aseo. Presentaciones: Apartamentera x 10, Industrial x 6 (66 × 86 cm), Jumbo x 6 (70 × 96 cm), Megajumbo x 6 (100 × 120 cm) y Superjumbo x 6 (80 × 110 cm).",
+      "variantes": [
+        {
+          "codigo": "ASE004",
+          "presentacion": "Apartamentera x 10",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOLSA BASURA APARTAMENTERA X 10"
+        },
+        {
+          "codigo": "ASE006",
+          "presentacion": "Industrial x 6 (66 × 86 cm)",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOLSA BASURA INDUSTRIAL X6 (66*86CM)"
+        },
+        {
+          "codigo": "ASE007",
+          "presentacion": "Jumbo x 6 (70 × 96 cm)",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOLSA BASURA JUMBO X6 70*96CM"
+        },
+        {
+          "codigo": "ASE114",
+          "presentacion": "Megajumbo x 6 (100 × 120 cm)",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOLSA BASURA MEGA JUMBO X6 ( 1.00*120CM)"
+        },
+        {
+          "codigo": "ASE005",
+          "presentacion": "Superjumbo x 6 (80 × 110 cm)",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BOLSA BASURA  SUPERJUMBO X6 ( 80*110CM)"
+        }
+      ]
+    },
+    {
+      "slug": "carretero-madera-35-cm",
+      "nombre": "Carretero madera 35 cm",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Carretero madera 35 cm de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE008",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CARRETERO MADERA 35 CM"
+        }
+      ]
+    },
+    {
+      "slug": "carretero-plastico-25-35-cm",
+      "nombre": "Carretero plástico 25 × 35 cm",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Carretero plástico 25 × 35 cm de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE009",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CARRETERO PLASTICO 25 X 35"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-bano-churrusco-sin-base",
+      "nombre": "Cepillo baño churrusco sin base",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Cepillo baño churrusco sin base de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE010",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO BAÑO  CHURRUSCO SIN BASE"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-de-bano-con-base-sm",
+      "nombre": "Cepillo de baño con base SM",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Cepillo de baño con base SM de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE011",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO DE BAÑO CON BASE SM"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-de-mano-tipo-plancha-osb",
+      "nombre": "Cepillo de mano tipo plancha OSB",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Cepillo de mano tipo plancha OSB de la línea Implementos de aseo. Presentaciones: Duro y Suave.",
+      "variantes": [
+        {
+          "codigo": "ASE015",
+          "presentacion": "Duro",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO MANO PLANCHA DURO OSB"
+        },
+        {
+          "codigo": "ASE018",
+          "presentacion": "Suave",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO MANO PLANCHA SUAVE OSB"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-lava-juntas-con-palo",
+      "nombre": "Cepillo lava juntas con palo",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Cepillo lava juntas con palo de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE103",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO LAVA JUNTAS CON PALO"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-lavacarro-fuller",
+      "nombre": "Cepillo lavacarro Fuller",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Cepillo lavacarro Fuller de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE013",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO LAVACARRO FULLER"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-lavacarro-economico-tr",
+      "nombre": "Cepillo lavacarro económico TR",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Cepillo lavacarro económico TR de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE012",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO LAVACARRO ECONOMICO  TR"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-multiuso",
+      "nombre": "Cepillo multiuso",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Cepillo multiuso de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE105",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO MULTIUSO"
+        }
+      ]
+    },
+    {
+      "slug": "cepillo-piso-banda",
+      "nombre": "Cepillo piso banda",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Cepillo piso banda de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE020",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CEPILLO PISO BANDA"
+        }
+      ]
+    },
+    {
+      "slug": "cera-autobrillante-polimera",
+      "nombre": "Cera autobrillante polímera",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Cera autobrillante polímera de la línea Implementos de aseo. Presentaciones: Galón y Garrafa 20 L.",
+      "variantes": [
+        {
+          "codigo": "ASE0100",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CERA AUTOBRILLANTE POLIMERA * GALON"
+        },
+        {
+          "codigo": "ASE113",
+          "presentacion": "Garrafa 20 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CERA AUTOBRILLANTE POLIMERA *20LTS"
+        }
+      ]
+    },
+    {
+      "slug": "chupa-color-con-cabo",
+      "nombre": "Chupa color con cabo",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Chupa color con cabo de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE027",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CHUPA  COLOR CON CABO"
+        }
+      ]
+    },
+    {
+      "slug": "delantal-casero",
+      "nombre": "Delantal casero",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Delantal casero de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE034",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DELANTAL CASERO"
+        }
+      ]
+    },
+    {
+      "slug": "delantal-industrial",
+      "nombre": "Delantal industrial",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Delantal industrial de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE035",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DELANTAL INDUSTRIAL"
+        }
+      ]
+    },
+    {
+      "slug": "escoba-imperial",
+      "nombre": "Escoba Imperial",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Escoba Imperial de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE039",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA IMPERIAL"
+        }
+      ]
+    },
+    {
+      "slug": "escoba-tr",
+      "nombre": "Escoba TR",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Escoba TR de la línea Implementos de aseo. Presentaciones: Dura y Suave.",
+      "variantes": [
+        {
+          "codigo": "ASE044",
+          "presentacion": "Dura",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA TR DURA"
+        },
+        {
+          "codigo": "ASE045",
+          "presentacion": "Suave",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA TR SUAVE"
+        }
+      ]
+    },
+    {
+      "slug": "escoba-zamora-blanca",
+      "nombre": "Escoba Zamora blanca",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Escoba Zamora blanca de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE106",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA ZAMORA BLANCA"
+        }
+      ]
+    },
+    {
+      "slug": "escoba-zulia-evolucion",
+      "nombre": "Escoba Zulia Evolución",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Escoba Zulia Evolución de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE046",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA ZULIA EVOLUCION"
+        }
+      ]
+    },
+    {
+      "slug": "escoba-eco-suave-pequena",
+      "nombre": "Escoba eco suave pequeña",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Escoba eco suave pequeña de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE041",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA ECO SUAVE PEQUEÑA"
+        }
+      ]
+    },
+    {
+      "slug": "escoba-economica",
+      "nombre": "Escoba económica",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Escoba económica de la línea Implementos de aseo. Presentaciones: Dura y Suave.",
+      "variantes": [
+        {
+          "codigo": "ASE037",
+          "presentacion": "Dura",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA ECONOMICA DURA"
+        },
+        {
+          "codigo": "ASE038",
+          "presentacion": "Suave",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA ECONOMICA SUAVE"
+        }
+      ]
+    },
+    {
+      "slug": "escoba-super-dana-plus",
+      "nombre": "Escoba super Dana plus",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Escoba super Dana plus de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE107",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA SUPER DANA PLUS"
+        }
+      ]
+    },
+    {
+      "slug": "escoba-superior",
+      "nombre": "Escoba superior",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Escoba superior de la línea Implementos de aseo. Presentaciones: Dura y Suave.",
+      "variantes": [
+        {
+          "codigo": "ASE042",
+          "presentacion": "Dura",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA SUPERIOR DURA"
+        },
+        {
+          "codigo": "ASE043",
+          "presentacion": "Suave",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESCOBA SUPERIOR SUAVE"
+        }
+      ]
+    },
+    {
+      "slug": "esponja-chic-gold-silver-x-12",
+      "nombre": "Esponja Chic Gold Silver x 12",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Esponja Chic Gold Silver x 12 de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE048",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPONJA CHIC GOLD SILVER X 12"
+        }
+      ]
+    },
+    {
+      "slug": "esponja-durex-gold-1-2",
+      "nombre": "Esponja Durex Gold 1 2",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Esponja Durex Gold 1 2 de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE111",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPONJA DUREX GOLD * 1 2"
+        }
+      ]
+    },
+    {
+      "slug": "esponja-de-alambre-x-36",
+      "nombre": "Esponja de alambre x 36",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Esponja de alambre x 36 de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE047",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPONJA ALAMBRE *36"
+        }
+      ]
+    },
+    {
+      "slug": "esponja-de-brillo-x-12",
+      "nombre": "Esponja de brillo x 12",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Esponja de brillo x 12 de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE050",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPONJA DE BRILLO *12"
+        }
+      ]
+    },
+    {
+      "slug": "esponja-doble-uso-x-24",
+      "nombre": "Esponja doble uso x 24",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Esponja doble uso x 24 de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE051",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPONJA DOBLE USO X24"
+        }
+      ]
+    },
+    {
+      "slug": "esponja-inoxidable-plata-x-12",
+      "nombre": "Esponja inoxidable plata x 12",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Esponja inoxidable plata x 12 de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE049",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPONJA INOXIDABLE PLATA X 12 UND"
+        }
+      ]
+    },
+    {
+      "slug": "esponja-oro-y-plata-girasol-x-12",
+      "nombre": "Esponja oro y plata Girasol x 12",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Esponja oro y plata Girasol x 12 de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE052",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPONJA ORO Y PLATA X 12 GIRASOL"
+        }
+      ]
+    },
+    {
+      "slug": "esponja-pelos-girasol-x-12",
+      "nombre": "Esponja pelos Girasol x 12",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Esponja pelos Girasol x 12 de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE053",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ESPONJA PELOS GIRASOL X 12"
+        }
+      ]
+    },
+    {
+      "slug": "gancho-vanessa",
+      "nombre": "Gancho Vanessa",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Gancho Vanessa de la línea Implementos de aseo. Presentaciones: Con palo y Sin palo.",
+      "variantes": [
+        {
+          "codigo": "ASE054",
+          "presentacion": "Con palo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GANCHO VANESSA CON PALO"
+        },
+        {
+          "codigo": "ASE055",
+          "presentacion": "Sin palo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GANCHO VANESA RD  SIN PALO"
+        }
+      ]
+    },
+    {
+      "slug": "guante-domestico",
+      "nombre": "Guante doméstico",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Guante doméstico de la línea Implementos de aseo. Presentaciones: Talla 7, Talla 7½, Talla 8, Talla 8½ y Talla 9.",
+      "variantes": [
+        {
+          "codigo": "ASE056",
+          "presentacion": "Talla 7",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE DOMESTICO T. 7"
+        },
+        {
+          "codigo": "ASE057",
+          "presentacion": "Talla 7½",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE DOMESTICO T. 71/2"
+        },
+        {
+          "codigo": "ASE059",
+          "presentacion": "Talla 8",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE DOMESTICO T.8"
+        },
+        {
+          "codigo": "ASE060",
+          "presentacion": "Talla 8½",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE DOMESTICO T.81/2"
+        },
+        {
+          "codigo": "ASE058",
+          "presentacion": "Talla 9",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE DOMESTICO T. 9"
+        }
+      ]
+    },
+    {
+      "slug": "guante-industrial",
+      "nombre": "Guante industrial",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Guante industrial de la línea Implementos de aseo. Presentaciones: Talla 7, Talla 7½, Talla 8, Talla 8½, Talla 9, Talla 9½ y Talla 10.",
+      "variantes": [
+        {
+          "codigo": "ASE062",
+          "presentacion": "Talla 7",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE INDUSTRIAL T. 7"
+        },
+        {
+          "codigo": "ASE063",
+          "presentacion": "Talla 7½",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE INDUSTRIAL T. 7 1/2"
+        },
+        {
+          "codigo": "ASE064",
+          "presentacion": "Talla 8",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE INDUSTRIAL T. 8"
+        },
+        {
+          "codigo": "ASE065",
+          "presentacion": "Talla 8½",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE INDUSTRIAL T. 8 1/2"
+        },
+        {
+          "codigo": "ASE066",
+          "presentacion": "Talla 9",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE INDUSTRIAL T. 9"
+        },
+        {
+          "codigo": "ASE067",
+          "presentacion": "Talla 9½",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE INDUSTRIAL T. 9 1/2"
+        },
+        {
+          "codigo": "ASE061",
+          "presentacion": "Talla 10",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE INDUSTRIAL T. 10"
+        }
+      ]
+    },
+    {
+      "slug": "guante-semiindustrial-c25",
+      "nombre": "Guante semiindustrial C25",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Guante semiindustrial C25 de la línea Implementos de aseo. Presentaciones: Talla 7, Talla 7½, Talla 8, Talla 8½ y Talla 9.",
+      "variantes": [
+        {
+          "codigo": "ASE069",
+          "presentacion": "Talla 7",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE SEMI INDUSTRIAL (C25)  7"
+        },
+        {
+          "codigo": "ASE072",
+          "presentacion": "Talla 7½",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE SEMI INDUSTRIAL (C25)7 1/2"
+        },
+        {
+          "codigo": "ASE071",
+          "presentacion": "Talla 8",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE SEMI INDUSTRIAL (C25) 8"
+        },
+        {
+          "codigo": "ASE073",
+          "presentacion": "Talla 8½",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE SEMI INDUSTRIAL (C25)8 1/2"
+        },
+        {
+          "codigo": "ASE070",
+          "presentacion": "Talla 9",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GUANTE SEMI INDUSTRIAL (C25)  9"
+        }
+      ]
+    },
+    {
+      "slug": "limpiavidrios-plastico-herramienta",
+      "nombre": "Limpiavidrios plástico (herramienta)",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Limpiavidrios plástico (herramienta) de la línea Implementos de aseo. Presentaciones: Grande y Pequeño.",
+      "variantes": [
+        {
+          "codigo": "ASE102",
+          "presentacion": "Grande",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAVIDRIOS PLASTICO GRANDE CORRIENTE"
+        },
+        {
+          "codigo": "ASE115",
+          "presentacion": "Pequeño",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LIMPIAVIDRIO PLASTICO PEQUEÑO"
+        }
+      ]
+    },
+    {
+      "slug": "rastrillo-22-dientes",
+      "nombre": "Rastrillo 22 dientes",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Rastrillo 22 dientes de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE081",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "RASTRILLO 22 DIENTES"
+        }
+      ]
+    },
+    {
+      "slug": "recogedor",
+      "nombre": "Recogedor",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Recogedor de la línea Implementos de aseo. Presentaciones: Con banda y Sin banda.",
+      "variantes": [
+        {
+          "codigo": "ASE082",
+          "presentacion": "Con banda",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "RECOGEDOR CON BANDA"
+        },
+        {
+          "codigo": "ASE083",
+          "presentacion": "Sin banda",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "RECOGEDOR SIN BANDA"
+        }
+      ]
+    },
+    {
+      "slug": "sabra-verde-x-36",
+      "nombre": "Sabra verde x 36",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Sabra verde x 36 de la línea Implementos de aseo. Presentaciones: Grande y Pequeña.",
+      "variantes": [
+        {
+          "codigo": "ASE084",
+          "presentacion": "Grande",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SABRA VERDE  GRANDE X 36"
+        },
+        {
+          "codigo": "ASE085",
+          "presentacion": "Pequeña",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SABRA VERDE PEQ X 36 GIRASOL"
+        }
+      ]
+    },
+    {
+      "slug": "telaranero-con-extension",
+      "nombre": "Telarañero con extensión",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Telarañero con extensión de la línea Implementos de aseo.",
+      "variantes": [
+        {
+          "codigo": "ASE091",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TELARAÑERO CON EXTENCION"
+        }
+      ]
+    },
+    {
+      "slug": "trapero-copa",
+      "nombre": "Trapero copa",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Trapero copa de la línea Implementos de aseo. Presentaciones: 1000 · Blanco, 1000 · Color, 1200 · Blanco, 800 · Blanco y 800 · Color.",
+      "variantes": [
+        {
+          "codigo": "ASE093",
+          "presentacion": "1000 · Blanco",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO COPA 1000 BLANCO"
+        },
+        {
+          "codigo": "ASE092",
+          "presentacion": "1000 · Color",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO COPA 1000  COLOR"
+        },
+        {
+          "codigo": "ASE104",
+          "presentacion": "1200 · Blanco",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO COPA 1200 BLANCO"
+        },
+        {
+          "codigo": "ASE094",
+          "presentacion": "800 · Blanco",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO COPA 800 BLANCO"
+        },
+        {
+          "codigo": "ASE095",
+          "presentacion": "800 · Color",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO COPA 800 COLOR"
+        }
+      ]
+    },
+    {
+      "slug": "trapero-mecha",
+      "nombre": "Trapero mecha",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Trapero mecha de la línea Implementos de aseo. Presentaciones: 1000 · Blanco, 1000 · Color, 1200 · Blanco, 800 · Blanco y 800 · Color.",
+      "variantes": [
+        {
+          "codigo": "ASE088",
+          "presentacion": "1000 · Blanco",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO MECHA 1000 BLANCO"
+        },
+        {
+          "codigo": "ASE068",
+          "presentacion": "1000 · Color",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO MECHA 1000 COLOR"
+        },
+        {
+          "codigo": "ASE097",
+          "presentacion": "1200 · Blanco",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO MECHA 1200  BLANCA"
+        },
+        {
+          "codigo": "ASE098",
+          "presentacion": "800 · Blanco",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO MECHA 800  BLANCA"
+        },
+        {
+          "codigo": "ASE016",
+          "presentacion": "800 · Color",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO MECHA 800 COLOR"
+        }
+      ]
+    },
+    {
+      "slug": "trapero-microfibra-240-g",
+      "nombre": "Trapero microfibra 240 g",
+      "linea": "implementos-de-aseo",
+      "descripcion": "Trapero microfibra 240 g de la línea Implementos de aseo. Presentaciones: Bicolor y Colores.",
+      "variantes": [
+        {
+          "codigo": "ASE10000",
+          "presentacion": "Bicolor",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO MICROFIBRA 240G  BICOLOR"
+        },
+        {
+          "codigo": "ASE099",
+          "presentacion": "Colores",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TRAPERO MICROFIBRA 240 GR COLORES"
+        }
+      ]
+    },
+    {
+      "slug": "autoblock",
+      "nombre": "Autoblock",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Autoblock de la línea Aromas y esencias. Presentaciones: 250 ml y Garrafa 18 kg.",
+      "variantes": [
+        {
+          "codigo": "AMB052",
+          "presentacion": "250 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "AUTOBLOCK X 250 ML"
+        },
+        {
+          "codigo": "RP053",
+          "presentacion": "Garrafa 18 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "AUTO BLOCK  GF 18 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "difusor-automovil",
+      "nombre": "Difusor automóvil",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Difusor automóvil de la línea Aromas y esencias.",
+      "variantes": [
+        {
+          "codigo": "AMB050",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DIFUSOR AUTOMOVIL"
+        }
+      ]
+    },
+    {
+      "slug": "difusor-colgante-5-ml",
+      "nombre": "Difusor colgante 5 ml",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Difusor colgante 5 ml de la línea Aromas y esencias.",
+      "variantes": [
+        {
+          "codigo": "AMB060",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DIFUSOR COLGANTE 5ML"
+        }
+      ]
+    },
+    {
+      "slug": "difusor-electrico-300-ml-con-1-onza-de-esencia",
+      "nombre": "Difusor eléctrico 300 ml con 1 onza de esencia",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Difusor eléctrico 300 ml con 1 onza de esencia de la línea Aromas y esencias.",
+      "variantes": [
+        {
+          "codigo": "AMB016",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DIFUSOR ELECTRICO 300 ML CON  1 ONZA DE  ESENCIA"
+        }
+      ]
+    },
+    {
+      "slug": "difusor-electrico-santorini",
+      "nombre": "Difusor eléctrico Santorini",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Difusor eléctrico Santorini de la línea Aromas y esencias.",
+      "variantes": [
+        {
+          "codigo": "PSC083",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DIFUSOR ELECTRICO SANTORINI 3.5 LITROS"
+        }
+      ]
+    },
+    {
+      "slug": "difusor-electrico-venturi",
+      "nombre": "Difusor eléctrico Venturi",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Difusor eléctrico Venturi de la línea Aromas y esencias.",
+      "variantes": [
+        {
+          "codigo": "AMB051",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "DIFUSOR ELECTRICO VENTURI"
+        }
+      ]
+    },
+    {
+      "slug": "envase-50-vidrio-reeds-con-corcho",
+      "nombre": "Envase 50 vidrio reeds con corcho",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Envase 50 vidrio reeds con corcho de la línea Aromas y esencias.",
+      "variantes": [
+        {
+          "codigo": "ENV057",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ENVASE 50 VIDRIO REEDS CON CORCHO"
+        }
+      ]
+    },
+    {
+      "slug": "envase-luxury-niche-bottle-500",
+      "nombre": "Envase Luxury Niche bottle 500",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Envase Luxury Niche bottle 500 de la línea Aromas y esencias.",
+      "variantes": [
+        {
+          "codigo": "ENV041",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ENVASE LUXURY NICHE BOTTLE 500"
+        }
+      ]
+    },
+    {
+      "slug": "envase-reeds-xl-200-ml-con-palo-de-fibra",
+      "nombre": "Envase reeds XL 200 ml con palo de fibra",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Envase reeds XL 200 ml con palo de fibra de la línea Aromas y esencias.",
+      "variantes": [
+        {
+          "codigo": "ENV056",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ENVASE REEDS  XL 200 ML CON PALO DE FIBRA"
+        }
+      ]
+    },
+    {
+      "slug": "esencia-aromatica",
+      "nombre": "Esencia aromática",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Esencia aromática de la línea Aromas y esencias. Disponible en los aromas Bebé, Brisa marina, Canela, Carro nuevo, Chicle, Citronela, Coco, Durazno, Frutos rojos, Granadilla, Lavanda, Manzana verde, Maracuyá, Rojo silvestre, Sandía y Vainilla. Presentaciones: Onza, 120 g, 240 g, 250 g, 500 g y 1.000 g.",
+      "variantes": [
+        {
+          "codigo": "ES023",
+          "presentacion": "Onza",
+          "aroma": "Bebé",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA BEBE"
+        },
+        {
+          "codigo": "ES001",
+          "presentacion": "120 g",
+          "aroma": "Bebé",
+          "disponible": true,
+          "nombreRibi": "ESENCIA BEBE 120GR"
+        },
+        {
+          "codigo": "ES002",
+          "presentacion": "250 g",
+          "aroma": "Bebé",
+          "disponible": true,
+          "nombreRibi": "ESENCIA BEBE 250GR"
+        },
+        {
+          "codigo": "ES083",
+          "presentacion": "500 g",
+          "aroma": "Bebé",
+          "disponible": true,
+          "nombreRibi": "ESENCIA BEBE 500GR"
+        },
+        {
+          "codigo": "ES025",
+          "presentacion": "Onza",
+          "aroma": "Brisa marina",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA BRISA MARINA"
+        },
+        {
+          "codigo": "ES109",
+          "presentacion": "120 g",
+          "aroma": "Brisa marina",
+          "disponible": true,
+          "nombreRibi": "ESENCIA BRISA MARINA 120GR"
+        },
+        {
+          "codigo": "ES003",
+          "presentacion": "240 g",
+          "aroma": "Brisa marina",
+          "disponible": true,
+          "nombreRibi": "ESENCIA BRISA MARINA  240GR"
+        },
+        {
+          "codigo": "ES089",
+          "presentacion": "500 g",
+          "aroma": "Brisa marina",
+          "disponible": true,
+          "nombreRibi": "ESENCIA BRISA MARINA  500GR"
+        },
+        {
+          "codigo": "ES021",
+          "presentacion": "Onza",
+          "aroma": "Canela",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA CANELA"
+        },
+        {
+          "codigo": "ES094",
+          "presentacion": "120 g",
+          "aroma": "Canela",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CANELA 120 GR"
+        },
+        {
+          "codigo": "ES004",
+          "presentacion": "240 g",
+          "aroma": "Canela",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CANELA 240 GR"
+        },
+        {
+          "codigo": "ES050",
+          "presentacion": "500 g",
+          "aroma": "Canela",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CANELA 500 GR"
+        },
+        {
+          "codigo": "ES057",
+          "presentacion": "Onza",
+          "aroma": "Carro nuevo",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA CARRO NUEVO"
+        },
+        {
+          "codigo": "ES044",
+          "presentacion": "120 g",
+          "aroma": "Carro nuevo",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CARRO NUEVO 120GR"
+        },
+        {
+          "codigo": "ES066",
+          "presentacion": "240 g",
+          "aroma": "Carro nuevo",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CARRO NUEVO 240GR"
+        },
+        {
+          "codigo": "ES026",
+          "presentacion": "Onza",
+          "aroma": "Chicle",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA CHICLE"
+        },
+        {
+          "codigo": "ES082",
+          "presentacion": "120 g",
+          "aroma": "Chicle",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CHICLEC 120 GR"
+        },
+        {
+          "codigo": "ES005",
+          "presentacion": "250 g",
+          "aroma": "Chicle",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CHICLE  250 GR"
+        },
+        {
+          "codigo": "ES006",
+          "presentacion": "500 g",
+          "aroma": "Chicle",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CHICLE  500 GR"
+        },
+        {
+          "codigo": "ES080",
+          "presentacion": "1.000 g",
+          "aroma": "Chicle",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CHICLE  1000GR"
+        },
+        {
+          "codigo": "ES007",
+          "presentacion": "Onza",
+          "aroma": "Citronela",
+          "disponible": true,
+          "nombreRibi": "ESENCIA ONZA CITRONELA"
+        },
+        {
+          "codigo": "ES085",
+          "presentacion": "120 g",
+          "aroma": "Citronela",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CITRONELA 120GR"
+        },
+        {
+          "codigo": "ES062",
+          "presentacion": "240 g",
+          "aroma": "Citronela",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CITRONELA 240GR"
+        },
+        {
+          "codigo": "ES078",
+          "presentacion": "500 g",
+          "aroma": "Citronela",
+          "disponible": true,
+          "nombreRibi": "ESENCIA CITRONELA 500GR"
+        },
+        {
+          "codigo": "ES027",
+          "presentacion": "Onza",
+          "aroma": "Coco",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA COCO"
+        },
+        {
+          "codigo": "ES053",
+          "presentacion": "120 g",
+          "aroma": "Coco",
+          "disponible": true,
+          "nombreRibi": "ESENCIA COCO 120GR"
+        },
+        {
+          "codigo": "ES008",
+          "presentacion": "250 g",
+          "aroma": "Coco",
+          "disponible": true,
+          "nombreRibi": "ESENCIA COCO 250GR"
+        },
+        {
+          "codigo": "ES073",
+          "presentacion": "500 g",
+          "aroma": "Coco",
+          "disponible": true,
+          "nombreRibi": "ESENCIA COCO  500GR"
+        },
+        {
+          "codigo": "ES028",
+          "presentacion": "Onza",
+          "aroma": "Durazno",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA DURAZNO"
+        },
+        {
+          "codigo": "ES010",
+          "presentacion": "120 g",
+          "aroma": "Durazno",
+          "disponible": true,
+          "nombreRibi": "ESENCIA DURAZNO 120GR"
+        },
+        {
+          "codigo": "ES009",
+          "presentacion": "250 g",
+          "aroma": "Durazno",
+          "disponible": true,
+          "nombreRibi": "ESENCIA DURAZNO 250GR"
+        },
+        {
+          "codigo": "ES106",
+          "presentacion": "500 g",
+          "aroma": "Durazno",
+          "disponible": true,
+          "nombreRibi": "ESENCIA DURAZNO  500GR"
+        },
+        {
+          "codigo": "ES029",
+          "presentacion": "Onza",
+          "aroma": "Frutos rojos",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA FRUTOS ROJO"
+        },
+        {
+          "codigo": "ES047",
+          "presentacion": "120 g",
+          "aroma": "Frutos rojos",
+          "disponible": true,
+          "nombreRibi": "ESENCIA FRUTOS ROJOS 120GR"
+        },
+        {
+          "codigo": "ES011",
+          "presentacion": "250 g",
+          "aroma": "Frutos rojos",
+          "disponible": true,
+          "nombreRibi": "ESENCIA FRUTOS ROJOS 250GR"
+        },
+        {
+          "codigo": "ES102",
+          "presentacion": "Onza",
+          "aroma": "Granadilla",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA GRANADILLA"
+        },
+        {
+          "codigo": "ES030",
+          "presentacion": "Onza",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA LAVANDA"
+        },
+        {
+          "codigo": "ES052",
+          "presentacion": "120 g",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "ESENCIA LAVANDA 120GR"
+        },
+        {
+          "codigo": "ES014",
+          "presentacion": "250 g",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "ESENCIA LAVANDA  250GR"
+        },
+        {
+          "codigo": "ESE081",
+          "presentacion": "500 g",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "ESENCIA LAVANDA 500 GR"
+        },
+        {
+          "codigo": "ES031",
+          "presentacion": "Onza",
+          "aroma": "Manzana verde",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA MANZANA VERDE"
+        },
+        {
+          "codigo": "ES046",
+          "presentacion": "120 g",
+          "aroma": "Manzana verde",
+          "disponible": true,
+          "nombreRibi": "ESENCIA MANZANA VERDE 120GR"
+        },
+        {
+          "codigo": "ES017",
+          "presentacion": "250 g",
+          "aroma": "Manzana verde",
+          "disponible": true,
+          "nombreRibi": "ESENCIA MANZANA VERDE 250GR"
+        },
+        {
+          "codigo": "ES105",
+          "presentacion": "500 g",
+          "aroma": "Manzana verde",
+          "disponible": true,
+          "nombreRibi": "ESENCIA MANZANA VERDE  500GR"
+        },
+        {
+          "codigo": "ES032",
+          "presentacion": "Onza",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA MARACUYA"
+        },
+        {
+          "codigo": "ES069",
+          "presentacion": "120 g",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "ESENCIA MARACUYA 120GR"
+        },
+        {
+          "codigo": "ES018",
+          "presentacion": "240 g",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "ESENCIA MARACUYA 240 ML"
+        },
+        {
+          "codigo": "ES079",
+          "presentacion": "500 g",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "ESENCIA MARACUYA 500GR"
+        },
+        {
+          "codigo": "ES074",
+          "presentacion": "250 g",
+          "aroma": "Rojo silvestre",
+          "disponible": true,
+          "nombreRibi": "ESENCIA ROJO SILVESTRE 250GR"
+        },
+        {
+          "codigo": "ES043",
+          "presentacion": "Onza",
+          "aroma": "Sandía",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA SANDIA"
+        },
+        {
+          "codigo": "ES020",
+          "presentacion": "250 g",
+          "aroma": "Sandía",
+          "disponible": true,
+          "nombreRibi": "ESENCIA SANDIA 250GR"
+        },
+        {
+          "codigo": "ES042",
+          "presentacion": "Onza",
+          "aroma": "Vainilla",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA VAINILLA"
+        },
+        {
+          "codigo": "ES115",
+          "presentacion": "250 g",
+          "aroma": "Vainilla",
+          "disponible": true,
+          "nombreRibi": "ESENCIA VAINILLA 250GR"
+        },
+        {
+          "codigo": "ES070",
+          "presentacion": "500 g",
+          "aroma": "Vainilla",
+          "disponible": true,
+          "nombreRibi": "ESENCIA VAINILLA 500GR"
+        }
+      ]
+    },
+    {
+      "slug": "esencia-hidrosoluble",
+      "nombre": "Esencia hidrosoluble",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Esencia hidrosoluble de la línea Aromas y esencias. Disponible en los aromas Blue Fashion, Citronela, Coco loco, Eucalipto, Kiwi, Koaj, Lavanda, Limón, Mango Temptation, Menta y Naf Naf. Presentaciones: Onza, 120 g, 240 g, 250 g y 500 g.",
+      "variantes": [
+        {
+          "codigo": "ES077",
+          "presentacion": "240 g",
+          "aroma": "Blue Fashion",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE BLUE FASHON 240GR"
+        },
+        {
+          "codigo": "ES065",
+          "presentacion": "Onza",
+          "aroma": "Citronela",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA CITRONELA HIDROSOLU"
+        },
+        {
+          "codigo": "ES039",
+          "presentacion": "Onza",
+          "aroma": "Coco loco",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA  HIDROSOLUBLE COCO LOCO"
+        },
+        {
+          "codigo": "ES040",
+          "presentacion": "120 g",
+          "aroma": "Coco loco",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE COCO LOCO  120ML"
+        },
+        {
+          "codigo": "ES041",
+          "presentacion": "240 g",
+          "aroma": "Coco loco",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE COCO LOCO  240GR"
+        },
+        {
+          "codigo": "ES033",
+          "presentacion": "Onza",
+          "aroma": "Eucalipto",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA  HIDROSOLUBLE EUCALIPTO"
+        },
+        {
+          "codigo": "ES037",
+          "presentacion": "120 g",
+          "aroma": "Eucalipto",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE EUCALITO 120ML"
+        },
+        {
+          "codigo": "ES035",
+          "presentacion": "240 g",
+          "aroma": "Eucalipto",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE EUCALITO  240ML"
+        },
+        {
+          "codigo": "ES103",
+          "presentacion": "Onza",
+          "aroma": "Kiwi",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA  HIDROSOLUBLE kIWI"
+        },
+        {
+          "codigo": "ES104",
+          "presentacion": "120 g",
+          "aroma": "Kiwi",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE  kIWI 120GR"
+        },
+        {
+          "codigo": "ES116",
+          "presentacion": "250 g",
+          "aroma": "Kiwi",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE kIWI  250 GR"
+        },
+        {
+          "codigo": "ES120",
+          "presentacion": "500 g",
+          "aroma": "Kiwi",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE kIWI  500GR"
+        },
+        {
+          "codigo": "ES022",
+          "presentacion": "Onza",
+          "aroma": "Koaj",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA  KOAJ HIDROSOLUBLE"
+        },
+        {
+          "codigo": "ES013",
+          "presentacion": "120 g",
+          "aroma": "Koaj",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE KOAJ  120GR"
+        },
+        {
+          "codigo": "ES012",
+          "presentacion": "250 g",
+          "aroma": "Koaj",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE KOAJ  250GR"
+        },
+        {
+          "codigo": "ES084",
+          "presentacion": "500 g",
+          "aroma": "Koaj",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE KOAJ  500GR"
+        },
+        {
+          "codigo": "ES024",
+          "presentacion": "Onza",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA  HIDROSOLUBLE  LAVANDA"
+        },
+        {
+          "codigo": "ES015",
+          "presentacion": "120 g",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE LAVANDA 120GR"
+        },
+        {
+          "codigo": "ES016",
+          "presentacion": "240 g",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE LAVANDA 240GR"
+        },
+        {
+          "codigo": "ES045",
+          "presentacion": "120 g",
+          "aroma": "Limón",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE LIMON 120GR"
+        },
+        {
+          "codigo": "ES091",
+          "presentacion": "120 g",
+          "aroma": "Mango Temptation",
+          "disponible": true,
+          "nombreRibi": "ESENCIA  HIDROSOLUBLE MANGO TEMPATION 120 ML"
+        },
+        {
+          "codigo": "ES095",
+          "presentacion": "250 g",
+          "aroma": "Mango Temptation",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE MANGO TEMPATION  250GR"
+        },
+        {
+          "codigo": "ES099",
+          "presentacion": "500 g",
+          "aroma": "Mango Temptation",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE MANGO TEMPATION  500GR"
+        },
+        {
+          "codigo": "ES034",
+          "presentacion": "Onza",
+          "aroma": "Menta",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA MENTA HIDROSOLUBLE"
+        },
+        {
+          "codigo": "ES038",
+          "presentacion": "120 g",
+          "aroma": "Menta",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE MENTA 120ML"
+        },
+        {
+          "codigo": "ES036",
+          "presentacion": "240 g",
+          "aroma": "Menta",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE MENTA  240ML"
+        },
+        {
+          "codigo": "ES051",
+          "presentacion": "Onza",
+          "aroma": "Naf Naf",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA  HIDROSOLUBLE NAFNAF"
+        },
+        {
+          "codigo": "ES048",
+          "presentacion": "120 g",
+          "aroma": "Naf Naf",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE NAFNAF  120GR"
+        },
+        {
+          "codigo": "ES049",
+          "presentacion": "250 g",
+          "aroma": "Naf Naf",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE NAFNAF  250 GR"
+        },
+        {
+          "codigo": "ES101",
+          "presentacion": "500 g",
+          "aroma": "Naf Naf",
+          "disponible": true,
+          "nombreRibi": "ESENCIA HIDROSOLUBLE NAFNAF  500 GR"
+        }
+      ]
+    },
+    {
+      "slug": "esencia-para-difusor-venturi",
+      "nombre": "Esencia para difusor Venturi",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Esencia para difusor Venturi de la línea Aromas y esencias. Disponible en los aromas Fresh Sense, Relaxing Moon y Signature. Presentaciones: 250 g y 500 g.",
+      "variantes": [
+        {
+          "codigo": "ES126",
+          "presentacion": "250 g",
+          "aroma": "Fresh Sense",
+          "disponible": true,
+          "nombreRibi": "ESENCIA VENTURI FRESS SENSE  250GR"
+        },
+        {
+          "codigo": "ES122",
+          "presentacion": "250 g",
+          "aroma": "Relaxing Moon",
+          "disponible": true,
+          "nombreRibi": "ESENCIA VENTURI RELAXING MOON 250GR"
+        },
+        {
+          "codigo": "ES123",
+          "presentacion": "500 g",
+          "aroma": "Relaxing Moon",
+          "disponible": true,
+          "nombreRibi": "ESENCIA VENTURI RELAXING MOON 500GR"
+        },
+        {
+          "codigo": "ES124",
+          "presentacion": "250 g",
+          "aroma": "Signature",
+          "disponible": true,
+          "nombreRibi": "ESENCIA VENTURI  SIGNATURE 250GR"
+        },
+        {
+          "codigo": "ES125",
+          "presentacion": "500 g",
+          "aroma": "Signature",
+          "disponible": true,
+          "nombreRibi": "ESENCIA VENTURI SIGNATURE 500 ML"
+        }
+      ]
+    },
+    {
+      "slug": "esencia-para-difusor-de-varillas-reeds",
+      "nombre": "Esencia para difusor de varillas (reeds)",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Esencia para difusor de varillas (reeds) de la línea Aromas y esencias. Disponible en los aromas Frutos rojos, Granadilla, Kola Pink, Limonada de coco, Limoncillo, Manzana canela, Maracuyá, Melón, Mora azul, Naf Naf, Pino limón, Rojo silvestre, Soft Cloud, Vainilla, Vainilla ambrosia y Ámbar y sándalo. Presentaciones: Onza, 120 g, 250 g y 500 g.",
+      "variantes": [
+        {
+          "codigo": "ES096",
+          "presentacion": "250 g",
+          "aroma": "Frutos rojos",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS FRUTOS ROJOS   250GR"
+        },
+        {
+          "codigo": "ES110",
+          "presentacion": "Onza",
+          "aroma": "Granadilla",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS GRANADILLA"
+        },
+        {
+          "codigo": "ES119",
+          "presentacion": "500 g",
+          "aroma": "Granadilla",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS GRANADILLA 500 GR"
+        },
+        {
+          "codigo": "ES060",
+          "presentacion": "Onza",
+          "aroma": "Kola Pink",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS KOLA PINK"
+        },
+        {
+          "codigo": "ES098",
+          "presentacion": "250 g",
+          "aroma": "Kola Pink",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS KOLA PINK *250 GR"
+        },
+        {
+          "codigo": "ES055",
+          "presentacion": "Onza",
+          "aroma": "Limonada de coco",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS LIMONADA DE  COCO"
+        },
+        {
+          "codigo": "ES071",
+          "presentacion": "120 g",
+          "aroma": "Limonada de coco",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS LIMONADA COCO 120GR"
+        },
+        {
+          "codigo": "ES072",
+          "presentacion": "250 g",
+          "aroma": "Limonada de coco",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS LIMONADA DE COCO  250GR"
+        },
+        {
+          "codigo": "ES117",
+          "presentacion": "500 g",
+          "aroma": "Limonada de coco",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS LIMONADA DE COCO 500GR"
+        },
+        {
+          "codigo": "ES061",
+          "presentacion": "Onza",
+          "aroma": "Limoncillo",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS LIMONCILLO"
+        },
+        {
+          "codigo": "ES108",
+          "presentacion": "120 g",
+          "aroma": "Limoncillo",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS LIMONCILLO 120GR"
+        },
+        {
+          "codigo": "ES076",
+          "presentacion": "Onza",
+          "aroma": "Manzana canela",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS MANZANA CANELA"
+        },
+        {
+          "codigo": "ESE078",
+          "presentacion": "120 g",
+          "aroma": "Manzana canela",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS MANZANA CANELA  120GR"
+        },
+        {
+          "codigo": "ES090",
+          "presentacion": "250 g",
+          "aroma": "Manzana canela",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS MANZANA CANELA    250GR"
+        },
+        {
+          "codigo": "ES092",
+          "presentacion": "Onza",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS MARACUYA"
+        },
+        {
+          "codigo": "ES081",
+          "presentacion": "120 g",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS MARACUYA  120GR"
+        },
+        {
+          "codigo": "ES067",
+          "presentacion": "250 g",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS MARACUYA  250GR"
+        },
+        {
+          "codigo": "ES121",
+          "presentacion": "500 g",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS MARACUYA  500GR"
+        },
+        {
+          "codigo": "ES059",
+          "presentacion": "Onza",
+          "aroma": "Melón",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS MELON"
+        },
+        {
+          "codigo": "ESE079",
+          "presentacion": "120 g",
+          "aroma": "Melón",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS MELON 250GR"
+        },
+        {
+          "codigo": "ES019",
+          "presentacion": "250 g",
+          "aroma": "Melón",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS MELON  250GR"
+        },
+        {
+          "codigo": "ES064",
+          "presentacion": "Onza",
+          "aroma": "Mora azul",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS MORA AZUL"
+        },
+        {
+          "codigo": "ES054",
+          "presentacion": "Onza",
+          "aroma": "Naf Naf",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS NAF NAF"
+        },
+        {
+          "codigo": "ES058",
+          "presentacion": "Onza",
+          "aroma": "Pino limón",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS PINO LIMON"
+        },
+        {
+          "codigo": "ES063",
+          "presentacion": "Onza",
+          "aroma": "Rojo silvestre",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS ROJO SILVESTRE"
+        },
+        {
+          "codigo": "ES118",
+          "presentacion": "120 g",
+          "aroma": "Soft Cloud",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS SOFT CLOUD 120GR"
+        },
+        {
+          "codigo": "ES127",
+          "presentacion": "500 g",
+          "aroma": "Soft Cloud",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS SOFT CLOUD 500GR"
+        },
+        {
+          "codigo": "ES093",
+          "presentacion": "Onza",
+          "aroma": "Vainilla",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS VAINILLA"
+        },
+        {
+          "codigo": "ES075",
+          "presentacion": "250 g",
+          "aroma": "Vainilla",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS VAINILLA *250GR"
+        },
+        {
+          "codigo": "ES100",
+          "presentacion": "500 g",
+          "aroma": "Vainilla",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS VAINILLA 500GR"
+        },
+        {
+          "codigo": "ES111",
+          "presentacion": "Onza",
+          "aroma": "Vainilla ambrosia",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS VAINILLA AMBROSIA"
+        },
+        {
+          "codigo": "ES112",
+          "presentacion": "120 g",
+          "aroma": "Vainilla ambrosia",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS VAINILLA AMBROSIA  *120GR"
+        },
+        {
+          "codigo": "ES113",
+          "presentacion": "250 g",
+          "aroma": "Vainilla ambrosia",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS VAINILLA AMBROSIA *250GR"
+        },
+        {
+          "codigo": "ES114",
+          "presentacion": "500 g",
+          "aroma": "Vainilla ambrosia",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS VAINILLA AMBROSIA  *500GR"
+        },
+        {
+          "codigo": "ES056",
+          "presentacion": "Onza",
+          "aroma": "Ámbar y sándalo",
+          "disponible": true,
+          "nombreRibi": "ONZA ESENCIA REEDS AMBAR Y SANDALO"
+        },
+        {
+          "codigo": "ESE080",
+          "presentacion": "120 g",
+          "aroma": "Ámbar y sándalo",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS AMBAR Y SANDALO   120GR"
+        },
+        {
+          "codigo": "ES097",
+          "presentacion": "250 g",
+          "aroma": "Ámbar y sándalo",
+          "disponible": true,
+          "nombreRibi": "ESENCIA REEDS AMBAR Y SANDALO  250GR"
+        }
+      ]
+    },
+    {
+      "slug": "home-spray",
+      "nombre": "Home spray",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Home spray de la línea Aromas y esencias. Presentaciones: 250 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "AMB053",
+          "presentacion": "250 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HOME SPRAY * 250ML"
+        },
+        {
+          "codigo": "RP052",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HOME SPRAY MEDIO GALON"
+        },
+        {
+          "codigo": "RP051",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HOME SPRAY GALON 3.800 ML"
+        },
+        {
+          "codigo": "RP054",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "HOME SPRAY GF 18 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "kit-de-difusor-de-varillas-con-fragancia",
+      "nombre": "Kit de difusor de varillas con fragancia",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Kit de difusor de varillas con fragancia de la línea Aromas y esencias. Disponible en los aromas Carro nuevo, Citrus Supreme, Frutos rojos, Granadilla, Kola Pink, Lavanda, Limonada de coco, Limoncillo, Manzana canela, Maracuyá, Melón, Mora azul, Naf Naf, Pino limón, Rojo silvestre, Soft Cloud, Vainilla, Vainilla ambrosia y Ámbar y sándalo.",
+      "variantes": [
+        {
+          "codigo": "AMB030",
+          "presentacion": "Kit",
+          "aroma": "Carro nuevo",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAG CARRO NUEVO"
+        },
+        {
+          "codigo": "AMB017",
+          "presentacion": "Kit",
+          "aroma": "Citrus Supreme",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAG CITRUS SUPREME  REED"
+        },
+        {
+          "codigo": "AMB038",
+          "presentacion": "Kit",
+          "aroma": "Frutos rojos",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOSY FRAG FRUTOS ROJOS"
+        },
+        {
+          "codigo": "AMB042",
+          "presentacion": "Kit",
+          "aroma": "Granadilla",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOSY FRAG GRANADILLA  REEDS"
+        },
+        {
+          "codigo": "AMB025",
+          "presentacion": "Kit",
+          "aroma": "Kola Pink",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOSY FRAG KOLA PINK REEDS"
+        },
+        {
+          "codigo": "AMB040",
+          "presentacion": "Kit",
+          "aroma": "Lavanda",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAG LAVANDA"
+        },
+        {
+          "codigo": "AMB032",
+          "presentacion": "Kit",
+          "aroma": "Limonada de coco",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAG LIMONADA COCO"
+        },
+        {
+          "codigo": "AMB033",
+          "presentacion": "Kit",
+          "aroma": "Limoncillo",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAG LIMONCILLO"
+        },
+        {
+          "codigo": "AMB039",
+          "presentacion": "Kit",
+          "aroma": "Manzana canela",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOSY FRAG MANZANA CANELA"
+        },
+        {
+          "codigo": "AMB041",
+          "presentacion": "Kit",
+          "aroma": "Maracuyá",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAG MARACUYA REED"
+        },
+        {
+          "codigo": "AMB018",
+          "presentacion": "Kit",
+          "aroma": "Melón",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAG MELON REEDS"
+        },
+        {
+          "codigo": "AMB021",
+          "presentacion": "Kit",
+          "aroma": "Mora azul",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAGANCIA MORA AZUL REEDS"
+        },
+        {
+          "codigo": "AMB031",
+          "presentacion": "Kit",
+          "aroma": "Naf Naf",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAG NAF NAF REEDS"
+        },
+        {
+          "codigo": "AMB034",
+          "presentacion": "Kit",
+          "aroma": "Pino limón",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAG PINO LIMON"
+        },
+        {
+          "codigo": "AMB019",
+          "presentacion": "Kit",
+          "aroma": "Rojo silvestre",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOS Y FRAG ROJO SILVESTRE"
+        },
+        {
+          "codigo": "AMB026",
+          "presentacion": "Kit",
+          "aroma": "Soft Cloud",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOSY FRAG SOFT CLOUD REEDS"
+        },
+        {
+          "codigo": "AMB022",
+          "presentacion": "Kit",
+          "aroma": "Vainilla",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOSY FRAG VAINILLA REEDS"
+        },
+        {
+          "codigo": "AMB043",
+          "presentacion": "Kit",
+          "aroma": "Vainilla ambrosia",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOSY FRAG VAINILLA AMBROSIA REEDS"
+        },
+        {
+          "codigo": "AMB020",
+          "presentacion": "Kit",
+          "aroma": "Ámbar y sándalo",
+          "disponible": true,
+          "nombreRibi": "KIT ENVASE PALOSY FRAG AMBAR Y SANDALO"
+        }
+      ]
+    },
+    {
+      "slug": "palitos-de-rattan-cortos-13-cm",
+      "nombre": "Palitos de rattan cortos 13 cm",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Palitos de rattan cortos 13 cm de la línea Aromas y esencias.",
+      "variantes": [
+        {
+          "codigo": "AMB024",
+          "presentacion": "Unidad",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "PALITOS DE RATTAN  CORTOS 13 CM"
+        }
+      ]
+    },
+    {
+      "slug": "perfumante-para-telas",
+      "nombre": "Perfumante para telas",
+      "linea": "aromas-y-esencias",
+      "descripcion": "Perfumante para telas de la línea Aromas y esencias. Disponible en los aromas Agua de linos, Bebé, Citrus Luxe, Flores de algodón, Flores del campo, Granadilla, Pureza silvestre y Sedosa primavera. Presentaciones: 250 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "RP049",
+          "presentacion": "250 ml",
+          "aroma": "Agua de linos",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA AGUA DE LINOS 250ML"
+        },
+        {
+          "codigo": "RP025",
+          "presentacion": "250 ml",
+          "aroma": "Bebé",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA BEBE X 250ML"
+        },
+        {
+          "codigo": "RP026",
+          "presentacion": "Medio galón",
+          "aroma": "Bebé",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA BEBE MEDIO GALON"
+        },
+        {
+          "codigo": "RP027",
+          "presentacion": "Galón",
+          "aroma": "Bebé",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA BEBE GALON"
+        },
+        {
+          "codigo": "RP050",
+          "presentacion": "250 ml",
+          "aroma": "Citrus Luxe",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA CITRUS LUXE 250ML"
+        },
+        {
+          "codigo": "RP017",
+          "presentacion": "250 ml",
+          "aroma": "Flores de algodón",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA FLORES DE ALGODON 250ML"
+        },
+        {
+          "codigo": "RP048",
+          "presentacion": "Medio galón",
+          "aroma": "Flores de algodón",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA FLORES DE ALGODON  MEDIO GALON"
+        },
+        {
+          "codigo": "RP047",
+          "presentacion": "Galón",
+          "aroma": "Flores de algodón",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE  TELA FLORES DE ALGODON GALON"
+        },
+        {
+          "codigo": "RP028",
+          "presentacion": "250 ml",
+          "aroma": "Flores del campo",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA FLORES/CAMPO 250ML"
+        },
+        {
+          "codigo": "RP030",
+          "presentacion": "Galón",
+          "aroma": "Flores del campo",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA FLORES/CAMPO GALON"
+        },
+        {
+          "codigo": "RP034",
+          "presentacion": "250 ml",
+          "aroma": "Granadilla",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA GRANADILLA 250 ML"
+        },
+        {
+          "codigo": "RP035",
+          "presentacion": "Medio galón",
+          "aroma": "Granadilla",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA GRANADILLA MEDIO GALON"
+        },
+        {
+          "codigo": "RP036",
+          "presentacion": "Galón",
+          "aroma": "Granadilla",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA GRANADILLA GALON"
+        },
+        {
+          "codigo": "RP031",
+          "presentacion": "250 ml",
+          "aroma": "Pureza silvestre",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA PUREZA SILV 250 ML"
+        },
+        {
+          "codigo": "RP032",
+          "presentacion": "Medio galón",
+          "aroma": "Pureza silvestre",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA PUREZA SILV MEDIO GALON"
+        },
+        {
+          "codigo": "RP033",
+          "presentacion": "Galón",
+          "aroma": "Pureza silvestre",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE  TELA PUREZA SILV GALON"
+        },
+        {
+          "codigo": "RP021",
+          "presentacion": "250 ml",
+          "aroma": "Sedosa primavera",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA  SEDOSA PRIMAV 250ML"
+        },
+        {
+          "codigo": "RP022",
+          "presentacion": "Medio galón",
+          "aroma": "Sedosa primavera",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE TELA  SEDOSA PRIMAV MEDIO GALON"
+        },
+        {
+          "codigo": "RP023",
+          "presentacion": "Galón",
+          "aroma": "Sedosa primavera",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE  TELA SEDOSA PRIMAV  GALON"
+        },
+        {
+          "codigo": "RP024",
+          "presentacion": "Garrafa",
+          "aroma": "Sedosa primavera",
+          "disponible": true,
+          "nombreRibi": "PERFUMANTE  TELA SEDOSA PRIMAV GF 18 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "aceite-mineral",
+      "nombre": "Aceite mineral",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Aceite mineral de la línea Químicos y materias primas. Presentaciones: 1.000 ml, Medio galón y Galón.",
+      "variantes": [
+        {
+          "codigo": "AUT035",
+          "presentacion": "1.000 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACEITE MINERAL 1000 ML"
+        },
+        {
+          "codigo": "AUT036",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACEITE MINERAL  1,9GR"
+        },
+        {
+          "codigo": "AUT037",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACEITE MINERAL GALON 3.2GR"
+        }
+      ]
+    },
+    {
+      "slug": "alcohol-etilico-96",
+      "nombre": "Alcohol etílico 96 %",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Alcohol etílico 96 % de la línea Químicos y materias primas. Presentaciones: Medio galón, Galón 4 L y Garrafa 20 L.",
+      "variantes": [
+        {
+          "codigo": "ALC021",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALCOHOL 96% MEDIO GALON"
+        },
+        {
+          "codigo": "ALC020",
+          "presentacion": "Galón 4 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALCOHOL 96% GALON DE 4 LTS * (3.0 KL)"
+        },
+        {
+          "codigo": "ALC022",
+          "presentacion": "Garrafa 20 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALCOHOL ETHANOL AL 96% GF 20 LITROS * (15 KL)"
+        }
+      ]
+    },
+    {
+      "slug": "alcohol-glicerinado-75",
+      "nombre": "Alcohol glicerinado 75 %",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Alcohol glicerinado 75 % de la línea Químicos y materias primas. Presentaciones: Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "ALC010",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALCOHOL GLICER 75% MEDIO GALON"
+        },
+        {
+          "codigo": "ALC008",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALCOHOL GLICER 75% GALON 4LTS *(3.2 KL)"
+        },
+        {
+          "codigo": "ALC009",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALCOHOL GLICER 75% GARRAFA * 16KL"
+        }
+      ]
+    },
+    {
+      "slug": "alcohol-industrial-80",
+      "nombre": "Alcohol industrial 80 %",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Alcohol industrial 80 % de la línea Químicos y materias primas. Presentaciones: 500 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "ALC014",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALCOHOL INDUSTRIAL 80% 500ML CONICO"
+        },
+        {
+          "codigo": "ALC019",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALCOHOL INDUSTRIAL 80% MEDIO GALON"
+        },
+        {
+          "codigo": "ALC017",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALCOHOL INDUSTRIAL 80% GALON *(3.2 KL)"
+        },
+        {
+          "codigo": "ALC018",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALCOHOL INDUSTRIAL 80% GARRAFA * 16KL"
+        }
+      ]
+    },
+    {
+      "slug": "alumbre-molido",
+      "nombre": "Alumbre molido",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Alumbre molido de la línea Químicos y materias primas. Presentaciones: Kilo y Bulto 25 kg.",
+      "variantes": [
+        {
+          "codigo": "SD002",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALUMBRE MOLIDO KILO"
+        },
+        {
+          "codigo": "SD001",
+          "presentacion": "Bulto 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ALUMBRE MOLIDO GRANEL  X  25 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "amonio-cuaternario-10",
+      "nombre": "Amonio cuaternario 10 %",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Amonio cuaternario 10 % de la línea Químicos y materias primas. Presentaciones: Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "ALC029",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "AMONIO CUATERNARIO 10% GALON"
+        },
+        {
+          "codigo": "ALC030",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "AMONIO CUATERNARIO 10% * 20 LITROS GRF"
+        }
+      ]
+    },
+    {
+      "slug": "amonio-cuaternario-2-5-generacion",
+      "nombre": "Amonio cuaternario 2 % (5.ª generación)",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Amonio cuaternario 2 % (5.ª generación) de la línea Químicos y materias primas. Presentaciones: Medio galón, Galón 4 L y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "ALC031",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "AMONIO CUATERNARIO 2% 5TA GEN.MEDIO GALON"
+        },
+        {
+          "codigo": "ALC032",
+          "presentacion": "Galón 4 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "AMONIO CUATERNARIO 2% 5TA GEN.GALON 4 LTS"
+        },
+        {
+          "codigo": "ALC033",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "AMONIO CUATERNARIO 2%  5TA GENER. GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "bicarbonato-de-sodio",
+      "nombre": "Bicarbonato de sodio",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Bicarbonato de sodio de la línea Químicos y materias primas. Presentaciones: Libra, Kilo y Bulto 25 kg.",
+      "variantes": [
+        {
+          "codigo": "BS002",
+          "presentacion": "Libra",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BICARBONATO DE SODIO LIBRA"
+        },
+        {
+          "codigo": "BS003",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BICARBONATO SODIO  KILO"
+        },
+        {
+          "codigo": "BS001",
+          "presentacion": "Bulto 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BICARBONATO 25 KILOS GRANEL"
+        }
+      ]
+    },
+    {
+      "slug": "borax",
+      "nombre": "Bórax",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Bórax de la línea Químicos y materias primas. Presentaciones: Kilo.",
+      "variantes": [
+        {
+          "codigo": "BS018",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "BORAX KILO"
+        }
+      ]
+    },
+    {
+      "slug": "creolina",
+      "nombre": "Creolina",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Creolina de la línea Químicos y materias primas. Presentaciones: 240 ml, 500 ml, Medio galón, Galón, Garrafa 5 galones y 120 ml.",
+      "variantes": [
+        {
+          "codigo": "CRE002",
+          "presentacion": "240 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CREOLINA 240 cc"
+        },
+        {
+          "codigo": "CRE003",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CREOLINA 500 cc"
+        },
+        {
+          "codigo": "CRE006",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CREOLINA MEDIO GALON"
+        },
+        {
+          "codigo": "CRE004",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CREOLINA GALON"
+        },
+        {
+          "codigo": "CRE005",
+          "presentacion": "Garrafa 5 galones",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CREOLINA GARRAFA 5 GALON"
+        },
+        {
+          "codigo": "CRE001",
+          "presentacion": "120 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "CREOLINA 120 cc"
+        }
+      ]
+    },
+    {
+      "slug": "fosfato-trisodico",
+      "nombre": "Fosfato trisódico",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Fosfato trisódico de la línea Químicos y materias primas. Presentaciones: Kilo.",
+      "variantes": [
+        {
+          "codigo": "BS008",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "FOSFATO TRISODICO X KILO"
+        }
+      ]
+    },
+    {
+      "slug": "peroxido",
+      "nombre": "Peróxido",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Peróxido de la línea Químicos y materias primas. Presentaciones: Medio galón y Galón.",
+      "variantes": [
+        {
+          "codigo": "SD022",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "PEROXIDO MEDIO GALON  * 3 KILOS"
+        },
+        {
+          "codigo": "SD021",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "PEROXIDO GALON * 6  KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "soda-caustica",
+      "nombre": "Soda cáustica",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Soda cáustica de la línea Químicos y materias primas. Presentaciones: Libra, Kilo y Bulto 25 kg.",
+      "variantes": [
+        {
+          "codigo": "SD019",
+          "presentacion": "Libra",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SODA CAUSTICA LIBRA"
+        },
+        {
+          "codigo": "SD018",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SODA CAUSTICA KILO"
+        },
+        {
+          "codigo": "SD017",
+          "presentacion": "Bulto 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SODA CAUSTICA 25 KILOS GRANEL"
+        }
+      ]
+    },
+    {
+      "slug": "sulfato-de-aluminio-tipo-a",
+      "nombre": "Sulfato de aluminio tipo A",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Sulfato de aluminio tipo A de la línea Químicos y materias primas. Presentaciones: Kilo y Bulto 25 kg.",
+      "variantes": [
+        {
+          "codigo": "BS014",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SULFATO DE ALUMINIO TIPO A X KILO"
+        },
+        {
+          "codigo": "BS013",
+          "presentacion": "Bulto 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SULFATO DE ALUMINIO TIPO A X 25KG GRANEL"
+        }
+      ]
+    },
+    {
+      "slug": "sulfato-de-aluminio-tipo-b",
+      "nombre": "Sulfato de aluminio tipo B",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Sulfato de aluminio tipo B de la línea Químicos y materias primas. Presentaciones: Kilo y Bulto 25 kg.",
+      "variantes": [
+        {
+          "codigo": "BS016",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SULFATO DE ALUMINIO TIPO B X KILO"
+        },
+        {
+          "codigo": "BS015",
+          "presentacion": "Bulto 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SULFATO DE ALUMINIO TIPO B X 25KG GRANEL"
+        }
+      ]
+    },
+    {
+      "slug": "sulfato-de-cobre",
+      "nombre": "Sulfato de cobre",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Sulfato de cobre de la línea Químicos y materias primas. Presentaciones: Kilo.",
+      "variantes": [
+        {
+          "codigo": "BS017",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SULFATO DE COBRE KILO"
+        }
+      ]
+    },
+    {
+      "slug": "thinner",
+      "nombre": "Thinner",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Thinner de la línea Químicos y materias primas. Presentaciones: Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "TH002",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "THINER GALON * (2.8 KL)"
+        },
+        {
+          "codigo": "TH003",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "THINER GARRAFA NUEVA * (14 KL)"
+        }
+      ]
+    },
+    {
+      "slug": "acido-acetico",
+      "nombre": "Ácido acético",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Ácido acético de la línea Químicos y materias primas. Presentaciones: Garrafa 30 kg.",
+      "variantes": [
+        {
+          "codigo": "SD005",
+          "presentacion": "Garrafa 30 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO ACETICO * 30 KILO"
+        }
+      ]
+    },
+    {
+      "slug": "acido-borico",
+      "nombre": "Ácido bórico",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Ácido bórico de la línea Químicos y materias primas. Presentaciones: Kilo y Bulto 25 kg.",
+      "variantes": [
+        {
+          "codigo": "AC020",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO BORICO  KILO"
+        },
+        {
+          "codigo": "AC023",
+          "presentacion": "Bulto 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO BORICO 25 KILOS GRANEL"
+        }
+      ]
+    },
+    {
+      "slug": "acido-citrico",
+      "nombre": "Ácido cítrico",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Ácido cítrico de la línea Químicos y materias primas. Presentaciones: Kilo y Bulto 25 kg.",
+      "variantes": [
+        {
+          "codigo": "AC021",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO CITRICO KILO"
+        },
+        {
+          "codigo": "AC019",
+          "presentacion": "Bulto 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO CITRICO * 25 KL GRANEL"
+        }
+      ]
+    },
+    {
+      "slug": "acido-muriatico",
+      "nombre": "Ácido muriático",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Ácido muriático de la línea Químicos y materias primas. Presentaciones: 500 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "AC001",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO MURIATICO 500 ML"
+        },
+        {
+          "codigo": "AC002",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO MURIATICO MEDIO GALON"
+        },
+        {
+          "codigo": "AC003",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO MURIATICO GALON"
+        },
+        {
+          "codigo": "AC004",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO MURIATICO GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "acido-nitrico",
+      "nombre": "Ácido nítrico",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Ácido nítrico de la línea Químicos y materias primas. Presentaciones: 500 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "AC006",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO NITRICO 500 ML"
+        },
+        {
+          "codigo": "AC007",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO NITRICO MEDIO GALON"
+        },
+        {
+          "codigo": "AC008",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO NITRICO GALON"
+        },
+        {
+          "codigo": "AC009",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO NITRICO GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "acido-nitrico-concentrado-al-55",
+      "nombre": "Ácido nítrico concentrado al 55 %",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Ácido nítrico concentrado al 55 % de la línea Químicos y materias primas. Presentaciones: Garrafa 20 kg.",
+      "variantes": [
+        {
+          "codigo": "AC010",
+          "presentacion": "Garrafa 20 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO NITRICO CONCENTRADO AL 55% GF * 20 KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "acido-oxalico",
+      "nombre": "Ácido oxálico",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Ácido oxálico de la línea Químicos y materias primas. Presentaciones: Libra, Kilo y Bulto 25 kg.",
+      "variantes": [
+        {
+          "codigo": "AC013",
+          "presentacion": "Libra",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO OXALICO LIBRA"
+        },
+        {
+          "codigo": "AC012",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO OXALICO KILO"
+        },
+        {
+          "codigo": "AC014",
+          "presentacion": "Bulto 25 kg",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO OXALICO 25 KG GRANEL"
+        }
+      ]
+    },
+    {
+      "slug": "acido-sulfonico",
+      "nombre": "Ácido sulfónico",
+      "linea": "quimicos-y-materias-primas",
+      "descripcion": "Ácido sulfónico de la línea Químicos y materias primas. Presentaciones: 1.000 g, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "AC015",
+          "presentacion": "1.000 g",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO SULFONICO 1000 GR"
+        },
+        {
+          "codigo": "AC018",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO SULFONICO MEDIO GALON * (1.85 KL)"
+        },
+        {
+          "codigo": "AC016",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO SULFONICO GALON * (3.7KL)"
+        },
+        {
+          "codigo": "AC017",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACIDO SULFONICO GARRAFA *(18.5 KL)"
+        }
+      ]
+    },
+    {
+      "slug": "aceite-de-silicona",
+      "nombre": "Aceite de silicona",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Aceite de silicona de la línea Cuidado automotriz. Presentaciones: Galón.",
+      "variantes": [
+        {
+          "codigo": "AUT011",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "ACEITE SILICONA GALON X 3.7 KG"
+        }
+      ]
+    },
+    {
+      "slug": "autoblock-cuidado",
+      "nombre": "Autoblock",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Autoblock de la línea Cuidado automotriz. Presentaciones: Medio galón y Galón.",
+      "variantes": [
+        {
+          "codigo": "AUT002",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "AUTO BLOCK MEDIO GALON"
+        },
+        {
+          "codigo": "AUT003",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "AUTOBLOCK GALON 3.800 ML"
+        }
+      ]
+    },
+    {
+      "slug": "glicerina",
+      "nombre": "Glicerina",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Glicerina de la línea Cuidado automotriz. Presentaciones: 500 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "AUT032",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GLICERINA 500 ML"
+        },
+        {
+          "codigo": "AUT033",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GLICERINA MEDIO GALON 2.4 KILOS"
+        },
+        {
+          "codigo": "AUT034",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GLICERINA GALON X 4.7 KILOS"
+        },
+        {
+          "codigo": "AUT039",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GLICERINA GARRAFA  X 25  KILOS"
+        }
+      ]
+    },
+    {
+      "slug": "grafito-concentrado",
+      "nombre": "Grafito concentrado",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Grafito concentrado de la línea Cuidado automotriz. Presentaciones: Kilo, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "AUT028",
+          "presentacion": "Kilo",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GRAFITO  CONCENTRADO  KILO"
+        },
+        {
+          "codigo": "AUT029",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GRAFITO  CONCENTRADO MEDIO GALON"
+        },
+        {
+          "codigo": "AUT030",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GRAFITO CONCENTRADO GALON * (3.2 KL)"
+        },
+        {
+          "codigo": "AUT031",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "GRAFITO CONCENTRADO GARRAFA 5 GL *(16 KL)"
+        }
+      ]
+    },
+    {
+      "slug": "linimento",
+      "nombre": "Linimento",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Linimento de la línea Cuidado automotriz. Presentaciones: 250 ml.",
+      "variantes": [
+        {
+          "codigo": "AUT025",
+          "presentacion": "250 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LINIMENTO 250 ML"
+        }
+      ]
+    },
+    {
+      "slug": "llantina-en-aceite",
+      "nombre": "Llantina en aceite",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Llantina en aceite de la línea Cuidado automotriz. Presentaciones: 1.000 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "AUT021",
+          "presentacion": "1.000 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LLANTINA ACEITE 1000"
+        },
+        {
+          "codigo": "AUT022",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LLANTINA ACEITE MEDIO GALON"
+        },
+        {
+          "codigo": "AUT023",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LLANTINA ACEITE GALON * (3.2 KL)"
+        },
+        {
+          "codigo": "AUT024",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "LLANTINA ACEITE GARRAFA *(16 KL)"
+        }
+      ]
+    },
+    {
+      "slug": "reblack-restaurador-de-partes-negras",
+      "nombre": "Reblack restaurador de partes negras",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Reblack restaurador de partes negras de la línea Cuidado automotriz. Presentaciones: 250 ml.",
+      "variantes": [
+        {
+          "codigo": "AUT027",
+          "presentacion": "250 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "REBLACK RESTAURADOR DE PARTES NEGRAS  250 ML"
+        }
+      ]
+    },
+    {
+      "slug": "shampoo-para-auto",
+      "nombre": "Shampoo para auto",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Shampoo para auto de la línea Cuidado automotriz. Presentaciones: 1.000 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "AUT007",
+          "presentacion": "1.000 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SHAMPOO  PARA AUTO 1000 ML"
+        },
+        {
+          "codigo": "AUT008",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SHAMPOO PARA AUTO MEDIO GALON"
+        },
+        {
+          "codigo": "AUT009",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SHAMPOO PARA AUTO GALON"
+        },
+        {
+          "codigo": "AUT010",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SHAMPOO PARA AUTO GARRAFA"
+        }
+      ]
+    },
+    {
+      "slug": "silicona-35-con-aroma",
+      "nombre": "Silicona 35 % con aroma",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Silicona 35 % con aroma de la línea Cuidado automotriz. Presentaciones: 500 ml, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "AUT012",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SILICONA 35% BOTELLA CON AROMA"
+        },
+        {
+          "codigo": "AUT013",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SILICONA 35% MEDIO GALON CON AROMA"
+        },
+        {
+          "codigo": "AUT014",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SILICONA 35% GALON CON AROMA"
+        },
+        {
+          "codigo": "AUT015",
+          "presentacion": "Garrafa",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SILICONA 35% GARRAFA CON AROMA"
+        }
+      ]
+    },
+    {
+      "slug": "silicona-60-neutra",
+      "nombre": "Silicona 60 % neutra",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Silicona 60 % neutra de la línea Cuidado automotriz. Presentaciones: 500 ml, Medio galón, Galón y Garrafa 20 L.",
+      "variantes": [
+        {
+          "codigo": "AUT016",
+          "presentacion": "500 ml",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SILICONA 60% BOTELLA NEUTRO"
+        },
+        {
+          "codigo": "AUT017",
+          "presentacion": "Medio galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SILICONA 60% MEDIO GALON NEUTRO"
+        },
+        {
+          "codigo": "AUT018",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SILICONA 60% GALON NEUTRO"
+        },
+        {
+          "codigo": "AUT019",
+          "presentacion": "Garrafa 20 L",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "SILICONA AL 60% GARRAFA X 20LTS"
+        }
+      ]
+    },
+    {
+      "slug": "texapon-para-carro",
+      "nombre": "Texapon para carro",
+      "linea": "cuidado-automotriz",
+      "descripcion": "Texapon para carro de la línea Cuidado automotriz. Presentaciones: Galón.",
+      "variantes": [
+        {
+          "codigo": "AUT038",
+          "presentacion": "Galón",
+          "aroma": null,
+          "disponible": true,
+          "nombreRibi": "TEXAPON GALON  * 4LTS CARRO"
+        }
+      ]
+    },
+    {
+      "slug": "jabon-antibacterial-para-manos",
+      "nombre": "Jabón antibacterial para manos",
+      "linea": "cuidado-personal",
+      "descripcion": "Jabón antibacterial para manos de la línea Cuidado personal. Disponible en los aromas Durazno, Manzana verde, Neutro, Relax, Sandía y Vitamina E. Presentaciones: 1.000 ml con tapa, 1.000 ml con válvula, Medio galón, Galón y Garrafa.",
+      "variantes": [
+        {
+          "codigo": "JBM003",
+          "presentacion": "1.000 ml con tapa",
+          "aroma": "Durazno",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB TAPA DURAZNO 1000"
+        },
+        {
+          "codigo": "JBM006",
+          "presentacion": "1.000 ml con válvula",
+          "aroma": "Durazno",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB VLV DURAZNO 1000"
+        },
+        {
+          "codigo": "JBM007",
+          "presentacion": "Medio galón",
+          "aroma": "Durazno",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB  DURAZNO MEDIO GALON"
+        },
+        {
+          "codigo": "JBM008",
+          "presentacion": "Galón",
+          "aroma": "Durazno",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB  DURAZNO GALON"
+        },
+        {
+          "codigo": "JBM009",
+          "presentacion": "Garrafa",
+          "aroma": "Durazno",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB DURAZNO GRF 20 LTS"
+        },
+        {
+          "codigo": "JBM053",
+          "presentacion": "1.000 ml con tapa",
+          "aroma": "Manzana verde",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB TAPA MZN VERDE 1000"
+        },
+        {
+          "codigo": "JBM059",
+          "presentacion": "1.000 ml con válvula",
+          "aroma": "Manzana verde",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB VLV MNZ VERDE 1000"
+        },
+        {
+          "codigo": "JBM054",
+          "presentacion": "Medio galón",
+          "aroma": "Manzana verde",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB MZN VERDE MEDIO GALON"
+        },
+        {
+          "codigo": "JBM055",
+          "presentacion": "Galón",
+          "aroma": "Manzana verde",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB MNZ VERDE GALON"
+        },
+        {
+          "codigo": "JBM056",
+          "presentacion": "Garrafa",
+          "aroma": "Manzana verde",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB  MNZ VERDE GRF 20 LTS"
+        },
+        {
+          "codigo": "JBM060",
+          "presentacion": "1.000 ml con válvula",
+          "aroma": "Neutro",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIBAC VLV NEUTRO 1000"
+        },
+        {
+          "codigo": "JBM061",
+          "presentacion": "Galón",
+          "aroma": "Neutro",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIBAC NEUTRO GALON"
+        },
+        {
+          "codigo": "JBM062",
+          "presentacion": "Garrafa",
+          "aroma": "Neutro",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIBAC NEUTRO GRF 20 LTS"
+        },
+        {
+          "codigo": "JBM013",
+          "presentacion": "1.000 ml con tapa",
+          "aroma": "Relax",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB TAPA RELAX 1000"
+        },
+        {
+          "codigo": "JBM019",
+          "presentacion": "1.000 ml con válvula",
+          "aroma": "Relax",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB  VLV RELAX 1000"
+        },
+        {
+          "codigo": "JBM014",
+          "presentacion": "Medio galón",
+          "aroma": "Relax",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB RELAX MEDIO GALON"
+        },
+        {
+          "codigo": "JBM015",
+          "presentacion": "Galón",
+          "aroma": "Relax",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB RELAX GALON"
+        },
+        {
+          "codigo": "JBM016",
+          "presentacion": "Garrafa",
+          "aroma": "Relax",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB  RELAX GRF 20 LTS"
+        },
+        {
+          "codigo": "JBM043",
+          "presentacion": "1.000 ml con tapa",
+          "aroma": "Sandía",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB TAPA SANDIA 1000"
+        },
+        {
+          "codigo": "JBM049",
+          "presentacion": "1.000 ml con válvula",
+          "aroma": "Sandía",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB VLV SANDIA 1000"
+        },
+        {
+          "codigo": "JBM044",
+          "presentacion": "Medio galón",
+          "aroma": "Sandía",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB  SANDIA MEDIO GALON"
+        },
+        {
+          "codigo": "JBM045",
+          "presentacion": "Galón",
+          "aroma": "Sandía",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB SANDIA GALON"
+        },
+        {
+          "codigo": "JBM046",
+          "presentacion": "Garrafa",
+          "aroma": "Sandía",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB  SANDIA GRF 20 LTS"
+        },
+        {
+          "codigo": "JBM023",
+          "presentacion": "1.000 ml con tapa",
+          "aroma": "Vitamina E",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB TAPA VITAMINA E 1000"
+        },
+        {
+          "codigo": "JBM029",
+          "presentacion": "1.000 ml con válvula",
+          "aroma": "Vitamina E",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB VLV VITAMINA E 1000"
+        },
+        {
+          "codigo": "JBM024",
+          "presentacion": "Medio galón",
+          "aroma": "Vitamina E",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB VITAMINA E MEDIO GALON"
+        },
+        {
+          "codigo": "JBM025",
+          "presentacion": "Galón",
+          "aroma": "Vitamina E",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB VITAMINA E GALON"
+        },
+        {
+          "codigo": "JBM026",
+          "presentacion": "Garrafa",
+          "aroma": "Vitamina E",
+          "disponible": true,
+          "nombreRibi": "JABON ANTIB VITAMINA E GRF 20 LTS"
+        }
+      ]
+    }
+  ]
+}
