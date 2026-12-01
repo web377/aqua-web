@@ -22,6 +22,26 @@
   --color-gray-text: #475569;
   --color-gray-muted: #64748b;
   --color-gray-line: #e2e8f0;
+  /* Sombra suave teñida de primary, para tarjetas y bloques. */
+  --shadow-suave: 0 12px 32px -16px rgb(10 56 113 / 0.25);
+}
+
+/* Entrada: fundido y desplazamiento de 8 px al cargar. El retraso escalonado
+   llega por la variable --retraso (máximo 350 ms). Se ejecuta una sola vez. */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.aparecer {
+  animation: aparecer 500ms ease-out both;
+  animation-delay: var(--retraso, 0ms);
 }
 
 /* inline: la variable --font-jakarta la define next/font en <html>. */
@@ -45,6 +65,10 @@
 
 /* Quien pide menos movimiento no recibe transiciones ni animaciones. */
 @media (prefers-reduced-motion: reduce) {
+  .aparecer {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {

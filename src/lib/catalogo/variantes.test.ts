@@ -29,6 +29,9 @@ function producto(variantes: Variante[]): Producto {
     nombre: "P",
     descripcion: null,
     imagenPath: null,
+    destacado: false,
+    nuevo: false,
+    ordenDestacado: 0,
     linea: { slug: "l", nombre: "L" },
     variantes,
   };

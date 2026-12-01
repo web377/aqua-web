@@ -20,6 +20,12 @@ export type Producto = {
   descripcion: string | null;
   /** Ruta en Supabase Storage; null = todavía sin imagen. */
   imagenPath: string | null;
+  /** Aparece en "Productos destacados" del inicio. */
+  destacado: boolean;
+  /** Aparece en "Recién llegados a la tienda en línea" del inicio. */
+  nuevo: boolean;
+  /** Posición en esas secciones; menor primero. */
+  ordenDestacado: number;
   linea: { slug: string; nombre: string };
   variantes: Variante[];
 };

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { precioDesde } from "@/lib/catalogo/filtrar";
 import type { Producto } from "@/lib/catalogo/tipos";
@@ -25,22 +26,45 @@ function textoDeOpciones(producto: Producto): string | null {
   return partes.length > 0 ? partes.join(" · ") : null;
 }
 
-export function TarjetaProducto({ producto }: { producto: Producto }) {
+type Props = {
+  producto: Producto;
+  /** Nivel del título según el contexto: h2 en el catálogo, h3 bajo un h2. */
+  nivelTitulo?: "h2" | "h3";
+  /** Estilo del inicio: esquinas más redondeadas, sombra suave y elevación al pasar el mouse. */
+  destacada?: boolean;
+  /** Para el <li> que envuelve la tarjeta (por ejemplo, la animación de entrada). */
+  className?: string;
+  style?: CSSProperties;
+};
+
+export function TarjetaProducto({
+  producto,
+  nivelTitulo: Titulo = "h2",
+  destacada = false,
+  className,
+  style,
+}: Props) {
   const precio = precioDesde(producto);
   const opciones = textoDeOpciones(producto);
   const agotado =
     producto.variantes.length > 0 && producto.variantes.every((v) => !v.disponible);
 
   return (
-    <li>
+    <li className={className} style={style}>
       {/* Un solo enlace por tarjeta: sin enlaces anidados. */}
       <Link
         href={`/producto/${producto.slug}`}
-        className="flex h-full flex-col overflow-hidden rounded-lg border border-gray-line bg-white hover:border-primary"
+        className={
+          destacada
+            ? "flex h-full flex-col overflow-hidden rounded-2xl border border-gray-line bg-white shadow-suave transition-[transform,box-shadow] duration-200 hover:border-primary motion-safe:hover:-translate-y-0.5"
+            : "flex h-full flex-col overflow-hidden rounded-lg border border-gray-line bg-white hover:border-primary"
+        }
       >
         <ImagenProducto />
         <div className="flex flex-1 flex-col gap-1 p-3">
-          <h2 className="text-base font-semibold text-ink">{producto.nombre}</h2>
+          <Titulo className="text-base font-semibold text-ink">
+            {producto.nombre}
+          </Titulo>
           <p className="text-sm text-gray-text">{producto.linea.nombre}</p>
           {opciones && <p className="text-sm text-gray-text">{opciones}</p>}
           <p className="mt-auto pt-2 text-base font-bold tabular-nums text-primary">

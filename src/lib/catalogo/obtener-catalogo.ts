@@ -17,6 +17,9 @@ type FilaProducto = {
   nombre: string;
   descripcion: string | null;
   imagen_path: string | null;
+  destacado: boolean;
+  nuevo: boolean;
+  orden_destacado: number;
   variantes: FilaVariante[];
 };
 
@@ -43,7 +46,7 @@ export async function obtenerCatalogo(): Promise<{
   const { data, error } = await supabase
     .from("lineas")
     .select(
-      "slug, nombre, orden, productos(slug, nombre, descripcion, imagen_path, variantes(codigo_ribi, presentacion, aroma, precio_cop, disponible, orden))",
+      "slug, nombre, orden, productos(slug, nombre, descripcion, imagen_path, destacado, nuevo, orden_destacado, variantes(codigo_ribi, presentacion, aroma, precio_cop, disponible, orden))",
     )
     .order("orden")
     .order("nombre", { referencedTable: "productos" })
@@ -69,6 +72,9 @@ export async function obtenerCatalogo(): Promise<{
           nombre: producto.nombre,
           descripcion: producto.descripcion,
           imagenPath: producto.imagen_path,
+          destacado: producto.destacado,
+          nuevo: producto.nuevo,
+          ordenDestacado: producto.orden_destacado,
           linea: { slug: linea.slug, nombre: linea.nombre },
           variantes: producto.variantes.map(
             (variante): Variante => ({

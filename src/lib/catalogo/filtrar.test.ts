@@ -32,6 +32,9 @@ function producto(
     nombre,
     descripcion: null,
     imagenPath: null,
+    destacado: false,
+    nuevo: false,
+    ordenDestacado: 0,
     linea: { slug: linea, nombre: linea },
     variantes: precios.map((precioCop, i) =>
       variante({
