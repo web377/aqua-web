@@ -19,7 +19,7 @@ export async function BeneficiosFranja() {
   const items = [
     {
       Icono: Truck,
-      titulo: `Domicilio gratis desde ${formatCOP(150000)}`,
+      titulo: `Domicilio gratis desde ${formatCOP(business.domicilioGratisDesde)}`,
       detalle: (
         <>
           En {business.address.city}.{" "}

@@ -60,6 +60,8 @@ export type Business = {
   servicioPiscinas: string;
   /** Frase corta que describe lo que vende el negocio. */
   tagline: string;
+  /** Subtotal en COP desde el cual el domicilio es gratis (en zonas con tarifa). */
+  domicilioGratisDesde: number;
 };
 
 export const business: Business = {
@@ -103,6 +105,7 @@ export const business: Business = {
   servicioPiscinas: "Diseño, construcción y mantenimiento de piscinas",
   tagline:
     "Químicos, productos de aseo y artículos para piscinas en Villavicencio",
+  domicilioGratisDesde: 150000,
 };
 
 // Se calcula en vez de escribir "26 años" a mano, para que no quede desactualizado.

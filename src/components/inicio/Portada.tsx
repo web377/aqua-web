@@ -101,7 +101,7 @@ export function Portada({
           <p className="mt-4 max-w-xl text-lg text-gray-text">
             Compra en línea los productos de {business.tradeName} y recíbelos en
             tu casa o negocio. Domicilio gratis por compras desde{" "}
-            {formatCOP(150000)}.
+            {formatCOP(business.domicilioGratisDesde)}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/catalogo" className={botonPrimario}>

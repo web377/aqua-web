@@ -1,0 +1,4687 @@
+{
+ "fuente": "Ribisoft, Tablas_Sistema (ciudades y departamentos, codigos DANE)",
+ "departamentos": [
+  {
+   "id": "91",
+   "nombre": "Amazonas",
+   "ciudades": [
+    {
+     "id": "263",
+     "nombre": "El Encanto"
+    },
+    {
+     "id": "405",
+     "nombre": "La Chorrera"
+    },
+    {
+     "id": "407",
+     "nombre": "La Pedrera"
+    },
+    {
+     "id": "430",
+     "nombre": "La Victoria"
+    },
+    {
+     "id": "001",
+     "nombre": "Leticia"
+    },
+    {
+     "id": "460",
+     "nombre": "Miriti - Paraná"
+    },
+    {
+     "id": "530",
+     "nombre": "Puerto Alegría"
+    },
+    {
+     "id": "536",
+     "nombre": "Puerto Arica"
+    },
+    {
+     "id": "540",
+     "nombre": "Puerto Nariño"
+    },
+    {
+     "id": "669",
+     "nombre": "Puerto Santander"
+    },
+    {
+     "id": "798",
+     "nombre": "Tarapacá"
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "nombre": "Antioquia",
+   "ciudades": [
+    {
+     "id": "002",
+     "nombre": "Abejorral"
+    },
+    {
+     "id": "004",
+     "nombre": "Abriaquí"
+    },
+    {
+     "id": "021",
+     "nombre": "Alejandría"
+    },
+    {
+     "id": "030",
+     "nombre": "Amagá"
+    },
+    {
+     "id": "031",
+     "nombre": "Amalfi"
+    },
+    {
+     "id": "034",
+     "nombre": "Andes"
+    },
+    {
+     "id": "036",
+     "nombre": "Angelópolis"
+    },
+    {
+     "id": "038",
+     "nombre": "Angostura"
+    },
+    {
+     "id": "040",
+     "nombre": "Anorí"
+    },
+    {
+     "id": "044",
+     "nombre": "Anza"
+    },
+    {
+     "id": "045",
+     "nombre": "Apartadó"
+    },
+    {
+     "id": "051",
+     "nombre": "Arboletes"
+    },
+    {
+     "id": "055",
+     "nombre": "Argelia"
+    },
+    {
+     "id": "059",
+     "nombre": "Armenia"
+    },
+    {
+     "id": "079",
+     "nombre": "Barbosa"
+    },
+    {
+     "id": "088",
+     "nombre": "Bello"
+    },
+    {
+     "id": "086",
+     "nombre": "Belmira"
+    },
+    {
+     "id": "091",
+     "nombre": "Betania"
+    },
+    {
+     "id": "093",
+     "nombre": "Betulia"
+    },
+    {
+     "id": "107",
+     "nombre": "Briceño"
+    },
+    {
+     "id": "113",
+     "nombre": "Buriticá"
+    },
+    {
+     "id": "120",
+     "nombre": "Cáceres"
+    },
+    {
+     "id": "125",
+     "nombre": "Caicedo"
+    },
+    {
+     "id": "129",
+     "nombre": "Caldas"
+    },
+    {
+     "id": "134",
+     "nombre": "Campamento"
+    },
+    {
+     "id": "138",
+     "nombre": "Cañasgordas"
+    },
+    {
+     "id": "142",
+     "nombre": "Caracolí"
+    },
+    {
+     "id": "145",
+     "nombre": "Caramanta"
+    },
+    {
+     "id": "147",
+     "nombre": "Carepa"
+    },
+    {
+     "id": "150",
+     "nombre": "Carolina"
+    },
+    {
+     "id": "154",
+     "nombre": "Caucasia"
+    },
+    {
+     "id": "172",
+     "nombre": "Chigorodó"
+    },
+    {
+     "id": "190",
+     "nombre": "Cisneros"
+    },
+    {
+     "id": "101",
+     "nombre": "Ciudad Bolívar"
+    },
+    {
+     "id": "197",
+     "nombre": "Cocorná"
+    },
+    {
+     "id": "206",
+     "nombre": "Concepción"
+    },
+    {
+     "id": "209",
+     "nombre": "Concordia"
+    },
+    {
+     "id": "212",
+     "nombre": "Copacabana"
+    },
+    {
+     "id": "234",
+     "nombre": "Dabeiba"
+    },
+    {
+     "id": "237",
+     "nombre": "Don Matías"
+    },
+    {
+     "id": "240",
+     "nombre": "Ebéjico"
+    },
+    {
+     "id": "250",
+     "nombre": "El Bagre"
+    },
+    {
+     "id": "148",
+     "nombre": "El Carmen de Viboral"
+    },
+    {
+     "id": "697",
+     "nombre": "El Santuario"
+    },
+    {
+     "id": "264",
+     "nombre": "Entrerrios"
+    },
+    {
+     "id": "266",
+     "nombre": "Envigado"
+    },
+    {
+     "id": "282",
+     "nombre": "Fredonia"
+    },
+    {
+     "id": "284",
+     "nombre": "Frontino"
+    },
+    {
+     "id": "306",
+     "nombre": "Giraldo"
+    },
+    {
+     "id": "308",
+     "nombre": "Girardota"
+    },
+    {
+     "id": "310",
+     "nombre": "Gómez Plata"
+    },
+    {
+     "id": "313",
+     "nombre": "Granada"
+    },
+    {
+     "id": "315",
+     "nombre": "Guadalupe"
+    },
+    {
+     "id": "318",
+     "nombre": "Guarne"
+    },
+    {
+     "id": "321",
+     "nombre": "Guatape"
+    },
+    {
+     "id": "347",
+     "nombre": "Heliconia"
+    },
+    {
+     "id": "353",
+     "nombre": "Hispania"
+    },
+    {
+     "id": "360",
+     "nombre": "Itagui"
+    },
+    {
+     "id": "361",
+     "nombre": "Ituango"
+    },
+    {
+     "id": "364",
+     "nombre": "Jardín"
+    },
+    {
+     "id": "368",
+     "nombre": "Jericó"
+    },
+    {
+     "id": "376",
+     "nombre": "La Ceja"
+    },
+    {
+     "id": "380",
+     "nombre": "La Estrella"
+    },
+    {
+     "id": "390",
+     "nombre": "La Pintada"
+    },
+    {
+     "id": "400",
+     "nombre": "La Unión"
+    },
+    {
+     "id": "411",
+     "nombre": "Liborina"
+    },
+    {
+     "id": "425",
+     "nombre": "Maceo"
+    },
+    {
+     "id": "440",
+     "nombre": "Marinilla"
+    },
+    {
+     "id": "001",
+     "nombre": "Medellín"
+    },
+    {
+     "id": "467",
+     "nombre": "Montebello"
+    },
+    {
+     "id": "475",
+     "nombre": "Murindó"
+    },
+    {
+     "id": "480",
+     "nombre": "Mutatá"
+    },
+    {
+     "id": "483",
+     "nombre": "Nariño"
+    },
+    {
+     "id": "495",
+     "nombre": "Nechí"
+    },
+    {
+     "id": "490",
+     "nombre": "Necoclí"
+    },
+    {
+     "id": "501",
+     "nombre": "Olaya"
+    },
+    {
+     "id": "541",
+     "nombre": "Peñol"
+    },
+    {
+     "id": "543",
+     "nombre": "Peque"
+    },
+    {
+     "id": "576",
+     "nombre": "Pueblorrico"
+    },
+    {
+     "id": "579",
+     "nombre": "Puerto Berrío"
+    },
+    {
+     "id": "585",
+     "nombre": "Puerto Nare"
+    },
+    {
+     "id": "591",
+     "nombre": "Puerto Triunfo"
+    },
+    {
+     "id": "604",
+     "nombre": "Remedios"
+    },
+    {
+     "id": "607",
+     "nombre": "Retiro"
+    },
+    {
+     "id": "615",
+     "nombre": "Rionegro"
+    },
+    {
+     "id": "628",
+     "nombre": "Sabanalarga"
+    },
+    {
+     "id": "631",
+     "nombre": "Sabaneta"
+    },
+    {
+     "id": "642",
+     "nombre": "Salgar"
+    },
+    {
+     "id": "647",
+     "nombre": "San Andrés"
+    },
+    {
+     "id": "896",
+     "nombre": "San Antonio de Prado"
+    },
+    {
+     "id": "649",
+     "nombre": "San Carlos"
+    },
+    {
+     "id": "652",
+     "nombre": "San Francisco"
+    },
+    {
+     "id": "656",
+     "nombre": "San Jerónimo"
+    },
+    {
+     "id": "658",
+     "nombre": "San José de la Montaña"
+    },
+    {
+     "id": "659",
+     "nombre": "San Juan de Urabá"
+    },
+    {
+     "id": "660",
+     "nombre": "San Luis"
+    },
+    {
+     "id": "664",
+     "nombre": "San Pedro"
+    },
+    {
+     "id": "665",
+     "nombre": "San Pedro de Uraba"
+    },
+    {
+     "id": "667",
+     "nombre": "San Rafael"
+    },
+    {
+     "id": "670",
+     "nombre": "San Roque"
+    },
+    {
+     "id": "674",
+     "nombre": "San Vicente"
+    },
+    {
+     "id": "679",
+     "nombre": "Santa Bárbara"
+    },
+    {
+     "id": "686",
+     "nombre": "Santa Rosa de Osos"
+    },
+    {
+     "id": "042",
+     "nombre": "Santafé de Antioquia"
+    },
+    {
+     "id": "690",
+     "nombre": "Santo Domingo"
+    },
+    {
+     "id": "736",
+     "nombre": "Segovia"
+    },
+    {
+     "id": "756",
+     "nombre": "Sonson"
+    },
+    {
+     "id": "761",
+     "nombre": "Sopetrán"
+    },
+    {
+     "id": "789",
+     "nombre": "Támesis"
+    },
+    {
+     "id": "790",
+     "nombre": "Tarazá"
+    },
+    {
+     "id": "792",
+     "nombre": "Tarso"
+    },
+    {
+     "id": "809",
+     "nombre": "Titiribí"
+    },
+    {
+     "id": "819",
+     "nombre": "Toledo"
+    },
+    {
+     "id": "837",
+     "nombre": "Turbo"
+    },
+    {
+     "id": "842",
+     "nombre": "Uramita"
+    },
+    {
+     "id": "847",
+     "nombre": "Urrao"
+    },
+    {
+     "id": "854",
+     "nombre": "Valdivia"
+    },
+    {
+     "id": "856",
+     "nombre": "Valparaíso"
+    },
+    {
+     "id": "858",
+     "nombre": "Vegachí"
+    },
+    {
+     "id": "861",
+     "nombre": "Venecia"
+    },
+    {
+     "id": "873",
+     "nombre": "Vigía del Fuerte"
+    },
+    {
+     "id": "885",
+     "nombre": "Yalí"
+    },
+    {
+     "id": "887",
+     "nombre": "Yarumal"
+    },
+    {
+     "id": "890",
+     "nombre": "Yolombó"
+    },
+    {
+     "id": "893",
+     "nombre": "Yondó"
+    },
+    {
+     "id": "895",
+     "nombre": "Zaragoza"
+    }
+   ]
+  },
+  {
+   "id": "81",
+   "nombre": "Arauca",
+   "ciudades": [
+    {
+     "id": "001",
+     "nombre": "Arauca"
+    },
+    {
+     "id": "065",
+     "nombre": "Arauquita"
+    },
+    {
+     "id": "220",
+     "nombre": "Cravo Norte"
+    },
+    {
+     "id": "300",
+     "nombre": "Fortul"
+    },
+    {
+     "id": "591",
+     "nombre": "Puerto Rondón"
+    },
+    {
+     "id": "736",
+     "nombre": "Saravena"
+    },
+    {
+     "id": "794",
+     "nombre": "Tame"
+    }
+   ]
+  },
+  {
+   "id": "88",
+   "nombre": "Archipiélago de San Andrés, Providencia y Santa Catalina",
+   "ciudades": [
+    {
+     "id": "564",
+     "nombre": "Providencia"
+    },
+    {
+     "id": "001",
+     "nombre": "San Andrés"
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "nombre": "Atlántico",
+   "ciudades": [
+    {
+     "id": "078",
+     "nombre": "Baranoa"
+    },
+    {
+     "id": "001",
+     "nombre": "Barranquilla"
+    },
+    {
+     "id": "137",
+     "nombre": "Campo de la Cruz"
+    },
+    {
+     "id": "141",
+     "nombre": "Candelaria"
+    },
+    {
+     "id": "296",
+     "nombre": "Galapa"
+    },
+    {
+     "id": "372",
+     "nombre": "Juan de Acosta"
+    },
+    {
+     "id": "421",
+     "nombre": "Luruaco"
+    },
+    {
+     "id": "433",
+     "nombre": "Malambo"
+    },
+    {
+     "id": "436",
+     "nombre": "Manatí"
+    },
+    {
+     "id": "520",
+     "nombre": "Palmar de Varela"
+    },
+    {
+     "id": "549",
+     "nombre": "Piojó"
+    },
+    {
+     "id": "558",
+     "nombre": "Polonuevo"
+    },
+    {
+     "id": "560",
+     "nombre": "Ponedera"
+    },
+    {
+     "id": "573",
+     "nombre": "Puerto Colombia"
+    },
+    {
+     "id": "606",
+     "nombre": "Repelón"
+    },
+    {
+     "id": "634",
+     "nombre": "Sabanagrande"
+    },
+    {
+     "id": "638",
+     "nombre": "Sabanalarga"
+    },
+    {
+     "id": "675",
+     "nombre": "Santa Lucía"
+    },
+    {
+     "id": "685",
+     "nombre": "Santo Tomás"
+    },
+    {
+     "id": "758",
+     "nombre": "Soledad"
+    },
+    {
+     "id": "770",
+     "nombre": "Suan"
+    },
+    {
+     "id": "832",
+     "nombre": "Tubará"
+    },
+    {
+     "id": "849",
+     "nombre": "Usiacurí"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "nombre": "Bogotá D.C",
+   "ciudades": [
+    {
+     "id": "001",
+     "nombre": "Bogotá"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "nombre": "Bolívar",
+   "ciudades": [
+    {
+     "id": "006",
+     "nombre": "Achí"
+    },
+    {
+     "id": "030",
+     "nombre": "Altos del Rosario"
+    },
+    {
+     "id": "042",
+     "nombre": "Arenal"
+    },
+    {
+     "id": "052",
+     "nombre": "Arjona"
+    },
+    {
+     "id": "062",
+     "nombre": "Arroyohondo"
+    },
+    {
+     "id": "074",
+     "nombre": "Barranco de Loba"
+    },
+    {
+     "id": "140",
+     "nombre": "Calamar"
+    },
+    {
+     "id": "160",
+     "nombre": "Cantagallo"
+    },
+    {
+     "id": "001",
+     "nombre": "Cartagena"
+    },
+    {
+     "id": "188",
+     "nombre": "Cicuco"
+    },
+    {
+     "id": "222",
+     "nombre": "Clemencia"
+    },
+    {
+     "id": "212",
+     "nombre": "Córdoba"
+    },
+    {
+     "id": "244",
+     "nombre": "El Carmen de Bolívar"
+    },
+    {
+     "id": "248",
+     "nombre": "El Guamo"
+    },
+    {
+     "id": "268",
+     "nombre": "El Peñón"
+    },
+    {
+     "id": "300",
+     "nombre": "Hatillo de Loba"
+    },
+    {
+     "id": "430",
+     "nombre": "Magangué"
+    },
+    {
+     "id": "433",
+     "nombre": "Mahates"
+    },
+    {
+     "id": "440",
+     "nombre": "Margarita"
+    },
+    {
+     "id": "442",
+     "nombre": "María la Baja"
+    },
+    {
+     "id": "468",
+     "nombre": "Mompós"
+    },
+    {
+     "id": "458",
+     "nombre": "Montecristo"
+    },
+    {
+     "id": "473",
+     "nombre": "Morales"
+    },
+    {
+     "id": "549",
+     "nombre": "Pinillos"
+    },
+    {
+     "id": "580",
+     "nombre": "Regidor"
+    },
+    {
+     "id": "600",
+     "nombre": "Río Viejo"
+    },
+    {
+     "id": "620",
+     "nombre": "San Cristóbal"
+    },
+    {
+     "id": "647",
+     "nombre": "San Estanislao"
+    },
+    {
+     "id": "650",
+     "nombre": "San Fernando"
+    },
+    {
+     "id": "654",
+     "nombre": "San Jacinto"
+    },
+    {
+     "id": "655",
+     "nombre": "San Jacinto del Cauca"
+    },
+    {
+     "id": "657",
+     "nombre": "San Juan Nepomuceno"
+    },
+    {
+     "id": "667",
+     "nombre": "San Martín de Loba"
+    },
+    {
+     "id": "670",
+     "nombre": "San Pablo"
+    },
+    {
+     "id": "673",
+     "nombre": "Santa Catalina"
+    },
+    {
+     "id": "683",
+     "nombre": "Santa Rosa"
+    },
+    {
+     "id": "688",
+     "nombre": "Santa Rosa del Sur"
+    },
+    {
+     "id": "744",
+     "nombre": "Simití"
+    },
+    {
+     "id": "760",
+     "nombre": "Soplaviento"
+    },
+    {
+     "id": "780",
+     "nombre": "Talaigua Nuevo"
+    },
+    {
+     "id": "810",
+     "nombre": "Tiquisio"
+    },
+    {
+     "id": "836",
+     "nombre": "Turbaco"
+    },
+    {
+     "id": "838",
+     "nombre": "Turbaná"
+    },
+    {
+     "id": "873",
+     "nombre": "Villanueva"
+    },
+    {
+     "id": "894",
+     "nombre": "Zambrano"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "nombre": "Boyacá",
+   "ciudades": [
+    {
+     "id": "022",
+     "nombre": "Almeida"
+    },
+    {
+     "id": "047",
+     "nombre": "Aquitania"
+    },
+    {
+     "id": "051",
+     "nombre": "Arcabuco"
+    },
+    {
+     "id": "087",
+     "nombre": "Belén"
+    },
+    {
+     "id": "090",
+     "nombre": "Berbeo"
+    },
+    {
+     "id": "092",
+     "nombre": "Betéitiva"
+    },
+    {
+     "id": "097",
+     "nombre": "Boavita"
+    },
+    {
+     "id": "104",
+     "nombre": "Boyacá"
+    },
+    {
+     "id": "106",
+     "nombre": "Briceño"
+    },
+    {
+     "id": "109",
+     "nombre": "Buenavista"
+    },
+    {
+     "id": "114",
+     "nombre": "Busbanzá"
+    },
+    {
+     "id": "131",
+     "nombre": "Caldas"
+    },
+    {
+     "id": "135",
+     "nombre": "Campohermoso"
+    },
+    {
+     "id": "162",
+     "nombre": "Cerinza"
+    },
+    {
+     "id": "172",
+     "nombre": "Chinavita"
+    },
+    {
+     "id": "176",
+     "nombre": "Chiquinquirá"
+    },
+    {
+     "id": "232",
+     "nombre": "Chíquiza"
+    },
+    {
+     "id": "180",
+     "nombre": "Chiscas"
+    },
+    {
+     "id": "183",
+     "nombre": "Chita"
+    },
+    {
+     "id": "185",
+     "nombre": "Chitaraque"
+    },
+    {
+     "id": "187",
+     "nombre": "Chivatá"
+    },
+    {
+     "id": "236",
+     "nombre": "Chivor"
+    },
+    {
+     "id": "189",
+     "nombre": "Ciénega"
+    },
+    {
+     "id": "204",
+     "nombre": "Cómbita"
+    },
+    {
+     "id": "212",
+     "nombre": "Coper"
+    },
+    {
+     "id": "215",
+     "nombre": "Corrales"
+    },
+    {
+     "id": "218",
+     "nombre": "Covarachía"
+    },
+    {
+     "id": "223",
+     "nombre": "Cubará"
+    },
+    {
+     "id": "224",
+     "nombre": "Cucaita"
+    },
+    {
+     "id": "226",
+     "nombre": "Cuítiva"
+    },
+    {
+     "id": "238",
+     "nombre": "Duitama"
+    },
+    {
+     "id": "244",
+     "nombre": "El Cocuy"
+    },
+    {
+     "id": "248",
+     "nombre": "El Espino"
+    },
+    {
+     "id": "272",
+     "nombre": "Firavitoba"
+    },
+    {
+     "id": "276",
+     "nombre": "Floresta"
+    },
+    {
+     "id": "293",
+     "nombre": "Gachantivá"
+    },
+    {
+     "id": "296",
+     "nombre": "Gameza"
+    },
+    {
+     "id": "299",
+     "nombre": "Garagoa"
+    },
+    {
+     "id": "317",
+     "nombre": "Guacamayas"
+    },
+    {
+     "id": "322",
+     "nombre": "Guateque"
+    },
+    {
+     "id": "325",
+     "nombre": "Guayatá"
+    },
+    {
+     "id": "332",
+     "nombre": "Güicán"
+    },
+    {
+     "id": "362",
+     "nombre": "Iza"
+    },
+    {
+     "id": "367",
+     "nombre": "Jenesano"
+    },
+    {
+     "id": "368",
+     "nombre": "Jericó"
+    },
+    {
+     "id": "380",
+     "nombre": "La Capilla"
+    },
+    {
+     "id": "403",
+     "nombre": "La Uvita"
+    },
+    {
+     "id": "401",
+     "nombre": "La Victoria"
+    },
+    {
+     "id": "377",
+     "nombre": "Labranzagrande"
+    },
+    {
+     "id": "425",
+     "nombre": "Macanal"
+    },
+    {
+     "id": "442",
+     "nombre": "Maripí"
+    },
+    {
+     "id": "455",
+     "nombre": "Miraflores"
+    },
+    {
+     "id": "464",
+     "nombre": "Mongua"
+    },
+    {
+     "id": "466",
+     "nombre": "Monguí"
+    },
+    {
+     "id": "469",
+     "nombre": "Moniquirá"
+    },
+    {
+     "id": "476",
+     "nombre": "Motavita"
+    },
+    {
+     "id": "480",
+     "nombre": "Muzo"
+    },
+    {
+     "id": "491",
+     "nombre": "Nobsa"
+    },
+    {
+     "id": "494",
+     "nombre": "Nuevo Colón"
+    },
+    {
+     "id": "500",
+     "nombre": "Oicatá"
+    },
+    {
+     "id": "507",
+     "nombre": "Otanche"
+    },
+    {
+     "id": "511",
+     "nombre": "Pachavita"
+    },
+    {
+     "id": "514",
+     "nombre": "Páez"
+    },
+    {
+     "id": "516",
+     "nombre": "Paipa"
+    },
+    {
+     "id": "518",
+     "nombre": "Pajarito"
+    },
+    {
+     "id": "522",
+     "nombre": "Panqueba"
+    },
+    {
+     "id": "531",
+     "nombre": "Pauna"
+    },
+    {
+     "id": "533",
+     "nombre": "Paya"
+    },
+    {
+     "id": "537",
+     "nombre": "Paz de Río"
+    },
+    {
+     "id": "542",
+     "nombre": "Pesca"
+    },
+    {
+     "id": "550",
+     "nombre": "Pisba"
+    },
+    {
+     "id": "572",
+     "nombre": "Puerto Boyacá"
+    },
+    {
+     "id": "580",
+     "nombre": "Quípama"
+    },
+    {
+     "id": "599",
+     "nombre": "Ramiriquí"
+    },
+    {
+     "id": "600",
+     "nombre": "Ráquira"
+    },
+    {
+     "id": "621",
+     "nombre": "Rondón"
+    },
+    {
+     "id": "632",
+     "nombre": "Saboyá"
+    },
+    {
+     "id": "638",
+     "nombre": "Sáchica"
+    },
+    {
+     "id": "646",
+     "nombre": "Samacá"
+    },
+    {
+     "id": "660",
+     "nombre": "San Eduardo"
+    },
+    {
+     "id": "664",
+     "nombre": "San José de Pare"
+    },
+    {
+     "id": "667",
+     "nombre": "San Luis de Gaceno"
+    },
+    {
+     "id": "673",
+     "nombre": "San Mateo"
+    },
+    {
+     "id": "676",
+     "nombre": "San Miguel de Sema"
+    },
+    {
+     "id": "681",
+     "nombre": "San Pablo de Borbur"
+    },
+    {
+     "id": "690",
+     "nombre": "Santa María"
+    },
+    {
+     "id": "693",
+     "nombre": "Santa Rosa de Viterbo"
+    },
+    {
+     "id": "696",
+     "nombre": "Santa Sofía"
+    },
+    {
+     "id": "686",
+     "nombre": "Santana"
+    },
+    {
+     "id": "720",
+     "nombre": "Sativanorte"
+    },
+    {
+     "id": "723",
+     "nombre": "Sativasur"
+    },
+    {
+     "id": "740",
+     "nombre": "Siachoque"
+    },
+    {
+     "id": "753",
+     "nombre": "Soatá"
+    },
+    {
+     "id": "757",
+     "nombre": "Socha"
+    },
+    {
+     "id": "755",
+     "nombre": "Socotá"
+    },
+    {
+     "id": "759",
+     "nombre": "Sogamoso"
+    },
+    {
+     "id": "761",
+     "nombre": "Somondoco"
+    },
+    {
+     "id": "762",
+     "nombre": "Sora"
+    },
+    {
+     "id": "764",
+     "nombre": "Soracá"
+    },
+    {
+     "id": "763",
+     "nombre": "Sotaquirá"
+    },
+    {
+     "id": "774",
+     "nombre": "Susacón"
+    },
+    {
+     "id": "776",
+     "nombre": "Sutamarchán"
+    },
+    {
+     "id": "778",
+     "nombre": "Sutatenza"
+    },
+    {
+     "id": "790",
+     "nombre": "Tasco"
+    },
+    {
+     "id": "798",
+     "nombre": "Tenza"
+    },
+    {
+     "id": "804",
+     "nombre": "Tibaná"
+    },
+    {
+     "id": "806",
+     "nombre": "Tibasosa"
+    },
+    {
+     "id": "808",
+     "nombre": "Tinjacá"
+    },
+    {
+     "id": "810",
+     "nombre": "Tipacoque"
+    },
+    {
+     "id": "814",
+     "nombre": "Toca"
+    },
+    {
+     "id": "816",
+     "nombre": "Togüí"
+    },
+    {
+     "id": "820",
+     "nombre": "Tópaga"
+    },
+    {
+     "id": "822",
+     "nombre": "Tota"
+    },
+    {
+     "id": "001",
+     "nombre": "Tunja"
+    },
+    {
+     "id": "832",
+     "nombre": "Tununguá"
+    },
+    {
+     "id": "835",
+     "nombre": "Turmequé"
+    },
+    {
+     "id": "837",
+     "nombre": "Tuta"
+    },
+    {
+     "id": "839",
+     "nombre": "Tutazá"
+    },
+    {
+     "id": "842",
+     "nombre": "Umbita"
+    },
+    {
+     "id": "861",
+     "nombre": "Ventaquemada"
+    },
+    {
+     "id": "407",
+     "nombre": "Villa de Leyva"
+    },
+    {
+     "id": "879",
+     "nombre": "Viracachá"
+    },
+    {
+     "id": "897",
+     "nombre": "Zetaquira"
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "nombre": "Caldas",
+   "ciudades": [
+    {
+     "id": "013",
+     "nombre": "Aguadas"
+    },
+    {
+     "id": "042",
+     "nombre": "Anserma"
+    },
+    {
+     "id": "050",
+     "nombre": "Aranzazu"
+    },
+    {
+     "id": "088",
+     "nombre": "Belalcázar"
+    },
+    {
+     "id": "174",
+     "nombre": "Chinchiná"
+    },
+    {
+     "id": "272",
+     "nombre": "Filadelfia"
+    },
+    {
+     "id": "380",
+     "nombre": "La Dorada"
+    },
+    {
+     "id": "388",
+     "nombre": "La Merced"
+    },
+    {
+     "id": "001",
+     "nombre": "Manizales"
+    },
+    {
+     "id": "433",
+     "nombre": "Manzanares"
+    },
+    {
+     "id": "442",
+     "nombre": "Marmato"
+    },
+    {
+     "id": "444",
+     "nombre": "Marquetalia"
+    },
+    {
+     "id": "446",
+     "nombre": "Marulanda"
+    },
+    {
+     "id": "486",
+     "nombre": "Neira"
+    },
+    {
+     "id": "495",
+     "nombre": "Norcasia"
+    },
+    {
+     "id": "513",
+     "nombre": "Pácora"
+    },
+    {
+     "id": "524",
+     "nombre": "Palestina"
+    },
+    {
+     "id": "541",
+     "nombre": "Pensilvania"
+    },
+    {
+     "id": "614",
+     "nombre": "Riosucio"
+    },
+    {
+     "id": "616",
+     "nombre": "Risaralda"
+    },
+    {
+     "id": "653",
+     "nombre": "Salamina"
+    },
+    {
+     "id": "662",
+     "nombre": "Samaná"
+    },
+    {
+     "id": "665",
+     "nombre": "San José"
+    },
+    {
+     "id": "777",
+     "nombre": "Supía"
+    },
+    {
+     "id": "867",
+     "nombre": "Victoria"
+    },
+    {
+     "id": "873",
+     "nombre": "Villamaría"
+    },
+    {
+     "id": "877",
+     "nombre": "Viterbo"
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "nombre": "Caquetá",
+   "ciudades": [
+    {
+     "id": "029",
+     "nombre": "Albania"
+    },
+    {
+     "id": "094",
+     "nombre": "Belén de los Andaquies"
+    },
+    {
+     "id": "150",
+     "nombre": "Cartagena del Chairá"
+    },
+    {
+     "id": "205",
+     "nombre": "Curillo"
+    },
+    {
+     "id": "247",
+     "nombre": "El Doncello"
+    },
+    {
+     "id": "256",
+     "nombre": "El Paujil"
+    },
+    {
+     "id": "001",
+     "nombre": "Florencia"
+    },
+    {
+     "id": "410",
+     "nombre": "La Montañita"
+    },
+    {
+     "id": "460",
+     "nombre": "Milán"
+    },
+    {
+     "id": "479",
+     "nombre": "Morelia"
+    },
+    {
+     "id": "592",
+     "nombre": "Puerto Rico"
+    },
+    {
+     "id": "610",
+     "nombre": "San José del Fragua"
+    },
+    {
+     "id": "753",
+     "nombre": "San Vicente del Caguán"
+    },
+    {
+     "id": "756",
+     "nombre": "Solano"
+    },
+    {
+     "id": "785",
+     "nombre": "Solita"
+    },
+    {
+     "id": "860",
+     "nombre": "Valparaíso"
+    }
+   ]
+  },
+  {
+   "id": "85",
+   "nombre": "Casanare",
+   "ciudades": [
+    {
+     "id": "010",
+     "nombre": "Aguazul"
+    },
+    {
+     "id": "015",
+     "nombre": "Chameza"
+    },
+    {
+     "id": "125",
+     "nombre": "Hato Corozal"
+    },
+    {
+     "id": "136",
+     "nombre": "La Salina"
+    },
+    {
+     "id": "139",
+     "nombre": "Maní"
+    },
+    {
+     "id": "162",
+     "nombre": "Monterrey"
+    },
+    {
+     "id": "225",
+     "nombre": "Nunchía"
+    },
+    {
+     "id": "230",
+     "nombre": "Orocué"
+    },
+    {
+     "id": "250",
+     "nombre": "Paz de Ariporo"
+    },
+    {
+     "id": "263",
+     "nombre": "Pore"
+    },
+    {
+     "id": "279",
+     "nombre": "Recetor"
+    },
+    {
+     "id": "300",
+     "nombre": "Sabanalarga"
+    },
+    {
+     "id": "315",
+     "nombre": "Sácama"
+    },
+    {
+     "id": "325",
+     "nombre": "San Luis de Palenque"
+    },
+    {
+     "id": "400",
+     "nombre": "Támara"
+    },
+    {
+     "id": "410",
+     "nombre": "Tauramena"
+    },
+    {
+     "id": "430",
+     "nombre": "Trinidad"
+    },
+    {
+     "id": "440",
+     "nombre": "Villanueva"
+    },
+    {
+     "id": "001",
+     "nombre": "Yopal"
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "nombre": "Cauca",
+   "ciudades": [
+    {
+     "id": "022",
+     "nombre": "Almaguer"
+    },
+    {
+     "id": "050",
+     "nombre": "Argelia"
+    },
+    {
+     "id": "075",
+     "nombre": "Balboa"
+    },
+    {
+     "id": "100",
+     "nombre": "Bolívar"
+    },
+    {
+     "id": "110",
+     "nombre": "Buenos Aires"
+    },
+    {
+     "id": "130",
+     "nombre": "Cajibío"
+    },
+    {
+     "id": "137",
+     "nombre": "Caldono"
+    },
+    {
+     "id": "142",
+     "nombre": "Caloto"
+    },
+    {
+     "id": "212",
+     "nombre": "Corinto"
+    },
+    {
+     "id": "256",
+     "nombre": "El Tambo"
+    },
+    {
+     "id": "290",
+     "nombre": "Florencia"
+    },
+    {
+     "id": "318",
+     "nombre": "Guapi"
+    },
+    {
+     "id": "355",
+     "nombre": "Inzá"
+    },
+    {
+     "id": "364",
+     "nombre": "Jambaló"
+    },
+    {
+     "id": "392",
+     "nombre": "La Sierra"
+    },
+    {
+     "id": "397",
+     "nombre": "La Vega"
+    },
+    {
+     "id": "418",
+     "nombre": "López"
+    },
+    {
+     "id": "450",
+     "nombre": "Mercaderes"
+    },
+    {
+     "id": "455",
+     "nombre": "Miranda"
+    },
+    {
+     "id": "473",
+     "nombre": "Morales"
+    },
+    {
+     "id": "513",
+     "nombre": "Padilla"
+    },
+    {
+     "id": "517",
+     "nombre": "Paez"
+    },
+    {
+     "id": "532",
+     "nombre": "Patía"
+    },
+    {
+     "id": "533",
+     "nombre": "Piamonte"
+    },
+    {
+     "id": "548",
+     "nombre": "Piendamó"
+    },
+    {
+     "id": "001",
+     "nombre": "Popayán"
+    },
+    {
+     "id": "573",
+     "nombre": "Puerto Tejada"
+    },
+    {
+     "id": "585",
+     "nombre": "Puracé"
+    },
+    {
+     "id": "622",
+     "nombre": "Rosas"
+    },
+    {
+     "id": "693",
+     "nombre": "San Sebastián"
+    },
+    {
+     "id": "701",
+     "nombre": "Santa Rosa"
+    },
+    {
+     "id": "698",
+     "nombre": "Santander de Quilichao"
+    },
+    {
+     "id": "743",
+     "nombre": "Silvia"
+    },
+    {
+     "id": "760",
+     "nombre": "Sotara"
+    },
+    {
+     "id": "780",
+     "nombre": "Suárez"
+    },
+    {
+     "id": "785",
+     "nombre": "Sucre"
+    },
+    {
+     "id": "807",
+     "nombre": "Timbío"
+    },
+    {
+     "id": "809",
+     "nombre": "Timbiquí"
+    },
+    {
+     "id": "821",
+     "nombre": "Toribio"
+    },
+    {
+     "id": "824",
+     "nombre": "Totoró"
+    },
+    {
+     "id": "845",
+     "nombre": "Villa Rica"
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "nombre": "Cesar",
+   "ciudades": [
+    {
+     "id": "011",
+     "nombre": "Aguachica"
+    },
+    {
+     "id": "013",
+     "nombre": "Agustín Codazzi"
+    },
+    {
+     "id": "032",
+     "nombre": "Astrea"
+    },
+    {
+     "id": "045",
+     "nombre": "Becerril"
+    },
+    {
+     "id": "060",
+     "nombre": "Bosconia"
+    },
+    {
+     "id": "175",
+     "nombre": "Chimichagua"
+    },
+    {
+     "id": "178",
+     "nombre": "Chiriguaná"
+    },
+    {
+     "id": "228",
+     "nombre": "Curumaní"
+    },
+    {
+     "id": "238",
+     "nombre": "El Copey"
+    },
+    {
+     "id": "250",
+     "nombre": "El Paso"
+    },
+    {
+     "id": "295",
+     "nombre": "Gamarra"
+    },
+    {
+     "id": "310",
+     "nombre": "González"
+    },
+    {
+     "id": "383",
+     "nombre": "La Gloria"
+    },
+    {
+     "id": "400",
+     "nombre": "La Jagua de Ibirico"
+    },
+    {
+     "id": "621",
+     "nombre": "La Paz"
+    },
+    {
+     "id": "443",
+     "nombre": "Manaure"
+    },
+    {
+     "id": "517",
+     "nombre": "Pailitas"
+    },
+    {
+     "id": "550",
+     "nombre": "Pelaya"
+    },
+    {
+     "id": "570",
+     "nombre": "Pueblo Bello"
+    },
+    {
+     "id": "614",
+     "nombre": "Río de Oro"
+    },
+    {
+     "id": "710",
+     "nombre": "San Alberto"
+    },
+    {
+     "id": "750",
+     "nombre": "San Diego"
+    },
+    {
+     "id": "770",
+     "nombre": "San Martín"
+    },
+    {
+     "id": "787",
+     "nombre": "Tamalameque"
+    },
+    {
+     "id": "001",
+     "nombre": "Valledupar"
+    }
+   ]
+  },
+  {
+   "id": "27",
+   "nombre": "Chocó",
+   "ciudades": [
+    {
+     "id": "006",
+     "nombre": "Acandí"
+    },
+    {
+     "id": "025",
+     "nombre": "Alto Baudo"
+    },
+    {
+     "id": "050",
+     "nombre": "Atrato"
+    },
+    {
+     "id": "073",
+     "nombre": "Bagadó"
+    },
+    {
+     "id": "075",
+     "nombre": "Bahía Solano"
+    },
+    {
+     "id": "077",
+     "nombre": "Bajo Baudó"
+    },
+    {
+     "id": "086",
+     "nombre": "Belén de Bajirá"
+    },
+    {
+     "id": "099",
+     "nombre": "Bojaya"
+    },
+    {
+     "id": "150",
+     "nombre": "Carmen del Darien"
+    },
+    {
+     "id": "160",
+     "nombre": "Cértegui"
+    },
+    {
+     "id": "205",
+     "nombre": "Condoto"
+    },
+    {
+     "id": "135",
+     "nombre": "El Cantón del San Pablo"
+    },
+    {
+     "id": "245",
+     "nombre": "El Carmen de Atrato"
+    },
+    {
+     "id": "250",
+     "nombre": "El Litoral del San Juan"
+    },
+    {
+     "id": "361",
+     "nombre": "Istmina"
+    },
+    {
+     "id": "372",
+     "nombre": "Juradó"
+    },
+    {
+     "id": "413",
+     "nombre": "Lloró"
+    },
+    {
+     "id": "425",
+     "nombre": "Medio Atrato"
+    },
+    {
+     "id": "430",
+     "nombre": "Medio Baudó"
+    },
+    {
+     "id": "450",
+     "nombre": "Medio San Juan"
+    },
+    {
+     "id": "491",
+     "nombre": "Nóvita"
+    },
+    {
+     "id": "495",
+     "nombre": "Nuquí"
+    },
+    {
+     "id": "001",
+     "nombre": "Quibdó"
+    },
+    {
+     "id": "580",
+     "nombre": "Río Iro"
+    },
+    {
+     "id": "600",
+     "nombre": "Río Quito"
+    },
+    {
+     "id": "615",
+     "nombre": "Riosucio"
+    },
+    {
+     "id": "660",
+     "nombre": "San José del Palmar"
+    },
+    {
+     "id": "745",
+     "nombre": "Sipí"
+    },
+    {
+     "id": "787",
+     "nombre": "Tadó"
+    },
+    {
+     "id": "800",
+     "nombre": "Unguía"
+    },
+    {
+     "id": "810",
+     "nombre": "Unión Panamericana"
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "nombre": "Córdoba",
+   "ciudades": [
+    {
+     "id": "068",
+     "nombre": "Ayapel"
+    },
+    {
+     "id": "079",
+     "nombre": "Buenavista"
+    },
+    {
+     "id": "090",
+     "nombre": "Canalete"
+    },
+    {
+     "id": "162",
+     "nombre": "Cereté"
+    },
+    {
+     "id": "168",
+     "nombre": "Chimá"
+    },
+    {
+     "id": "182",
+     "nombre": "Chinú"
+    },
+    {
+     "id": "189",
+     "nombre": "Ciénaga de Oro"
+    },
+    {
+     "id": "300",
+     "nombre": "Cotorra"
+    },
+    {
+     "id": "350",
+     "nombre": "La Apartada"
+    },
+    {
+     "id": "417",
+     "nombre": "Lorica"
+    },
+    {
+     "id": "419",
+     "nombre": "Los Córdobas"
+    },
+    {
+     "id": "464",
+     "nombre": "Momil"
+    },
+    {
+     "id": "500",
+     "nombre": "Moñitos"
+    },
+    {
+     "id": "466",
+     "nombre": "Montelíbano"
+    },
+    {
+     "id": "001",
+     "nombre": "Montería"
+    },
+    {
+     "id": "555",
+     "nombre": "Planeta Rica"
+    },
+    {
+     "id": "570",
+     "nombre": "Pueblo Nuevo"
+    },
+    {
+     "id": "574",
+     "nombre": "Puerto Escondido"
+    },
+    {
+     "id": "580",
+     "nombre": "Puerto Libertador"
+    },
+    {
+     "id": "586",
+     "nombre": "Purísima"
+    },
+    {
+     "id": "660",
+     "nombre": "Sahagún"
+    },
+    {
+     "id": "670",
+     "nombre": "San Andrés Sotavento"
+    },
+    {
+     "id": "672",
+     "nombre": "San Antero"
+    },
+    {
+     "id": "675",
+     "nombre": "San Bernardo del Viento"
+    },
+    {
+     "id": "678",
+     "nombre": "San Carlos"
+    },
+    {
+     "id": "686",
+     "nombre": "San Pelayo"
+    },
+    {
+     "id": "807",
+     "nombre": "Tierralta"
+    },
+    {
+     "id": "855",
+     "nombre": "Valencia"
+    }
+   ]
+  },
+  {
+   "id": "25",
+   "nombre": "Cundinamarca",
+   "ciudades": [
+    {
+     "id": "001",
+     "nombre": "Agua de Dios"
+    },
+    {
+     "id": "019",
+     "nombre": "Albán"
+    },
+    {
+     "id": "035",
+     "nombre": "Anapoima"
+    },
+    {
+     "id": "040",
+     "nombre": "Anolaima"
+    },
+    {
+     "id": "599",
+     "nombre": "Apulo"
+    },
+    {
+     "id": "053",
+     "nombre": "Arbeláez"
+    },
+    {
+     "id": "086",
+     "nombre": "Beltrán"
+    },
+    {
+     "id": "095",
+     "nombre": "Bituima"
+    },
+    {
+     "id": "099",
+     "nombre": "Bojacá"
+    },
+    {
+     "id": "120",
+     "nombre": "Cabrera"
+    },
+    {
+     "id": "123",
+     "nombre": "Cachipay"
+    },
+    {
+     "id": "126",
+     "nombre": "Cajicá"
+    },
+    {
+     "id": "148",
+     "nombre": "Caparrapí"
+    },
+    {
+     "id": "151",
+     "nombre": "Caqueza"
+    },
+    {
+     "id": "154",
+     "nombre": "Carmen de Carupa"
+    },
+    {
+     "id": "168",
+     "nombre": "Chaguaní"
+    },
+    {
+     "id": "175",
+     "nombre": "Chía"
+    },
+    {
+     "id": "178",
+     "nombre": "Chipaque"
+    },
+    {
+     "id": "181",
+     "nombre": "Choachí"
+    },
+    {
+     "id": "183",
+     "nombre": "Chocontá"
+    },
+    {
+     "id": "200",
+     "nombre": "Cogua"
+    },
+    {
+     "id": "214",
+     "nombre": "Cota"
+    },
+    {
+     "id": "224",
+     "nombre": "Cucunubá"
+    },
+    {
+     "id": "245",
+     "nombre": "El Colegio"
+    },
+    {
+     "id": "258",
+     "nombre": "El Peñón"
+    },
+    {
+     "id": "260",
+     "nombre": "El Rosal"
+    },
+    {
+     "id": "269",
+     "nombre": "Facatativá"
+    },
+    {
+     "id": "279",
+     "nombre": "Fomeque"
+    },
+    {
+     "id": "900",
+     "nombre": "Fontibon"
+    },
+    {
+     "id": "281",
+     "nombre": "Fosca"
+    },
+    {
+     "id": "286",
+     "nombre": "Funza"
+    },
+    {
+     "id": "288",
+     "nombre": "Fúquene"
+    },
+    {
+     "id": "290",
+     "nombre": "Fusagasugá"
+    },
+    {
+     "id": "293",
+     "nombre": "Gachala"
+    },
+    {
+     "id": "295",
+     "nombre": "Gachancipá"
+    },
+    {
+     "id": "297",
+     "nombre": "Gachetá"
+    },
+    {
+     "id": "299",
+     "nombre": "Gama"
+    },
+    {
+     "id": "307",
+     "nombre": "Girardot"
+    },
+    {
+     "id": "312",
+     "nombre": "Granada"
+    },
+    {
+     "id": "317",
+     "nombre": "Guachetá"
+    },
+    {
+     "id": "320",
+     "nombre": "Guaduas"
+    },
+    {
+     "id": "322",
+     "nombre": "Guasca"
+    },
+    {
+     "id": "324",
+     "nombre": "Guataquí"
+    },
+    {
+     "id": "326",
+     "nombre": "Guatavita"
+    },
+    {
+     "id": "328",
+     "nombre": "Guayabal de Siquima"
+    },
+    {
+     "id": "335",
+     "nombre": "Guayabetal"
+    },
+    {
+     "id": "339",
+     "nombre": "Gutiérrez"
+    },
+    {
+     "id": "368",
+     "nombre": "Jerusalén"
+    },
+    {
+     "id": "372",
+     "nombre": "Junín"
+    },
+    {
+     "id": "377",
+     "nombre": "La Calera"
+    },
+    {
+     "id": "386",
+     "nombre": "La Mesa"
+    },
+    {
+     "id": "394",
+     "nombre": "La Palma"
+    },
+    {
+     "id": "398",
+     "nombre": "La Peña"
+    },
+    {
+     "id": "402",
+     "nombre": "La Vega"
+    },
+    {
+     "id": "407",
+     "nombre": "Lenguazaque"
+    },
+    {
+     "id": "426",
+     "nombre": "Macheta"
+    },
+    {
+     "id": "430",
+     "nombre": "Madrid"
+    },
+    {
+     "id": "436",
+     "nombre": "Manta"
+    },
+    {
+     "id": "438",
+     "nombre": "Medina"
+    },
+    {
+     "id": "473",
+     "nombre": "Mosquera"
+    },
+    {
+     "id": "483",
+     "nombre": "Nariño"
+    },
+    {
+     "id": "486",
+     "nombre": "Nemocón"
+    },
+    {
+     "id": "488",
+     "nombre": "Nilo"
+    },
+    {
+     "id": "489",
+     "nombre": "Nimaima"
+    },
+    {
+     "id": "491",
+     "nombre": "Nocaima"
+    },
+    {
+     "id": "513",
+     "nombre": "Pacho"
+    },
+    {
+     "id": "518",
+     "nombre": "Paime"
+    },
+    {
+     "id": "524",
+     "nombre": "Pandi"
+    },
+    {
+     "id": "530",
+     "nombre": "Paratebueno"
+    },
+    {
+     "id": "535",
+     "nombre": "Pasca"
+    },
+    {
+     "id": "572",
+     "nombre": "Puerto Salgar"
+    },
+    {
+     "id": "580",
+     "nombre": "Pulí"
+    },
+    {
+     "id": "592",
+     "nombre": "Quebradanegra"
+    },
+    {
+     "id": "594",
+     "nombre": "Quetame"
+    },
+    {
+     "id": "596",
+     "nombre": "Quipile"
+    },
+    {
+     "id": "612",
+     "nombre": "Ricaurte"
+    },
+    {
+     "id": "645",
+     "nombre": "San Antonio del Tequendama"
+    },
+    {
+     "id": "649",
+     "nombre": "San Bernardo"
+    },
+    {
+     "id": "653",
+     "nombre": "San Cayetano"
+    },
+    {
+     "id": "658",
+     "nombre": "San Francisco"
+    },
+    {
+     "id": "662",
+     "nombre": "San Juan de Río Seco"
+    },
+    {
+     "id": "718",
+     "nombre": "Sasaima"
+    },
+    {
+     "id": "736",
+     "nombre": "Sesquilé"
+    },
+    {
+     "id": "740",
+     "nombre": "Sibaté"
+    },
+    {
+     "id": "743",
+     "nombre": "Silvania"
+    },
+    {
+     "id": "745",
+     "nombre": "Simijaca"
+    },
+    {
+     "id": "754",
+     "nombre": "Soacha"
+    },
+    {
+     "id": "758",
+     "nombre": "Sopó"
+    },
+    {
+     "id": "769",
+     "nombre": "Subachoque"
+    },
+    {
+     "id": "772",
+     "nombre": "Suesca"
+    },
+    {
+     "id": "777",
+     "nombre": "Supatá"
+    },
+    {
+     "id": "779",
+     "nombre": "Susa"
+    },
+    {
+     "id": "781",
+     "nombre": "Sutatausa"
+    },
+    {
+     "id": "785",
+     "nombre": "Tabio"
+    },
+    {
+     "id": "793",
+     "nombre": "Tausa"
+    },
+    {
+     "id": "797",
+     "nombre": "Tena"
+    },
+    {
+     "id": "799",
+     "nombre": "Tenjo"
+    },
+    {
+     "id": "805",
+     "nombre": "Tibacuy"
+    },
+    {
+     "id": "807",
+     "nombre": "Tibirita"
+    },
+    {
+     "id": "815",
+     "nombre": "Tocaima"
+    },
+    {
+     "id": "817",
+     "nombre": "Tocancipá"
+    },
+    {
+     "id": "823",
+     "nombre": "Topaipí"
+    },
+    {
+     "id": "839",
+     "nombre": "Ubalá"
+    },
+    {
+     "id": "841",
+     "nombre": "Ubaque"
+    },
+    {
+     "id": "845",
+     "nombre": "Une"
+    },
+    {
+     "id": "851",
+     "nombre": "Útica"
+    },
+    {
+     "id": "506",
+     "nombre": "Venecia"
+    },
+    {
+     "id": "862",
+     "nombre": "Vergara"
+    },
+    {
+     "id": "867",
+     "nombre": "Vianí"
+    },
+    {
+     "id": "843",
+     "nombre": "Villa de San Diego de Ubate"
+    },
+    {
+     "id": "871",
+     "nombre": "Villagómez"
+    },
+    {
+     "id": "873",
+     "nombre": "Villapinzón"
+    },
+    {
+     "id": "875",
+     "nombre": "Villeta"
+    },
+    {
+     "id": "878",
+     "nombre": "Viotá"
+    },
+    {
+     "id": "885",
+     "nombre": "Yacopí"
+    },
+    {
+     "id": "898",
+     "nombre": "Zipacón"
+    },
+    {
+     "id": "899",
+     "nombre": "Zipaquirá"
+    }
+   ]
+  },
+  {
+   "id": "94",
+   "nombre": "Guainía",
+   "ciudades": [
+    {
+     "id": "343",
+     "nombre": "Barranco Minas"
+    },
+    {
+     "id": "886",
+     "nombre": "Cacahual"
+    },
+    {
+     "id": "001",
+     "nombre": "Inírida"
+    },
+    {
+     "id": "885",
+     "nombre": "La Guadalupe"
+    },
+    {
+     "id": "663",
+     "nombre": "Mapiripana"
+    },
+    {
+     "id": "888",
+     "nombre": "Morichal"
+    },
+    {
+     "id": "887",
+     "nombre": "Pana Pana"
+    },
+    {
+     "id": "884",
+     "nombre": "Puerto Colombia"
+    },
+    {
+     "id": "883",
+     "nombre": "San Felipe"
+    }
+   ]
+  },
+  {
+   "id": "95",
+   "nombre": "Guaviare",
+   "ciudades": [
+    {
+     "id": "015",
+     "nombre": "Calamar"
+    },
+    {
+     "id": "025",
+     "nombre": "El Retorno"
+    },
+    {
+     "id": "200",
+     "nombre": "Miraflores"
+    },
+    {
+     "id": "001",
+     "nombre": "San José del Guaviare"
+    }
+   ]
+  },
+  {
+   "id": "41",
+   "nombre": "Huila",
+   "ciudades": [
+    {
+     "id": "006",
+     "nombre": "Acevedo"
+    },
+    {
+     "id": "013",
+     "nombre": "Agrado"
+    },
+    {
+     "id": "016",
+     "nombre": "Aipe"
+    },
+    {
+     "id": "020",
+     "nombre": "Algeciras"
+    },
+    {
+     "id": "026",
+     "nombre": "Altamira"
+    },
+    {
+     "id": "078",
+     "nombre": "Baraya"
+    },
+    {
+     "id": "132",
+     "nombre": "Campoalegre"
+    },
+    {
+     "id": "206",
+     "nombre": "Colombia"
+    },
+    {
+     "id": "244",
+     "nombre": "Elías"
+    },
+    {
+     "id": "298",
+     "nombre": "Garzón"
+    },
+    {
+     "id": "306",
+     "nombre": "Gigante"
+    },
+    {
+     "id": "319",
+     "nombre": "Guadalupe"
+    },
+    {
+     "id": "349",
+     "nombre": "Hobo"
+    },
+    {
+     "id": "357",
+     "nombre": "Iquira"
+    },
+    {
+     "id": "359",
+     "nombre": "Isnos"
+    },
+    {
+     "id": "378",
+     "nombre": "La Argentina"
+    },
+    {
+     "id": "396",
+     "nombre": "La Plata"
+    },
+    {
+     "id": "483",
+     "nombre": "Nátaga"
+    },
+    {
+     "id": "001",
+     "nombre": "Neiva"
+    },
+    {
+     "id": "503",
+     "nombre": "Oporapa"
+    },
+    {
+     "id": "518",
+     "nombre": "Paicol"
+    },
+    {
+     "id": "524",
+     "nombre": "Palermo"
+    },
+    {
+     "id": "530",
+     "nombre": "Palestina"
+    },
+    {
+     "id": "548",
+     "nombre": "Pital"
+    },
+    {
+     "id": "551",
+     "nombre": "Pitalito"
+    },
+    {
+     "id": "615",
+     "nombre": "Rivera"
+    },
+    {
+     "id": "660",
+     "nombre": "Saladoblanco"
+    },
+    {
+     "id": "668",
+     "nombre": "San Agustín"
+    },
+    {
+     "id": "676",
+     "nombre": "Santa María"
+    },
+    {
+     "id": "770",
+     "nombre": "Suaza"
+    },
+    {
+     "id": "791",
+     "nombre": "Tarqui"
+    },
+    {
+     "id": "799",
+     "nombre": "Tello"
+    },
+    {
+     "id": "801",
+     "nombre": "Teruel"
+    },
+    {
+     "id": "797",
+     "nombre": "Tesalia"
+    },
+    {
+     "id": "807",
+     "nombre": "Timaná"
+    },
+    {
+     "id": "872",
+     "nombre": "Villavieja"
+    },
+    {
+     "id": "885",
+     "nombre": "Yaguará"
+    }
+   ]
+  },
+  {
+   "id": "44",
+   "nombre": "La Guajira",
+   "ciudades": [
+    {
+     "id": "035",
+     "nombre": "Albania"
+    },
+    {
+     "id": "078",
+     "nombre": "Barrancas"
+    },
+    {
+     "id": "090",
+     "nombre": "Dibulla"
+    },
+    {
+     "id": "098",
+     "nombre": "Distracción"
+    },
+    {
+     "id": "110",
+     "nombre": "El Molino"
+    },
+    {
+     "id": "279",
+     "nombre": "Fonseca"
+    },
+    {
+     "id": "378",
+     "nombre": "Hatonuevo"
+    },
+    {
+     "id": "420",
+     "nombre": "La Jagua del Pilar"
+    },
+    {
+     "id": "430",
+     "nombre": "Maicao"
+    },
+    {
+     "id": "560",
+     "nombre": "Manaure"
+    },
+    {
+     "id": "001",
+     "nombre": "Riohacha"
+    },
+    {
+     "id": "650",
+     "nombre": "San Juan del Cesar"
+    },
+    {
+     "id": "847",
+     "nombre": "Uribia"
+    },
+    {
+     "id": "855",
+     "nombre": "Urumita"
+    },
+    {
+     "id": "874",
+     "nombre": "Villanueva"
+    }
+   ]
+  },
+  {
+   "id": "47",
+   "nombre": "Magdalena",
+   "ciudades": [
+    {
+     "id": "030",
+     "nombre": "Algarrobo"
+    },
+    {
+     "id": "053",
+     "nombre": "Aracataca"
+    },
+    {
+     "id": "058",
+     "nombre": "Ariguaní"
+    },
+    {
+     "id": "161",
+     "nombre": "Cerro San Antonio"
+    },
+    {
+     "id": "170",
+     "nombre": "Chibolo"
+    },
+    {
+     "id": "189",
+     "nombre": "Ciénaga"
+    },
+    {
+     "id": "205",
+     "nombre": "Concordia"
+    },
+    {
+     "id": "245",
+     "nombre": "El Banco"
+    },
+    {
+     "id": "258",
+     "nombre": "El Piñon"
+    },
+    {
+     "id": "268",
+     "nombre": "El Retén"
+    },
+    {
+     "id": "288",
+     "nombre": "Fundación"
+    },
+    {
+     "id": "318",
+     "nombre": "Guamal"
+    },
+    {
+     "id": "460",
+     "nombre": "Nueva Granada"
+    },
+    {
+     "id": "541",
+     "nombre": "Pedraza"
+    },
+    {
+     "id": "545",
+     "nombre": "Pijiño del Carmen"
+    },
+    {
+     "id": "551",
+     "nombre": "Pivijay"
+    },
+    {
+     "id": "555",
+     "nombre": "Plato"
+    },
+    {
+     "id": "570",
+     "nombre": "Puebloviejo"
+    },
+    {
+     "id": "605",
+     "nombre": "Remolino"
+    },
+    {
+     "id": "660",
+     "nombre": "Sabanas de San Angel"
+    },
+    {
+     "id": "675",
+     "nombre": "Salamina"
+    },
+    {
+     "id": "692",
+     "nombre": "San Sebastián de Buenavista"
+    },
+    {
+     "id": "703",
+     "nombre": "San Zenón"
+    },
+    {
+     "id": "707",
+     "nombre": "Santa Ana"
+    },
+    {
+     "id": "720",
+     "nombre": "Santa Bárbara de Pinto"
+    },
+    {
+     "id": "001",
+     "nombre": "Santa Marta"
+    },
+    {
+     "id": "745",
+     "nombre": "Sitionuevo"
+    },
+    {
+     "id": "798",
+     "nombre": "Tenerife"
+    },
+    {
+     "id": "960",
+     "nombre": "Zapayán"
+    },
+    {
+     "id": "980",
+     "nombre": "Zona Bananera"
+    }
+   ]
+  },
+  {
+   "id": "50",
+   "nombre": "Meta",
+   "ciudades": [
+    {
+     "id": "006",
+     "nombre": "Acacías"
+    },
+    {
+     "id": "110",
+     "nombre": "Barranca de Upía"
+    },
+    {
+     "id": "124",
+     "nombre": "Cabuyaro"
+    },
+    {
+     "id": "150",
+     "nombre": "Castilla la Nueva"
+    },
+    {
+     "id": "223",
+     "nombre": "Cubarral"
+    },
+    {
+     "id": "226",
+     "nombre": "Cumaral"
+    },
+    {
+     "id": "245",
+     "nombre": "El Calvario"
+    },
+    {
+     "id": "251",
+     "nombre": "El Castillo"
+    },
+    {
+     "id": "270",
+     "nombre": "El Dorado"
+    },
+    {
+     "id": "287",
+     "nombre": "Fuente de Oro"
+    },
+    {
+     "id": "313",
+     "nombre": "Granada"
+    },
+    {
+     "id": "318",
+     "nombre": "Guamal"
+    },
+    {
+     "id": "350",
+     "nombre": "La Macarena"
+    },
+    {
+     "id": "400",
+     "nombre": "Lejanías"
+    },
+    {
+     "id": "325",
+     "nombre": "Mapiripán"
+    },
+    {
+     "id": "330",
+     "nombre": "Mesetas"
+    },
+    {
+     "id": "450",
+     "nombre": "Puerto Concordia"
+    },
+    {
+     "id": "568",
+     "nombre": "Puerto Gaitán"
+    },
+    {
+     "id": "577",
+     "nombre": "Puerto Lleras"
+    },
+    {
+     "id": "573",
+     "nombre": "Puerto López"
+    },
+    {
+     "id": "590",
+     "nombre": "Puerto Rico"
+    },
+    {
+     "id": "606",
+     "nombre": "Restrepo"
+    },
+    {
+     "id": "680",
+     "nombre": "San Carlos de Guaroa"
+    },
+    {
+     "id": "683",
+     "nombre": "San Juan de Arama"
+    },
+    {
+     "id": "686",
+     "nombre": "San Juanito"
+    },
+    {
+     "id": "689",
+     "nombre": "San Martín"
+    },
+    {
+     "id": "370",
+     "nombre": "Uribe"
+    },
+    {
+     "id": "001",
+     "nombre": "Villavicencio"
+    },
+    {
+     "id": "711",
+     "nombre": "Vistahermosa"
+    }
+   ]
+  },
+  {
+   "id": "52",
+   "nombre": "Nariño",
+   "ciudades": [
+    {
+     "id": "019",
+     "nombre": "Albán"
+    },
+    {
+     "id": "022",
+     "nombre": "Aldana"
+    },
+    {
+     "id": "036",
+     "nombre": "Ancuyá"
+    },
+    {
+     "id": "051",
+     "nombre": "Arboleda"
+    },
+    {
+     "id": "079",
+     "nombre": "Barbacoas"
+    },
+    {
+     "id": "083",
+     "nombre": "Belén"
+    },
+    {
+     "id": "110",
+     "nombre": "Buesaco"
+    },
+    {
+     "id": "240",
+     "nombre": "Chachagüí"
+    },
+    {
+     "id": "203",
+     "nombre": "Colón"
+    },
+    {
+     "id": "207",
+     "nombre": "Consaca"
+    },
+    {
+     "id": "210",
+     "nombre": "Contadero"
+    },
+    {
+     "id": "215",
+     "nombre": "Córdoba"
+    },
+    {
+     "id": "224",
+     "nombre": "Cuaspud"
+    },
+    {
+     "id": "227",
+     "nombre": "Cumbal"
+    },
+    {
+     "id": "233",
+     "nombre": "Cumbitara"
+    },
+    {
+     "id": "250",
+     "nombre": "El Charco"
+    },
+    {
+     "id": "254",
+     "nombre": "El Peñol"
+    },
+    {
+     "id": "256",
+     "nombre": "El Rosario"
+    },
+    {
+     "id": "258",
+     "nombre": "El Tablón de Gómez"
+    },
+    {
+     "id": "260",
+     "nombre": "El Tambo"
+    },
+    {
+     "id": "520",
+     "nombre": "Francisco Pizarro"
+    },
+    {
+     "id": "287",
+     "nombre": "Funes"
+    },
+    {
+     "id": "317",
+     "nombre": "Guachucal"
+    },
+    {
+     "id": "320",
+     "nombre": "Guaitarilla"
+    },
+    {
+     "id": "323",
+     "nombre": "Gualmatán"
+    },
+    {
+     "id": "352",
+     "nombre": "Iles"
+    },
+    {
+     "id": "354",
+     "nombre": "Imués"
+    },
+    {
+     "id": "356",
+     "nombre": "Ipiales"
+    },
+    {
+     "id": "378",
+     "nombre": "La Cruz"
+    },
+    {
+     "id": "381",
+     "nombre": "La Florida"
+    },
+    {
+     "id": "385",
+     "nombre": "La Llanada"
+    },
+    {
+     "id": "390",
+     "nombre": "La Tola"
+    },
+    {
+     "id": "399",
+     "nombre": "La Unión"
+    },
+    {
+     "id": "405",
+     "nombre": "Leiva"
+    },
+    {
+     "id": "411",
+     "nombre": "Linares"
+    },
+    {
+     "id": "418",
+     "nombre": "Los Andes"
+    },
+    {
+     "id": "427",
+     "nombre": "Magüi"
+    },
+    {
+     "id": "435",
+     "nombre": "Mallama"
+    },
+    {
+     "id": "473",
+     "nombre": "Mosquera"
+    },
+    {
+     "id": "480",
+     "nombre": "Nariño"
+    },
+    {
+     "id": "490",
+     "nombre": "Olaya Herrera"
+    },
+    {
+     "id": "506",
+     "nombre": "Ospina"
+    },
+    {
+     "id": "001",
+     "nombre": "Pasto"
+    },
+    {
+     "id": "540",
+     "nombre": "Policarpa"
+    },
+    {
+     "id": "560",
+     "nombre": "Potosí"
+    },
+    {
+     "id": "565",
+     "nombre": "Providencia"
+    },
+    {
+     "id": "573",
+     "nombre": "Puerres"
+    },
+    {
+     "id": "585",
+     "nombre": "Pupiales"
+    },
+    {
+     "id": "612",
+     "nombre": "Ricaurte"
+    },
+    {
+     "id": "621",
+     "nombre": "Roberto Payán"
+    },
+    {
+     "id": "678",
+     "nombre": "Samaniego"
+    },
+    {
+     "id": "685",
+     "nombre": "San Bernardo"
+    },
+    {
+     "id": "687",
+     "nombre": "San Lorenzo"
+    },
+    {
+     "id": "693",
+     "nombre": "San Pablo"
+    },
+    {
+     "id": "694",
+     "nombre": "San Pedro de Cartago"
+    },
+    {
+     "id": "683",
+     "nombre": "Sandoná"
+    },
+    {
+     "id": "696",
+     "nombre": "Santa Bárbara"
+    },
+    {
+     "id": "699",
+     "nombre": "Santacruz"
+    },
+    {
+     "id": "720",
+     "nombre": "Sapuyes"
+    },
+    {
+     "id": "786",
+     "nombre": "Taminango"
+    },
+    {
+     "id": "788",
+     "nombre": "Tangua"
+    },
+    {
+     "id": "835",
+     "nombre": "Tumaco"
+    },
+    {
+     "id": "838",
+     "nombre": "Túquerres"
+    },
+    {
+     "id": "885",
+     "nombre": "Yacuanquer"
+    }
+   ]
+  },
+  {
+   "id": "54",
+   "nombre": "Norte de Santander",
+   "ciudades": [
+    {
+     "id": "003",
+     "nombre": "Abrego"
+    },
+    {
+     "id": "051",
+     "nombre": "Arboledas"
+    },
+    {
+     "id": "099",
+     "nombre": "Bochalema"
+    },
+    {
+     "id": "109",
+     "nombre": "Bucarasica"
+    },
+    {
+     "id": "128",
+     "nombre": "Cachirá"
+    },
+    {
+     "id": "125",
+     "nombre": "Cácota"
+    },
+    {
+     "id": "172",
+     "nombre": "Chinácota"
+    },
+    {
+     "id": "174",
+     "nombre": "Chitagá"
+    },
+    {
+     "id": "206",
+     "nombre": "Convención"
+    },
+    {
+     "id": "001",
+     "nombre": "Cúcuta"
+    },
+    {
+     "id": "223",
+     "nombre": "Cucutilla"
+    },
+    {
+     "id": "239",
+     "nombre": "Durania"
+    },
+    {
+     "id": "245",
+     "nombre": "El Carmen"
+    },
+    {
+     "id": "250",
+     "nombre": "El Tarra"
+    },
+    {
+     "id": "261",
+     "nombre": "El Zulia"
+    },
+    {
+     "id": "313",
+     "nombre": "Gramalote"
+    },
+    {
+     "id": "344",
+     "nombre": "Hacarí"
+    },
+    {
+     "id": "347",
+     "nombre": "Herrán"
+    },
+    {
+     "id": "385",
+     "nombre": "La Esperanza"
+    },
+    {
+     "id": "398",
+     "nombre": "La Playa"
+    },
+    {
+     "id": "377",
+     "nombre": "Labateca"
+    },
+    {
+     "id": "405",
+     "nombre": "Los Patios"
+    },
+    {
+     "id": "418",
+     "nombre": "Lourdes"
+    },
+    {
+     "id": "480",
+     "nombre": "Mutiscua"
+    },
+    {
+     "id": "498",
+     "nombre": "Ocaña"
+    },
+    {
+     "id": "518",
+     "nombre": "Pamplona"
+    },
+    {
+     "id": "520",
+     "nombre": "Pamplonita"
+    },
+    {
+     "id": "553",
+     "nombre": "Puerto Santander"
+    },
+    {
+     "id": "599",
+     "nombre": "Ragonvalia"
+    },
+    {
+     "id": "660",
+     "nombre": "Salazar"
+    },
+    {
+     "id": "670",
+     "nombre": "San Calixto"
+    },
+    {
+     "id": "673",
+     "nombre": "San Cayetano"
+    },
+    {
+     "id": "680",
+     "nombre": "Santiago"
+    },
+    {
+     "id": "720",
+     "nombre": "Sardinata"
+    },
+    {
+     "id": "743",
+     "nombre": "Silos"
+    },
+    {
+     "id": "800",
+     "nombre": "Teorama"
+    },
+    {
+     "id": "810",
+     "nombre": "Tibú"
+    },
+    {
+     "id": "820",
+     "nombre": "Toledo"
+    },
+    {
+     "id": "871",
+     "nombre": "Villa Caro"
+    },
+    {
+     "id": "874",
+     "nombre": "Villa del Rosario"
+    }
+   ]
+  },
+  {
+   "id": "86",
+   "nombre": "Putumayo",
+   "ciudades": [
+    {
+     "id": "219",
+     "nombre": "Colón"
+    },
+    {
+     "id": "573",
+     "nombre": "Leguízamo"
+    },
+    {
+     "id": "001",
+     "nombre": "Mocoa"
+    },
+    {
+     "id": "320",
+     "nombre": "Orito"
+    },
+    {
+     "id": "568",
+     "nombre": "Puerto Asís"
+    },
+    {
+     "id": "569",
+     "nombre": "Puerto Caicedo"
+    },
+    {
+     "id": "571",
+     "nombre": "Puerto Guzmán"
+    },
+    {
+     "id": "755",
+     "nombre": "San Francisco"
+    },
+    {
+     "id": "757",
+     "nombre": "San Miguel"
+    },
+    {
+     "id": "760",
+     "nombre": "Santiago"
+    },
+    {
+     "id": "749",
+     "nombre": "Sibundoy"
+    },
+    {
+     "id": "865",
+     "nombre": "Valle del Guamuez"
+    },
+    {
+     "id": "885",
+     "nombre": "Villagarzón"
+    }
+   ]
+  },
+  {
+   "id": "63",
+   "nombre": "Quindío",
+   "ciudades": [
+    {
+     "id": "001",
+     "nombre": "Armenia"
+    },
+    {
+     "id": "111",
+     "nombre": "Buenavista"
+    },
+    {
+     "id": "130",
+     "nombre": "Calarca"
+    },
+    {
+     "id": "190",
+     "nombre": "Circasia"
+    },
+    {
+     "id": "212",
+     "nombre": "Córdoba"
+    },
+    {
+     "id": "272",
+     "nombre": "Filandia"
+    },
+    {
+     "id": "302",
+     "nombre": "Génova"
+    },
+    {
+     "id": "401",
+     "nombre": "La Tebaida"
+    },
+    {
+     "id": "470",
+     "nombre": "Montenegro"
+    },
+    {
+     "id": "548",
+     "nombre": "Pijao"
+    },
+    {
+     "id": "594",
+     "nombre": "Quimbaya"
+    },
+    {
+     "id": "690",
+     "nombre": "Salento"
+    }
+   ]
+  },
+  {
+   "id": "66",
+   "nombre": "Risaralda",
+   "ciudades": [
+    {
+     "id": "045",
+     "nombre": "Apía"
+    },
+    {
+     "id": "075",
+     "nombre": "Balboa"
+    },
+    {
+     "id": "088",
+     "nombre": "Belén de Umbría"
+    },
+    {
+     "id": "170",
+     "nombre": "Dosquebradas"
+    },
+    {
+     "id": "318",
+     "nombre": "Guática"
+    },
+    {
+     "id": "383",
+     "nombre": "La Celia"
+    },
+    {
+     "id": "400",
+     "nombre": "La Virginia"
+    },
+    {
+     "id": "440",
+     "nombre": "Marsella"
+    },
+    {
+     "id": "456",
+     "nombre": "Mistrató"
+    },
+    {
+     "id": "001",
+     "nombre": "Pereira"
+    },
+    {
+     "id": "572",
+     "nombre": "Pueblo Rico"
+    },
+    {
+     "id": "594",
+     "nombre": "Quinchía"
+    },
+    {
+     "id": "682",
+     "nombre": "Santa Rosa de Cabal"
+    },
+    {
+     "id": "687",
+     "nombre": "Santuario"
+    }
+   ]
+  },
+  {
+   "id": "68",
+   "nombre": "Santander",
+   "ciudades": [
+    {
+     "id": "013",
+     "nombre": "Aguada"
+    },
+    {
+     "id": "020",
+     "nombre": "Albania"
+    },
+    {
+     "id": "051",
+     "nombre": "Aratoca"
+    },
+    {
+     "id": "077",
+     "nombre": "Barbosa"
+    },
+    {
+     "id": "079",
+     "nombre": "Barichara"
+    },
+    {
+     "id": "081",
+     "nombre": "Barrancabermeja"
+    },
+    {
+     "id": "092",
+     "nombre": "Betulia"
+    },
+    {
+     "id": "101",
+     "nombre": "Bolívar"
+    },
+    {
+     "id": "001",
+     "nombre": "Bucaramanga"
+    },
+    {
+     "id": "121",
+     "nombre": "Cabrera"
+    },
+    {
+     "id": "132",
+     "nombre": "California"
+    },
+    {
+     "id": "147",
+     "nombre": "Capitanejo"
+    },
+    {
+     "id": "152",
+     "nombre": "Carcasí"
+    },
+    {
+     "id": "160",
+     "nombre": "Cepitá"
+    },
+    {
+     "id": "162",
+     "nombre": "Cerrito"
+    },
+    {
+     "id": "167",
+     "nombre": "Charalá"
+    },
+    {
+     "id": "169",
+     "nombre": "Charta"
+    },
+    {
+     "id": "176",
+     "nombre": "Chima"
+    },
+    {
+     "id": "179",
+     "nombre": "Chipatá"
+    },
+    {
+     "id": "190",
+     "nombre": "Cimitarra"
+    },
+    {
+     "id": "207",
+     "nombre": "Concepción"
+    },
+    {
+     "id": "209",
+     "nombre": "Confines"
+    },
+    {
+     "id": "211",
+     "nombre": "Contratación"
+    },
+    {
+     "id": "217",
+     "nombre": "Coromoro"
+    },
+    {
+     "id": "229",
+     "nombre": "Curití"
+    },
+    {
+     "id": "235",
+     "nombre": "El Carmen de Chucurí"
+    },
+    {
+     "id": "245",
+     "nombre": "El Guacamayo"
+    },
+    {
+     "id": "250",
+     "nombre": "El Peñón"
+    },
+    {
+     "id": "255",
+     "nombre": "El Playón"
+    },
+    {
+     "id": "264",
+     "nombre": "Encino"
+    },
+    {
+     "id": "266",
+     "nombre": "Enciso"
+    },
+    {
+     "id": "271",
+     "nombre": "Florián"
+    },
+    {
+     "id": "276",
+     "nombre": "Floridablanca"
+    },
+    {
+     "id": "296",
+     "nombre": "Galán"
+    },
+    {
+     "id": "298",
+     "nombre": "Gambita"
+    },
+    {
+     "id": "307",
+     "nombre": "Girón"
+    },
+    {
+     "id": "318",
+     "nombre": "Guaca"
+    },
+    {
+     "id": "320",
+     "nombre": "Guadalupe"
+    },
+    {
+     "id": "322",
+     "nombre": "Guapotá"
+    },
+    {
+     "id": "324",
+     "nombre": "Guavatá"
+    },
+    {
+     "id": "327",
+     "nombre": "Güepsa"
+    },
+    {
+     "id": "344",
+     "nombre": "Hato"
+    },
+    {
+     "id": "368",
+     "nombre": "Jesús María"
+    },
+    {
+     "id": "370",
+     "nombre": "Jordán"
+    },
+    {
+     "id": "377",
+     "nombre": "La Belleza"
+    },
+    {
+     "id": "397",
+     "nombre": "La Paz"
+    },
+    {
+     "id": "385",
+     "nombre": "Landázuri"
+    },
+    {
+     "id": "406",
+     "nombre": "Lebríja"
+    },
+    {
+     "id": "418",
+     "nombre": "Los Santos"
+    },
+    {
+     "id": "425",
+     "nombre": "Macaravita"
+    },
+    {
+     "id": "432",
+     "nombre": "Málaga"
+    },
+    {
+     "id": "444",
+     "nombre": "Matanza"
+    },
+    {
+     "id": "464",
+     "nombre": "Mogotes"
+    },
+    {
+     "id": "468",
+     "nombre": "Molagavita"
+    },
+    {
+     "id": "498",
+     "nombre": "Ocamonte"
+    },
+    {
+     "id": "500",
+     "nombre": "Oiba"
+    },
+    {
+     "id": "502",
+     "nombre": "Onzaga"
+    },
+    {
+     "id": "522",
+     "nombre": "Palmar"
+    },
+    {
+     "id": "524",
+     "nombre": "Palmas del Socorro"
+    },
+    {
+     "id": "533",
+     "nombre": "Páramo"
+    },
+    {
+     "id": "547",
+     "nombre": "Piedecuesta"
+    },
+    {
+     "id": "549",
+     "nombre": "Pinchote"
+    },
+    {
+     "id": "572",
+     "nombre": "Puente Nacional"
+    },
+    {
+     "id": "573",
+     "nombre": "Puerto Parra"
+    },
+    {
+     "id": "575",
+     "nombre": "Puerto Wilches"
+    },
+    {
+     "id": "615",
+     "nombre": "Rionegro"
+    },
+    {
+     "id": "655",
+     "nombre": "Sabana de Torres"
+    },
+    {
+     "id": "669",
+     "nombre": "San Andrés"
+    },
+    {
+     "id": "673",
+     "nombre": "San Benito"
+    },
+    {
+     "id": "679",
+     "nombre": "San Gil"
+    },
+    {
+     "id": "682",
+     "nombre": "San Joaquín"
+    },
+    {
+     "id": "684",
+     "nombre": "San José de Miranda"
+    },
+    {
+     "id": "686",
+     "nombre": "San Miguel"
+    },
+    {
+     "id": "689",
+     "nombre": "San Vicente de Chucurí"
+    },
+    {
+     "id": "705",
+     "nombre": "Santa Bárbara"
+    },
+    {
+     "id": "720",
+     "nombre": "Santa Helena del Opón"
+    },
+    {
+     "id": "745",
+     "nombre": "Simacota"
+    },
+    {
+     "id": "755",
+     "nombre": "Socorro"
+    },
+    {
+     "id": "770",
+     "nombre": "Suaita"
+    },
+    {
+     "id": "773",
+     "nombre": "Sucre"
+    },
+    {
+     "id": "780",
+     "nombre": "Suratá"
+    },
+    {
+     "id": "820",
+     "nombre": "Tona"
+    },
+    {
+     "id": "855",
+     "nombre": "Valle de San José"
+    },
+    {
+     "id": "861",
+     "nombre": "Vélez"
+    },
+    {
+     "id": "867",
+     "nombre": "Vetas"
+    },
+    {
+     "id": "872",
+     "nombre": "Villanueva"
+    },
+    {
+     "id": "895",
+     "nombre": "Zapatoca"
+    }
+   ]
+  },
+  {
+   "id": "70",
+   "nombre": "Sucre",
+   "ciudades": [
+    {
+     "id": "110",
+     "nombre": "Buenavista"
+    },
+    {
+     "id": "124",
+     "nombre": "Caimito"
+    },
+    {
+     "id": "230",
+     "nombre": "Chalán"
+    },
+    {
+     "id": "204",
+     "nombre": "Coloso"
+    },
+    {
+     "id": "215",
+     "nombre": "Corozal"
+    },
+    {
+     "id": "221",
+     "nombre": "Coveñas"
+    },
+    {
+     "id": "233",
+     "nombre": "El Roble"
+    },
+    {
+     "id": "235",
+     "nombre": "Galeras"
+    },
+    {
+     "id": "265",
+     "nombre": "Guaranda"
+    },
+    {
+     "id": "400",
+     "nombre": "La Unión"
+    },
+    {
+     "id": "418",
+     "nombre": "Los Palmitos"
+    },
+    {
+     "id": "429",
+     "nombre": "Majagual"
+    },
+    {
+     "id": "473",
+     "nombre": "Morroa"
+    },
+    {
+     "id": "508",
+     "nombre": "Ovejas"
+    },
+    {
+     "id": "523",
+     "nombre": "Palmito"
+    },
+    {
+     "id": "670",
+     "nombre": "Sampués"
+    },
+    {
+     "id": "678",
+     "nombre": "San Benito Abad"
+    },
+    {
+     "id": "702",
+     "nombre": "San Juan de Betulia"
+    },
+    {
+     "id": "708",
+     "nombre": "San Marcos"
+    },
+    {
+     "id": "713",
+     "nombre": "San Onofre"
+    },
+    {
+     "id": "717",
+     "nombre": "San Pedro"
+    },
+    {
+     "id": "820",
+     "nombre": "Santiago de Tolú"
+    },
+    {
+     "id": "742",
+     "nombre": "Sincé"
+    },
+    {
+     "id": "001",
+     "nombre": "Sincelejo"
+    },
+    {
+     "id": "771",
+     "nombre": "Sucre"
+    },
+    {
+     "id": "823",
+     "nombre": "Tolú Viejo"
+    }
+   ]
+  },
+  {
+   "id": "73",
+   "nombre": "Tolima",
+   "ciudades": [
+    {
+     "id": "024",
+     "nombre": "Alpujarra"
+    },
+    {
+     "id": "026",
+     "nombre": "Alvarado"
+    },
+    {
+     "id": "030",
+     "nombre": "Ambalema"
+    },
+    {
+     "id": "043",
+     "nombre": "Anzoátegui"
+    },
+    {
+     "id": "055",
+     "nombre": "Armero"
+    },
+    {
+     "id": "067",
+     "nombre": "Ataco"
+    },
+    {
+     "id": "124",
+     "nombre": "Cajamarca"
+    },
+    {
+     "id": "148",
+     "nombre": "Carmen de Apicalá"
+    },
+    {
+     "id": "152",
+     "nombre": "Casabianca"
+    },
+    {
+     "id": "168",
+     "nombre": "Chaparral"
+    },
+    {
+     "id": "200",
+     "nombre": "Coello"
+    },
+    {
+     "id": "217",
+     "nombre": "Coyaima"
+    },
+    {
+     "id": "226",
+     "nombre": "Cunday"
+    },
+    {
+     "id": "236",
+     "nombre": "Dolores"
+    },
+    {
+     "id": "268",
+     "nombre": "Espinal"
+    },
+    {
+     "id": "270",
+     "nombre": "Falan"
+    },
+    {
+     "id": "275",
+     "nombre": "Flandes"
+    },
+    {
+     "id": "283",
+     "nombre": "Fresno"
+    },
+    {
+     "id": "319",
+     "nombre": "Guamo"
+    },
+    {
+     "id": "347",
+     "nombre": "Herveo"
+    },
+    {
+     "id": "349",
+     "nombre": "Honda"
+    },
+    {
+     "id": "001",
+     "nombre": "Ibagué"
+    },
+    {
+     "id": "352",
+     "nombre": "Icononzo"
+    },
+    {
+     "id": "408",
+     "nombre": "Lérida"
+    },
+    {
+     "id": "411",
+     "nombre": "Líbano"
+    },
+    {
+     "id": "443",
+     "nombre": "Mariquita"
+    },
+    {
+     "id": "449",
+     "nombre": "Melgar"
+    },
+    {
+     "id": "461",
+     "nombre": "Murillo"
+    },
+    {
+     "id": "483",
+     "nombre": "Natagaima"
+    },
+    {
+     "id": "504",
+     "nombre": "Ortega"
+    },
+    {
+     "id": "520",
+     "nombre": "Palocabildo"
+    },
+    {
+     "id": "547",
+     "nombre": "Piedras"
+    },
+    {
+     "id": "555",
+     "nombre": "Planadas"
+    },
+    {
+     "id": "563",
+     "nombre": "Prado"
+    },
+    {
+     "id": "585",
+     "nombre": "Purificación"
+    },
+    {
+     "id": "616",
+     "nombre": "Rioblanco"
+    },
+    {
+     "id": "622",
+     "nombre": "Roncesvalles"
+    },
+    {
+     "id": "624",
+     "nombre": "Rovira"
+    },
+    {
+     "id": "671",
+     "nombre": "Saldaña"
+    },
+    {
+     "id": "675",
+     "nombre": "San Antonio"
+    },
+    {
+     "id": "678",
+     "nombre": "San Luis"
+    },
+    {
+     "id": "686",
+     "nombre": "Santa Isabel"
+    },
+    {
+     "id": "770",
+     "nombre": "Suárez"
+    },
+    {
+     "id": "854",
+     "nombre": "Valle de San Juan"
+    },
+    {
+     "id": "861",
+     "nombre": "Venadillo"
+    },
+    {
+     "id": "870",
+     "nombre": "Villahermosa"
+    },
+    {
+     "id": "873",
+     "nombre": "Villarrica"
+    }
+   ]
+  },
+  {
+   "id": "76",
+   "nombre": "Valle del Cauca",
+   "ciudades": [
+    {
+     "id": "020",
+     "nombre": "Alcalá"
+    },
+    {
+     "id": "036",
+     "nombre": "Andalucía"
+    },
+    {
+     "id": "041",
+     "nombre": "Ansermanuevo"
+    },
+    {
+     "id": "054",
+     "nombre": "Argelia"
+    },
+    {
+     "id": "100",
+     "nombre": "Bolívar"
+    },
+    {
+     "id": "109",
+     "nombre": "Buenaventura"
+    },
+    {
+     "id": "113",
+     "nombre": "Bugalagrande"
+    },
+    {
+     "id": "122",
+     "nombre": "Caicedonia"
+    },
+    {
+     "id": "001",
+     "nombre": "Cali"
+    },
+    {
+     "id": "126",
+     "nombre": "Calima"
+    },
+    {
+     "id": "130",
+     "nombre": "Candelaria"
+    },
+    {
+     "id": "147",
+     "nombre": "Cartago"
+    },
+    {
+     "id": "233",
+     "nombre": "Dagua"
+    },
+    {
+     "id": "243",
+     "nombre": "El Águila"
+    },
+    {
+     "id": "246",
+     "nombre": "El Cairo"
+    },
+    {
+     "id": "248",
+     "nombre": "El Cerrito"
+    },
+    {
+     "id": "250",
+     "nombre": "El Dovio"
+    },
+    {
+     "id": "275",
+     "nombre": "Florida"
+    },
+    {
+     "id": "306",
+     "nombre": "Ginebra"
+    },
+    {
+     "id": "318",
+     "nombre": "Guacarí"
+    },
+    {
+     "id": "111",
+     "nombre": "Guadalajara de Buga"
+    },
+    {
+     "id": "364",
+     "nombre": "Jamundí"
+    },
+    {
+     "id": "377",
+     "nombre": "La Cumbre"
+    },
+    {
+     "id": "400",
+     "nombre": "La Unión"
+    },
+    {
+     "id": "403",
+     "nombre": "La Victoria"
+    },
+    {
+     "id": "497",
+     "nombre": "Obando"
+    },
+    {
+     "id": "520",
+     "nombre": "Palmira"
+    },
+    {
+     "id": "563",
+     "nombre": "Pradera"
+    },
+    {
+     "id": "606",
+     "nombre": "Restrepo"
+    },
+    {
+     "id": "616",
+     "nombre": "Riofrío"
+    },
+    {
+     "id": "622",
+     "nombre": "Roldanillo"
+    },
+    {
+     "id": "670",
+     "nombre": "San Pedro"
+    },
+    {
+     "id": "736",
+     "nombre": "Sevilla"
+    },
+    {
+     "id": "823",
+     "nombre": "Toro"
+    },
+    {
+     "id": "828",
+     "nombre": "Trujillo"
+    },
+    {
+     "id": "834",
+     "nombre": "Tuluá"
+    },
+    {
+     "id": "845",
+     "nombre": "Ulloa"
+    },
+    {
+     "id": "863",
+     "nombre": "Versalles"
+    },
+    {
+     "id": "869",
+     "nombre": "Vijes"
+    },
+    {
+     "id": "890",
+     "nombre": "Yotoco"
+    },
+    {
+     "id": "892",
+     "nombre": "Yumbo"
+    },
+    {
+     "id": "895",
+     "nombre": "Zarzal"
+    }
+   ]
+  },
+  {
+   "id": "97",
+   "nombre": "Vaupés",
+   "ciudades": [
+    {
+     "id": "161",
+     "nombre": "Caruru"
+    },
+    {
+     "id": "001",
+     "nombre": "Mitú"
+    },
+    {
+     "id": "511",
+     "nombre": "Pacoa"
+    },
+    {
+     "id": "777",
+     "nombre": "Papunaua"
+    },
+    {
+     "id": "666",
+     "nombre": "Taraira"
+    },
+    {
+     "id": "889",
+     "nombre": "Yavaraté"
+    }
+   ]
+  },
+  {
+   "id": "99",
+   "nombre": "Vichada",
+   "ciudades": [
+    {
+     "id": "773",
+     "nombre": "Cumaribo"
+    },
+    {
+     "id": "524",
+     "nombre": "La Primavera"
+    },
+    {
+     "id": "001",
+     "nombre": "Puerto Carreño"
+    },
+    {
+     "id": "624",
+     "nombre": "Santa Rosalía"
+    }
+   ]
+  }
+ ]
+}

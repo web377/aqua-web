@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { business } from "@content/business";
 import { formatCOP } from "@/lib/format";
 
 export function AnnouncementBar() {
@@ -8,7 +9,7 @@ export function AnnouncementBar() {
           oculta; desde 768 px van en una fila separados por el "·". */}
       <p className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-x-1.5 py-1 text-center text-sm md:flex-row md:flex-wrap">
         <span>
-          Domicilio gratis por compras desde {formatCOP(150000)} en Villavicencio
+          Domicilio gratis por compras desde {formatCOP(business.domicilioGratisDesde)} en Villavicencio
         </span>
         <span aria-hidden="true" className="hidden md:inline">
           ·
