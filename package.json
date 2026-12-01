@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "catalogo:cargar": "node --env-file=.env.local scripts/cargar-catalogo.ts"
+    "catalogo:cargar": "node --env-file=.env.local scripts/cargar-catalogo.ts",
+    "precios:sincronizar": "node --env-file=.env.local scripts/sincronizar-precios.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
