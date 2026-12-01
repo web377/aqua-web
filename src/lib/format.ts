@@ -59,3 +59,13 @@ export function formatHora(hora: string): string {
     new Date(Date.UTC(1970, 0, 1, Number(partes[1]), Number(partes[2]))),
   );
 }
+
+/** "8:00 a. m. – 5:00 p. m." o "Cerrado" si el día no tiene horario (abre/cierra en null). */
+export function formatHorario(dia: {
+  abre: string | null;
+  cierra: string | null;
+}): string {
+  return dia.abre && dia.cierra
+    ? `${formatHora(dia.abre)} – ${formatHora(dia.cierra)}`
+    : "Cerrado";
+}

@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { business, whatsappUrl } from "@content/business";
 import { productLines } from "@content/lines";
-import { formatHora } from "@/lib/format";
+import { formatHorario } from "@/lib/format";
 
 const helpLinks = [
   { label: "Consultar pedido", href: "/consultar-pedido" },
@@ -80,9 +80,7 @@ export async function Footer() {
               <div key={day.label}>
                 <dt className="font-semibold">{day.label}</dt>
                 <dd>
-                  {day.abre && day.cierra
-                    ? `${formatHora(day.abre)} – ${formatHora(day.cierra)}`
-                    : "Cerrado"}
+                  {formatHorario(day)}
                 </dd>
               </div>
             ))}

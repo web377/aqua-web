@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCOP, formatDate, formatHora } from "./format";
+import { formatCOP, formatDate, formatHora, formatHorario } from "./format";
 
 // Se compara contra Intl y no contra texto escrito a mano: Intl usa espacios
 // no separables y cambiarían de versión a versión.
@@ -98,4 +98,17 @@ describe("formatHora", () => {
       expect(() => formatHora(hora)).toThrow();
     },
   );
+});
+
+describe("formatHorario", () => {
+  it("une apertura y cierre con una raya", () => {
+    expect(formatHorario({ abre: "08:00", cierra: "17:00" })).toBe(
+      `${formatHora("08:00")} – ${formatHora("17:00")}`,
+    );
+  });
+
+  it("dice Cerrado si no hay horario", () => {
+    expect(formatHorario({ abre: null, cierra: null })).toBe("Cerrado");
+    expect(formatHorario({ abre: "08:00", cierra: null })).toBe("Cerrado");
+  });
 });

@@ -113,6 +113,11 @@ export function yearsInBusiness(): number {
   return new Date().getFullYear() - business.foundedYear;
 }
 
+// Mensaje con el que se pregunta por el servicio de piscinas; lo usan el menú
+// de información y la sección del inicio.
+export const mensajeServicioPiscinas =
+  "Hola, quiero información sobre el servicio de piscinas.";
+
 // wa.me exige el número sin "+"; el texto va codificado para no romper la URL.
 export function whatsappUrl(text?: string): string {
   const base = `https://wa.me/${business.salesWhatsapp.e164.replace("+", "")}`;

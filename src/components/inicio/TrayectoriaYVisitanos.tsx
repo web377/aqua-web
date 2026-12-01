@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { business, whatsappUrl, yearsInBusiness } from "@content/business";
-import { formatHora } from "@/lib/format";
+import { formatHorario } from "@/lib/format";
 import { botonSecundario, contenedor, seccion } from "./estilos";
 
 const enlace =
@@ -44,9 +44,7 @@ export async function TrayectoriaYVisitanos() {
               <div key={dia.label} className="flex flex-wrap justify-between gap-x-4">
                 <dt className="text-gray-text">{dia.label}</dt>
                 <dd className="font-semibold">
-                  {dia.abre && dia.cierra
-                    ? `${formatHora(dia.abre)} – ${formatHora(dia.cierra)}`
-                    : "Cerrado"}
+                  {formatHorario(dia)}
                 </dd>
               </div>
             ))}

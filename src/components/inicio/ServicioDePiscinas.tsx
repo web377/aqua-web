@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { business, whatsappUrl } from "@content/business";
+import { business, mensajeServicioPiscinas, whatsappUrl } from "@content/business";
 import { nombresDeLinea } from "@/lib/catalogo/inicio";
 import type { Producto } from "@/lib/catalogo/tipos";
 import { botonBlanco, contenedor, seccion } from "./estilos";
@@ -27,9 +27,7 @@ export function ServicioDePiscinas({ productos }: { productos: Producto[] }) {
             </h2>
             <p className="mt-3 max-w-xl text-lg">{business.servicioPiscinas}</p>
             <a
-              href={whatsappUrl(
-                "Hola, quiero información sobre el servicio de piscinas.",
-              )}
+              href={whatsappUrl(mensajeServicioPiscinas)}
               target="_blank"
               rel="noopener noreferrer"
               className={`${botonBlanco} mt-6`}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { Menu, Search, ShoppingCart, X } from "lucide-react";
+import { ExternalLink, Menu, Search, ShoppingCart, X } from "lucide-react";
 import { productLines } from "@content/lines";
 import { useCarrito } from "@/lib/carrito/useCarrito";
 import { infoLinks } from "./nav-links";
@@ -157,9 +157,23 @@ export function HeaderControls() {
             ))}
             {infoLinks.map((link) => (
               <li key={link.href}>
-                <MenuLink href={link.href} onNavigate={closeMenu}>
-                  {link.label}
-                </MenuLink>
+                {link.externo ? (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeMenu}
+                    className={menuLinkClase}
+                  >
+                    {link.label}
+                    <ExternalLink aria-hidden="true" className="ml-2 size-4" />
+                    <span className="sr-only">(abre WhatsApp)</span>
+                  </a>
+                ) : (
+                  <MenuLink href={link.href} onNavigate={closeMenu}>
+                    {link.label}
+                  </MenuLink>
+                )}
               </li>
             ))}
             <li>
@@ -173,6 +187,9 @@ export function HeaderControls() {
     </div>
   );
 }
+
+const menuLinkClase =
+  "flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-primary hover:bg-neutral";
 
 function MenuLink({
   href,
@@ -188,7 +205,7 @@ function MenuLink({
       href={href}
       // La navegación la hace <Link>; el clic solo cierra el panel.
       onClick={onNavigate}
-      className="flex min-h-11 items-center rounded-md px-3 text-base font-semibold text-primary hover:bg-neutral"
+      className={menuLinkClase}
     >
       {children}
     </Link>

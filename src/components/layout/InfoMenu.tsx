@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ExternalLink } from "lucide-react";
 import { infoLinks } from "./nav-links";
 
 // Desplegable "Información" de la barra de navegación (escritorio).
@@ -62,13 +62,27 @@ export function InfoMenu() {
       >
         {infoLinks.map((link) => (
           <li key={link.href}>
-            <Link
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center px-4 text-sm font-semibold text-primary hover:bg-neutral"
-            >
-              {link.label}
-            </Link>
+            {link.externo ? (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center gap-2 px-4 text-sm font-semibold text-primary hover:bg-neutral"
+              >
+                {link.label}
+                <ExternalLink aria-hidden="true" className="size-4" />
+                <span className="sr-only">(abre WhatsApp)</span>
+              </a>
+            ) : (
+              <Link
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center px-4 text-sm font-semibold text-primary hover:bg-neutral"
+              >
+                {link.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>
