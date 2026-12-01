@@ -10,10 +10,23 @@ export type Contact = {
   e164: string;
 };
 
+export type DiaSemana =
+  | "Monday"
+  | "Tuesday"
+  | "Wednesday"
+  | "Thursday"
+  | "Friday"
+  | "Saturday"
+  | "Sunday";
+
 export type OpeningHours = {
+  /** Texto para mostrar, por ejemplo "Lunes a viernes". */
   label: string;
-  /** null significa que el negocio no abre ese día. */
-  hours: string | null;
+  /** Nombres en inglés, como los usa schema.org. */
+  dias: DiaSemana[];
+  /** Formato "HH:MM" de 24 horas. null en abre y cierra = cerrado. */
+  abre: string | null;
+  cierra: string | null;
 };
 
 export type Business = {
@@ -41,6 +54,12 @@ export type Business = {
   };
   foundedYear: number;
   openingHours: OpeningHours[];
+  geo: { latitude: number; longitude: number };
+  googleMapsUrl: string;
+  /** Descripción del servicio de piscinas. */
+  servicioPiscinas: string;
+  /** Frase corta que describe lo que vende el negocio. */
+  tagline: string;
 };
 
 export const business: Business = {
@@ -64,10 +83,26 @@ export const business: Business = {
   },
   foundedYear: 2000,
   openingHours: [
-    { label: "Lunes a viernes", hours: "8:00 a. m. – 5:00 p. m." },
-    { label: "Sábados", hours: "8:00 a. m. – 12:30 p. m." },
-    { label: "Domingos y festivos", hours: null },
+    {
+      label: "Lunes a viernes",
+      dias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      abre: "08:00",
+      cierra: "17:00",
+    },
+    { label: "Sábados", dias: ["Saturday"], abre: "08:00", cierra: "12:30" },
+    {
+      label: "Domingos y festivos",
+      dias: ["Sunday"],
+      abre: null,
+      cierra: null,
+    },
   ],
+  geo: { latitude: 4.15284, longitude: -73.629379 },
+  googleMapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Aqua%20Suministros%20Villavicencio&query_place_id=ChIJ7wyKwMItPo4R2YUrmdlFdJw",
+  servicioPiscinas: "Diseño, construcción y mantenimiento de piscinas",
+  tagline:
+    "Químicos, productos de aseo y artículos para piscinas en Villavicencio",
 };
 
 // Se calcula en vez de escribir "26 años" a mano, para que no quede desactualizado.

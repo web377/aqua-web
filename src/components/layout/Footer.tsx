@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { business, whatsappUrl } from "@content/business";
 import { productLines } from "@content/lines";
+import { formatHora } from "@/lib/format";
 
 const helpLinks = [
   { label: "Consultar pedido", href: "/consultar-pedido" },
@@ -78,7 +79,11 @@ export async function Footer() {
             {business.openingHours.map((day) => (
               <div key={day.label}>
                 <dt className="font-semibold">{day.label}</dt>
-                <dd>{day.hours ?? "Cerrado"}</dd>
+                <dd>
+                  {day.abre && day.cierra
+                    ? `${formatHora(day.abre)} – ${formatHora(day.cierra)}`
+                    : "Cerrado"}
+                </dd>
               </div>
             ))}
           </dl>

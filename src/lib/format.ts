@@ -39,3 +39,23 @@ export function formatDate(
   }
   return dateFormatters[estilo].format(date);
 }
+
+// Una hora de reloj de pared ("17:00") no es un instante: se formatea en UTC
+// para que la zona horaria del servidor no la desplace.
+const hourFormatter = new Intl.DateTimeFormat("es-CO", {
+  timeZone: "UTC",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+
+/** "08:00" → "8:00 a. m."; "17:00" → "5:00 p. m.". */
+export function formatHora(hora: string): string {
+  const partes = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(hora);
+  if (!partes) {
+    throw new Error('formatHora: la hora debe tener formato "HH:MM" de 24 horas');
+  }
+  return hourFormatter.format(
+    new Date(Date.UTC(1970, 0, 1, Number(partes[1]), Number(partes[2]))),
+  );
+}

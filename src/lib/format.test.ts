@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCOP, formatDate } from "./format";
+import { formatCOP, formatDate, formatHora } from "./format";
 
 // Se compara contra Intl y no contra texto escrito a mano: Intl usa espacios
 // no separables y cambiarían de versión a versión.
@@ -64,4 +64,38 @@ describe("formatDate", () => {
   it("lanza error con fechas no válidas", () => {
     expect(() => formatDate("no es una fecha")).toThrow();
   });
+});
+
+describe("formatHora", () => {
+  // Los espacios de Intl pueden ser no separables según la versión de ICU:
+  // se normalizan antes de comparar con el texto esperado.
+  const normalizado = (texto: string) => texto.replace(/\s/g, " ");
+
+  it.each([
+    ["08:00", "8:00 a. m."],
+    ["17:00", "5:00 p. m."],
+    ["12:30", "12:30 p. m."],
+    ["00:00", "12:00 a. m."],
+    ["12:00", "12:00 p. m."],
+    ["23:59", "11:59 p. m."],
+  ])("formatea %s como %s", (hora, esperado) => {
+    expect(normalizado(formatHora(hora))).toBe(esperado);
+  });
+
+  it("usa Intl en es-CO", () => {
+    const esperado = new Intl.DateTimeFormat("es-CO", {
+      timeZone: "UTC",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    }).format(new Date(Date.UTC(1970, 0, 1, 17, 0)));
+    expect(formatHora("17:00")).toBe(esperado);
+  });
+
+  it.each(["8:00", "24:00", "12:60", "", "abc", "08:00:00"])(
+    "lanza error con %j",
+    (hora) => {
+      expect(() => formatHora(hora)).toThrow();
+    },
+  );
 });
