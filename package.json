@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "catalogo:cargar": "node --env-file=.env.local scripts/cargar-catalogo.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@vercel/analytics": "^2.0.1",
     "lucide-react": "^1.81.0",
     "next": "16.4.6",

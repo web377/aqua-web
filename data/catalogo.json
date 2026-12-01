@@ -1,8 +1,45 @@
 {
-  "version": 1,
+  "version": 2,
   "generadoEl": "2026-11-30",
   "fuente": "plantilla-catalogo-aqua-suministros-v2 (hoja Catálogo). Precios: no incluidos; se toman de la lista 1 de Ribisoft.",
   "notas": "Una imagen por producto. Las variantes combinan presentación y, cuando aplica, aroma. Cada variante es un código de Ribisoft.",
+  "lineas": [
+    {
+      "slug": "piscinas-y-accesorios",
+      "nombre": "Piscinas y accesorios",
+      "orden": 1
+    },
+    {
+      "slug": "aseo-hogar-e-institucional",
+      "nombre": "Aseo hogar e institucional",
+      "orden": 2
+    },
+    {
+      "slug": "implementos-de-aseo",
+      "nombre": "Implementos de aseo",
+      "orden": 3
+    },
+    {
+      "slug": "aromas-y-esencias",
+      "nombre": "Aromas y esencias",
+      "orden": 4
+    },
+    {
+      "slug": "quimicos-y-materias-primas",
+      "nombre": "Químicos y materias primas",
+      "orden": 5
+    },
+    {
+      "slug": "cuidado-automotriz",
+      "nombre": "Cuidado automotriz",
+      "orden": 6
+    },
+    {
+      "slug": "cuidado-personal",
+      "nombre": "Cuidado personal",
+      "orden": 7
+    }
+  ],
   "productos": [
     {
       "slug": "acople-rapido",
