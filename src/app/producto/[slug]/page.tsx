@@ -206,7 +206,10 @@ async function DetalleProducto({
         }}
       />
       <div className="grid gap-8 lg:grid-cols-2">
-        <ImagenProducto className="rounded-lg border border-gray-line" />
+        <ImagenProducto
+          lineaSlug={producto.linea.slug}
+          className="rounded-lg border border-gray-line"
+        />
 
         <div className="flex flex-col gap-5">
           <div>

@@ -1,28 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { PackageSearch } from "lucide-react";
 import { business } from "@content/business";
-import { productLines } from "@content/lines";
 import { HeaderControls } from "./HeaderControls";
 import { InfoMenu } from "./InfoMenu";
+import { NavLineas, NavLineasSinActivo } from "./NavLineas";
 import { SearchForm } from "./SearchForm";
-
-const navLink =
-  "inline-flex min-h-11 items-center rounded-md px-1 text-sm font-semibold text-primary hover:underline";
 
 export function Header() {
   return (
-    // Blanco puro: el logo trae fondo blanco y su borde no debe notarse.
-    <header className="relative border-b border-gray-line bg-white">
+    // Pegado arriba con vidrio permanente: arriba se ve blanco porque la
+    // página es blanca, así que no hace falta detectar el scroll. El fondo es
+    // bg-white/95 (y no /85) porque con menos opacidad el recuadro blanco del
+    // logo se notaba al pasar por encima de la sección azul.
+    <header className="sticky top-0 z-40 border-b border-gray-line bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2 lg:gap-6">
         <Link href="/" className="shrink-0 rounded-md">
+          {/* El PNG trae fondo blanco: multiply hace que su recuadro no se note
+              sobre el vidrio. */}
           <Image
             src="/brand/logo-aqua-header.png"
             alt={business.tradeName}
             width={895}
             height={487}
             priority
-            className="h-10 w-auto lg:h-12"
+            className="h-10 w-auto mix-blend-multiply lg:h-12"
           />
         </Link>
 
@@ -46,18 +49,10 @@ export function Header() {
         className="hidden border-t border-gray-line xl:block"
       >
         <ul className="flex flex-wrap items-center justify-center px-2">
-          <li>
-            <Link href="/" className={navLink}>
-              Inicio
-            </Link>
-          </li>
-          {productLines.map((line) => (
-            <li key={line.slug}>
-              <Link href={`/catalogo?linea=${line.slug}`} className={navLink}>
-                {line.name}
-              </Link>
-            </li>
-          ))}
+          {/* useSearchParams exige Suspense con Cache Components. */}
+          <Suspense fallback={<NavLineasSinActivo />}>
+            <NavLineas />
+          </Suspense>
           <li>
             <InfoMenu />
           </li>

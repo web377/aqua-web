@@ -28,7 +28,10 @@ export function SeccionProductos({
       className={`${seccion} ${conFondo ? "bg-neutral" : "bg-white"}`}
     >
       <div className={contenedor}>
-        <div className="aparecer mb-6 flex flex-wrap items-end justify-between gap-x-4">
+        <div
+          data-revelar
+          className="mb-6 flex flex-wrap items-end justify-between gap-x-4"
+        >
           <h2 id={id} className={tituloSeccion}>
             {titulo}
           </h2>
@@ -41,14 +44,14 @@ export function SeccionProductos({
             </Link>
           )}
         </div>
-        <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:-mx-6 md:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0 [&>li]:w-[70%] [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-[40%] lg:[&>li]:w-auto">
+        <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 md:scroll-px-6 md:-mx-6 md:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0 [&>li]:w-[70%] [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-[40%] lg:[&>li]:w-auto">
           {productos.map((producto, i) => (
             <TarjetaProducto
               key={producto.slug}
               producto={producto}
               nivelTitulo="h3"
               destacada
-              className="aparecer"
+              revelar
               style={retraso(i)}
             />
           ))}

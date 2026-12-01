@@ -3,6 +3,7 @@ import Link from "next/link";
 import { precioDesde } from "@/lib/catalogo/filtrar";
 import type { Producto } from "@/lib/catalogo/tipos";
 import { formatCOP } from "@/lib/format";
+import { bloqueEnlazado } from "@/components/inicio/estilos";
 import { ImagenProducto } from "./ImagenProducto";
 
 function plural(cantidad: number, singular: string, pluralTexto: string) {
@@ -35,6 +36,8 @@ type Props = {
   /** Para el <li> que envuelve la tarjeta (por ejemplo, la animación de entrada). */
   className?: string;
   style?: CSSProperties;
+  /** Marca el <li> para que ActivarRevelado lo muestre al entrar en pantalla. */
+  revelar?: boolean;
 };
 
 export function TarjetaProducto({
@@ -43,6 +46,7 @@ export function TarjetaProducto({
   destacada = false,
   className,
   style,
+  revelar = false,
 }: Props) {
   const precio = precioDesde(producto);
   const opciones = textoDeOpciones(producto);
@@ -50,17 +54,20 @@ export function TarjetaProducto({
     producto.variantes.length > 0 && producto.variantes.every((v) => !v.disponible);
 
   return (
-    <li className={className} style={style}>
-      {/* Un solo enlace por tarjeta: sin enlaces anidados. */}
+    <li
+      className={className}
+      style={style}
+      data-revelar={revelar ? "" : undefined}
+    >
+      {/* Un solo enlace por tarjeta: sin enlaces anidados. Elevación y sombra
+          teñida al pasar el mouse; al presionar se encoge un poco. */}
       <Link
         href={`/producto/${producto.slug}`}
-        className={
-          destacada
-            ? "flex h-full flex-col overflow-hidden rounded-2xl border border-gray-line bg-white shadow-suave transition-[transform,box-shadow] duration-200 hover:border-primary motion-safe:hover:-translate-y-0.5"
-            : "flex h-full flex-col overflow-hidden rounded-lg border border-gray-line bg-white hover:border-primary"
-        }
+        className={`flex h-full flex-col overflow-hidden border border-gray-line bg-white hover:border-primary motion-safe:active:scale-[0.98] ${bloqueEnlazado} ${
+          destacada ? "rounded-2xl" : "rounded-lg"
+        }`}
       >
-        <ImagenProducto />
+        <ImagenProducto lineaSlug={producto.linea.slug} />
         <div className="flex flex-1 flex-col gap-1 p-3">
           <Titulo className="text-base font-semibold text-ink">
             {producto.nombre}

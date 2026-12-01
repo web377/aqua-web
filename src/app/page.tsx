@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { business } from "@content/business";
+import { ActivarRevelado } from "@/components/inicio/ActivarRevelado";
 import { BeneficiosFranja } from "@/components/inicio/BeneficiosFranja";
 import { LineasDeProducto } from "@/components/inicio/LineasDeProducto";
 import { Portada } from "@/components/inicio/Portada";
@@ -77,6 +78,7 @@ export default async function Inicio() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(datosDelNegocio()) }}
       />
+      <ActivarRevelado />
       <Portada lineas={lineas} productos={productos} />
       <BeneficiosFranja />
       <SeccionProductos

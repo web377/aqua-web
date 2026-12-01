@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-const ICONOS: Record<string, LucideIcon> = {
+export const ICONOS_LINEA: Record<string, LucideIcon> = {
   "piscinas-y-accesorios": Waves,
   "aseo-hogar-e-institucional": SprayCan,
   "implementos-de-aseo": Brush,
@@ -19,7 +19,10 @@ const ICONOS: Record<string, LucideIcon> = {
   "cuidado-personal": Droplets,
 };
 
+/** Ícono de reserva para una línea sin ícono asignado. */
+export const ICONO_POR_DEFECTO: LucideIcon = Droplets;
+
 /** Ícono decorativo de la línea; una gota si la línea no tiene uno asignado. */
 export function iconoDeLinea(slug: string): LucideIcon {
-  return ICONOS[slug] ?? Droplets;
+  return ICONOS_LINEA[slug] ?? ICONO_POR_DEFECTO;
 }
