@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validarEntradaPedido } from "./validar-entrada";
+import { validarCamposPedido, validarEntradaPedido } from "./validar-entrada";
 
 const UUID = "3f2b8c1e-5a4d-4e6f-9b7a-1c2d3e4f5a6b";
 
@@ -126,5 +126,38 @@ describe("validarEntradaPedido: rechazos", () => {
   it("rechaza lo que no es un objeto", () => {
     expect(campoDeError(null)).toBe("cuerpo");
     expect(campoDeError([])).toBe("cuerpo");
+  });
+});
+
+describe("validarCamposPedido", () => {
+  it("un cuerpo con 3 campos inválidos devuelve los 3", () => {
+    const r = validarCamposPedido({
+      ...envio,
+      nombre: "A",
+      telefono: "123",
+      autorizaDatos: false,
+    });
+    expect(r).toEqual({
+      errores: { nombre: true, telefono: true, autorizaDatos: true },
+    });
+  });
+
+  it("un cuerpo válido devuelve los datos", () => {
+    expect("datos" in validarCamposPedido(recoger)).toBe(true);
+  });
+
+  it("sin departamento válido solo marca el departamento, no la ciudad", () => {
+    expect(
+      validarCamposPedido({ ...envio, departamentoId: "", ciudadId: "" }),
+    ).toEqual({ errores: { departamentoId: true } });
+  });
+
+  it("validarEntradaPedido informa el primer error en el orden de siempre", () => {
+    expect(
+      campoDeError({ ...recoger, autorizaDatos: false, telefono: "1", nombre: "A" }),
+    ).toBe("nombre");
+    expect(
+      campoDeError({ ...recoger, autorizaDatos: false, turnstileToken: "" }),
+    ).toBe("autorizaDatos");
   });
 });

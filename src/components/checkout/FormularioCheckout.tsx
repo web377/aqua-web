@@ -13,10 +13,10 @@ import { business, whatsappUrl } from "@content/business";
 import ciudades from "../../../data/ciudades-ribi.json";
 import type { LineaCarrito } from "@/lib/carrito/carrito";
 import { useCarrito } from "@/lib/carrito/useCarrito";
-import type { RespuestaValidacion } from "@/lib/carrito/validar";
+import type { EstadoLinea, RespuestaValidacion } from "@/lib/carrito/validar";
 import { formatCOP } from "@/lib/format";
 import { mensajeWhatsappPedido } from "@/lib/pedidos/mensaje-whatsapp";
-import { validarEntradaPedido } from "@/lib/pedidos/validar-entrada";
+import { validarCamposPedido, type DatosPedido } from "@/lib/pedidos/validar-entrada";
 
 type Metodo = "recoger_en_tienda" | "envio_otra_ciudad";
 
@@ -77,8 +77,6 @@ const CAMPOS_EN_ORDEN = [
   "turnstileToken",
 ] as const;
 
-const CAMPOS_DE_ENVIO = new Set(["departamentoId", "ciudadId", "direccion", "indicaciones"]);
-
 function mensajeDeError(campo: string, tipoDocumento: string): string {
   switch (campo) {
     case "tipoDocumento":
@@ -110,25 +108,6 @@ function mensajeDeError(campo: string, tipoDocumento: string): string {
   }
 }
 
-// Valores válidos de relleno: sirven para comprobar un campo a la vez con
-// validarEntradaPedido (que solo informa el primer campo con error) y así
-// mostrar todos los errores juntos, cada uno bajo su campo.
-const BASE_VALIDA = {
-  tipoDocumento: "CC",
-  numeroDocumento: "12345",
-  nombre: "Nombre válido",
-  email: "a@b.co",
-  telefono: "3000000000",
-  departamentoId: "11",
-  ciudadId: "001",
-  direccion: "Calle 1 # 2-3",
-  indicaciones: "",
-  lineas: [{ codigo: "X", cantidad: 1 }],
-  autorizaDatos: true,
-  turnstileToken: "x",
-  claveIdempotencia: "00000000-0000-4000-8000-000000000000",
-};
-
 function armarCuerpo(
   v: Valores,
   lineas: LineaCarrito[],
@@ -158,29 +137,22 @@ function armarCuerpo(
   };
 }
 
+// Revisa todos los campos a la vez con el mismo validador que usa el servidor y
+// devuelve un mensaje por cada campo con error. Si solo falla algo que no tiene
+// campo en pantalla (carrito, clave), no hay mensajes y tampoco datos.
 function erroresDe(
   v: Valores,
   lineas: LineaCarrito[],
   turnstileToken: string,
   clave: string,
-): { errores: Errores; completo: ReturnType<typeof validarEntradaPedido> } {
-  const real: Record<string, unknown> = armarCuerpo(v, lineas, turnstileToken, clave);
+): { errores: Errores; datos?: DatosPedido } {
+  const r = validarCamposPedido(armarCuerpo(v, lineas, turnstileToken, clave));
+  if ("datos" in r) return { errores: {}, datos: r.datos };
   const errores: Errores = {};
   for (const campo of CAMPOS_EN_ORDEN) {
-    if (v.metodoEntrega === "recoger_en_tienda" && CAMPOS_DE_ENVIO.has(campo)) continue;
-    const prueba = {
-      ...BASE_VALIDA,
-      metodoEntrega: v.metodoEntrega,
-      [campo]: real[campo],
-      // La ciudad depende del departamento: se prueban juntos.
-      ...(campo === "ciudadId" ? { departamentoId: real.departamentoId } : {}),
-    };
-    const r = validarEntradaPedido(prueba);
-    if (!r.ok && r.campo === campo) {
-      errores[campo] = mensajeDeError(campo, v.tipoDocumento);
-    }
+    if (r.errores[campo]) errores[campo] = mensajeDeError(campo, v.tipoDocumento);
   }
-  return { errores, completo: validarEntradaPedido(real) };
+  return { errores };
 }
 
 // ---------------------------------------------------------------------------
@@ -284,6 +256,12 @@ function useTurnstile() {
 // Estilos
 // ---------------------------------------------------------------------------
 
+const AVISOS_LINEA: Record<Exclude<EstadoLinea, "ok">, string> = {
+  agotado: "Agotado",
+  sin_precio: "Ya no tiene precio",
+  no_existe: "Ya no está disponible",
+};
+
 const tarjeta = "rounded-lg border border-gray-line bg-white p-4 sm:p-6";
 const enlace =
   "inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 hover:no-underline";
@@ -358,6 +336,9 @@ export function FormularioCheckout() {
   // Sube para volver a validar (reintentar o tras un 409) aunque las líneas sean las mismas.
   const [intento, setIntento] = useState(0);
   const [confirmacion, setConfirmacion] = useState<Confirmacion | null>(null);
+  // Tras un 409 el formulario se conserva (con lo escrito) aunque haya líneas
+  // que ya no están disponibles; solo se bloquea el envío.
+  const [conservarFormulario, setConservarFormulario] = useState(false);
 
   const clave = JSON.stringify(lineas);
 
@@ -426,7 +407,8 @@ export function FormularioCheckout() {
 
   const cantidadLocal = new Set(lineas.map((l) => l.codigo));
   const filas = datos.lineas.filter((l) => cantidadLocal.has(l.codigo));
-  if (filas.some((l) => l.estado !== "ok")) {
+  const hayProblemas = filas.some((l) => l.estado !== "ok");
+  if (hayProblemas && !conservarFormulario) {
     return (
       <div className="py-8">
         <p role="alert" className="mb-4 text-lg">
@@ -445,7 +427,11 @@ export function FormularioCheckout() {
       lineas={lineas}
       filas={filas}
       subtotalCop={datos.subtotalCop}
-      onRevalidar={() => setIntento((n) => n + 1)}
+      hayProblemas={hayProblemas}
+      onRevalidar={() => {
+        setConservarFormulario(true);
+        setIntento((n) => n + 1);
+      }}
       onCreado={(c) => {
         setConfirmacion(c);
         vaciar();
@@ -462,12 +448,14 @@ function Formulario({
   lineas,
   filas,
   subtotalCop,
+  hayProblemas,
   onRevalidar,
   onCreado,
 }: {
   lineas: LineaCarrito[];
   filas: RespuestaValidacion["lineas"];
   subtotalCop: number;
+  hayProblemas: boolean;
   onRevalidar: () => void;
   onCreado: (c: Confirmacion) => void;
 }) {
@@ -508,14 +496,14 @@ function Formulario({
     }
     const claveIdempotencia = claveRef.current.id;
 
-    const { errores: nuevos, completo } = erroresDe(
+    const { errores: nuevos, datos } = erroresDe(
       valores,
       lineas,
       tokenTurnstile,
       claveIdempotencia,
     );
     const primero = CAMPOS_EN_ORDEN.find((c) => nuevos[c]);
-    if (primero || !completo.ok) {
+    if (primero || !datos) {
       setErrores(nuevos);
       setAviso(
         primero
@@ -556,7 +544,7 @@ function Formulario({
     if (respuesta.status === 201) {
       const r = json as { numero?: unknown; totalCop?: unknown } | null;
       if (typeof r?.numero === "string" && typeof r.totalCop === "number") {
-        const entrega = completo.datos.entrega;
+        const entrega = datos.entrega;
         onCreado({
           numero: r.numero,
           totalCop: r.totalCop,
@@ -858,13 +846,16 @@ function Formulario({
           {/* Avisos asíncronos: la región existe siempre para que se anuncien. */}
           <div aria-live="polite" className="mt-4">
             {aviso && (
-              <p className="font-semibold text-brand-red">
+              <p
+                role={aviso.carrito ? "alert" : undefined}
+                className="font-semibold text-brand-red"
+              >
                 {aviso.texto}
                 {aviso.carrito && (
                   <>
                     {" "}
                     <Link href="/carrito" className="underline underline-offset-2 hover:no-underline">
-                      Revisar el carrito
+                      Revisa tu carrito.
                     </Link>
                   </>
                 )}
@@ -872,11 +863,18 @@ function Formulario({
             )}
           </div>
 
+          {hayProblemas && (
+            <p className="mt-4 font-semibold text-brand-red">
+              Hay productos que ya no están disponibles. Quítalos o ajústalos en el carrito para
+              continuar.
+            </p>
+          )}
+
           <p className="mt-4 text-sm text-gray-text">
             Al confirmar, te llevamos a WhatsApp para enviarte el link de pago. Tienes 24 horas para
             pagar.
           </p>
-          <button type="submit" disabled={enviando} className={`${botonPrincipal} mt-3`}>
+          <button type="submit" disabled={enviando || hayProblemas} className={`${botonPrincipal} mt-3`}>
             {enviando ? (
               <>
                 <svg
@@ -916,10 +914,14 @@ function Formulario({
                   {" · "}Cantidad: {l.cantidad}
                 </p>
               </div>
-              <p className="shrink-0 font-bold tabular-nums">
-                <span className="sr-only">Subtotal: </span>
-                {formatCOP(l.subtotalCop as number)}
-              </p>
+              {l.estado === "ok" ? (
+                <p className="shrink-0 font-bold tabular-nums">
+                  <span className="sr-only">Subtotal: </span>
+                  {formatCOP(l.subtotalCop as number)}
+                </p>
+              ) : (
+                <p className="shrink-0 font-semibold text-brand-red">{AVISOS_LINEA[l.estado]}</p>
+              )}
             </li>
           ))}
         </ul>

@@ -45,49 +45,85 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_V4 =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-const fallo = (campo: string): ResultadoEntrada => ({ ok: false, campo });
+export type Campo =
+  | "cuerpo"
+  | "tipoDocumento"
+  | "numeroDocumento"
+  | "nombre"
+  | "email"
+  | "telefono"
+  | "metodoEntrega"
+  | "departamentoId"
+  | "ciudadId"
+  | "direccion"
+  | "indicaciones"
+  | "lineas"
+  | "autorizaDatos"
+  | "turnstileToken"
+  | "claveIdempotencia";
+
+// Orden en que se informa el primer error. Es el mismo en que se revisaban los
+// campos cuando solo se devolvía uno.
+export const ORDEN_CAMPOS: readonly Campo[] = [
+  "cuerpo",
+  "tipoDocumento",
+  "numeroDocumento",
+  "nombre",
+  "email",
+  "telefono",
+  "metodoEntrega",
+  "departamentoId",
+  "ciudadId",
+  "direccion",
+  "indicaciones",
+  "lineas",
+  "autorizaDatos",
+  "turnstileToken",
+  "claveIdempotencia",
+];
+
+export type ResultadoCampos =
+  | { datos: DatosPedido }
+  | { errores: Partial<Record<Campo, true>> };
 
 function texto(valor: unknown): string | null {
   return typeof valor === "string" ? valor.trim() : null;
 }
 
-export function validarEntradaPedido(cuerpo: unknown): ResultadoEntrada {
+// Revisa todos los campos y devuelve todos los errores, para mostrarlos juntos.
+export function validarCamposPedido(cuerpo: unknown): ResultadoCampos {
   if (typeof cuerpo !== "object" || cuerpo === null || Array.isArray(cuerpo)) {
-    return fallo("cuerpo");
+    return { errores: { cuerpo: true } };
   }
   const c = cuerpo as Record<string, unknown>;
+  const errores: Partial<Record<Campo, true>> = {};
 
-  if (
-    typeof c.tipoDocumento !== "string" ||
-    !TIPOS_DOCUMENTO.includes(c.tipoDocumento)
-  ) {
-    return fallo("tipoDocumento");
-  }
-  const tipoDocumento = c.tipoDocumento as TipoDocumento;
+  const tipoValido =
+    typeof c.tipoDocumento === "string" && TIPOS_DOCUMENTO.includes(c.tipoDocumento);
+  if (!tipoValido) errores.tipoDocumento = true;
 
   // El NIT va sin dígito de verificación, así que también son solo dígitos.
   const numeroDocumento = texto(c.numeroDocumento);
   if (numeroDocumento === null || !/^\d{5,15}$/.test(numeroDocumento)) {
-    return fallo("numeroDocumento");
+    errores.numeroDocumento = true;
   }
 
   const nombre = texto(c.nombre);
   if (nombre === null || nombre.length < 3 || nombre.length > 120) {
-    return fallo("nombre");
+    errores.nombre = true;
   }
 
   const emailTexto = texto(c.email);
   if (emailTexto === null || emailTexto.length > 254 || !EMAIL.test(emailTexto)) {
-    return fallo("email");
+    errores.email = true;
   }
-  const email = emailTexto.toLowerCase();
 
   // Se aceptan espacios al escribirlo ("300 123 4567"); se guarda sin ellos.
   const telefono =
     typeof c.telefono === "string" ? c.telefono.replace(/\s+/g, "") : null;
-  if (telefono === null || !/^\d{10}$/.test(telefono)) return fallo("telefono");
+  if (telefono === null || !/^\d{10}$/.test(telefono)) errores.telefono = true;
 
-  let entrega: Entrega;
+  let entrega: Entrega | null = null;
   if (c.metodoEntrega === "recoger_en_tienda") {
     // No se guarda dirección al recoger en tienda.
     entrega = { metodo: "recoger_en_tienda" };
@@ -96,73 +132,84 @@ export function validarEntradaPedido(cuerpo: unknown): ResultadoEntrada {
     const departamento = ciudades.departamentos.find(
       (d) => d.id === departamentoId,
     );
-    if (!departamento) return fallo("departamentoId");
-
+    // Sin departamento válido no se puede revisar la ciudad: solo se marca el departamento.
     const ciudadId = texto(c.ciudadId);
-    const ciudad = departamento.ciudades.find((x) => x.id === ciudadId);
-    if (
+    const ciudad = departamento?.ciudades.find((x) => x.id === ciudadId);
+    if (!departamento) {
+      errores.departamentoId = true;
+    } else if (
       !ciudad ||
       (departamento.id === DEPARTAMENTO_VILLAVICENCIO &&
         ciudad.id === CIUDAD_VILLAVICENCIO)
     ) {
-      return fallo("ciudadId");
+      errores.ciudadId = true;
     }
 
     const direccion = texto(c.direccion);
     if (direccion === null || direccion.length < 5 || direccion.length > 200) {
-      return fallo("direccion");
+      errores.direccion = true;
     }
 
     let indicaciones: string | null = null;
     if (c.indicaciones !== undefined && c.indicaciones !== null) {
       const t = texto(c.indicaciones);
-      if (t === null || t.length > 300) return fallo("indicaciones");
-      indicaciones = t === "" ? null : t;
+      if (t === null || t.length > 300) errores.indicaciones = true;
+      else indicaciones = t === "" ? null : t;
     }
 
-    entrega = {
-      metodo: "envio_otra_ciudad",
-      departamentoId: departamento.id,
-      departamento: departamento.nombre,
-      ciudadId: ciudad.id,
-      ciudad: ciudad.nombre,
-      direccion,
-      indicaciones,
-    };
+    if (departamento && ciudad && direccion !== null) {
+      entrega = {
+        metodo: "envio_otra_ciudad",
+        departamentoId: departamento.id,
+        departamento: departamento.nombre,
+        ciudadId: ciudad.id,
+        ciudad: ciudad.nombre,
+        direccion,
+        indicaciones,
+      };
+    }
   } else {
     // Incluye "domicilio": se conecta cuando esté el mapa.
-    return fallo("metodoEntrega");
+    errores.metodoEntrega = true;
   }
 
   const lineas = sanear(c.lineas);
-  if (lineas.length === 0) return fallo("lineas");
+  if (lineas.length === 0) errores.lineas = true;
 
   // Exactamente true: ni "true" ni 1 cuentan como autorización.
-  if (c.autorizaDatos !== true) return fallo("autorizaDatos");
+  if (c.autorizaDatos !== true) errores.autorizaDatos = true;
 
   if (typeof c.turnstileToken !== "string" || c.turnstileToken.trim() === "") {
-    return fallo("turnstileToken");
+    errores.turnstileToken = true;
   }
 
   if (
     typeof c.claveIdempotencia !== "string" ||
     !UUID_V4.test(c.claveIdempotencia)
   ) {
-    return fallo("claveIdempotencia");
+    errores.claveIdempotencia = true;
   }
 
+  if (Object.keys(errores).length > 0 || !entrega) return { errores };
+
   return {
-    ok: true,
     datos: {
-      tipoDocumento,
-      numeroDocumento,
-      nombre,
-      email,
-      telefono,
+      tipoDocumento: c.tipoDocumento as TipoDocumento,
+      numeroDocumento: numeroDocumento as string,
+      nombre: nombre as string,
+      email: (emailTexto as string).toLowerCase(),
+      telefono: telefono as string,
       entrega,
       lineas,
-      turnstileToken: c.turnstileToken.trim(),
-      claveIdempotencia: c.claveIdempotencia.toLowerCase(),
+      turnstileToken: (c.turnstileToken as string).trim(),
+      claveIdempotencia: (c.claveIdempotencia as string).toLowerCase(),
     },
   };
+}
+
+export function validarEntradaPedido(cuerpo: unknown): ResultadoEntrada {
+  const r = validarCamposPedido(cuerpo);
+  if ("datos" in r) return { ok: true, datos: r.datos };
+  const campo = ORDEN_CAMPOS.find((c) => r.errores[c]);
+  return { ok: false, campo: campo ?? "cuerpo" };
 }
