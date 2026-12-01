@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { banners } from "@content/banners";
 import { business, whatsappUrl } from "@content/business";
-import { CarruselBanners } from "@/components/inicio/CarruselBanners";
 import { contarPorLinea, nombresDeLinea } from "@/lib/catalogo/inicio";
 import type { Linea, Producto } from "@/lib/catalogo/tipos";
 import { formatCOP } from "@/lib/format";
@@ -49,17 +47,6 @@ export function Portada({
   lineas: Linea[];
   productos: Producto[];
 }) {
-  if (banners.length > 0) {
-    return (
-      <>
-        {/* El h1 con el nombre del negocio existe aunque el carrusel ya
-            muestre los banners. */}
-        <h1 className="sr-only">{business.tradeName}</h1>
-        <CarruselBanners banners={banners} />
-      </>
-    );
-  }
-
   const accesos = MOSAICO.flatMap((acceso) => {
     const linea = lineas.find((l) => l.slug === acceso.slug);
     return linea
