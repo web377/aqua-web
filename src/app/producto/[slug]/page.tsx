@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Check, ChevronRight } from "lucide-react";
 import { business, whatsappUrl } from "@content/business";
+import { AgregarAlCarrito } from "@/components/carrito/AgregarAlCarrito";
 import { ImagenProducto } from "@/components/catalogo/ImagenProducto";
 import { TarjetaProducto } from "@/components/catalogo/TarjetaProducto";
 import { obtenerCatalogo } from "@/lib/catalogo/obtener-catalogo";
@@ -301,17 +302,19 @@ async function DetalleProducto({
               enlaceWhatsapp
             ) : (
               <>
-                <div>
+                {variante.disponible ? (
+                  // key: al cambiar de variante se reinicia la cantidad y el aviso.
+                  <AgregarAlCarrito key={variante.codigo} codigo={variante.codigo} />
+                ) : (
                   <button
                     type="button"
                     disabled
                     aria-disabled="true"
                     className="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-md bg-gray-line px-5 py-2 font-semibold text-gray-text sm:w-auto"
                   >
-                    Agregar al carrito
+                    Agotado
                   </button>
-                  <p className="mt-1 text-sm text-gray-text">Próximamente</p>
-                </div>
+                )}
                 {enlaceWhatsapp}
               </>
             )}

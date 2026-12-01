@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Menu, Search, ShoppingCart, X } from "lucide-react";
 import { productLines } from "@content/lines";
+import { useCarrito } from "@/lib/carrito/useCarrito";
 import { infoLinks } from "./nav-links";
 import { SearchForm } from "./SearchForm";
 
@@ -13,6 +14,9 @@ const iconButton =
 // Botones del encabezado: búsqueda (menos de 1024 px), menú (menos de 1280 px)
 // y carrito (siempre).
 export function HeaderControls() {
+  // Es 0 en el servidor y en la primera pasada del cliente, así que no hay
+  // diferencias de hidratación; el valor real aparece justo después.
+  const { totalUnidades: unidades } = useCarrito();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const searchPanelId = useId();
@@ -64,9 +68,21 @@ export function HeaderControls() {
         <Search aria-hidden="true" className="size-6" />
       </button>
 
-      <button type="button" aria-label="Carrito" className={iconButton}>
+      <Link
+        href="/carrito"
+        aria-label={`Carrito, ${unidades} ${unidades === 1 ? "unidad" : "unidades"}`}
+        className={`${iconButton} relative`}
+      >
         <ShoppingCart aria-hidden="true" className="size-6" />
-      </button>
+        {unidades > 0 && (
+          <span
+            aria-hidden="true"
+            className="absolute -right-1 -top-1 inline-flex min-w-5 items-center justify-center rounded-full bg-brand-red px-1 text-xs font-bold leading-5 tabular-nums text-white"
+          >
+            {unidades > 99 ? "99+" : unidades}
+          </span>
+        )}
+      </Link>
 
       <button
         ref={menuButtonRef}
