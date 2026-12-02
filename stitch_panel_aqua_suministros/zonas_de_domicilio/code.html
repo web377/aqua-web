@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#0a3871","inverse-primary":"#abc7ff","surface-tint":"#3a5e99","surface-container-high":"#e2e7ff","outline":"#737781","surface-bright":"#faf8ff","surface-container-highest":"#dae2fd","error-container":"#ffdad6","on-primary-fixed":"#001b3f","on-error-container":"#93000a","background":"#faf8ff","on-error":"#ffffff","tertiary-fixed":"#ffdad6","on-tertiary":"#ffffff","on-surface":"#131b2e","inverse-on-surface":"#eef0ff","on-primary":"#ffffff","on-secondary-container":"#00476e","on-secondary-fixed-variant":"#004b73","on-tertiary-fixed":"#410002","primary":"#00234d","on-primary-fixed-variant":"#1f4680","on-secondary-fixed":"#001d31","secondary":"#006398","on-tertiary-container":"#ff7a6f","secondary-fixed":"#cce5ff","tertiary-fixed-dim":"#ffb4ab","primary-fixed":"#d7e3ff","tertiary-container":"#790008","inverse-surface":"#283044","surface-dim":"#d2d9f4","primary-fixed-dim":"#abc7ff","tertiary":"#500004","on-secondary":"#ffffff","surface-container-low":"#f2f3ff","surface-container":"#eaedff","error":"#ba1a1a","on-tertiary-fixed-variant":"#93000d","outline-variant":"#c3c6d1","secondary-container":"#5bb8fe","secondary-fixed-dim":"#93ccff","on-surface-variant":"#434750","surface-variant":"#dae2fd","on-background":"#131b2e","surface":"#faf8ff","on-primary-container":"#81a3e3","surface-container-lowest":"#ffffff"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{margin:"1.5rem","space-xl":"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xs":"0.25rem",gutter:"1rem","space-lg":"1rem"},fontFamily:{"label-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"title-sm":["Plus Jakarta Sans"],"numeric-table":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"numeric-lg":["Plus Jakarta Sans"]},fontSize:{"label-sm":["0.6875rem",{lineHeight:"0.875rem",letterSpacing:"0.05em",fontWeight:"600"}],"headline-lg":["1.375rem",{lineHeight:"1.75rem",letterSpacing:"-0.015em",fontWeight:"600"}],"title-sm":["0.9375rem",{lineHeight:"1.375rem",fontWeight:"600"}],"numeric-table":["0.875rem",{lineHeight:"1.25rem",fontWeight:"500"}],"headline-md":["1.125rem",{lineHeight:"1.5rem",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["0.8125rem",{lineHeight:"1.125rem",fontWeight:"400"}],"body-md":["0.875rem",{lineHeight:"1.25rem",fontWeight:"400"}],"headline-xl":["1.75rem",{lineHeight:"2.25rem",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.04em",fontWeight:"600"}],"numeric-lg":["1.25rem",{lineHeight:"1.5rem",fontWeight:"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-primary text-on-primary z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.08)]"><div class="flex flex-col"><div class="px-5 py-4 bg-primary-container flex items-center gap-3"><img alt="Aqua Suministros Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrB76Co-JtPGxFMQ2i9tVZpHB71nOE_wwgAj4tSxoLUyyk54ha6ZOSJwPKrW0I_n2PvdXKxLbAIrOJWNZkmhMGKhcDRmqBJD0uMJUJsid0QVN-zH37TS9W61yJ02sISC4ueKCpxuIvS9jrGINg1BqZBBMOpBu6WCuxrNc3Mgi2fKBIKxPBiT-1c9Av713SPXNhjI8CkptMO6X86_LxEKsEspGfEjiuVYFiSeRFz2I-E"/><div class="flex flex-col min-w-0"><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary truncate">Aqua Suministros</span><span class="font-label-sm text-label-sm text-on-primary-container truncate">Panel Operativo · Villavicencio</span></div></div><nav class="flex-1 px-3 py-4 space-y-4 overflow-y-auto" data-active-classes="bg-surface text-primary font-bold shadow-sm rounded-lg"><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Principal</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="resumen" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Resumen</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="pedidos" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Pedidos</span></div><span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">14</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="intentos-de-compra" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">shopping_cart_checkout</span><span>Intentos de compra</span></div></a></div><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Catálogo</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="productos" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Productos</span></div><span class="font-label-sm text-label-sm text-on-primary-container">250</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="lineas-de-producto" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">category</span><span>Líneas de producto</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="destacados-y-recien-llegados" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">star</span><span>Destacados y nuevos</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="banners-del-inicio" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">view_carousel</span><span>Banners del inicio</span></div></a></div><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Operaciones</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="pqr-y-devoluciones" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">assignment_late</span><span>PQR y devoluciones</span></div><span class="px-1.5 py-0.5 rounded bg-error text-on-error font-label-sm text-label-sm font-bold">3</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="zonas-de-domicilio" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Zonas de domicilio</span></div></a></div></nav></div><div class="p-3 bg-primary-container border-t border-on-primary-fixed-variant/20"><div class="flex items-center gap-3"><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-on-primary-container/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs5fSJwFhlYAZR5S0-jtJ-5MFrxcbQCJc2rSZKDm9OvxNkSC5yFD9nPYA0s1NdBIvU3QrxUuu6T5uo_npVUHSZyi0d5x4-LpMzWoSiC-q9UezKKMNVKzJvPFSDyNthnO_5uwBXjmEHwZOzWr6mmly2q_bTPVwgeI8YjNjd7Yk5Jn5WMZeFPuFX4Sld5Thjv3wwHC7OMAw1rXrUFuKZgLFGFUxKv6PJnJtS-h16Joc"/><div class="flex-1 min-w-0"><p class="font-title-sm text-title-sm text-on-primary font-bold truncate leading-tight">Claudia Morales</p><p class="font-label-sm text-label-sm text-on-primary-container truncate">Operaciones Tienda</p><p class="font-label-sm text-label-sm text-on-primary-container/80 truncate">claudia.morales@aquasuministros.com</p></div><button class="p-1.5 rounded-lg text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors" title="Cerrar sesión" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface/90 backdrop-blur-md shadow-[0_1px_4px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-6"><div class="flex items-center gap-4"><div class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high"><span class="h-2 w-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-md text-label-md text-on-surface-variant font-medium">Ribisoft ERP:</span><span class="font-label-md text-label-md text-secondary font-bold">En Línea (Sincronizado)</span></div><div class="hidden lg:flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px]">schedule</span><span>Villavicencio, Meta · GMT-5</span></div></div><div class="flex items-center gap-3"><div class="relative flex items-center"><input class="h-8 w-72 pl-8 pr-3 bg-surface-container-lowest border border-outline-variant rounded text-on-surface font-body-sm text-body-sm focus:outline-none focus:border-secondary" placeholder="Buscar por NIT, Cliente, N° Pedido o SKU..." type="text"/><span class="material-symbols-outlined absolute left-2 text-on-surface-variant text-[18px]">search</span></div><button class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs5fSJwFhlYAZR5S0-jtJ-5MFrxcbQCJc2rSZKDm9OvxNkSC5yFD9nPYA0s1NdBIvU3QrxUuu6T5uo_npVUHSZyi0d5x4-LpMzWoSiC-q9UezKKMNVKzJvPFSDyNthnO_5uwBXjmEHwZOzWr6mmly2q_bTPVwgeI8YjNjd7Yk5Jn5WMZeFPuFX4Sld5Thjv3wwHC7OMAw1rXrUFuKZgLFGFUxKv6PJnJtS-h16Joc"/></div></header><main class="relative pt-14 w-full px-6 py-6 bg-surface min-h-screen"><div class="flex flex-col w-full space-y-6">
+<!-- Operational Notice Banner -->
+<div class="bg-primary text-on-primary rounded-xl shadow-md p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="p-2.5 rounded-lg bg-primary-container text-on-primary-fixed-variant shrink-0 mt-0.5 md:mt-0">
+<span class="material-symbols-outlined text-[24px] text-secondary-container">local_shipping</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary-container font-bold">Regla Operativa Oficial · Política de Fletes</span>
+<span class="bg-surface-container-highest/20 text-on-primary text-[10px] px-2 py-0.5 rounded font-medium">Meta &amp; Llanos Orientales</span>
+</div>
+<p class="font-body-md text-body-md text-surface-bright leading-relaxed max-w-4xl">
+<strong class="text-white font-semibold">Domicilio GRATIS en compras iguales o superiores a $ 150.000 COP</strong> en zonas con tarifa aplicable. Envíos fuera de cobertura se despachan con <strong class="text-secondary-fixed font-semibold">“Flete por coordinar”</strong> vía transportadora aliada (Interrapidísimo / Envia / Servientrega) con cargo contraentrega o liquidación previa.
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0 self-end md:self-center">
+<button class="px-3 py-1.5 rounded-lg bg-primary-container hover:bg-on-primary-fixed-variant text-on-primary font-label-md text-label-md transition-colors flex items-center gap-1.5 shadow-sm" onclick="navigator.clipboard.writeText('Regla operativa: Domicilio GRATIS en compras &gt;= $ 150.000 COP en zonas aplicables.'); this.innerText = 'Copiado!';" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copiar Regla</span>
+</button>
+</div>
+</div>
+<!-- KPI Cards Overview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Card 1: Urban Coverage -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-1">Villavicencio Urbano</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Zonas Urbanas con Tarifa</h2>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">apartment</span>
+</div>
+</div>
+<div class="mt-4 pt-4 bg-surface-container-low/50 rounded-lg p-3">
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-numeric-lg text-numeric-lg text-primary font-bold">6 Zonas Activas</span>
+<span class="font-label-md text-label-md text-secondary font-semibold">Base $ 8.000 - $ 12.000</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
+<span>Despacho express 2-4h en bodega central</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Intermunicipal Routes -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-1">Rutas Programadas Meta</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Municipios Aledaños</h2>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">alt_route</span>
+</div>
+</div>
+<div class="mt-4 pt-4 bg-surface-container-low/50 rounded-lg p-3">
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-numeric-lg text-numeric-lg text-primary font-bold">4 Municipios</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-semibold">Tarifa $ 25.000 - $ 35.000</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="h-1.5 w-1.5 rounded-full bg-secondary-container"></span>
+<span>Acacías, Restrepo, Cumaral, Guamal</span>
+</div>
+</div>
+</div>
+<!-- Card 3: Rest of Country / Freight -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-1">Nacional &amp; Fuera de Ruta</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Sin Cobertura Directa</h2>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">swap_driving_apps_wheel</span>
+</div>
+</div>
+<div class="mt-4 pt-4 bg-surface-container-low/50 rounded-lg p-3">
+<div class="flex items-baseline justify-between mb-1">
+<span class="font-numeric-lg text-numeric-lg text-primary font-bold">Flete por Coordinar</span>
+<span class="font-label-md text-label-md text-outline font-semibold">Sin Gratuidad</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="h-1.5 w-1.5 rounded-full bg-outline"></span>
+<span>Transportadora aliada / Encomienda Llanos</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Grid: Interactive Map Visual + Sector Logistics Guide -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+<!-- Schematic Logistics Blueprint for Dispatch Team -->
+<div class="xl:col-span-5 bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">hub</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Esquema Operativo Logístico</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Corredores viales y radio de abastecimiento desde bodega Villavicencio</p>
+</div>
+<span class="px-2 py-1 bg-surface-container-high rounded font-label-sm text-label-sm text-primary font-bold">HQ Km 1 Vía Acacías</span>
+</div>
+<!-- Map & Logistics Diagram Viewport -->
+<div class="relative w-full rounded-xl overflow-hidden bg-surface-container-low p-4 flex flex-col gap-3 min-h-[340px] justify-between">
+<!-- Google Map Container Hook -->
+<div class="absolute inset-0 w-full h-full opacity-35 bg-cover bg-center" data-location="Villavicencio, Meta, Colombia" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAaLaYJhcU622XHiyVaqcU6fGB4EARYdIy6XZCjLEeE_R48bk6qYbRwG6JT-U1DjfRsHMSN3HR-M3aBLbLkZBDWb8loGOKWU79eT6SXY_wqZMW98T8SITE4keCZNgpYm0gaaI6peiJB0TxuMyCuQs2eyjFszRrZoOfmPGyrYUqb8sFp0HUob2eYTJMQSBK7MIuHZofvOVQrKUVVnl7wQfT_IqdmmldIyBpZpfgC9DY')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/30 to-surface-container-lowest/20 backdrop-blur-[1px]"></div>
+<!-- Overlay Logistics Topology Nodes -->
+<div class="relative z-10 grid grid-cols-2 gap-2 text-xs">
+<!-- Central Hub -->
+<div class="col-span-2 bg-surface-container-lowest/95 backdrop-blur-md rounded-lg p-2.5 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary animate-ping"></span>
+<div>
+<p class="font-title-sm text-title-sm text-primary font-bold leading-tight">Centro de Acopio Aqua Suministros</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Surtido Químicos, Cloros &amp; Tuberías · Bodega 4</p>
+</div>
+</div>
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold rounded">Punto 0</span>
+</div>
+<!-- Sector Card Node 1 -->
+<div class="bg-surface-container-lowest/90 backdrop-blur-md rounded-lg p-2 shadow-sm space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-bold">Eje 1: Norte / Salida Restrepo</span>
+<span class="text-[10px] text-secondary font-semibold">14 km</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">La Grama · Vanguardia · Cumaral</p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[85%]"></div>
+</div>
+</div>
+<!-- Sector Card Node 2 -->
+<div class="bg-surface-container-lowest/90 backdrop-blur-md rounded-lg p-2 shadow-sm space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-bold">Eje 2: Sur / Corredor Acacías</span>
+<span class="text-[10px] text-secondary font-semibold">28 km</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Porfía · Montecarlo · Guamal</p>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[95%]"></div>
+</div>
+</div>
+</div>
+<!-- Metric summary badges bottom -->
+<div class="relative z-10 bg-primary/90 text-on-primary backdrop-blur-md rounded-lg p-3 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-4">
+<div>
+<span class="font-label-sm text-label-sm text-on-primary-container block uppercase">Camiones Propios</span>
+<span class="font-numeric-table text-numeric-table font-bold">3 Vehículos NHR</span>
+</div>
+<div class="h-6 w-px bg-on-primary-fixed-variant/40"></div>
+<div>
+<span class="font-label-sm text-label-sm text-on-primary-container block uppercase">Motocarros Express</span>
+<span class="font-numeric-table text-numeric-table font-bold">2 Motocarros 500kg</span>
+</div>
+</div>
+<span class="px-2 py-1 bg-surface-container-highest/20 text-[11px] font-bold rounded text-secondary-container">Capacidad Óptima</span>
+</div>
+</div>
+<!-- Quick Delivery Rules Footer -->
+<div class="mt-4 pt-3 flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+          Límite peso urbano: 1.200 Kg por despacho
+        </span>
+<span class="font-label-md text-label-md text-primary font-bold">Corte: 2:00 PM diario</span>
+</div>
+</div>
+<!-- Dispatch Policies & Verification Box -->
+<div class="xl:col-span-7 bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Protocolo de Asignación de Tarifa</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Criterios de cobro y exenciones para asesores de mostrador y facturación web</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high px-2.5 py-1 rounded">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Solo Lectura · Verificado</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+<!-- Policy Step 1 -->
+<div class="bg-surface-container-low rounded-lg p-3.5 space-y-1.5">
+<div class="flex items-center gap-2 text-primary font-bold font-title-sm text-title-sm">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs">1</span>
+<span>Validación de Nomenclatura</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            El sistema cruza el barrio o corregimiento registrado. Si el predio está en perímetro urbano de Villavicencio, aplica tarifa de Zona 1 a 3.
+          </p>
+</div>
+<!-- Policy Step 2 -->
+<div class="bg-surface-container-low rounded-lg p-3.5 space-y-1.5">
+<div class="flex items-center gap-2 text-primary font-bold font-title-sm text-title-sm">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs">2</span>
+<span>Umbral de Descuento ($ 150.000)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Subtotales antes de IVA ≥ $ 150.000 COP descuentan el 100% de la tarifa base en zonas urbanas tipo A y B automáticamente en el checkout.
+          </p>
+</div>
+<!-- Policy Step 3 -->
+<div class="bg-surface-container-low rounded-lg p-3.5 space-y-1.5">
+<div class="flex items-center gap-2 text-primary font-bold font-title-sm text-title-sm">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs">3</span>
+<span>Químicos a Granel y Pastillas</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Canecas de Hipoclorito (50kg) o Sulfato no tienen recargo adicional en zonas con tarifa fija urbana, siempre que el vehículo tenga acceso pavimentado.
+          </p>
+</div>
+<!-- Policy Step 4 -->
+<div class="bg-surface-container-low rounded-lg p-3.5 space-y-1.5">
+<div class="flex items-center gap-2 text-primary font-bold font-title-sm text-title-sm">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs">4</span>
+<span>Rutas Regionales Fuera de Límite</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Municipios sin ruta directa (ej. Puerto López, San Martín, Granada) se rotulan en bodega para entrega al operador logístico tercerizado en Villavo.
+          </p>
+</div>
+</div>
+<!-- Live Filter Bar inside Module -->
+<div class="bg-surface-container-high/40 p-3 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-3">
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<span class="font-label-md text-label-md text-on-surface font-semibold shrink-0">Filtrar por Cobertura:</span>
+<div class="flex items-center gap-1.5 flex-wrap">
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold shadow-sm" type="button">Todas (9)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-colors" type="button">Urbanas (4)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-colors" type="button">Intermunicipales (3)</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-colors" type="button">Especiales (2)</button>
+</div>
+</div>
+<div class="text-right w-full sm:w-auto">
+<span class="font-label-sm text-label-sm text-outline">Última actualización tarifaria: Hoy, 06:00 AM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Logistics Table (Read-Only) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-5 py-4 bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Matriz Detallada de Zonificación de Despachos</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Consulta oficial para coordinadores de pedidos y mesa de control de fletes</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<input class="h-8 pl-8 pr-3 bg-surface-container-lowest rounded text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-secondary w-64" id="zoneTableSearch" placeholder="Buscar zona, sector o municipio..." type="text"/>
+<span class="material-symbols-outlined absolute left-2 top-2 text-[16px] text-outline">search</span>
+</div>
+<button class="px-3 py-1.5 rounded bg-surface-container-lowest hover:bg-surface-container text-primary font-label-md text-label-md font-semibold flex items-center gap-1 shadow-sm transition-colors" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Imprimir Matriz</span>
+</button>
+</div>
+</div>
+<!-- Responsive Table Container -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/60 text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-3 px-4 font-bold">Zona / Sectores Comprendidos</th>
+<th class="py-3 px-4 font-bold">Tipo Cobertura</th>
+<th class="py-3 px-4 font-bold text-right">Tarifa Base</th>
+<th class="py-3 px-4 font-bold">Condiciones de Gratuidad</th>
+<th class="py-3 px-4 font-bold">Tiempo Estimado</th>
+<th class="py-3 px-4 font-bold">Días y Horarios</th>
+<th class="py-3 px-4 font-bold text-center">Estado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-on-surface font-body-sm text-body-sm">
+<!-- Row 1: Centro / Barzal -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-title-sm text-title-sm font-bold text-primary">Zona 1 - Centro Histórico &amp; Salud</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Barzal, Siete de Agosto, Centro, Maizaro, Villa María</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold bg-surface-container-high text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Con tarifa urbana
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right font-numeric-table text-numeric-table font-bold text-on-surface whitespace-nowrap tabular-nums">
+              $ 8.000 COP
+            </td>
+<td class="py-3.5 px-4">
+<div class="inline-flex items-center gap-1 text-secondary font-semibold font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Gratis sobre $ 150.000</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface">
+              Mismo día (2 a 4 horas)
+            </td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+              Lunes a Sábado · 8:00 AM - 5:30 PM
+            </td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container text-secondary">Activa</span>
+</td>
+</tr>
+<!-- Row 2: Grama / Catama -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-title-sm text-title-sm font-bold text-primary">Zona 2 - Norte, Grama &amp; Salida Catama</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">La Grama, El Trapiche, Catama, Gaviotas, Jordan, Virrey</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold bg-surface-container-high text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Con tarifa urbana
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right font-numeric-table text-numeric-table font-bold text-on-surface whitespace-nowrap tabular-nums">
+              $ 9.500 COP
+            </td>
+<td class="py-3.5 px-4">
+<div class="inline-flex items-center gap-1 text-secondary font-semibold font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Gratis sobre $ 150.000</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface">
+              Mismo día (2 a 4 horas)
+            </td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+              Lunes a Sábado · 8:00 AM - 5:30 PM
+            </td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container text-secondary">Activa</span>
+</td>
+</tr>
+<!-- Row 3: Porfía / Montecarlo -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-title-sm text-title-sm font-bold text-primary">Zona 3 - Corredor Sur &amp; Porfía</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Ciudad Porfía, Montecarlo, Playa Rica, Serramonte, Américas</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold bg-surface-container-high text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Con tarifa urbana
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right font-numeric-table text-numeric-table font-bold text-on-surface whitespace-nowrap tabular-nums">
+              $ 12.000 COP
+            </td>
+<td class="py-3.5 px-4">
+<div class="inline-flex items-center gap-1 text-secondary font-semibold font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Gratis sobre $ 150.000</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface">
+              Mismo día (3 a 5 horas)
+            </td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+              Lunes a Sábado · 8:00 AM - 5:00 PM
+            </td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container text-secondary">Activa</span>
+</td>
+</tr>
+<!-- Row 4: Vanguardia / Apiay -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-title-sm text-title-sm font-bold text-primary">Zona 4 - Periferia &amp; Corredor Apiay</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Vanguardia, Vía Puerto López hasta Apiay, Bella Suiza, Chichimene base</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold bg-surface-container-high text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Con tarifa urbana
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right font-numeric-table text-numeric-table font-bold text-on-surface whitespace-nowrap tabular-nums">
+              $ 15.000 COP
+            </td>
+<td class="py-3.5 px-4">
+<div class="inline-flex items-center gap-1 text-secondary font-semibold font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Gratis sobre $ 150.000</span>
+</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface">
+              Mismo día (Salida tarde 2:30 PM)
+            </td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+              Lunes a Viernes · 9:00 AM - 4:00 PM
+            </td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container text-secondary">Activa</span>
+</td>
+</tr>
+<!-- Row 5: Acacías Ruta -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-low/20">
+<td class="py-3.5 px-4">
+<div class="font-title-sm text-title-sm font-bold text-primary">Zona Intermunicipal A - Acacías</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Casco Urbano Acacías, Las Colinas, Dinamarca, Chichimene central</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold bg-surface-container-highest text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Tarifa intermunicipal
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right font-numeric-table text-numeric-table font-bold text-on-surface whitespace-nowrap tabular-nums">
+              $ 25.000 COP
+            </td>
+<td class="py-3.5 px-4">
+<span class="text-outline font-label-md text-label-md">No aplica gratuidad (Flete fijo)</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface">
+              24 horas (Día siguiente)
+            </td>
+<td class="py-3.5 px-4 text-on-surface-variant font-medium">
+              Martes, Jueves y Sábado
+            </td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container-high text-primary">Ruta Fija</span>
+</td>
+</tr>
+<!-- Row 6: Restrepo & Cumaral -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-low/20">
+<td class="py-3.5 px-4">
+<div class="font-title-sm text-title-sm font-bold text-primary">Zona Intermunicipal B - Restrepo / Cumaral</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Casco urbano Restrepo, Salinas, Cumaral, Guacavía</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold bg-surface-container-highest text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Tarifa intermunicipal
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right font-numeric-table text-numeric-table font-bold text-on-surface whitespace-nowrap tabular-nums">
+              $ 28.000 COP
+            </td>
+<td class="py-3.5 px-4">
+<span class="text-outline font-label-md text-label-md">No aplica gratuidad (Flete fijo)</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface">
+              24 a 48 horas
+            </td>
+<td class="py-3.5 px-4 text-on-surface-variant font-medium">
+              Lunes, Miércoles y Viernes
+            </td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container-high text-primary">Ruta Fija</span>
+</td>
+</tr>
+<!-- Row 7: Guamal / Castilla La Nueva -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-low/20">
+<td class="py-3.5 px-4">
+<div class="font-title-sm text-title-sm font-bold text-primary">Zona Intermunicipal C - Guamal &amp; Castilla</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Vía San Martín, Castilla la Nueva, Guamal Centro, Humadea</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold bg-surface-container-highest text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Tarifa intermunicipal
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right font-numeric-table text-numeric-table font-bold text-on-surface whitespace-nowrap tabular-nums">
+              $ 35.000 COP
+            </td>
+<td class="py-3.5 px-4">
+<span class="text-outline font-label-md text-label-md">No aplica gratuidad (Flete fijo)</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface">
+              48 horas
+            </td>
+<td class="py-3.5 px-4 text-on-surface-variant font-medium">
+              Miércoles y Viernes únicamente
+            </td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container-high text-primary">Ruta Fija</span>
+</td>
+</tr>
+<!-- Row 8: Fuera de Villavicencio / Resto Meta -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-title-sm text-title-sm font-bold text-primary">Zona Especial Meta - Puerto López / Granada / San Martín</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Municipios intermedios sin troncal diaria Aqua Suministros</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                Sin cobertura directa
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-md text-label-md font-bold">Flete por coordinar</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-outline font-label-md text-label-md">Pago contraentrega transportadora</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface">
+              24 a 72 horas (Según operador)
+            </td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+              Radicación Lunes a Viernes 11:00 AM
+            </td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container text-outline">Tercerizado</span>
+</td>
+</tr>
+<!-- Row 9: Nacional -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-title-sm text-title-sm font-bold text-primary">Zona Especial Nacional - Resto del País</div>
+<div class="text-on-surface-variant font-body-sm text-body-sm">Bogotá D.C., Casanare, Guaviare, Vichada, resto de Colombia</div>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold bg-surface-container text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                Sin cobertura directa
+              </span>
+</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-md text-label-md font-bold">Flete por coordinar</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-outline font-label-md text-label-md">Guía cobro en destino / Convenio Ribisoft</span>
+</td>
+<td class="py-3.5 px-4 whitespace-nowrap font-medium text-on-surface">
+              Coordinación logística (3 a 5 días)
+            </td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+              Despacho a terminal según guía
+            </td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container text-outline">Tercerizado</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Ribisoft Audit Status -->
+<div class="px-5 py-3.5 bg-surface-container-low border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-secondary"></span>
+<span>Zonificación sincronizada con el maestro de fletes del ERP <strong>Ribisoft Web v4.8</strong></span>
+</div>
+<div class="flex items-center gap-4">
+<span>Mostrando 9 configuraciones geográficas</span>
+<button class="text-secondary hover:underline font-label-md text-label-md font-bold flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Historial de tarifas</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Direct WhatsApp Support Box for Dispatch Inquiries -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#15803D]/10 text-[#15803D] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">support_agent</span>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface font-bold">¿Cliente con finca, vereda o punto especial fuera del mapa?</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Coordine flete personalizado con el despacho central vía línea interna WhatsApp de patio.</p>
+</div>
+</div>
+<a class="px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white font-title-sm text-title-sm font-semibold flex items-center gap-2 transition-colors shrink-0 shadow-sm" href="https://wa.me/573100000000?text=Hola%20Patio%20Aqua%20Suministros,%20solicito%20cotizaci%C3%B3n%20de%20flete%20especial" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Contactar Despacho Patio</span>
+</a>
+</div>
+</div>
+<script>
+  // Ensure the sidebar navigation highlights 'Zonas de domicilio'
+  (function initActiveMenu() {
+    const links = document.querySelectorAll('aside nav a[data-path]');
+    links.forEach(link => {
+      if (link.getAttribute('data-path') === 'zonas-de-domicilio') {
+        link.classList.remove('text-on-primary', 'hover:bg-on-primary-fixed-variant');
+        link.classList.add('bg-surface', 'text-primary', 'font-bold', 'shadow-sm');
+      } else {
+        link.classList.remove('bg-surface', 'text-primary', 'font-bold', 'shadow-sm');
+      }
+    });
+
+    // Real-time table filter logic
+    const searchInput = document.getElementById('zoneTableSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        const query = e.target.value.toLowerCase().trim();
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+          const text = row.innerText.toLowerCase();
+          row.style.display = text.includes(query) ? '' : 'none';
+        });
+      });
+    }
+  })();
+</script></main></div></body></html>

@@ -1,0 +1,16 @@
+import { AnnouncementBar } from "./AnnouncementBar";
+import { Footer } from "./Footer";
+import { Header } from "./Header";
+
+// Lo que rodea a las páginas públicas. Lo usan el layout de (tienda) y el 404
+// raíz; el panel de administración no lo lleva.
+export function MarcoTienda({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <AnnouncementBar />
+      <Header />
+      {children}
+      <Footer />
+    </>
+  );
+}

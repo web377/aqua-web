@@ -13,6 +13,7 @@
     "precios:sincronizar": "node --env-file=.env.local scripts/sincronizar-precios.ts"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "@turf/boolean-point-in-polygon": "^7.4.0",
     "@turf/helpers": "^7.4.0",

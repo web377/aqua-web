@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#0a3871","inverse-primary":"#abc7ff","surface-tint":"#3a5e99","surface-container-high":"#e2e7ff","outline":"#737781","surface-bright":"#faf8ff","surface-container-highest":"#dae2fd","error-container":"#ffdad6","on-primary-fixed":"#001b3f","on-error-container":"#93000a","background":"#faf8ff","on-error":"#ffffff","tertiary-fixed":"#ffdad6","on-tertiary":"#ffffff","on-surface":"#131b2e","inverse-on-surface":"#eef0ff","on-primary":"#ffffff","on-secondary-container":"#00476e","on-secondary-fixed-variant":"#004b73","on-tertiary-fixed":"#410002","primary":"#00234d","on-primary-fixed-variant":"#1f4680","on-secondary-fixed":"#001d31","secondary":"#006398","on-tertiary-container":"#ff7a6f","secondary-fixed":"#cce5ff","tertiary-fixed-dim":"#ffb4ab","primary-fixed":"#d7e3ff","tertiary-container":"#790008","inverse-surface":"#283044","surface-dim":"#d2d9f4","primary-fixed-dim":"#abc7ff","tertiary":"#500004","on-secondary":"#ffffff","surface-container-low":"#f2f3ff","surface-container":"#eaedff","error":"#ba1a1a","on-tertiary-fixed-variant":"#93000d","outline-variant":"#c3c6d1","secondary-container":"#5bb8fe","secondary-fixed-dim":"#93ccff","on-surface-variant":"#434750","surface-variant":"#dae2fd","on-background":"#131b2e","surface":"#faf8ff","on-primary-container":"#81a3e3","surface-container-lowest":"#ffffff"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{margin:"1.5rem","space-xl":"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xs":"0.25rem",gutter:"1rem","space-lg":"1rem"},fontFamily:{"label-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"title-sm":["Plus Jakarta Sans"],"numeric-table":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"numeric-lg":["Plus Jakarta Sans"]},fontSize:{"label-sm":["0.6875rem",{lineHeight:"0.875rem",letterSpacing:"0.05em",fontWeight:"600"}],"headline-lg":["1.375rem",{lineHeight:"1.75rem",letterSpacing:"-0.015em",fontWeight:"600"}],"title-sm":["0.9375rem",{lineHeight:"1.375rem",fontWeight:"600"}],"numeric-table":["0.875rem",{lineHeight:"1.25rem",fontWeight:"500"}],"headline-md":["1.125rem",{lineHeight:"1.5rem",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["0.8125rem",{lineHeight:"1.125rem",fontWeight:"400"}],"body-md":["0.875rem",{lineHeight:"1.25rem",fontWeight:"400"}],"headline-xl":["1.75rem",{lineHeight:"2.25rem",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.04em",fontWeight:"600"}],"numeric-lg":["1.25rem",{lineHeight:"1.5rem",fontWeight:"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-primary text-on-primary z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.08)]"><div class="flex flex-col"><div class="px-5 py-4 bg-primary-container flex items-center gap-3"><img alt="Aqua Suministros Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrB76Co-JtPGxFMQ2i9tVZpHB71nOE_wwgAj4tSxoLUyyk54ha6ZOSJwPKrW0I_n2PvdXKxLbAIrOJWNZkmhMGKhcDRmqBJD0uMJUJsid0QVN-zH37TS9W61yJ02sISC4ueKCpxuIvS9jrGINg1BqZBBMOpBu6WCuxrNc3Mgi2fKBIKxPBiT-1c9Av713SPXNhjI8CkptMO6X86_LxEKsEspGfEjiuVYFiSeRFz2I-E"/><div class="flex flex-col min-w-0"><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary truncate">Aqua Suministros</span><span class="font-label-sm text-label-sm text-on-primary-container truncate">Panel Operativo · Villavicencio</span></div></div><nav class="flex-1 px-3 py-4 space-y-4 overflow-y-auto" data-active-classes="bg-surface text-primary font-bold shadow-sm rounded-lg"><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Principal</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="resumen" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Resumen</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="pedidos" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Pedidos</span></div><span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">14</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="intentos-de-compra" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">shopping_cart_checkout</span><span>Intentos de compra</span></div></a></div><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Catálogo</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="productos" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Productos</span></div><span class="font-label-sm text-label-sm text-on-primary-container">250</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="lineas-de-producto" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">category</span><span>Líneas de producto</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="destacados-y-recien-llegados" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">star</span><span>Destacados y nuevos</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="banners-del-inicio" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">view_carousel</span><span>Banners del inicio</span></div></a></div><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Operaciones</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="pqr-y-devoluciones" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">assignment_late</span><span>PQR y devoluciones</span></div><span class="px-1.5 py-0.5 rounded bg-error text-on-error font-label-sm text-label-sm font-bold">3</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="zonas-de-domicilio" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Zonas de domicilio</span></div></a></div></nav></div><div class="p-3 bg-primary-container border-t border-on-primary-fixed-variant/20"><div class="flex items-center gap-3"><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-on-primary-container/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs5fSJwFhlYAZR5S0-jtJ-5MFrxcbQCJc2rSZKDm9OvxNkSC5yFD9nPYA0s1NdBIvU3QrxUuu6T5uo_npVUHSZyi0d5x4-LpMzWoSiC-q9UezKKMNVKzJvPFSDyNthnO_5uwBXjmEHwZOzWr6mmly2q_bTPVwgeI8YjNjd7Yk5Jn5WMZeFPuFX4Sld5Thjv3wwHC7OMAw1rXrUFuKZgLFGFUxKv6PJnJtS-h16Joc"/><div class="flex-1 min-w-0"><p class="font-title-sm text-title-sm text-on-primary font-bold truncate leading-tight">Claudia Morales</p><p class="font-label-sm text-label-sm text-on-primary-container truncate">Operaciones Tienda</p><p class="font-label-sm text-label-sm text-on-primary-container/80 truncate">claudia.morales@aquasuministros.com</p></div><button class="p-1.5 rounded-lg text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors" title="Cerrar sesión" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface/90 backdrop-blur-md shadow-[0_1px_4px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-6"><div class="flex items-center gap-4"><div class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high"><span class="h-2 w-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-md text-label-md text-on-surface-variant font-medium">Ribisoft ERP:</span><span class="font-label-md text-label-md text-secondary font-bold">En Línea (Sincronizado)</span></div><div class="hidden lg:flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px]">schedule</span><span>Villavicencio, Meta · GMT-5</span></div></div><div class="flex items-center gap-3"><div class="relative flex items-center"><input class="h-8 w-72 pl-8 pr-3 bg-surface-container-lowest border border-outline-variant rounded text-on-surface font-body-sm text-body-sm focus:outline-none focus:border-secondary" placeholder="Buscar por NIT, Cliente, N° Pedido o SKU..." type="text"/><span class="material-symbols-outlined absolute left-2 text-on-surface-variant text-[18px]">search</span></div><button class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs5fSJwFhlYAZR5S0-jtJ-5MFrxcbQCJc2rSZKDm9OvxNkSC5yFD9nPYA0s1NdBIvU3QrxUuu6T5uo_npVUHSZyi0d5x4-LpMzWoSiC-q9UezKKMNVKzJvPFSDyNthnO_5uwBXjmEHwZOzWr6mmly2q_bTPVwgeI8YjNjd7Yk5Jn5WMZeFPuFX4Sld5Thjv3wwHC7OMAw1rXrUFuKZgLFGFUxKv6PJnJtS-h16Joc"/></div></header><main class="relative pt-14 w-full px-6 py-6 bg-surface min-h-screen"><div class="flex flex-col w-full space-y-6">
+<!-- Operational ERP Sync & Context Banner -->
+<div class="w-full bg-surface-container-low p-4 rounded-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[24px]">view_quilt</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Gestión de Portada y Banners</h1>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">Producción v2.4</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Configura el impacto visual, campañas de temporada y vitrinas destacadas para Aqua Suministros Villavicencio.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 self-end md:self-auto">
+<button class="flex items-center gap-2 px-3 py-2 bg-surface-container-lowest text-primary rounded shadow-sm hover:bg-surface-container transition-all font-label-md text-label-md" onclick="previewStorefrontModal(true)" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span>Ver Tienda en Vivo</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded shadow-sm hover:bg-primary-container transition-all font-label-md text-label-md font-bold" onclick="saveStorefrontChanges()" type="button">
+<span class="material-symbols-outlined text-[18px]">cloud_done</span>
+<span>Publicar Cambios</span>
+</button>
+</div>
+</div>
+<!-- Main Tabs Switcher -->
+<div class="w-full bg-surface-container-lowest p-1.5 rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-1.5" role="tablist">
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-title-sm text-title-sm transition-all shadow-sm" id="tab-btn-banners" onclick="switchMainTab('banners')">
+<span class="material-symbols-outlined text-[20px]">view_carousel</span>
+<span>Banners del Inicio</span>
+<span class="px-2 py-0.2 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">4 Activos</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container font-title-sm text-title-sm transition-all" id="tab-btn-featured" onclick="switchMainTab('featured')">
+<span class="material-symbols-outlined text-[20px]">star_rate</span>
+<span>Destacados y Recién Llegados</span>
+<span class="px-2 py-0.2 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">2 Vitrinas</span>
+</button>
+</div>
+<div class="hidden sm:flex items-center gap-2 px-3 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">cached</span>
+<span>Caché CDN sincronizado hace 4 min</span>
+</div>
+</div>
+<!-- VIEW 1: BANNERS DEL INICIO -->
+<div class="space-y-6" id="view-banners">
+<!-- Top Action bar & Metrics Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Rotación Automática</p>
+<p class="font-numeric-lg text-numeric-lg text-on-surface">5.5 Segundos</p>
+<span class="font-body-sm text-body-sm text-secondary">Modo bucle continuo</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">autoplay</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Impresiones (Hoy)</p>
+<p class="font-numeric-lg text-numeric-lg text-on-surface">3,842</p>
+<span class="font-body-sm text-body-sm text-on-surface-variant">+14% vs ayer</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[28px]">ads_click</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div class="space-y-1">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">CTR Global Banners</p>
+<p class="font-numeric-lg text-numeric-lg text-on-surface">6.8%</p>
+<span class="font-body-sm text-body-sm text-secondary">Mayor tráfico: Cloro 91%</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[28px]">trending_up</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-4 rounded-xl flex items-center justify-between shadow-sm">
+<div class="space-y-2">
+<p class="font-title-sm text-title-sm text-on-surface font-bold">¿Lanzar campaña?</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sube banners en proporción desktop y mobile.</p>
+</div>
+<button class="flex items-center gap-1.5 px-3.5 py-2.5 bg-primary text-on-primary rounded font-label-md text-label-md font-bold shadow hover:bg-primary-container transition-all" onclick="toggleBannerDrawer(true)" type="button">
+<span class="material-symbols-outlined text-[20px]">add_photo_alternate</span>
+<span>Nuevo Banner</span>
+</button>
+</div>
+</div>
+<!-- Active Banners List with Drag Handle -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-5 py-4 bg-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">low_priority</span>
+<h2 class="font-title-sm text-title-sm text-on-surface font-bold">Secuencia de Banners en Carrusel Principal</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">(Arrastra para cambiar el orden de despliegue)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Prioridad de visualización: Izq → Der</span>
+</div>
+</div>
+<div class="divide-y divide-surface-container" id="banner-sortable-list">
+<!-- Banner Item 1 -->
+<div class="p-4 hover:bg-surface-container-low transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4 group">
+<div class="flex items-center gap-4 min-w-0">
+<button class="cursor-grab active:cursor-grabbing text-on-surface-variant hover:text-primary transition-colors p-1" title="Arrastrar posición">
+<span class="material-symbols-outlined text-[22px]">drag_indicator</span>
+</button>
+<div class="relative w-36 h-14 bg-surface-container-high rounded overflow-hidden flex-shrink-0 shadow-sm group-hover:scale-[1.02] transition-transform">
+<img class="w-full h-full object-cover" data-alt="Vibrante fotografía de una piscina cristalina iluminada por el sol con botellas de cloro granulado al fondo en tonos azul marino y turquesa." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv3zNqJv9ZYmG79HIlWP5hNVHyYpFKve0gOiI4fBI9at6TD_ve8VjWn_n9gWOtgwv0jROvLj4ysOX-HPbWmRpavXJvJ2eOxG6I-JfxitK0zZaQKfZYhKKEMbzWG1lo-CgGsXkkPFTitw2UPIRFsU1zq5RhdInmMh6NReB4SBJf_wJGU7DHo3Tm247xuj3-Hl4NdJxedLVmu-OzZil4KUE4ugNyME7WKbrLIy0W76Q"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-primary/80 text-on-primary font-label-sm text-[9px]">1920x640</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-bold">#1 Principal</span>
+<h3 class="font-title-sm text-title-sm text-on-surface truncate">Temporada de Vacaciones: Cloro y Químicos para Piscinas</h3>
+</div>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-3 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[14px]">link</span> /lineas/piscinas</span>
+<span>• Botón: "Ver Químicos y Cloro"</span>
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">devices</span> Dual (Desktop + Celular)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 justify-between lg:justify-end">
+<!-- Active Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+<span class="ml-2 font-label-md text-label-md text-on-surface">Activo</span>
+</label>
+<!-- Actions -->
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" onclick="openEditBannerModal('Temporada de Vacaciones')" title="Editar Banner" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container/40 rounded transition-colors" onclick="deleteBannerPrompt('Temporada de Vacaciones')" title="Eliminar Banner" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Banner Item 2 -->
+<div class="p-4 hover:bg-surface-container-low transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4 group">
+<div class="flex items-center gap-4 min-w-0">
+<button class="cursor-grab active:cursor-grabbing text-on-surface-variant hover:text-primary transition-colors p-1" title="Arrastrar posición">
+<span class="material-symbols-outlined text-[22px]">drag_indicator</span>
+</button>
+<div class="relative w-36 h-14 bg-surface-container-high rounded overflow-hidden flex-shrink-0 shadow-sm group-hover:scale-[1.02] transition-transform">
+<img class="w-full h-full object-cover" data-alt="Planta de filtración de agua industrial con tuberías pesadas y tambores químicos en azul y gris metálico en Villavicencio Meta." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGzFC7edMebb3G9tl-Bvo36Ko9hFLSZ16oraXhTNGqbCglLJ88OXed2lM-rd9n_y0rtowf4eN2PvgeiLuP0PwyPkL5LWRvmXRNEA5chfPywBlCsmNB70gPsJyKTINJLyGEQGU2LsflD0XLOITckrUcS--OgJFBOIZh0wrWXs3iRVXH0MF5LUS_SIpMBHnYf-dbDtLMFB4YZtZlG5ibiwdmtFYDIoAYSwCjSp2okO8"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-primary/80 text-on-primary font-label-sm text-[9px]">1920x640</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-bold">#2 Promoción</span>
+<h3 class="font-title-sm text-title-sm text-on-surface truncate">Tratamiento de Agua Potable y Residual para Industria</h3>
+</div>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-3 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[14px]">link</span> /lineas/industrial</span>
+<span>• Botón: "Cotizar por Tambor"</span>
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">devices</span> Dual (Desktop + Celular)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 justify-between lg:justify-end">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+<span class="ml-2 font-label-md text-label-md text-on-surface">Activo</span>
+</label>
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" onclick="openEditBannerModal('Tratamiento Industrial')" title="Editar Banner" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container/40 rounded transition-colors" onclick="deleteBannerPrompt('Tratamiento Industrial')" title="Eliminar Banner" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Banner Item 3 -->
+<div class="p-4 hover:bg-surface-container-low transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4 group">
+<div class="flex items-center gap-4 min-w-0">
+<button class="cursor-grab active:cursor-grabbing text-on-surface-variant hover:text-primary transition-colors p-1" title="Arrastrar posición">
+<span class="material-symbols-outlined text-[22px]">drag_indicator</span>
+</button>
+<div class="relative w-36 h-14 bg-surface-container-high rounded overflow-hidden flex-shrink-0 shadow-sm group-hover:scale-[1.02] transition-transform">
+<img class="w-full h-full object-cover" data-alt="Camión de carga y despachos de productos químicos con rótulos de seguridad viajando por la vía del Llano en Colombia." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVagJ5Zr06vf7g7BySWNmyQZ0G4-AvN7Yf21XjRzhI_wdwOX7hlBzOFnEZBlmRgfWwuNxoBemM-yj1Ihpn8T1KX1Y7SbrKk0PyNWQfqYhaubxFa1hgn5CzmdLxEQygKJv5RVVPu6Cfa7gU3VWBnWthtSEWsu_UAdvnb8rAL89XF3LfbPa_dYvHSoLmgDV1kKneK5rczCO_N-Kn8O2WqMUx_6Q13n0CdCKcrxuAMcg"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-primary/80 text-on-primary font-label-sm text-[9px]">1920x640</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-bold">#3 Logística</span>
+<h3 class="font-title-sm text-title-sm text-on-surface truncate">Despachos Exprés el mismo día en Villavicencio y Municipios</h3>
+</div>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-3 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1 text-secondary"><span class="material-symbols-outlined text-[14px]">link</span> /cobertura-meta</span>
+<span>• Botón: "Ver Zonas y Tarifas"</span>
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">devices</span> Dual (Desktop + Celular)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 justify-between lg:justify-end">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+<span class="ml-2 font-label-md text-label-md text-on-surface">Activo</span>
+</label>
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" onclick="openEditBannerModal('Despachos Exprés')" title="Editar Banner" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container/40 rounded transition-colors" onclick="deleteBannerPrompt('Despachos Exprés')" title="Eliminar Banner" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Banner Item 4 (Inactivo) -->
+<div class="p-4 bg-surface-container-high/40 hover:bg-surface-container-high/60 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4 group opacity-85">
+<div class="flex items-center gap-4 min-w-0">
+<button class="cursor-grab active:cursor-grabbing text-on-surface-variant hover:text-primary transition-colors p-1" title="Arrastrar posición">
+<span class="material-symbols-outlined text-[22px]">drag_indicator</span>
+</button>
+<div class="relative w-36 h-14 bg-surface-container-high rounded overflow-hidden flex-shrink-0 shadow-sm group-hover:scale-[1.02] transition-transform grayscale">
+<img class="w-full h-full object-cover" data-alt="Filtros de arena y bombas recirculadoras para albercas en exhibidor comercial limpio con tonos azul profundo." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnVv-7pRxoSsrpMsaz8ovXhtIJJ7Agtxa7i7HOj42nkNXCqC5vyUmw9ZqNoE3DENDkx3DyVUE7CeFBkBzybno-5J2FRQrT5fgT-1CzwMzc72ahICqot_cK8-dfb38ZJQ88bU95g2Ww0qBaQZy6Go4N7TEIPdMxZio5TpiqvmBr_GmaatWuRsUHJf-Fqrz5X58lEhQMjCXln9l_p9qLLBcM7NAXtDtbRZEkHxPTsQU"/>
+<span class="absolute bottom-1 right-1 px-1 rounded bg-on-surface-variant text-on-primary font-label-sm text-[9px]">1920x640</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-surface-variant text-on-surface-variant font-label-sm text-label-sm font-bold">Inactivo</span>
+<h3 class="font-title-sm text-title-sm text-on-surface-variant line-through truncate">Kits de Medición Digital y Test DPD 1 en Oferta</h3>
+</div>
+<div class="flex flex-wrap items-center gap-y-1 gap-x-3 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">link</span> /ofertas-medicion</span>
+<span>• Botón: "Comprar Ahora"</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">devices</span> Solo Escritorio</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 justify-between lg:justify-end">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+<span class="ml-2 font-label-md text-label-md text-on-surface-variant">Pausado</span>
+</label>
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" onclick="openEditBannerModal('Kits de Medición')" title="Editar Banner" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container/40 rounded transition-colors" onclick="deleteBannerPrompt('Kits de Medición')" title="Eliminar Banner" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- VIEW 2: DESTACADOS Y RECIÉN LLEGADOS -->
+<div class="space-y-6 hidden" id="view-featured">
+<!-- Top helper and limit indicators -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">recommend</span>
+<h2 class="font-title-sm text-title-sm text-on-surface font-bold">Vitrinas de Inicio Web</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Muestra hasta 8 productos por carrusel para optimizar velocidad de carga y conversión.</p>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant block uppercase">Regla de Negocio</span>
+<span class="font-label-md text-label-md text-primary font-bold">Máximo 8 items</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">sync_alt</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-bold">Sincronización Ribisoft ERP</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Precios e inventarios en vivo desde Villavicencio.</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md flex items-center gap-1.5 transition-colors" onclick="refreshErpStock()" type="button">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span>Verificar Stock</span>
+</button>
+</div>
+</div>
+<!-- Main Dual Column Workspace + Mini Preview Panel -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Columna 1: Productos Destacados (5 Cols) -->
+<div class="xl:col-span-4 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-4 bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">star</span>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold">Productos Destacados</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold" id="badge-featured-count">6 de 8 asignados</span>
+</div>
+<!-- Add product live search -->
+<div class="p-3 bg-surface-container-low">
+<div class="relative flex items-center">
+<input class="w-full h-9 pl-9 pr-8 bg-surface-container-lowest rounded font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary placeholder-on-surface-variant/70 shadow-sm" oninput="showLiveSearchResults(this, 'results-destacados')" placeholder="Añadir por SKU o nombre..." type="text"/>
+<span class="material-symbols-outlined absolute left-2.5 text-on-surface-variant text-[18px]">search</span>
+<span class="material-symbols-outlined absolute right-2.5 text-on-surface-variant text-[18px] cursor-pointer hover:text-primary">add_circle</span>
+</div>
+<!-- Dropdown search suggestions (hidden by default) -->
+<div class="hidden mt-2 bg-surface-container-lowest rounded-lg shadow-lg p-2 space-y-1 font-body-sm text-body-sm z-20" id="results-destacados">
+<div class="p-2 hover:bg-surface-container rounded cursor-pointer flex items-center justify-between" onclick="addFeaturedItem('SKU-1092', 'Floculante Líquido Poliacrilamida 20L', '$185.000')">
+<span>Floculante Poliacrilamida 20L <span class="font-label-sm text-label-sm text-on-surface-variant">(SKU-1092)</span></span>
+<span class="text-secondary font-bold text-numeric-table">+ Añadir</span>
+</div>
+<div class="p-2 hover:bg-surface-container rounded cursor-pointer flex items-center justify-between" onclick="addFeaturedItem('SKU-2041', 'Pastillas Tricloro 90% Cuádruple Acción', '$210.000')">
+<span>Pastillas Tricloro 90% <span class="font-label-sm text-label-sm text-on-surface-variant">(SKU-2041)</span></span>
+<span class="text-secondary font-bold text-numeric-table">+ Añadir</span>
+</div>
+</div>
+</div>
+<!-- List of items (Draggable) -->
+<div class="p-3 divide-y divide-surface-container flex-1 min-h-[380px]" id="featured-items-list">
+<!-- Item 1 -->
+<div class="py-2.5 flex items-center justify-between gap-3 group">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Tambor blanco de cloro granulado al 91 por ciento marca Aqua Suministros con etiqueta industrial azul." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGjTlijrm4wuAkMZZhmzb5M_65Xiu_KnbH5iQ9R8yx9EdxqJXOtAOhr9r61jbxT_TbtLQNoxetN-ArnBrkJ_Z2rEwaAlN-IcaHrReAN5vd8Z3L6aBMrEU0hk2nHXQy1BUEHc05_E47wKuHUgRA4SEjsCFsr_JN9ohDvm7X8m-DPHvd50efBX-gPRsaea2oZAUB97sG-zIPaAs7GRsyctFI9eJtZPJud6XBeVI56q0"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-bold">Cloro Granulado al 91% (Cuñete 45 Kg)</p>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU-0012</span>
+<span>•</span>
+<span class="text-secondary font-numeric-table font-bold">$345.000 COP</span>
+</div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" onclick="removeProductRow(this, 'featured')" title="Quitar de la vitrina" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Item 2 -->
+<div class="py-2.5 flex items-center justify-between gap-3 group">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Galón traslúcido de aceite de silicona para lubricación de sellos mecánicos y bandas industriales." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLkHqSsLJg8NesvsCkPJZj_qot9Y07Hd945-pE5H5SyCRM-gxnfS-9i7i0uvR1VdZNnnMPMb5p1T7FXeJS3HcCBAKf6Sp0ee12ktkYx8pJasjlWdu9s8BAKbMJtpA3liQHRics0fNnK0uNT8mU9FfcBZqbSM_KlaG8tOEw9jY1I5LXTGtPlKlo0TcIcPJNhIr2N4R4Jd7aj5Tn6zC9QVPA9y66Ky6XgjB-9uK5PtE"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-bold">Aceite de Silicona Grado Técnico Galón</p>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU-0489</span>
+<span>•</span>
+<span class="text-secondary font-numeric-table font-bold">$98.500 COP</span>
+</div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" onclick="removeProductRow(this, 'featured')" title="Quitar de la vitrina" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Item 3 -->
+<div class="py-2.5 flex items-center justify-between gap-3 group">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Bulto de sulfato de aluminio coagulante para tratamiento de agua potable con sello de pureza." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKGm8tQnHy301sFQ1JjzsZuadZZwK8L6NfU3aMBLAWznLBbgdVAZ2nsI8a97k7e_zrIJ7RgtGk_5oX0wfREykY5EOqgxaL-AhITrMjjORMwuRyeAoV0GwSGfGt9uEHOCAK32WOBc038Rbcc6AX5Ue6qstzHf5G6VkNbGbhhyrE3dA4cJ_ZjUFLw2B7E-acpw26Hp8M7gpL3LaOBmEB8rvNyA3BldtBovZip8JI2Y0"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-bold">Sulfato de Aluminio Tipo B (Bulto 50 Kg)</p>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU-0211</span>
+<span>•</span>
+<span class="text-secondary font-numeric-table font-bold">$84.000 COP</span>
+</div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" onclick="removeProductRow(this, 'featured')" title="Quitar de la vitrina" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Item 4 -->
+<div class="py-2.5 flex items-center justify-between gap-3 group">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Envase de galón con alguicida concentrado líquido azul para piscinas residenciales y comerciales." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmHPbVjdQ--GVy6DtlXciHoPFqiaJ38egPCWjQ10qwy7OUyvCK7RRYMTRowHxYi4D8bA12NdHpQHpdvY4hLCSnqZIvNEDpt5j3be-clLVwxzBHKNWRswl29EFhKT3bE6ggI1MLtd25MtHEfHHee1JB780up_UrPhd2puBGvwoG5h0AgnTQ0Hn62WnK0SMLucVCrCgNW4ZNryyXmLWyH7I-n1PA6pfvcv-8xkEkjok"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-bold">Alguicida Concentrado de Choque 4L</p>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU-0834</span>
+<span>•</span>
+<span class="text-secondary font-numeric-table font-bold">$56.000 COP</span>
+</div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" onclick="removeProductRow(this, 'featured')" title="Quitar de la vitrina" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Item 5 -->
+<div class="py-2.5 flex items-center justify-between gap-3 group">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Bolsa de bisulfato de sodio reductor de pH en polvo para balance hídrico seguro." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_ZyPXlQXXSMySHgfwkRRnAZq2sbOO-NYNOKWjIYTx-4Shcy0Mvl_sU4_3cBDEhV55lHXNd5j_IlapiGPpXn76U_6Z0pfKgJCFBuc6_JPsI-hGCUoRsE5-ZJAWgJk7ZnSfvAveocydz58nxD1jddmnapYYfRLiVIaQoAChDt9ySQA6n2U75eyPv_ZttsDuyMQViOIC-GLOSqYvvDibRolzrGKrTi44bPKskk6ejYA"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-bold">Disminuidor de pH (Bisulfato de Sodio 25Kg)</p>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU-0319</span>
+<span>•</span>
+<span class="text-secondary font-numeric-table font-bold">$115.000 COP</span>
+</div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" onclick="removeProductRow(this, 'featured')" title="Quitar de la vitrina" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Item 6 -->
+<div class="py-2.5 flex items-center justify-between gap-3 group">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Kit estuche azul con reactivos fotométricos para cloro libre y pH con tubos de ensayo graduados." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK6g_CHFBZivpBkB0L3Uiol8-Lroo5ZuUOcvphOci90hTQFJ7YTHFICrxgabtcwpeXdIc74oGR_p-EonseHKCFALd1HjPW7PyqTPy-ZdVgTWcOR_MBac0iXy3_3dXAwsrhBneeDq2RytvO3e4AROMT0sM9BbNhA1Jag9JPmmd25cLpnV1DHeIECHjuaLRY5A9ehDaUbaCPuuyocZ7hjIP7LcSYFwQxOnlSb68J_BE"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-bold">Comparador Colorimétrico Cloro/pH DPD</p>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU-0742</span>
+<span>•</span>
+<span class="text-secondary font-numeric-table font-bold">$142.000 COP</span>
+</div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" onclick="removeProductRow(this, 'featured')" title="Quitar de la vitrina" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Columna 2: Recién Llegados (5 Cols) -->
+<div class="xl:col-span-4 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-4 bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">new_releases</span>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold">Recién Llegados</h3>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-bold" id="badge-new-count">4 de 8 asignados</span>
+</div>
+<!-- Add product live search -->
+<div class="p-3 bg-surface-container-low">
+<div class="relative flex items-center">
+<input class="w-full h-9 pl-9 pr-8 bg-surface-container-lowest rounded font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary placeholder-on-surface-variant/70 shadow-sm" oninput="showLiveSearchResults(this, 'results-nuevos')" placeholder="Añadir por SKU o nombre..." type="text"/>
+<span class="material-symbols-outlined absolute left-2.5 text-on-surface-variant text-[18px]">search</span>
+<span class="material-symbols-outlined absolute right-2.5 text-on-surface-variant text-[18px] cursor-pointer hover:text-primary">add_circle</span>
+</div>
+<!-- Dropdown search suggestions -->
+<div class="hidden mt-2 bg-surface-container-lowest rounded-lg shadow-lg p-2 space-y-1 font-body-sm text-body-sm z-20" id="results-nuevos">
+<div class="p-2 hover:bg-surface-container rounded cursor-pointer flex items-center justify-between" onclick="addNewItem('SKU-3120', 'Turbidímetro Portátil de Alta Precisión', '$1.450.000')">
+<span>Turbidímetro Portátil <span class="font-label-sm text-label-sm text-on-surface-variant">(SKU-3120)</span></span>
+<span class="text-secondary font-bold text-numeric-table">+ Añadir</span>
+</div>
+</div>
+</div>
+<!-- List of items (Draggable) -->
+<div class="p-3 divide-y divide-surface-container flex-1 min-h-[380px]" id="new-items-list">
+<!-- Item 1 -->
+<div class="py-2.5 flex items-center justify-between gap-3 group">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Bomba electromagnética Seko dosificadora de químico con pantalla LED y perilla de ajuste analógico." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPJz10_wqTpAFEYWeq6LX80m4JfbGzhApiPM4CK7NfohE3m4iU4tfGtZ7LRPjPbkqrkhLOX7SY2_RLirw19eK-phSNWcyYKTSKxNiO4dBK3m6RpwXuzEF89DBIZ85n4WK-45U3s3mk0YZMdGBD9X9SUhAjq-tpoO77nGvi0SSd1HqXWvCkcRDGqarmI7VA5vlZZ0rIO32TCXum3DoIfMszUONGLDpxIO4lGEKbp5M"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-bold">Bomba Dosificadora Seko Tekna EVO 5L/h</p>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU-5021</span>
+<span>•</span>
+<span class="text-secondary font-numeric-table font-bold">$1.890.000 COP</span>
+</div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" onclick="removeProductRow(this, 'new')" title="Quitar de la vitrina" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Item 2 -->
+<div class="py-2.5 flex items-center justify-between gap-3 group">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Medidor digital de pH tipo bolígrafo sumergible profesional con pantalla LCD retroiluminada en verde." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA20dGXLqNOWs-aiPtYnrIXm2F8pUhfVsHrrZirA6EiZUegGHS-6mFeuua6JMJl2w5lret9pJiawsqjIWKcHDE5HCNykhjKV7YF-bgBCOyVz1SM3D_s_WYtbBfXipFbDTMgtfG-vCFBunEJey77TZe2EaQzaFczrQ_NXVgdPHvBAH8bUhRuQlP4zG9PDXRl2nm1JcH7U_JiORtKxdcFgykBsl55_sSTqPEADVvJ3oM"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-bold">Medidor Digital pH Pen impermeable IP67</p>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU-5044</span>
+<span>•</span>
+<span class="text-secondary font-numeric-table font-bold">$195.000 COP</span>
+</div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" onclick="removeProductRow(this, 'new')" title="Quitar de la vitrina" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Item 3 -->
+<div class="py-2.5 flex items-center justify-between gap-3 group">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Bote plástico de pastillas tricloro 90 por ciento de tres pulgadas para dosificador flotante de piscina." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAExff155lvc3yPAfueQSiym6abrAPqpuLs9pWe6s-7YjPZM5z2VZEsyy1e2DmggYm8OSIEG2igsN9tyBGXEbYWMyKkUK-wk22TRyJYW-oqqwvCRx8hc2ptlQnHQqPR29mHSHJborQpDgntNJgCWFWidCukHpl6tUue9X3yp71iYpi2rPBkfbwOs-xBfyCiz-5Xb9helIOPZTXycv26FcDs4jtl4wvA20tGE61KepQ"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-bold">Pastillas Tricloro 90% Estabilizado (Pote 5Kg)</p>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU-1823</span>
+<span>•</span>
+<span class="text-secondary font-numeric-table font-bold">$168.000 COP</span>
+</div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" onclick="removeProductRow(this, 'new')" title="Quitar de la vitrina" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Item 4 -->
+<div class="py-2.5 flex items-center justify-between gap-3 group">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Manómetro de glicerina en caja de acero inoxidable con conexión posterior de un cuarto de pulgada." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM87YuKnpA5c8f50M_Zo5bKHrcLRf2nN12yuYJgFjVjaa2Siqggm6BzDGB3I0q-ZhK4Nu72QXnBEmTQloyJiTfp5Eb9Lr-qdr1RgxPcVLxNSpJBiCfMeuNQ3gKtpMbF--bnPfOl6a_PcF-vrUnIJiB0vX9dyA4PKlKSyhKgPvl9zvrzFonWn7-__XLUdk7AF_mT5JYM1xNxGj-uFAHMHr2NQpXpJMY4sV2G4dw_wY"/>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate font-bold">Manómetro Acero Inoxidable 0-60 PSI Glicerina</p>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>SKU-6102</span>
+<span>•</span>
+<span class="text-secondary font-numeric-table font-bold">$78.000 COP</span>
+</div>
+</div>
+</div>
+<button class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" onclick="removeProductRow(this, 'new')" title="Quitar de la vitrina" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Mini-panel lateral: Vista Previa Rápida del Carrusel (4 Cols) -->
+<div class="xl:col-span-4 bg-surface-container-lowest rounded-xl shadow-sm p-4 space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">devices</span>
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold">Vista Previa en Tienda</h3>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Simulación 380px</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Así visualizará un cliente en Villavicencio el carrusel de productos en la pantalla inicial de su teléfono.</p>
+<!-- Mock Phone Frame -->
+<div class="w-full bg-surface-container-high rounded-xl p-3 shadow-inner space-y-3">
+<!-- Mock Header in Phone -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-label-sm font-bold text-primary">AQUA SUMINISTROS</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">shopping_cart</span>
+</div>
+<!-- Section title mock -->
+<div class="flex items-center justify-between px-1">
+<span class="font-label-md text-label-md font-bold text-on-surface">✨ Lo más vendido</span>
+<span class="font-label-sm text-label-sm text-secondary">Ver todo →</span>
+</div>
+<!-- Mock Carousel Horizontal Scroll Cards -->
+<div class="flex gap-2.5 overflow-x-auto pb-2" style="scrollbar-width: thin;">
+<!-- Mock Card 1 -->
+<div class="w-32 bg-surface-container-lowest rounded-lg p-2 flex-shrink-0 shadow-sm space-y-1.5">
+<div class="w-full h-20 bg-surface-container rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Cuñete de cloro granulado al 91 por ciento presentado limpiamente para comercio electrónico." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrKFRvMV3DoynxJ6_vveHTHFm1yEgkwfzDRkQWFiZbdFSiuUc0eqE1i4Nrk6DVKaJ78fts2jqen1zjpj8QaXHDQwCKF5CD97pOU2od2QYxqmhoKINrw_lWGVf69V-Eei3HsuLj2stzlEB2bID7jdhkIsU4ijxy_ys-Kio2U1HsLWPH66iEx7P3WP9ylVSJRogUvVEhanHi658tNxLPgyDekctSL6FKbVpbb80c-8A"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface font-bold line-clamp-2">Cloro Granulado 91%</p>
+<p class="font-label-sm text-label-sm text-secondary font-numeric-table font-bold">$345.000</p>
+<button class="w-full py-1 bg-primary text-on-primary font-label-sm text-[10px] rounded">Agregar</button>
+</div>
+<!-- Mock Card 2 -->
+<div class="w-32 bg-surface-container-lowest rounded-lg p-2 flex-shrink-0 shadow-sm space-y-1.5">
+<div class="w-full h-20 bg-surface-container rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Envase de galón de aceite de silicona sobre fondo neutro de estudio de producto." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU_rlM7JE6hug29-Og9BA7oUGwSFAbFOGKz-cGJmtmo1D6WATntPbxbKETzaFz6pNbOQzFKb6VpV95BJt8Pr2BZ1aHTNm7w0WrPO2xAEd8vnmloBwOt3DrhFXPQbh_l7UAdrbaijzyp7_d48wvysdSklpuhHX3K2Jzkcs5L_6hiIQz-uWwzzsF8UEf5seNHJeeLqEB5-1Oh8xu5HuPZcmNDw4BC-hmetPdwGms0cY"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface font-bold line-clamp-2">Aceite Silicona Galón</p>
+<p class="font-label-sm text-label-sm text-secondary font-numeric-table font-bold">$98.500</p>
+<button class="w-full py-1 bg-primary text-on-primary font-label-sm text-[10px] rounded">Agregar</button>
+</div>
+<!-- Mock Card 3 -->
+<div class="w-32 bg-surface-container-lowest rounded-lg p-2 flex-shrink-0 shadow-sm space-y-1.5">
+<div class="w-full h-20 bg-surface-container rounded overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Bulto de sulfato de aluminio blanco para purificación y coagulación en acueductos." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABqMB-wLfLrBfEaZcoJtZwNEZs8bZzabl_SBb9dudbEeQ7byn8lfRCIsERmUV1_jCFElksHqJhyOijI11HdyzesF6_p8p8ha8CQ2ti40y4NfoisNjywa8UIpUgJJOwWUS8j9_pFTYU_6PMUrZ_nc9cmnSa_LMwgrLod6_y27dYmH0DZjUIz8T-LmWIZZTOAAba53nRYSCIXlFiMXMrrWnDM64AJzNUOuUUDh7HEeQ"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface font-bold line-clamp-2">Sulfato Aluminio 50kg</p>
+<p class="font-label-sm text-label-sm text-secondary font-numeric-table font-bold">$84.000</p>
+<button class="w-full py-1 bg-primary text-on-primary font-label-sm text-[10px] rounded">Agregar</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container p-3 rounded-lg flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">tips_and_updates</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong>Recomendación:</strong> Mantén los productos de alta rotación (químicos básicos) en los tres primeros puestos para elevar la tasa de checkout en clientes recurrentes de hotelería.
+          </p>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL / DRAWER EXPANDIBLE: NUEVO / EDITAR BANNER -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden transition-opacity" id="banner-drawer-backdrop">
+<div class="fixed inset-y-0 right-0 max-w-2xl w-full bg-surface-container-lowest shadow-2xl flex flex-col z-50">
+<!-- Drawer Header -->
+<div class="px-6 py-4 bg-primary text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[24px]">add_photo_alternate</span>
+<div>
+<h3 class="font-headline-md text-headline-md font-bold leading-tight" id="drawer-title">Configurar Banner de Inicio</h3>
+<p class="font-label-sm text-label-sm text-on-primary-container">Especificaciones exactas de resolución responsive</p>
+</div>
+</div>
+<button class="p-1 rounded text-on-primary hover:bg-primary-container transition-colors" onclick="toggleBannerDrawer(false)" type="button">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<!-- Drawer Form Body -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- Dual Image Upload Zone with explicit visual aspect ratios -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="font-title-sm text-title-sm text-on-surface font-bold">1. Materiales Gráficos Requeridos</span>
+<span class="font-label-sm text-label-sm text-error font-bold">* Formatos WebP o PNG recomendados</span>
+</div>
+<!-- Desktop Image Upload (1920x640) -->
+<div class="bg-surface-container-low p-4 rounded-xl space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">desktop_windows</span>
+                Versión Escritorio (1920 x 640 px - Proporción 3:1)
+              </span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Obligatorio</span>
+</div>
+<div class="relative w-full h-32 bg-surface-container rounded-lg flex flex-col items-center justify-center p-3 text-center cursor-pointer hover:bg-surface-container-high transition-colors overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity" data-alt="Banner horizontal azul institucional con imagen de piscinas cristalinas y tanques industriales de agua con tipografía blanca." id="preview-desktop-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB47IIRZpAcdG3fLGiM81vBnE7db9udmnE1-XeQkVPrWiybdXhHGy69XzhMACrD6IkzS_kPn8kRPIt8fYP-Sr_c4rWr_rgubsEfy2wzkbcV3glWv6DOTJZevJo4zRYA5bpAUEa5gSSozGUYgpXcItxKa1bAhYMQjjKqpYBoeVhUgkbVseGWfiv6M4TmvuJ0f3gExJrxE4CTucTLi2bk-MaiKTvTEuzUXbctmDv6Jo"/>
+<div class="relative z-10 flex flex-col items-center">
+<span class="material-symbols-outlined text-[28px] text-primary">cloud_upload</span>
+<span class="font-label-md text-label-md text-on-surface font-bold mt-1">Haz clic o arrastra la imagen aquí</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tamaño máx: 800 KB (Se comprime automáticamente)</span>
+</div>
+</div>
+</div>
+<!-- Mobile Image Upload (1080x1350) -->
+<div class="bg-surface-container-low p-4 rounded-xl space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">smartphone</span>
+                Versión Celular (1080 x 1350 px - Proporción 4:5 vertical)
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Recomendado</span>
+</div>
+<div class="flex gap-4 items-center">
+<div class="relative w-28 h-36 bg-surface-container rounded-lg flex flex-col items-center justify-center p-2 text-center cursor-pointer hover:bg-surface-container-high transition-colors overflow-hidden group flex-shrink-0">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity" data-alt="Banner vertical vertical optimizado para smartphone con químicos y productos de tratamiento de agua en primer plano." id="preview-mobile-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtvVJruht84cx92rKsvmVM374OZum-6rV_FUKl4axa_18esuNjCEZBv8MsJE8ASvr-_05gchdlmrwW-6EyRN2OvaoxBepBnlcddPEIiQi1b86Lx71f6DZVwSpcftmHQPxFV4zXXcrmWCvW78dZSnu0ThORTmRySnv8NoSO2HhG9_0jUKrbr2DC96h9wzfMrRjzSzNyMgGW33yg2Pwpfry2Fk69UmlfUx1fwXr88aw"/>
+<div class="relative z-10 flex flex-col items-center">
+<span class="material-symbols-outlined text-[20px] text-primary">add_a_photo</span>
+<span class="font-label-sm text-[10px] text-on-surface font-bold mt-1">Cargar</span>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<p class="font-body-sm text-body-sm text-on-surface">Evita textos cortados en pantallas móviles de clientes que compran por WhatsApp o celular en Villavicencio.</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Si no subes una versión vertical, el sistema recortará el centro del banner de escritorio.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Metadata & Commercial Copy -->
+<div class="space-y-4">
+<span class="font-title-sm text-title-sm text-on-surface font-bold block">2. Textos Comerciales y Accesibilidad</span>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-on-surface-variant block">Título Comercial del Banner</label>
+<input class="w-full h-10 px-3 bg-surface-container-lowest rounded font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary shadow-sm" id="input-banner-title" placeholder="Ej. Promoción de Cloro Granulado" type="text" value="Todo para el mantenimiento y desinfección de tu piscina"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-on-surface-variant block">Texto Alternativo (Accesibilidad / SEO)</label>
+<input class="w-full h-10 px-3 bg-surface-container-lowest rounded font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary shadow-sm" id="input-banner-alt" placeholder="Describe la imagen para lectores de pantalla" type="text" value="Aqua Suministros - Productos químicos y clarificantes en oferta Villavicencio"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-on-surface-variant block">Texto del Botón CTA</label>
+<input class="w-full h-10 px-3 bg-surface-container-lowest rounded font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary shadow-sm" id="input-banner-btn" placeholder="Ej. Cotizar por WhatsApp" type="text" value="Ver químicos y cloro"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-on-surface-variant block">Enlace de Destino (URL o Categoría)</label>
+<input class="w-full h-10 px-3 bg-surface-container-lowest rounded font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary shadow-sm" id="input-banner-link" placeholder="Ej. /lineas/quimicos-industriales" type="text" value="/lineas/piscinas"/>
+</div>
+</div>
+</div>
+<!-- Schedule & Status -->
+<div class="bg-surface-container p-4 rounded-xl flex items-center justify-between">
+<div class="space-y-0.5">
+<span class="font-title-sm text-title-sm text-on-surface font-bold block">Publicar de inmediato</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">El banner entrará en rotación activa al guardar.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="px-6 py-4 bg-surface-container-low flex items-center justify-between gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest hover:bg-surface-container text-on-surface rounded font-label-md text-label-md transition-colors" onclick="toggleBannerDrawer(false)" type="button">
+          Cancelar
+        </button>
+<div class="flex items-center gap-3">
+<button class="px-5 py-2 bg-primary hover:bg-primary-container text-on-primary rounded font-label-md text-label-md font-bold shadow transition-all flex items-center gap-2" onclick="saveBannerItem()" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Guardar Banner</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL: CONFIRMACIÓN DE BORRADO -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" id="delete-confirm-modal">
+<div class="bg-surface-container-lowest rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
+<div class="flex items-center gap-3 text-error">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">delete_forever</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface font-bold">¿Eliminar este banner?</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="delete-modal-msg">
+        Esta acción retirará la imagen de los servidores de caché y de la rotación principal de la tienda web.
+      </p>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface rounded font-label-md text-label-md" onclick="closeDeleteModal()" type="button">
+          Cancelar
+        </button>
+<button class="px-4 py-2 bg-error hover:bg-tertiary-container text-on-error rounded font-label-md text-label-md font-bold shadow" onclick="confirmDeleteAction()" type="button">
+          Sí, eliminar definitivamente
+        </button>
+</div>
+</div>
+</div>
+<!-- MODAL: VISTA PREVIA GENERAL DE TIENDA -->
+<div class="fixed inset-0 bg-primary/60 backdrop-blur-md z-50 hidden flex items-center justify-center p-6" id="storefront-preview-modal">
+<div class="bg-surface-container-lowest rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+<div class="px-6 py-3.5 bg-primary text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span class="font-title-sm text-title-sm font-bold">Simulación en Vivo · Aqua Suministros</span>
+</div>
+<button class="p-1 rounded hover:bg-primary-container text-on-primary" onclick="previewStorefrontModal(false)" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto bg-surface p-6 space-y-8">
+<!-- Mock Nav -->
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div class="font-headline-md text-headline-md font-bold text-primary">Aqua Suministros</div>
+<div class="flex gap-4 text-on-surface-variant font-label-md text-label-md">
+<span>Piscinas</span>
+<span>Tratamiento de Agua</span>
+<span>Equipos</span>
+<span>Contacto Villavicencio</span>
+</div>
+</div>
+<!-- Mock Hero Banner Active -->
+<div class="relative w-full h-72 rounded-2xl overflow-hidden shadow-lg flex items-center px-10 text-on-primary">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Fotografía panorámica de piscina de lujo en el Llano colombiano con agua reluciente y accesorios de filtración con tonos azules y cyan." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwpXjyO9P3DzI58HXuzFg7ldGsRsFpZUflxQDPEtz-c0uygDqU4inF3y6ER8cUwzhlyQOSEABujDatITFLFtf7YL8i3t02XoPcj5SZfXAEBqL08jmPNe2fIyjZqX7nNSsreyu962dJL-rThGFwAph3pyyD-xUXbDyf_gqdrQpCbqanHY7MMaDdEl4oSdKBtY3rQPBmivlYMNe_q5H2sVUwYt2X9xcnE78YxcNM7eQ"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/60 to-transparent"></div>
+<div class="relative z-10 max-w-lg space-y-3">
+<span class="px-2.5 py-1 rounded bg-secondary text-on-primary font-label-sm text-label-sm font-bold uppercase">Temporada Verano</span>
+<h2 class="font-headline-xl text-headline-xl font-bold">Todo para el mantenimiento de tu piscina</h2>
+<button class="px-5 py-2.5 rounded bg-secondary-container text-on-secondary-container font-title-sm text-title-sm font-bold shadow hover:bg-white transition-all">Ver químicos y cloro</button>
+</div>
+</div>
+<!-- Mock Vitrina Productos Destacados -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface">Productos Destacados</h3>
+<span class="font-label-md text-label-md text-secondary font-bold">Explorar catálogo →</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-sm space-y-2">
+<div class="w-full h-32 bg-surface-container rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Cuñete de cloro granulado para tratamiento y balance de agua en piscina comercial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIKpt95DfaLgdfU86_sp3WM1VVJFMzbSl7FlZrXwzTjo-pWRJKR6gv7Gl6yDBa8gcZboKPvogmzG4WmiZgrHu76fGME4R_OZYMadG4xNCIpdJbyRHu06-NLeGGLhjLD7wKH5o4g7_UIfCgDAvQFwdBc3o3MN3HAwTcgrb2AV2DW9L85nZSpvzFiOC1AlET7dCav_UYRa-stn518DelC63SenxIjoxWoog8dgDztGA"/>
+</div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Cloro Granulado al 91%</p>
+<p class="font-numeric-table text-numeric-table font-bold text-secondary">$345.000 COP</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-sm space-y-2">
+<div class="w-full h-32 bg-surface-container rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Galón de aceite de silicona para lubricación industrial en planta de agua." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRWSkpoYO-1APqXA_jg--9qUu586USpS1gi5aNzPagoiDfhDtPURo7XAmX7soSyod5a-avWL7vCerORZOJiRwOrzgDe52kzvZF-rmvli3iArpdCXJwJAUJSxxafEOIpWIb83_lf-zw85x6ODkE9XSsewK1XILuzxmOrHDo1BeuPaUstelOZgA42aDO6Af4w3CX2yNSlh7D4IUQRycrW-QxCPC_MXFoFvGT61bYEhk"/>
+</div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Aceite de Silicona Galón</p>
+<p class="font-numeric-table text-numeric-table font-bold text-secondary">$98.500 COP</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-sm space-y-2">
+<div class="w-full h-32 bg-surface-container rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Bulto de sulfato de aluminio para coagulación de sedimentos hídricos." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1cSPAxsgN8vxAqfZQt9uno2jXrebBlSPcWyWpM5ELuCujJ1-ZSeyh5Z4XZjg1FJCGyoeOHzFSn2QsC2UbiywL5x19EmKWyz6DaOnxdTd3ZulWuEcQEYn2B-mFyxDeckd2MM-OJ_8LznZVEc1bMt46P0V2rSR5Kxd30H4YO1drDAdpOZMai7pVF56JriQ8VdyT3uFY10krp-AnrppL8MklZ4SBXngxEdlGDYPBAUc"/>
+</div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Sulfato de Aluminio 50kg</p>
+<p class="font-numeric-table text-numeric-table font-bold text-secondary">$84.000 COP</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-sm space-y-2">
+<div class="w-full h-32 bg-surface-container rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Envase de alguicida líquido azul para mantenimiento de albercas." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnaZPaHxo50XcxZhUjbyevrz5VurkM0z3VZtIuZnHbAV4j_EzrJIO51mp5ES9cNy4TTVMNqT-ap1LHxqiktl4IDrCCqWExQ-IQ-h72XnfxWlPGZBsVbD0lqwNxwARLKYNo5S8dnWVOwkjNnnpIWMlScovtQqJRpGIn3Xb0rl5UiZTe2Mqp4qj64BnARGcxzeIgLbOqvJSCa9VBYpa1wbyOHdkPxhE4Z5SFobKnxSs"/>
+</div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Alguicida Concentrado 4L</p>
+<p class="font-numeric-table text-numeric-table font-bold text-secondary">$56.000 COP</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification Toast Component -->
+<div class="fixed bottom-6 right-6 bg-primary text-on-primary px-4 py-3 rounded-xl shadow-xl z-50 hidden flex items-center gap-3 transition-transform" id="toast-notification">
+<span class="material-symbols-outlined text-[20px] text-secondary-container" id="toast-icon">check_circle</span>
+<span class="font-body-sm text-body-sm font-bold" id="toast-message">Cambios guardados con éxito</span>
+</div>
+</div>
+<script>
+  // Tab Switcher between 'Banners del Inicio' and 'Destacados y Recién Llegados'
+  function switchMainTab(tab) {
+    const bannersView = document.getElementById('view-banners');
+    const featuredView = document.getElementById('view-featured');
+    const bannersBtn = document.getElementById('tab-btn-banners');
+    const featuredBtn = document.getElementById('tab-btn-featured');
+
+    if (tab === 'banners') {
+      bannersView.classList.remove('hidden');
+      featuredView.classList.add('hidden');
+
+      bannersBtn.className = "flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-title-sm text-title-sm transition-all shadow-sm";
+      featuredBtn.className = "flex items-center gap-2 px-5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container font-title-sm text-title-sm transition-all";
+    } else {
+      bannersView.classList.add('hidden');
+      featuredView.classList.remove('hidden');
+
+      featuredBtn.className = "flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-title-sm text-title-sm transition-all shadow-sm";
+      bannersBtn.className = "flex items-center gap-2 px-5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container font-title-sm text-title-sm transition-all";
+    }
+  }
+
+  // Drawer modal controls
+  function toggleBannerDrawer(show) {
+    const drawer = document.getElementById('banner-drawer-backdrop');
+    if (show) {
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    } else {
+      drawer.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function openEditBannerModal(title) {
+    document.getElementById('drawer-title').textContent = "Editar: " + title;
+    document.getElementById('input-banner-title').value = title;
+    toggleBannerDrawer(true);
+  }
+
+  let bannerToDelete = '';
+  function deleteBannerPrompt(bannerName) {
+    bannerToDelete = bannerName;
+    document.getElementById('delete-modal-msg').textContent = `¿Seguro que deseas eliminar permanentemente el banner "${bannerName}"? No se mostrará a los clientes de la tienda.`;
+    document.getElementById('delete-confirm-modal').classList.remove('hidden');
+  }
+
+  function closeDeleteModal() {
+    document.getElementById('delete-confirm-modal').classList.add('hidden');
+  }
+
+  function confirmDeleteAction() {
+    closeDeleteModal();
+    showToast(`Banner "${bannerToDelete}" eliminado`);
+  }
+
+  function saveBannerItem() {
+    toggleBannerDrawer(false);
+    showToast("Banner comercial actualizado y preparado para publicación");
+  }
+
+  function saveStorefrontChanges() {
+    showToast("Todos los cambios publicados y distribuidos en el CDN");
+  }
+
+  function previewStorefrontModal(show) {
+    const modal = document.getElementById('storefront-preview-modal');
+    if (show) {
+      modal.classList.remove('hidden');
+    } else {
+      modal.classList.add('hidden');
+    }
+  }
+
+  function refreshErpStock() {
+    showToast("Precios y existencias sincronizados con Ribisoft ERP");
+  }
+
+  // Live search inside columns
+  function showLiveSearchResults(input, dropdownId) {
+    const dropdown = document.getElementById(dropdownId);
+    if (input.value.trim().length > 1) {
+      dropdown.classList.remove('hidden');
+    } else {
+      dropdown.classList.add('hidden');
+    }
+  }
+
+  function addFeaturedItem(sku, name, price) {
+    const list = document.getElementById('featured-items-list');
+    const div = document.createElement('div');
+    div.className = "py-2.5 flex items-center justify-between gap-3 group animate-fadeIn";
+    div.innerHTML = `
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+        <div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0 flex items-center justify-center text-secondary">
+          <span class="material-symbols-outlined text-[20px]">science</span>
+        </div>
+        <div class="min-w-0">
+          <p class="font-label-md text-label-md text-on-surface truncate font-bold">${name}</p>
+          <div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+            <span>${sku}</span>
+            <span>•</span>
+            <span class="text-secondary font-numeric-table font-bold">${price} COP</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="removeProductRow(this, 'featured')" class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" title="Quitar de la vitrina">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    `;
+    list.prepend(div);
+    document.getElementById('results-destacados').classList.add('hidden');
+    showToast(`Añadido "${name}" a Destacados`);
+  }
+
+  function addNewItem(sku, name, price) {
+    const list = document.getElementById('new-items-list');
+    const div = document.createElement('div');
+    div.className = "py-2.5 flex items-center justify-between gap-3 group animate-fadeIn";
+    div.innerHTML = `
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant cursor-grab active:cursor-grabbing">drag_indicator</span>
+        <div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0 flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+        </div>
+        <div class="min-w-0">
+          <p class="font-label-md text-label-md text-on-surface truncate font-bold">${name}</p>
+          <div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+            <span>${sku}</span>
+            <span>•</span>
+            <span class="text-secondary font-numeric-table font-bold">${price} COP</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="removeProductRow(this, 'new')" class="p-1 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" title="Quitar de la vitrina">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    `;
+    list.prepend(div);
+    document.getElementById('results-nuevos').classList.add('hidden');
+    showToast(`Añadido "${name}" a Recién Llegados`);
+  }
+
+  function removeProductRow(btn, type) {
+    const row = btn.closest('.group');
+    if (row) {
+      row.style.opacity = '0';
+      setTimeout(() => {
+        row.remove();
+        showToast("Producto retirado de la vitrina");
+      }, 150);
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast-notification');
+    const text = document.getElementById('toast-message');
+    text.textContent = msg;
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 3200);
+  }
+</script></main></div></body></html>

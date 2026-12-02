@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#0a3871","inverse-primary":"#abc7ff","surface-tint":"#3a5e99","surface-container-high":"#e2e7ff","outline":"#737781","surface-bright":"#faf8ff","surface-container-highest":"#dae2fd","error-container":"#ffdad6","on-primary-fixed":"#001b3f","on-error-container":"#93000a","background":"#faf8ff","on-error":"#ffffff","tertiary-fixed":"#ffdad6","on-tertiary":"#ffffff","on-surface":"#131b2e","inverse-on-surface":"#eef0ff","on-primary":"#ffffff","on-secondary-container":"#00476e","on-secondary-fixed-variant":"#004b73","on-tertiary-fixed":"#410002","primary":"#00234d","on-primary-fixed-variant":"#1f4680","on-secondary-fixed":"#001d31","secondary":"#006398","on-tertiary-container":"#ff7a6f","secondary-fixed":"#cce5ff","tertiary-fixed-dim":"#ffb4ab","primary-fixed":"#d7e3ff","tertiary-container":"#790008","inverse-surface":"#283044","surface-dim":"#d2d9f4","primary-fixed-dim":"#abc7ff","tertiary":"#500004","on-secondary":"#ffffff","surface-container-low":"#f2f3ff","surface-container":"#eaedff","error":"#ba1a1a","on-tertiary-fixed-variant":"#93000d","outline-variant":"#c3c6d1","secondary-container":"#5bb8fe","secondary-fixed-dim":"#93ccff","on-surface-variant":"#434750","surface-variant":"#dae2fd","on-background":"#131b2e","surface":"#faf8ff","on-primary-container":"#81a3e3","surface-container-lowest":"#ffffff"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{margin:"1.5rem","space-xl":"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xs":"0.25rem",gutter:"1rem","space-lg":"1rem"},fontFamily:{"label-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"title-sm":["Plus Jakarta Sans"],"numeric-table":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"numeric-lg":["Plus Jakarta Sans"]},fontSize:{"label-sm":["0.6875rem",{lineHeight:"0.875rem",letterSpacing:"0.05em",fontWeight:"600"}],"headline-lg":["1.375rem",{lineHeight:"1.75rem",letterSpacing:"-0.015em",fontWeight:"600"}],"title-sm":["0.9375rem",{lineHeight:"1.375rem",fontWeight:"600"}],"numeric-table":["0.875rem",{lineHeight:"1.25rem",fontWeight:"500"}],"headline-md":["1.125rem",{lineHeight:"1.5rem",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["0.8125rem",{lineHeight:"1.125rem",fontWeight:"400"}],"body-md":["0.875rem",{lineHeight:"1.25rem",fontWeight:"400"}],"headline-xl":["1.75rem",{lineHeight:"2.25rem",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.04em",fontWeight:"600"}],"numeric-lg":["1.25rem",{lineHeight:"1.5rem",fontWeight:"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-primary text-on-primary z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.08)]"><div class="flex flex-col"><div class="px-5 py-4 bg-primary-container flex items-center gap-3"><img alt="Aqua Suministros Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrB76Co-JtPGxFMQ2i9tVZpHB71nOE_wwgAj4tSxoLUyyk54ha6ZOSJwPKrW0I_n2PvdXKxLbAIrOJWNZkmhMGKhcDRmqBJD0uMJUJsid0QVN-zH37TS9W61yJ02sISC4ueKCpxuIvS9jrGINg1BqZBBMOpBu6WCuxrNc3Mgi2fKBIKxPBiT-1c9Av713SPXNhjI8CkptMO6X86_LxEKsEspGfEjiuVYFiSeRFz2I-E"/><div class="flex flex-col min-w-0"><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary truncate">Aqua Suministros</span><span class="font-label-sm text-label-sm text-on-primary-container truncate">Panel Operativo · Villavicencio</span></div></div><nav class="flex-1 px-3 py-4 space-y-4 overflow-y-auto" data-active-classes="bg-surface text-primary font-bold shadow-sm rounded-lg"><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Principal</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="resumen" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Resumen</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="pedidos" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Pedidos</span></div><span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">14</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="intentos-de-compra" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">shopping_cart_checkout</span><span>Intentos de compra</span></div></a></div><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Catálogo</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="productos" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Productos</span></div><span class="font-label-sm text-label-sm text-on-primary-container">250</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="lineas-de-producto" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">category</span><span>Líneas de producto</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="destacados-y-recien-llegados" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">star</span><span>Destacados y nuevos</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="banners-del-inicio" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">view_carousel</span><span>Banners del inicio</span></div></a></div><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Operaciones</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="pqr-y-devoluciones" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">assignment_late</span><span>PQR y devoluciones</span></div><span class="px-1.5 py-0.5 rounded bg-error text-on-error font-label-sm text-label-sm font-bold">3</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="zonas-de-domicilio" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Zonas de domicilio</span></div></a></div></nav></div><div class="p-3 bg-primary-container border-t border-on-primary-fixed-variant/20"><div class="flex items-center gap-3"><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-on-primary-container/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs5fSJwFhlYAZR5S0-jtJ-5MFrxcbQCJc2rSZKDm9OvxNkSC5yFD9nPYA0s1NdBIvU3QrxUuu6T5uo_npVUHSZyi0d5x4-LpMzWoSiC-q9UezKKMNVKzJvPFSDyNthnO_5uwBXjmEHwZOzWr6mmly2q_bTPVwgeI8YjNjd7Yk5Jn5WMZeFPuFX4Sld5Thjv3wwHC7OMAw1rXrUFuKZgLFGFUxKv6PJnJtS-h16Joc"/><div class="flex-1 min-w-0"><p class="font-title-sm text-title-sm text-on-primary font-bold truncate leading-tight">Claudia Morales</p><p class="font-label-sm text-label-sm text-on-primary-container truncate">Operaciones Tienda</p><p class="font-label-sm text-label-sm text-on-primary-container/80 truncate">claudia.morales@aquasuministros.com</p></div><button class="p-1.5 rounded-lg text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors" title="Cerrar sesión" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface/90 backdrop-blur-md shadow-[0_1px_4px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-6"><div class="flex items-center gap-4"><div class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high"><span class="h-2 w-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-md text-label-md text-on-surface-variant font-medium">Ribisoft ERP:</span><span class="font-label-md text-label-md text-secondary font-bold">En Línea (Sincronizado)</span></div><div class="hidden lg:flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px]">schedule</span><span>Villavicencio, Meta · GMT-5</span></div></div><div class="flex items-center gap-3"><div class="relative flex items-center"><input class="h-8 w-72 pl-8 pr-3 bg-surface-container-lowest border border-outline-variant rounded text-on-surface font-body-sm text-body-sm focus:outline-none focus:border-secondary" placeholder="Buscar por NIT, Cliente, N° Pedido o SKU..." type="text"/><span class="material-symbols-outlined absolute left-2 text-on-surface-variant text-[18px]">search</span></div><button class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs5fSJwFhlYAZR5S0-jtJ-5MFrxcbQCJc2rSZKDm9OvxNkSC5yFD9nPYA0s1NdBIvU3QrxUuu6T5uo_npVUHSZyi0d5x4-LpMzWoSiC-q9UezKKMNVKzJvPFSDyNthnO_5uwBXjmEHwZOzWr6mmly2q_bTPVwgeI8YjNjd7Yk5Jn5WMZeFPuFX4Sld5Thjv3wwHC7OMAw1rXrUFuKZgLFGFUxKv6PJnJtS-h16Joc"/></div></header><main class="relative pt-14 w-full px-6 py-6 bg-surface min-h-screen"><div class="flex flex-col w-full pb-24">
+<!-- Top Context Navigation & Meta Ribbon -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6">
+<div class="flex flex-col gap-1.5">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+<span>Catálogo</span>
+</a>
+<span class="text-outline-variant font-normal">/</span>
+<a class="hover:text-primary transition-colors" href="#">Productos</a>
+<span class="text-outline-variant font-normal">/</span>
+<span class="text-primary font-bold">Editar AUT035</span>
+</nav>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary transition-colors" href="#" title="Volver al catálogo">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</a>
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight">Editar Producto</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Código maestro ERP: <span class="font-bold text-primary">AUT035</span> · Sede Villavicencio (Meta)</p>
+</div>
+</div>
+</div>
+<!-- Sync status pill & Direct Actions -->
+<div class="flex items-center gap-3 self-start md:self-auto">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">sync</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Enlace Ribisoft ERP</span>
+<span class="font-label-md text-label-md font-bold text-secondary">Vinculado · Hoy 10:30 a.m.</span>
+</div>
+</div>
+<button class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span class="hidden sm:inline">Ver en tienda web</span>
+</button>
+</div>
+</div>
+<!-- Main Form Content -->
+<form class="flex flex-col gap-6" id="edit-product-form" onsubmit="event.preventDefault(); triggerToast();">
+<!-- Grid: Left (General Info) & Right (Media & Visual Attributes) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Columna Izquierda: Datos Generales (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col gap-5">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-5 relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="p-2 rounded-lg bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Datos Generales</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Información comercial desplegada a clientes en tienda digital</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase font-bold tracking-wider">SKU: AUT035</span>
+</div>
+<!-- Product Name Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface flex items-center justify-between" for="prod-name">
+<span>Nombre visible en la tienda web <span class="text-error">*</span></span>
+<span class="text-outline font-normal text-label-sm font-label-sm">Máx. 120 caracteres</span>
+</label>
+<input class="h-10 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all" id="prod-name" required="" type="text" value="Aceite mineral industrial y automotriz"/>
+</div>
+<!-- Product Line & Sub-category Dropdown -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface" for="prod-line">
+                Línea de producto <span class="text-error">*</span>
+</label>
+<div class="relative">
+<select class="h-10 w-full pl-3.5 pr-10 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all appearance-none cursor-pointer" id="prod-line">
+<option value="piscinas">Piscinas</option>
+<option value="aseo">Aseo</option>
+<option value="implementos">Implementos</option>
+<option value="aromas">Aromas</option>
+<option value="quimicos">Químicos</option>
+<option selected="" value="automotriz">Automotriz</option>
+<option value="cuidado-personal">Cuidado personal</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface" for="prod-segment">
+                Segmento operativo
+              </label>
+<input class="h-10 px-3.5 rounded-lg bg-surface-container text-on-surface-variant font-body-md text-body-md cursor-not-allowed select-none" id="prod-segment" readonly="" type="text" value="Lubricantes y Mantenimiento de Maquinaria"/>
+</div>
+</div>
+<!-- Commercial Description -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md font-semibold text-on-surface" for="prod-desc">
+                Descripción comercial para el cliente web
+              </label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Especificaciones técnicas y de aplicación</span>
+</div>
+<textarea class="p-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary transition-all resize-y" id="prod-desc" placeholder="Describa el grado de viscosidad, compatibilidad con motores o sistemas hidráulicos y recomendaciones de dosificación..." rows="5">Aceite mineral refinado de alta pureza formulado para la lubricación continua de transmisiones mecánicas ligeras, sistemas hidráulicos auxiliares y motores industriales. Alta estabilidad térmica en climas cálidos (zona Villavicencio y Llanos Orientales), reduciendo desgaste prematuro y acumulación de sedimentos. Inerte, hidrofóbico y de viscosidad estable ISO VG 68 para bombas centrífugas de recirculación de aguas.</textarea>
+</div>
+<!-- Toggle: Publicado en la tienda web -->
+<div class="p-4 rounded-xl bg-surface-container-low flex items-center justify-between gap-4 mt-1">
+<div class="flex items-start gap-3">
+<div class="p-2 rounded-lg bg-secondary-fixed text-on-secondary-fixed mt-0.5">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface font-bold">Publicado en la tienda web</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Habilitar visibilidad pública para órdenes directas y carrito digital de Aqua Suministros.</span>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input checked="" class="sr-only peer" id="published-toggle" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+</div>
+<!-- Fiscal Ribbon / Ribisoft Match Badge -->
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between gap-3 text-on-surface-variant">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline text-[20px]">verified</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">ID Ribisoft: 890903-AUT035</span>
+<span class="font-body-sm text-body-sm text-outline">Plan de Cuentas: Inventario de Mercancías No Fabricadas (1435)</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-bold text-secondary bg-surface-container-high px-2.5 py-1 rounded-full">Sincronización Bidireccional</span>
+</div>
+</div>
+<!-- Columna Derecha: Fotografía y Recomendaciones (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-5">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="p-2 rounded-lg bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Fotografía Principal</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Imagen de exhibición e-commerce</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">1:1 Ratio</span>
+</div>
+<!-- 400x400 Square Visualizer -->
+<div class="relative w-full aspect-square max-w-[380px] mx-auto rounded-xl overflow-hidden bg-surface-container group shadow-inner">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Square clean commercial studio product photograph of industrial amber mineral lubricating oil bottles and large containers for automotive and factory maintenance, pristine neutral light gray background, premium lighting, clear brand typography, highly professional product catalog aesthetic" id="product-photo-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABqZddZKQEBtF2ROfTD0ex7tyY1ILeCBhYqcQWe1PAz4YKu0is90c12dpp4V-swptD9OnaIwKoWowCAdDh4Zq1f39e8BVopbLZ7p_3cYAkXsBdE2i4O3WaWNwVXZyy9VVSgEqAL_xh1icUcYX3nYgET4qRutJ3ihziVN5NNcWA1eYbgqriOwUwlcGwxJC2LMEazLPkNKrDasMgcAi_CdfXniLr8pHDrGEf5S0xAnk"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md font-bold shadow-md hover:bg-surface-bright flex items-center gap-1.5 transition-colors" onclick="document.getElementById('file-upload-input').click()" type="button">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span>Cambiar</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container-lowest/90 text-on-surface hover:text-error transition-colors shadow-md" title="Eliminar imagen" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<!-- Ribisoft Match Chip on top-right of image -->
+<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-primary font-label-sm text-label-sm font-bold shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">image</span>
+<span>400 × 400 px</span>
+</div>
+</div>
+<!-- Hidden input for file selection -->
+<input accept="image/png, image/jpeg, image/webp" class="hidden" id="file-upload-input" type="file"/>
+<!-- Upload Trigger Button & Technical Guidelines -->
+<div class="flex flex-col gap-3">
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-bold flex items-center justify-center gap-2 transition-colors" onclick="document.getElementById('file-upload-input').click()" type="button">
+<span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+<span>Subir o reemplazar foto</span>
+</button>
+<!-- Guide specifications box -->
+<div class="p-3.5 rounded-lg bg-surface-container-low flex flex-col gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+                Recomendaciones de catálogo
+              </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1 list-none">
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Formato <strong>JPG o PNG</strong> cuadrado (mínimo 400×400 px, óptimo 800×800 px).</span>
+</li>
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Fondo neutro, claro o transparente para uniformidad del grid móvil.</span>
+</li>
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Peso máximo admitido: <strong>2.5 MB</strong> por archivo.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sección Inferior Ancha: Presentaciones y Precios Sincronizados Ribisoft -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-5">
+<!-- Informational Sync Strip -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="p-2 rounded-lg bg-primary-container text-on-primary mt-0.5">
+<span class="material-symbols-outlined text-[20px]">database</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="font-title-sm text-title-sm text-on-surface font-bold">Presentaciones y Precios sincronizados desde Ribisoft ERP</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span>En Línea</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Los precios de lista, fórmulas fiscales y códigos SKU son gobernados de forma automática desde Ribisoft ERP. Última sincronización: <strong class="text-on-surface">Hoy 10:30 a.m.</strong> No es posible alterar precios ni alterar factores impositivos desde este panel web.
+            </p>
+</div>
+</div>
+<button class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md font-bold transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+<span>Forzar re-sync</span>
+</button>
+</div>
+<!-- Presentations Table -->
+<div class="w-full overflow-x-auto rounded-lg">
+<table class="w-full text-left font-body-md text-body-md min-w-[700px]">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-3 px-4 font-bold" scope="col">Código Ribisoft</th>
+<th class="py-3 px-4 font-bold" scope="col">Presentación</th>
+<th class="py-3 px-4 font-bold" scope="col">Variante / Aroma</th>
+<th class="py-3 px-4 font-bold text-right" scope="col">Precio Unitario (ERP)</th>
+<th class="py-3 px-4 font-bold text-center" scope="col">Estado Tienda Web</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Row 1: 1L -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-numeric-table text-numeric-table font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">qr_code_2</span>
+<span>AUT035-1L</span>
+</td>
+<td class="py-3.5 px-4 text-on-surface font-semibold">
+                Botella 1.000 ml
+                <span class="block font-label-sm text-label-sm text-outline font-normal">Envase PEAD Alta Densidad</span>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+<span class="px-2.5 py-1 rounded bg-surface-container font-label-md text-label-md text-on-surface">Sin aroma / Estándar</span>
+</td>
+<td class="py-3.5 px-4 text-right font-numeric-table text-numeric-table font-bold text-on-surface tabular-nums">
+                $ 15.900 <span class="font-label-sm text-label-sm text-outline font-normal">COP</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center justify-center gap-2">
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input checked="" class="sr-only peer" onchange="updateRowState(this, 'status-label-1')" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+<span class="font-label-md text-label-md font-bold text-secondary w-20 text-left" id="status-label-1">Disponible</span>
+</div>
+</td>
+</tr>
+<!-- Row 2: Galon -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-numeric-table text-numeric-table font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">qr_code_2</span>
+<span>AUT035-GAL</span>
+</td>
+<td class="py-3.5 px-4 text-on-surface font-semibold">
+                Galón 3.785 ml
+                <span class="block font-label-sm text-label-sm text-outline font-normal">Presentación Taller Automotriz</span>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+<span class="px-2.5 py-1 rounded bg-surface-container font-label-md text-label-md text-on-surface">Sin aroma / Estándar</span>
+</td>
+<td class="py-3.5 px-4 text-right font-numeric-table text-numeric-table font-bold text-on-surface tabular-nums">
+                $ 58.000 <span class="font-label-sm text-label-sm text-outline font-normal">COP</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center justify-center gap-2">
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input checked="" class="sr-only peer" onchange="updateRowState(this, 'status-label-2')" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+<span class="font-label-md text-label-md font-bold text-secondary w-20 text-left" id="status-label-2">Disponible</span>
+</div>
+</td>
+</tr>
+<!-- Row 3: Caneca -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 font-numeric-table text-numeric-table font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[18px]">qr_code_2</span>
+<span>AUT035-CAN</span>
+</td>
+<td class="py-3.5 px-4 text-on-surface font-semibold">
+                Caneca 5 galones (18.9 L)
+                <span class="block font-label-sm text-label-sm text-outline font-normal">Uso Industrial Pesado</span>
+</td>
+<td class="py-3.5 px-4 text-on-surface-variant">
+<span class="px-2.5 py-1 rounded bg-surface-container font-label-md text-label-md text-on-surface">Sin aroma / Estándar</span>
+</td>
+<td class="py-3.5 px-4 text-right font-numeric-table text-numeric-table font-bold text-on-surface tabular-nums">
+                $ 260.000 <span class="font-label-sm text-label-sm text-outline font-normal">COP</span>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center justify-center gap-2">
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input class="sr-only peer" onchange="updateRowState(this, 'status-label-3')" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+<span class="font-label-md text-label-md font-bold text-outline w-20 text-left" id="status-label-3">Agotado</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Business Rule Note -->
+<div class="flex items-start gap-2.5 p-3 rounded-lg bg-surface-container text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">policy</span>
+<p>
+<strong>Regla de negocio:</strong> No se exponen cantidades numéricas de inventario ni módulos de descuento individual. El toggle <span class="font-semibold text-on-surface">Disponible / Agotado</span> faculta al equipo operativo para desactivar provisionalmente una presentación agotada físicamente en bodega Villavicencio sin alterar la contabilidad en Ribisoft.
+        </p>
+</div>
+</div>
+</form>
+<!-- Sticky Bottom Action Dock -->
+<div class="fixed bottom-0 left-64 right-0 bg-surface-container-lowest/95 backdrop-blur-md shadow-lg py-3 px-6 z-40 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<a class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">close</span>
+<span>Cancelar</span>
+</a>
+<span class="hidden sm:inline font-body-sm text-body-sm text-outline">Modificaciones no guardadas se perderán</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-bold shadow transition-colors flex items-center gap-2" onclick="document.getElementById('edit-product-form').dispatchEvent(new Event('submit', {cancelable: true, bubbles: true}))" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Guardar cambios</span>
+</button>
+</div>
+</div>
+<!-- Realtime Toast Notification Component (Top-right of canvas) -->
+<div class="fixed top-16 right-6 z-50 transform translate-y-[-120%] opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-on-primary shadow-xl" id="toast-notification">
+<div class="p-1 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex flex-col pr-2">
+<span class="font-title-sm text-title-sm font-bold leading-tight">Producto actualizado</span>
+<span class="font-body-sm text-body-sm text-primary-fixed">Sincronizado con éxito con tienda web</span>
+</div>
+<button class="text-on-primary/70 hover:text-on-primary" onclick="dismissToast()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<script>
+  function updateRowState(checkbox, labelId) {
+    const label = document.getElementById(labelId);
+    if (!label) return;
+    if (checkbox.checked) {
+      label.textContent = 'Disponible';
+      label.className = 'font-label-md text-label-md font-bold text-secondary w-20 text-left';
+    } else {
+      label.textContent = 'Agotado';
+      label.className = 'font-label-md text-label-md font-bold text-outline w-20 text-left';
+    }
+  }
+
+  function triggerToast() {
+    const toast = document.getElementById('toast-notification');
+    if (!toast) return;
+    toast.classList.remove('translate-y-[-120%]', 'opacity-0', 'pointer-events-none');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      dismissToast();
+    }, 4000);
+  }
+
+  function dismissToast() {
+    const toast = document.getElementById('toast-notification');
+    if (!toast) return;
+    toast.classList.add('translate-y-[-120%]', 'opacity-0', 'pointer-events-none');
+    toast.classList.remove('translate-y-0', 'opacity-100');
+  }
+
+  // Active state highlighting for Sidebar on load
+  document.addEventListener('DOMContentLoaded', () => {
+    const links = document.querySelectorAll('aside nav a[data-path="productos"]');
+    links.forEach(el => {
+      el.classList.remove('text-on-primary');
+      el.classList.add('bg-surface', 'text-primary', 'font-bold', 'shadow-sm');
+    });
+  });
+</script></main></div></body></html>

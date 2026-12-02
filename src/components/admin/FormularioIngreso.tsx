@@ -1,0 +1,73 @@
+"use client";
+
+import { useActionState, useEffect, useRef } from "react";
+import { ingresar, type EstadoIngreso } from "@/app/admin/acciones";
+
+// Mínimo 16 px (text-base) para que el celular no haga zoom al enfocar.
+const control =
+  "min-h-11 w-full rounded-md border border-gray-muted bg-white px-3 text-base text-ink";
+
+export function FormularioIngreso({ errorInicial }: { errorInicial?: string }) {
+  const [estado, accion, enviando] = useActionState<EstadoIngreso, FormData>(
+    ingresar,
+    { error: errorInicial },
+  );
+  const correo = useRef<HTMLInputElement>(null);
+
+  // Tras un intento fallido el foco vuelve al primer campo.
+  useEffect(() => {
+    if (estado.email !== undefined) correo.current?.focus();
+  }, [estado]);
+
+  return (
+    <form action={accion} className="space-y-4">
+      <div>
+        <label htmlFor="email" className="mb-1 block font-semibold">
+          Correo
+        </label>
+        <input
+          ref={correo}
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="username"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          required
+          defaultValue={estado.email}
+          aria-describedby={estado.error ? "error-ingreso" : undefined}
+          className={control}
+        />
+      </div>
+      <div>
+        <label htmlFor="password" className="mb-1 block font-semibold">
+          Contraseña
+        </label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          aria-describedby={estado.error ? "error-ingreso" : undefined}
+          className={control}
+        />
+      </div>
+      <div aria-live="polite">
+        {estado.error && !enviando && (
+          <p id="error-ingreso" className="font-semibold text-brand-red">
+            {estado.error}
+          </p>
+        )}
+      </div>
+      <button
+        type="submit"
+        disabled={enviando}
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-80"
+      >
+        {enviando ? "Ingresando…" : "Ingresar"}
+      </button>
+    </form>
+  );
+}

@@ -34,6 +34,11 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // El panel nunca debe aparecer en buscadores.
+      {
+        source: "/admin/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/:path*",
         headers: [

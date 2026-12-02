@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-container":"#0a3871","inverse-primary":"#abc7ff","surface-tint":"#3a5e99","surface-container-high":"#e2e7ff","outline":"#737781","surface-bright":"#faf8ff","surface-container-highest":"#dae2fd","error-container":"#ffdad6","on-primary-fixed":"#001b3f","on-error-container":"#93000a","background":"#faf8ff","on-error":"#ffffff","tertiary-fixed":"#ffdad6","on-tertiary":"#ffffff","on-surface":"#131b2e","inverse-on-surface":"#eef0ff","on-primary":"#ffffff","on-secondary-container":"#00476e","on-secondary-fixed-variant":"#004b73","on-tertiary-fixed":"#410002","primary":"#00234d","on-primary-fixed-variant":"#1f4680","on-secondary-fixed":"#001d31","secondary":"#006398","on-tertiary-container":"#ff7a6f","secondary-fixed":"#cce5ff","tertiary-fixed-dim":"#ffb4ab","primary-fixed":"#d7e3ff","tertiary-container":"#790008","inverse-surface":"#283044","surface-dim":"#d2d9f4","primary-fixed-dim":"#abc7ff","tertiary":"#500004","on-secondary":"#ffffff","surface-container-low":"#f2f3ff","surface-container":"#eaedff","error":"#ba1a1a","on-tertiary-fixed-variant":"#93000d","outline-variant":"#c3c6d1","secondary-container":"#5bb8fe","secondary-fixed-dim":"#93ccff","on-surface-variant":"#434750","surface-variant":"#dae2fd","on-background":"#131b2e","surface":"#faf8ff","on-primary-container":"#81a3e3","surface-container-lowest":"#ffffff"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{margin:"1.5rem","space-xl":"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","space-xs":"0.25rem",gutter:"1rem","space-lg":"1rem"},fontFamily:{"label-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"title-sm":["Plus Jakarta Sans"],"numeric-table":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"numeric-lg":["Plus Jakarta Sans"]},fontSize:{"label-sm":["0.6875rem",{lineHeight:"0.875rem",letterSpacing:"0.05em",fontWeight:"600"}],"headline-lg":["1.375rem",{lineHeight:"1.75rem",letterSpacing:"-0.015em",fontWeight:"600"}],"title-sm":["0.9375rem",{lineHeight:"1.375rem",fontWeight:"600"}],"numeric-table":["0.875rem",{lineHeight:"1.25rem",fontWeight:"500"}],"headline-md":["1.125rem",{lineHeight:"1.5rem",letterSpacing:"-0.01em",fontWeight:"600"}],"body-sm":["0.8125rem",{lineHeight:"1.125rem",fontWeight:"400"}],"body-md":["0.875rem",{lineHeight:"1.25rem",fontWeight:"400"}],"headline-xl":["1.75rem",{lineHeight:"2.25rem",letterSpacing:"-0.02em",fontWeight:"700"}],"label-md":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.04em",fontWeight:"600"}],"numeric-lg":["1.25rem",{lineHeight:"1.5rem",fontWeight:"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-primary text-on-primary z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.08)]"><div class="flex flex-col"><div class="px-5 py-4 bg-primary-container flex items-center gap-3"><img alt="Aqua Suministros Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrB76Co-JtPGxFMQ2i9tVZpHB71nOE_wwgAj4tSxoLUyyk54ha6ZOSJwPKrW0I_n2PvdXKxLbAIrOJWNZkmhMGKhcDRmqBJD0uMJUJsid0QVN-zH37TS9W61yJ02sISC4ueKCpxuIvS9jrGINg1BqZBBMOpBu6WCuxrNc3Mgi2fKBIKxPBiT-1c9Av713SPXNhjI8CkptMO6X86_LxEKsEspGfEjiuVYFiSeRFz2I-E"/><div class="flex flex-col min-w-0"><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary truncate">Aqua Suministros</span><span class="font-label-sm text-label-sm text-on-primary-container truncate">Panel Operativo · Villavicencio</span></div></div><nav class="flex-1 px-3 py-4 space-y-4 overflow-y-auto" data-active-classes="bg-surface text-primary font-bold shadow-sm rounded-lg"><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Principal</span><a aria-current="page" class="flex items-center justify-between px-3 py-2 transition-colors bg-surface text-primary font-bold shadow-sm rounded-lg" data-path="resumen" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Resumen</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="pedidos" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>Pedidos</span></div><span class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">14</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="intentos-de-compra" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">shopping_cart_checkout</span><span>Intentos de compra</span></div></a></div><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Catálogo</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="productos" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span>Productos</span></div><span class="font-label-sm text-label-sm text-on-primary-container">250</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="lineas-de-producto" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">category</span><span>Líneas de producto</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="destacados-y-recien-llegados" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">star</span><span>Destacados y nuevos</span></div></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="banners-del-inicio" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">view_carousel</span><span>Banners del inicio</span></div></a></div><div class="space-y-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-on-primary-container block">Operaciones</span><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="pqr-y-devoluciones" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">assignment_late</span><span>PQR y devoluciones</span></div><span class="px-1.5 py-0.5 rounded bg-error text-on-error font-label-sm text-label-sm font-bold">3</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-on-primary hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors font-body-sm text-body-sm" data-path="zonas-de-domicilio" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Zonas de domicilio</span></div></a></div></nav></div><div class="p-3 bg-primary-container border-t border-on-primary-fixed-variant/20"><div class="flex items-center gap-3"><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-on-primary-container/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs5fSJwFhlYAZR5S0-jtJ-5MFrxcbQCJc2rSZKDm9OvxNkSC5yFD9nPYA0s1NdBIvU3QrxUuu6T5uo_npVUHSZyi0d5x4-LpMzWoSiC-q9UezKKMNVKzJvPFSDyNthnO_5uwBXjmEHwZOzWr6mmly2q_bTPVwgeI8YjNjd7Yk5Jn5WMZeFPuFX4Sld5Thjv3wwHC7OMAw1rXrUFuKZgLFGFUxKv6PJnJtS-h16Joc"/><div class="flex-1 min-w-0"><p class="font-title-sm text-title-sm text-on-primary font-bold truncate leading-tight">Claudia Morales</p><p class="font-label-sm text-label-sm text-on-primary-container truncate">Operaciones Tienda</p><p class="font-label-sm text-label-sm text-on-primary-container/80 truncate">claudia.morales@aquasuministros.com</p></div><button class="p-1.5 rounded-lg text-on-primary-container hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors" title="Cerrar sesión" type="button"><span class="material-symbols-outlined text-[20px]">logout</span></button></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface/90 backdrop-blur-md shadow-[0_1px_4px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-6"><div class="flex items-center gap-4"><div class="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high"><span class="h-2 w-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-md text-label-md text-on-surface-variant font-medium">Ribisoft ERP:</span><span class="font-label-md text-label-md text-secondary font-bold">En Línea (Sincronizado)</span></div><div class="hidden lg:flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px]">schedule</span><span>Villavicencio, Meta · GMT-5</span></div></div><div class="flex items-center gap-3"><div class="relative flex items-center"><input class="h-8 w-72 pl-8 pr-3 bg-surface-container-lowest border border-outline-variant rounded text-on-surface font-body-sm text-body-sm focus:outline-none focus:border-secondary" placeholder="Buscar por NIT, Cliente, N° Pedido o SKU..." type="text"/><span class="material-symbols-outlined absolute left-2 text-on-surface-variant text-[18px]">search</span></div><button class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBs5fSJwFhlYAZR5S0-jtJ-5MFrxcbQCJc2rSZKDm9OvxNkSC5yFD9nPYA0s1NdBIvU3QrxUuu6T5uo_npVUHSZyi0d5x4-LpMzWoSiC-q9UezKKMNVKzJvPFSDyNthnO_5uwBXjmEHwZOzWr6mmly2q_bTPVwgeI8YjNjd7Yk5Jn5WMZeFPuFX4Sld5Thjv3wwHC7OMAw1rXrUFuKZgLFGFUxKv6PJnJtS-h16Joc"/></div></header><main class="relative pt-14 w-full px-6 py-6 bg-surface min-h-screen"><div class="flex flex-col w-full space-y-6">
+<!-- Operational Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded text-secondary bg-surface-container font-label-sm text-label-sm uppercase tracking-wider">Centro de Control</span>
+<span class="text-outline text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Villavicencio, Meta</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">Resumen Operativo</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Martes, 10 de marzo de 2026 · Sede Principal Villavicencio</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Caja Abierta:</span>
+<span class="font-numeric-table text-numeric-table text-primary font-bold">Turno Mañana (07:00 - 15:00)</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-2 bg-primary text-on-primary rounded font-label-md text-label-md shadow-sm hover:bg-primary-container transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Crear Pedido Manual</span>
+</button>
+</div>
+</div>
+<!-- Ribisoft ERP Sync Strip -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-3.5 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded flex items-center justify-center bg-surface-container text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-title-sm text-title-sm text-on-surface font-bold">Enlace Ribisoft ERP</span>
+<span class="inline-flex items-center px-1.5 py-0.2 rounded font-label-sm text-label-sm bg-surface-container-high text-secondary">
+            v4.18 REST Bridge
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          Última sincronización de catálogo y precios con Ribisoft ERP: <strong class="text-on-surface font-medium">Hoy a las 08:30 a.m.</strong> (Exitosa, 250 productos actualizados, 0 errores)
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end md:self-auto shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant hidden lg:inline">Próxima auto-sincro: 12:00 m.</span>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-colors shadow-sm" id="forceSyncBtn" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">refresh</span>
+<span>Forzar sincronización</span>
+</button>
+</div>
+</div>
+<!-- 4 Key Operational Metric Cards (Bento) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1: Pedidos pendientes de pago -->
+<div class="relative bg-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-surface-variant"></div>
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-bold">Pedidos Pendientes de Pago</span>
+<span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span>
+</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-primary font-extrabold tracking-tight">14</span>
+<span class="font-label-md text-label-md text-on-surface-variant">en cola de espera</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-high/60 flex items-start gap-1.5 text-on-surface">
+<span class="text-[14px]">⚠️</span>
+<p class="font-body-sm text-body-sm leading-tight">
+<strong class="font-semibold text-primary">4 pedidos vencen hoy</strong> si no se confirma pago en sucursal o PSE.
+        </p>
+</div>
+</div>
+<!-- KPI 2: Pagados hoy -->
+<div class="relative bg-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary-container"></div>
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-bold">Pagados Hoy</span>
+<span class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</span>
+</div>
+<div class="mt-3 flex items-baseline gap-1">
+<span class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight tabular-nums">$ 3.480.500</span>
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">COP</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-high/60 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="font-semibold text-secondary">8 pedidos</strong> listos para despacho
+        </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-secondary bg-surface-container font-label-sm text-label-sm font-semibold">
+          100% conciliado
+        </span>
+</div>
+</div>
+<!-- KPI 3: Error de envío a Ribisoft -->
+<div class="relative bg-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-error"></div>
+<div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md uppercase tracking-wider text-error font-bold">Ribisoft ERP Fail</span>
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+</div>
+<span class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined text-[18px]">sync_problem</span>
+</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-error font-extrabold tracking-tight">2</span>
+<span class="font-title-sm text-title-sm font-bold text-error">pedidos con error</span>
+</div>
+<p class="mt-1 font-body-sm text-body-sm text-error/90 leading-tight">
+          Falla de conexión timeout o código de producto desalineado. Requiere reintento manual.
+        </p>
+</div>
+<div class="mt-3 pt-2">
+<button class="w-full flex items-center justify-center gap-1 px-3 py-1.5 rounded bg-error text-on-error font-label-md text-label-md font-bold shadow-sm hover:opacity-95 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">healing</span>
+<span>Revisar errores de sync</span>
+</button>
+</div>
+</div>
+<!-- KPI 4: PQR abiertas -->
+<div class="relative bg-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-tertiary-container"></div>
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-bold">PQR y Devoluciones</span>
+<span class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-primary font-extrabold tracking-tight">5</span>
+<span class="font-title-sm text-title-sm font-bold text-on-surface">PQR activas</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-high/60 flex items-start gap-1.5 text-on-surface">
+<span class="text-[14px]">⚠️</span>
+<p class="font-body-sm text-body-sm leading-tight text-on-surface-variant">
+<strong class="font-semibold text-tertiary">2 PQR al límite:</strong> restan 2 y 3 días hábiles para plazo legal SIC (15 días).
+        </p>
+</div>
+</div>
+</div>
+<!-- Operational Distribution & Route Progress Summary -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+<!-- Quick Route Manifest -->
+<div class="bg-surface-container-lowest rounded-lg p-4 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">local_shipping</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Ruta Villavicencio Urbana</span>
+<p class="font-title-sm text-title-sm text-primary font-bold">Camión 1 (Hino 500) · 6 Entregas</p>
+</div>
+</div>
+<div class="text-right">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">En ruta</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Sale a Barzal 11:15</p>
+</div>
+</div>
+<!-- Direct Chemicals & Chlorine Dispatches -->
+<div class="bg-surface-container-lowest rounded-lg p-4 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">water_voc</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Químicos Críticos (Cloro/Sulfato)</span>
+<p class="font-title-sm text-title-sm text-primary font-bold">1.450 Kg despachados hoy</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-numeric-table text-numeric-table text-on-surface font-semibold tabular-nums">Stock Ok</span>
+<p class="font-label-sm text-label-sm text-secondary font-medium">Ribisoft sincronizado</p>
+</div>
+</div>
+<!-- Active Support Escalation -->
+<div class="bg-surface-container-lowest rounded-lg p-4 shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[22px]">priority_high</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-error uppercase font-bold">Alerta Fiscal Villavicencio</span>
+<p class="font-title-sm text-title-sm text-primary font-bold">DIAN Resolución Vigente</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded bg-surface-container font-label-md text-label-md text-primary font-semibold">
+        Rango 2026-0001
+      </span>
+</div>
+</div>
+<!-- Primary Section: Últimos 10 Pedidos Recibidos -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm overflow-hidden">
+<!-- Table Header Toolbar -->
+<div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-container">
+<div class="flex items-center gap-3">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Últimos Pedidos Recibidos</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Monitoreo en tiempo real del flujo comercial tienda web y mostrador</p>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-bold">
+          10 más recientes
+        </span>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<input class="h-8 w-44 pl-8 pr-2.5 bg-surface rounded text-on-surface font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-high placeholder:text-outline" placeholder="Filtrar pedidos..." type="text"/>
+<span class="material-symbols-outlined absolute left-2 top-2 text-[16px] text-outline">filter_list</span>
+</div>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface text-primary hover:bg-surface-container font-label-md text-label-md font-semibold transition-colors" href="#">
+<span>Ver todos los pedidos</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Enterprise Dense Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface font-label-md text-label-md text-on-surface-variant uppercase tracking-wider select-none">
+<th class="py-2.5 px-4 font-bold">N° Pedido</th>
+<th class="py-2.5 px-3 font-bold">Fecha / Hora</th>
+<th class="py-2.5 px-4 font-bold">Cliente / Razón Social</th>
+<th class="py-2.5 px-3 font-bold">Celular / WhatsApp</th>
+<th class="py-2.5 px-3 font-bold">Método Entrega</th>
+<th class="py-2.5 px-4 font-bold text-right">Total ($ COP)</th>
+<th class="py-2.5 px-4 font-bold text-center">Estado Operativo</th>
+<th class="py-2.5 px-4 font-bold text-right">Acciones Rápidas</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-body-sm font-body-sm text-on-surface">
+<!-- Row 1: AQ-2026-000020 (Pendiente de pago) -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-4 font-semibold text-primary font-numeric-table text-numeric-table whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">receipt</span>
+<span>AQ-2026-000020</span>
+</div>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+<span class="font-bold text-on-surface">Hoy</span> 10:45 a.m.
+            </td>
+<td class="py-3 px-4">
+<div class="font-bold text-primary truncate max-w-[200px]">Andrés Mauricio Baquero</div>
+<span class="font-label-sm text-label-sm text-outline">CC 1.121.890.312</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-on-surface hover:text-primary font-numeric-table text-numeric-table font-medium" href="https://wa.me/573142058891" target="_blank">
+<span class="material-symbols-outlined text-[16px] text-secondary">chat</span>
+<span>314 205 8891</span>
+</a>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-surface text-on-surface-variant font-label-sm text-label-sm">
+                Domicilio (Barzal)
+              </span>
+</td>
+<td class="py-3 px-4 text-right font-numeric-table text-numeric-table font-bold text-primary tabular-nums whitespace-nowrap">
+              $ 135.900
+            </td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Pendiente (Vence 6h)</span>
+</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded bg-surface hover:bg-surface-container text-secondary transition-colors" title="Enviar recordatorio WhatsApp" type="button">
+<span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+</button>
+<button class="px-2 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm hover:bg-primary-container transition-colors" title="Confirmar Pago Manual" type="button">
+                  Validar
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 2: AQ-2026-000019 (Pagado) -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-4 font-semibold text-primary font-numeric-table text-numeric-table whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">receipt</span>
+<span>AQ-2026-000019</span>
+</div>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+<span class="font-bold text-on-surface">Hoy</span> 09:20 a.m.
+            </td>
+<td class="py-3 px-4">
+<div class="font-bold text-primary truncate max-w-[200px]">María Fernanda Cárdenas</div>
+<span class="font-label-sm text-label-sm text-outline">CC 40.389.120</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-on-surface hover:text-primary font-numeric-table text-numeric-table font-medium" href="https://wa.me/573108821450" target="_blank">
+<span class="material-symbols-outlined text-[16px] text-secondary">chat</span>
+<span>310 882 1450</span>
+</a>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-surface text-on-surface-variant font-label-sm text-label-sm">
+                Domicilio (La Grama)
+              </span>
+</td>
+<td class="py-3 px-4 text-right font-numeric-table text-numeric-table font-bold text-primary tabular-nums whitespace-nowrap">
+              $ 240.000
+            </td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>Pagado</span>
+</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded bg-surface hover:bg-surface-container text-on-surface-variant transition-colors" title="Imprimir Guía de Despacho" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+<button class="px-2 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm font-bold hover:bg-surface-container-high transition-colors" type="button">
+                  Despachar
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 3: AQ-2026-000018 (Error envío Ribisoft) -->
+<tr class="bg-error-container/20 hover:bg-error-container/30 transition-colors">
+<td class="py-3 px-4 font-semibold text-error font-numeric-table text-numeric-table whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-error">warning</span>
+<span>AQ-2026-000018</span>
+</div>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+<span class="font-bold text-on-surface">Hoy</span> 08:15 a.m.
+            </td>
+<td class="py-3 px-4">
+<div class="font-bold text-primary truncate max-w-[200px]">Conjunto Campestre Los Llanos</div>
+<span class="font-label-sm text-label-sm text-error font-semibold">NIT 900.512.441-2</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-on-surface hover:text-primary font-numeric-table text-numeric-table font-medium" href="https://wa.me/573209143320" target="_blank">
+<span class="material-symbols-outlined text-[16px] text-secondary">chat</span>
+<span>320 914 3320</span>
+</a>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-surface text-on-surface-variant font-label-sm text-label-sm">
+                Domicilio (Trapiche)
+              </span>
+</td>
+<td class="py-3 px-4 text-right font-numeric-table text-numeric-table font-bold text-primary tabular-nums whitespace-nowrap">
+              $ 1.250.000
+            </td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-error text-on-error font-label-sm text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px]">error</span>
+<span>Error envío Ribisoft</span>
+</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-error text-on-error font-label-sm text-label-sm font-bold hover:bg-on-error-container transition-colors shadow-sm" type="button">
+                  Reintentar ERP
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 4: AQ-2026-000017 (Enviado a Ribisoft) -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-4 font-semibold text-primary font-numeric-table text-numeric-table whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">receipt</span>
+<span>AQ-2026-000017</span>
+</div>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+<span>Ayer</span> 17:30 p.m.
+            </td>
+<td class="py-3 px-4">
+<div class="font-bold text-primary truncate max-w-[200px]">Distribuidora Llanera S.A.S.</div>
+<span class="font-label-sm text-label-sm text-outline">NIT 822.001.993-8</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-on-surface hover:text-primary font-numeric-table text-numeric-table font-medium" href="https://wa.me/573124507711" target="_blank">
+<span class="material-symbols-outlined text-[16px] text-secondary">chat</span>
+<span>312 450 7711</span>
+</a>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm font-medium text-primary">
+                Recoger en tienda
+              </span>
+</td>
+<td class="py-3 px-4 text-right font-numeric-table text-numeric-table font-bold text-primary tabular-nums whitespace-nowrap">
+              $ 485.000
+            </td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px] text-secondary">cloud_done</span>
+<span>Enviado a Ribisoft</span>
+</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="px-2 py-1 rounded bg-surface hover:bg-surface-container text-on-surface-variant font-label-sm text-label-sm transition-colors" title="Ver Factura Ribisoft" type="button">
+                Factura #10842
+              </button>
+</td>
+</tr>
+<!-- Row 5: AQ-2026-000016 (Cancelado) -->
+<tr class="hover:bg-surface-container/60 transition-colors opacity-80">
+<td class="py-3 px-4 font-semibold text-outline font-numeric-table text-numeric-table whitespace-nowrap line-through">
+              AQ-2026-000016
+            </td>
+<td class="py-3 px-3 text-outline whitespace-nowrap">
+<span>Ayer</span> 15:10 p.m.
+            </td>
+<td class="py-3 px-4">
+<div class="font-bold text-on-surface-variant truncate max-w-[200px]">Carlos Alberto Rey</div>
+<span class="font-label-sm text-label-sm text-outline">CC 86.054.219</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="font-numeric-table text-numeric-table text-outline">311 772 9010</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-surface text-outline font-label-sm text-label-sm">
+                Envío Acacías
+              </span>
+</td>
+<td class="py-3 px-4 text-right font-numeric-table text-numeric-table text-outline tabular-nums whitespace-nowrap line-through">
+              $ 185.000
+            </td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">block</span>
+<span>Cancelado</span>
+</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="text-outline hover:text-on-surface font-label-sm text-label-sm underline" type="button">
+                Ver motivo
+              </button>
+</td>
+</tr>
+<!-- Row 6: AQ-2026-000015 (Pagado / Domicilio) -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-4 font-semibold text-primary font-numeric-table text-numeric-table whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">receipt</span>
+<span>AQ-2026-000015</span>
+</div>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+<span>Ayer</span> 14:02 p.m.
+            </td>
+<td class="py-3 px-4">
+<div class="font-bold text-primary truncate max-w-[200px]">Hotel Campestre Las Camelias</div>
+<span class="font-label-sm text-label-sm text-outline">NIT 901.233.109-1</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-on-surface hover:text-primary font-numeric-table text-numeric-table font-medium" href="https://wa.me/573158902233" target="_blank">
+<span class="material-symbols-outlined text-[16px] text-secondary">chat</span>
+<span>315 890 2233</span>
+</a>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-surface text-on-surface-variant font-label-sm text-label-sm">
+                Domicilio (Restrepo)
+              </span>
+</td>
+<td class="py-3 px-4 text-right font-numeric-table text-numeric-table font-bold text-primary tabular-nums whitespace-nowrap">
+              $ 890.000
+            </td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px] text-secondary">cloud_done</span>
+<span>Enviado a Ribisoft</span>
+</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded bg-surface hover:bg-surface-container text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+<button class="px-2 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm font-bold" type="button">
+                  Remisión
+                </button>
+</div>
+</td>
+</tr>
+<!-- Row 7: AQ-2026-000014 (Pagado) -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-4 font-semibold text-primary font-numeric-table text-numeric-table whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">receipt</span>
+<span>AQ-2026-000014</span>
+</div>
+</td>
+<td class="py-3 px-3 text-on-surface-variant whitespace-nowrap">
+<span>Ayer</span> 11:20 a.m.
+            </td>
+<td class="py-3 px-4">
+<div class="font-bold text-primary truncate max-w-[200px]">Piscifactoría del Ariari</div>
+<span class="font-label-sm text-label-sm text-outline">NIT 892.003.118-0</span>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<a class="inline-flex items-center gap-1 text-on-surface hover:text-primary font-numeric-table text-numeric-table font-medium" href="https://wa.me/573187654321" target="_blank">
+<span class="material-symbols-outlined text-[16px] text-secondary">chat</span>
+<span>318 765 4321</span>
+</a>
+</td>
+<td class="py-3 px-3 whitespace-nowrap">
+<span class="px-2 py-0.5 rounded bg-surface-container font-label-sm text-label-sm font-medium text-primary">
+                Recoger en tienda
+              </span>
+</td>
+<td class="py-3 px-4 text-right font-numeric-table text-numeric-table font-bold text-primary tabular-nums whitespace-nowrap">
+              $ 540.000
+            </td>
+<td class="py-3 px-4 text-center whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px] text-secondary">cloud_done</span>
+<span>Enviado a Ribisoft</span>
+</span>
+</td>
+<td class="py-3 px-4 text-right whitespace-nowrap">
+<button class="px-2 py-1 rounded bg-surface hover:bg-surface-container text-on-surface-variant font-label-sm text-label-sm" type="button">
+                Detalles
+              </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Quick Pagination Status -->
+<div class="px-5 py-3 bg-surface flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-surface-container font-body-sm text-body-sm text-on-surface-variant">
+<span>Mostrando 7 de 14 pedidos recientes activos</span>
+<div class="flex items-center gap-2">
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface-variant text-label-sm font-bold hover:bg-surface-container-high transition-colors" disabled="" type="button">Anterior</button>
+<span class="px-2 py-0.5 text-label-sm font-bold text-primary">Página 1 de 2</span>
+<button class="px-2 py-1 rounded bg-surface-container text-primary text-label-sm font-bold hover:bg-surface-container-high transition-colors" type="button">Siguiente</button>
+</div>
+</div>
+</div>
+<!-- Operational Auxiliary Panels (Bottom Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+<!-- Direct Delivery Queue Status (Villavicencio Hub) -->
+<div class="bg-surface-container-lowest rounded-lg p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">route</span>
+<h3 class="font-title-sm text-title-sm text-primary font-bold">Monitoreo Domicilios Locales</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 Zonas Activas</span>
+</div>
+<div class="space-y-3">
+<div class="p-3 rounded bg-surface flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<div>
+<p class="font-title-sm text-title-sm text-on-surface font-semibold">Zona Norte (La Grama - Trapiche - Catama)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conductor: Jorge Eliécer Peña · Moto Carga</p>
+</div>
+</div>
+<span class="font-numeric-table text-numeric-table font-bold text-primary">4 Entregas</span>
+</div>
+<div class="p-3 rounded bg-surface flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<div>
+<p class="font-title-sm text-title-sm text-on-surface font-semibold">Zona Centro / Barzal / Siete de Agosto</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conductor: Wilson Gómez · Furgón Liviano</p>
+</div>
+</div>
+<span class="font-numeric-table text-numeric-table font-bold text-primary">3 Entregas</span>
+</div>
+</div>
+</div>
+<!-- Critical Warehouse Alerts (Villavicencio Depot) -->
+<div class="bg-surface-container-lowest rounded-lg p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-container text-[22px]">inventory</span>
+<h3 class="font-title-sm text-title-sm text-primary font-bold">Inventario Crítico para Pedidos Web</h3>
+</div>
+<button class="text-secondary font-label-md text-label-md font-bold hover:underline" type="button">Ir a Productos</button>
+</div>
+<div class="space-y-2.5">
+<div class="flex items-center justify-between p-2.5 rounded bg-surface">
+<div>
+<p class="font-body-sm text-body-sm font-bold text-primary">Cloro Granulado al 70% (Cuñete 45 Kg)</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">SKU: CLO-GR-45K · Stock Ribisoft: 12 unidades</p>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm font-bold">
+            Reserva Alta
+          </span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded bg-surface">
+<div>
+<p class="font-body-sm text-body-sm font-bold text-primary">Sulfato de Aluminio Tipo A (Bulto 50 Kg)</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">SKU: SUL-AL-50K · Stock Ribisoft: 6 unidades</p>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-variant text-on-surface-variant font-label-sm text-label-sm font-bold">
+            Reordenar
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Persistent Floating Operational Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-lg bg-inverse-surface text-inverse-on-surface shadow-xl border border-outline-variant/20 transition-all duration-300" id="syncToast">
+<div class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-on-secondary shrink-0">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-inverse-on-surface">Sincronización Ribisoft programada para las 12:00 m.</span>
+<span class="font-body-sm text-body-sm text-outline-variant">Servicio automático en segundo plano · 0 conflictos</span>
+</div>
+<button class="p-1 text-outline-variant hover:text-inverse-on-surface transition-colors ml-2" onclick="document.getElementById('syncToast').style.display='none'" title="Cerrar aviso" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for forced ERP synchronization trigger
+  const forceSyncBtn = document.getElementById('forceSyncBtn');
+  if (forceSyncBtn) {
+    forceSyncBtn.addEventListener('click', () => {
+      const originalHtml = forceSyncBtn.innerHTML;
+      forceSyncBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">sync</span><span>Sincronizando...</span>';
+      forceSyncBtn.classList.add('opacity-75', 'pointer-events-none');
+      
+      setTimeout(() => {
+        forceSyncBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] text-secondary">check</span><span>¡Actualizado!</span>';
+        setTimeout(() => {
+          forceSyncBtn.innerHTML = originalHtml;
+          forceSyncBtn.classList.remove('opacity-75', 'pointer-events-none');
+        }, 1800);
+      }, 1200);
+    });
+  }
+</script></main></div></body></html>
