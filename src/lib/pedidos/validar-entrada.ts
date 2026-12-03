@@ -90,6 +90,67 @@ function texto(valor: unknown): string | null {
   return typeof valor === "string" ? valor.trim() : null;
 }
 
+export type Direccion = {
+  departamentoId: string;
+  departamento: string;
+  ciudadId: string;
+  ciudad: string;
+  direccion: string;
+  indicaciones: string | null;
+};
+
+export type CampoDireccion = "departamentoId" | "ciudadId" | "direccion" | "indicaciones";
+
+/** Ciudades a las que se envía: todas las del departamento menos Villavicencio. */
+export function ciudadesDeEnvio(departamentoId: string) {
+  const departamento = ciudades.departamentos.find((d) => d.id === departamentoId);
+  return (departamento?.ciudades ?? []).filter(
+    (c) => !(departamentoId === DEPARTAMENTO_VILLAVICENCIO && c.id === CIUDAD_VILLAVICENCIO),
+  );
+}
+
+// La dirección de envío del checkout, que es la misma que se guarda en la cuenta.
+export function validarCamposDireccion(c: Record<string, unknown>): {
+  direccion: Direccion | null;
+  errores: Partial<Record<CampoDireccion, true>>;
+} {
+  const errores: Partial<Record<CampoDireccion, true>> = {};
+  const departamentoId = texto(c.departamentoId);
+  const departamento = ciudades.departamentos.find((d) => d.id === departamentoId);
+  // Sin departamento válido no se puede revisar la ciudad: solo se marca el departamento.
+  const ciudadId = texto(c.ciudadId);
+  const ciudad = departamento && ciudadesDeEnvio(departamento.id).find((x) => x.id === ciudadId);
+  if (!departamento) errores.departamentoId = true;
+  else if (!ciudad) errores.ciudadId = true;
+
+  const direccion = texto(c.direccion);
+  if (direccion === null || direccion.length < 5 || direccion.length > 200) {
+    errores.direccion = true;
+  }
+
+  let indicaciones: string | null = null;
+  if (c.indicaciones !== undefined && c.indicaciones !== null) {
+    const t = texto(c.indicaciones);
+    if (t === null || t.length > 300) errores.indicaciones = true;
+    else indicaciones = t === "" ? null : t;
+  }
+
+  if (Object.keys(errores).length > 0 || !departamento || !ciudad || direccion === null) {
+    return { direccion: null, errores };
+  }
+  return {
+    direccion: {
+      departamentoId: departamento.id,
+      departamento: departamento.nombre,
+      ciudadId: ciudad.id,
+      ciudad: ciudad.nombre,
+      direccion,
+      indicaciones,
+    },
+    errores,
+  };
+}
+
 // Revisa todos los campos y devuelve todos los errores, para mostrarlos juntos.
 export function validarCamposPedido(cuerpo: unknown): ResultadoCampos {
   if (typeof cuerpo !== "object" || cuerpo === null || Array.isArray(cuerpo)) {
@@ -128,46 +189,9 @@ export function validarCamposPedido(cuerpo: unknown): ResultadoCampos {
     // No se guarda dirección al recoger en tienda.
     entrega = { metodo: "recoger_en_tienda" };
   } else if (c.metodoEntrega === "envio_otra_ciudad") {
-    const departamentoId = texto(c.departamentoId);
-    const departamento = ciudades.departamentos.find(
-      (d) => d.id === departamentoId,
-    );
-    // Sin departamento válido no se puede revisar la ciudad: solo se marca el departamento.
-    const ciudadId = texto(c.ciudadId);
-    const ciudad = departamento?.ciudades.find((x) => x.id === ciudadId);
-    if (!departamento) {
-      errores.departamentoId = true;
-    } else if (
-      !ciudad ||
-      (departamento.id === DEPARTAMENTO_VILLAVICENCIO &&
-        ciudad.id === CIUDAD_VILLAVICENCIO)
-    ) {
-      errores.ciudadId = true;
-    }
-
-    const direccion = texto(c.direccion);
-    if (direccion === null || direccion.length < 5 || direccion.length > 200) {
-      errores.direccion = true;
-    }
-
-    let indicaciones: string | null = null;
-    if (c.indicaciones !== undefined && c.indicaciones !== null) {
-      const t = texto(c.indicaciones);
-      if (t === null || t.length > 300) errores.indicaciones = true;
-      else indicaciones = t === "" ? null : t;
-    }
-
-    if (departamento && ciudad && direccion !== null) {
-      entrega = {
-        metodo: "envio_otra_ciudad",
-        departamentoId: departamento.id,
-        departamento: departamento.nombre,
-        ciudadId: ciudad.id,
-        ciudad: ciudad.nombre,
-        direccion,
-        indicaciones,
-      };
-    }
+    const r = validarCamposDireccion(c);
+    Object.assign(errores, r.errores);
+    if (r.direccion) entrega = { metodo: "envio_otra_ciudad", ...r.direccion };
   } else {
     // Incluye "domicilio": se conecta cuando esté el mapa.
     errores.metodoEntrega = true;

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { business } from "@content/business";
 import { FormularioIngreso } from "@/components/admin/FormularioIngreso";
-import { esAdmin } from "@/lib/admin/acceso";
+import { esAdmin, sesionConContrasena } from "@/lib/admin/acceso";
 import { crearClienteSesion } from "@/lib/supabase/sesion";
 
 export const metadata: Metadata = { title: "Ingresar al panel" };
@@ -18,7 +18,9 @@ export default async function PaginaIngreso({
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (esAdmin(user)) redirect("/admin");
+  // Misma condición que requerirAdmin: si no, las dos páginas se redirigirían
+  // entre sí sin parar.
+  if (esAdmin(user) && (await sesionConContrasena(supabase))) redirect("/admin");
 
   const { error } = await searchParams;
 

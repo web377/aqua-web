@@ -1,6 +1,6 @@
 // Next.js 16 llama "proxy" a lo que antes era middleware (middleware.ts está
-// obsoleto). Solo refresca la sesión del panel: no autoriza (eso lo hace
-// requerirAdmin en cada página y acción).
+// obsoleto). Solo refresca la sesión del panel y de las cuentas: no autoriza
+// (eso lo hacen requerirAdmin y requerirCliente en cada página y acción).
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { OPCIONES_COOKIE_SESION } from "@/lib/supabase/cookies-sesion";
@@ -35,4 +35,4 @@ export async function proxy(request: NextRequest) {
   return respuesta;
 }
 
-export const config = { matcher: "/admin/:path*" };
+export const config = { matcher: ["/admin/:path*", "/cuenta/:path*", "/ingresar"] };

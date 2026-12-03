@@ -1,0 +1,278 @@
+"use client";
+
+import { unstable_rethrow } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
+import ciudades from "../../../data/ciudades-ribi.json";
+import { borrarDireccion, guardarDireccion } from "@/app/(tienda)/cuenta/acciones";
+import type { DireccionGuardada } from "@/lib/cuenta/datos";
+import {
+  MAXIMO_DIRECCIONES,
+  ORDEN_CAMPOS_DIRECCION,
+  puedeAgregarDireccion,
+  validarDireccion,
+} from "@/lib/cuenta/validar";
+import { ciudadesDeEnvio, type CampoDireccion } from "@/lib/pedidos/validar-entrada";
+import {
+  Campo,
+  botonPrimario,
+  botonSecundario,
+  claseControl,
+  claseTarjeta,
+  enfocarCampo,
+} from "./campos";
+import { DialogoConfirmacion } from "./DialogoConfirmacion";
+
+const MENSAJES: Record<CampoDireccion, string> = {
+  departamentoId: "Selecciona el departamento.",
+  ciudadId: "Selecciona la ciudad.",
+  direccion: "Escribe la dirección completa, entre 5 y 200 caracteres.",
+  indicaciones: "Las indicaciones pueden tener hasta 300 caracteres.",
+};
+
+const VACIA = { departamentoId: "", ciudadId: "", direccion: "", indicaciones: "" };
+
+export function Direcciones({ direcciones }: { direcciones: DireccionGuardada[] }) {
+  // null: formulario cerrado; "": dirección nueva; un id: editando esa.
+  const [editando, setEditando] = useState<string | null>(null);
+  const [aviso, setAviso] = useState("");
+  const actual = direcciones.find((d) => d.id === editando);
+
+  // Al borrar una dirección o cerrar el formulario, el botón que tenía el foco
+  // desaparece: se deja en el contenedor para no volver al inicio de la página.
+  const contenedor = useRef<HTMLDivElement>(null);
+  const cantidad = useRef(direcciones.length);
+  useEffect(() => {
+    if (direcciones.length < cantidad.current) contenedor.current?.focus();
+    cantidad.current = direcciones.length;
+  }, [direcciones.length]);
+
+  function abrir(id: string) {
+    setAviso("");
+    setEditando(id);
+  }
+
+  return (
+    <div ref={contenedor} tabIndex={-1} className="space-y-4">
+      <p aria-live="polite" className="font-semibold text-green-800">
+        {aviso}
+      </p>
+      {direcciones.length === 0 && <p>Todavía no tienes direcciones guardadas.</p>}
+      <ul className="space-y-3">
+        {direcciones.map((d) => (
+          <li key={d.id} className="rounded-lg border border-gray-line bg-white p-4">
+            <p className="break-words font-semibold">{d.direccion}</p>
+            <p className="text-gray-text">
+              {d.ciudad}, {d.departamento}
+            </p>
+            {d.indicaciones && <p className="break-words text-gray-text">{d.indicaciones}</p>}
+            <div className="mt-3 flex flex-wrap gap-3">
+              <button
+                type="button"
+                aria-label={`Editar la dirección ${d.direccion}`}
+                onClick={() => abrir(d.id)}
+                className={botonSecundario}
+              >
+                Editar
+              </button>
+              <DialogoConfirmacion
+                abrir="Borrar"
+                nombreAccesible={`Borrar la dirección ${d.direccion}`}
+                titulo="¿Borrar la dirección?"
+                detalle={`${d.direccion}, ${d.ciudad}.`}
+                confirmar="Sí, borrar"
+                enviando="Borrando…"
+                accion={async () => {
+                  const datos = new FormData();
+                  datos.set("id", d.id);
+                  const r = await borrarDireccion(datos);
+                  if (r.ok) {
+                    setAviso("Dirección borrada.");
+                    if (editando === d.id) setEditando(null);
+                  }
+                  return r;
+                }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {editando !== null ? (
+        <FormularioDireccion
+          // key: al cambiar de dirección el formulario empieza con sus datos.
+          key={editando}
+          direccion={actual}
+          alCerrar={(guardada) => {
+            contenedor.current?.focus();
+            setEditando(null);
+            if (guardada) setAviso("Dirección guardada.");
+          }}
+        />
+      ) : puedeAgregarDireccion(direcciones.length) ? (
+        <button type="button" onClick={() => abrir("")} className={botonPrimario}>
+          Agregar dirección
+        </button>
+      ) : (
+        <p>Puedes guardar hasta {MAXIMO_DIRECCIONES} direcciones.</p>
+      )}
+    </div>
+  );
+}
+
+function FormularioDireccion({
+  direccion,
+  alCerrar,
+}: {
+  direccion: DireccionGuardada | undefined;
+  alCerrar: (guardada: boolean) => void;
+}) {
+  const [valores, setValores] = useState(
+    direccion
+      ? {
+          departamentoId: direccion.departamentoId,
+          ciudadId: direccion.ciudadId,
+          direccion: direccion.direccion,
+          indicaciones: direccion.indicaciones ?? "",
+        }
+      : VACIA,
+  );
+  const [errores, setErrores] = useState<Partial<Record<CampoDireccion, string>>>({});
+  const [aviso, setAviso] = useState("");
+  const [enviando, iniciar] = useTransition();
+  useEffect(() => enfocarCampo("departamentoId"), []);
+
+  function cambiar(campo: CampoDireccion, valor: string) {
+    setValores((v) => ({
+      ...v,
+      [campo]: valor,
+      // Al cambiar de departamento, la ciudad anterior ya no aplica.
+      ...(campo === "departamentoId" ? { ciudadId: "" } : {}),
+    }));
+    setErrores((e) => ({ ...e, [campo]: undefined }));
+  }
+
+  function marcar(campos: string[]) {
+    const conError = ORDEN_CAMPOS_DIRECCION.filter((c) => campos.includes(c));
+    const nuevos: Partial<Record<CampoDireccion, string>> = {};
+    for (const campo of conError) nuevos[campo] = MENSAJES[campo];
+    setErrores(nuevos);
+    setAviso("Revisa los campos marcados.");
+    if (conError[0]) enfocarCampo(conError[0]);
+  }
+
+  function enviar(evento: React.FormEvent<HTMLFormElement>) {
+    evento.preventDefault();
+    if (enviando) return;
+    const r = validarDireccion(valores);
+    if ("errores" in r) return marcar(Object.keys(r.errores));
+    setErrores({});
+    setAviso("");
+    const datos = new FormData();
+    for (const [clave, valor] of Object.entries(valores)) datos.set(clave, valor);
+    if (direccion) datos.set("id", direccion.id);
+    iniciar(async () => {
+      try {
+        const res = await guardarDireccion(datos);
+        if (res.ok) alCerrar(true);
+        else if (res.campos) marcar(res.campos);
+        else setAviso(res.error ?? "");
+      } catch (e) {
+        unstable_rethrow(e);
+        setAviso("No pudimos guardar el cambio. Intenta de nuevo.");
+      }
+    });
+  }
+
+  const opcionesCiudad = ciudadesDeEnvio(valores.departamentoId);
+
+  return (
+    <form method="post" onSubmit={enviar} noValidate className={claseTarjeta}>
+      <h2 className="text-xl font-bold text-primary">
+        {direccion ? "Editar dirección" : "Nueva dirección"}
+      </h2>
+      <Campo campo="departamentoId" etiqueta="Departamento" error={errores.departamentoId}>
+        {(p) => (
+          <select
+            {...p}
+            name="departamentoId"
+            autoComplete="address-level1"
+            value={valores.departamentoId}
+            onChange={(e) => cambiar("departamentoId", e.target.value)}
+            className={claseControl(errores.departamentoId)}
+          >
+            <option value="">Selecciona…</option>
+            {ciudades.departamentos.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.nombre}
+              </option>
+            ))}
+          </select>
+        )}
+      </Campo>
+      <Campo campo="ciudadId" etiqueta="Ciudad" error={errores.ciudadId}>
+        {(p) => (
+          <select
+            {...p}
+            name="ciudadId"
+            autoComplete="address-level2"
+            disabled={!valores.departamentoId}
+            value={valores.ciudadId}
+            onChange={(e) => cambiar("ciudadId", e.target.value)}
+            className={claseControl(errores.ciudadId)}
+          >
+            <option value="">
+              {valores.departamentoId ? "Selecciona…" : "Primero elige el departamento"}
+            </option>
+            {opcionesCiudad.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.nombre}
+              </option>
+            ))}
+          </select>
+        )}
+      </Campo>
+      <Campo campo="direccion" etiqueta="Dirección" error={errores.direccion}>
+        {(p) => (
+          <input
+            {...p}
+            name="direccion"
+            type="text"
+            autoComplete="street-address"
+            value={valores.direccion}
+            onChange={(e) => cambiar("direccion", e.target.value)}
+            className={claseControl(errores.direccion)}
+          />
+        )}
+      </Campo>
+      <Campo campo="indicaciones" etiqueta="Indicaciones (opcional)" error={errores.indicaciones}>
+        {(p) => (
+          <textarea
+            {...p}
+            name="indicaciones"
+            rows={3}
+            maxLength={300}
+            value={valores.indicaciones}
+            onChange={(e) => cambiar("indicaciones", e.target.value)}
+            className={`${claseControl(errores.indicaciones)} py-2`}
+          />
+        )}
+      </Campo>
+      <p aria-live="polite" className="font-semibold text-brand-red">
+        {aviso}
+      </p>
+      <div className="flex flex-wrap gap-3">
+        <button type="submit" disabled={enviando} className={botonPrimario}>
+          {enviando ? "Guardando…" : "Guardar dirección"}
+        </button>
+        <button
+          type="button"
+          disabled={enviando}
+          onClick={() => alCerrar(false)}
+          className={botonSecundario}
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  );
+}

@@ -13,6 +13,9 @@ import ciudades from "../../../data/ciudades-ribi.json";
 import { useTurnstile } from "@/components/turnstile/useTurnstile";
 import type { LineaCarrito } from "@/lib/carrito/carrito";
 import { useCarrito } from "@/lib/carrito/useCarrito";
+import type { DireccionGuardada } from "@/lib/cuenta/datos";
+import { precargar } from "@/lib/cuenta/precarga";
+import type { DatosCliente } from "@/lib/cuenta/validar";
 import type { EstadoLinea, RespuestaValidacion } from "@/lib/carrito/validar";
 import { formatCOP } from "@/lib/format";
 import { mensajeWhatsappPedido } from "@/lib/pedidos/mensaje-whatsapp";
@@ -370,6 +373,53 @@ function Formulario({
   // Una clave por intento de compra: se reutiliza en los reintentos y solo se
   // cambia si cambia el carrito.
   const claveRef = useRef<{ carrito: string; id: string } | null>(null);
+  const [direcciones, setDirecciones] = useState<DireccionGuardada[]>([]);
+  const [direccionElegida, setDireccionElegida] = useState("");
+
+  // Con sesión se precargan los datos de la cuenta. Sin sesión, o si falla, el
+  // formulario queda como siempre.
+  useEffect(() => {
+    const controlador = new AbortController();
+    fetch("/api/cuenta/checkout", { cache: "no-store", signal: controlador.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(
+        (
+          json: {
+            cuenta: {
+              email: string;
+              cliente: DatosCliente | null;
+              direcciones: DireccionGuardada[];
+            } | null;
+          } | null,
+        ) => {
+          const cuenta = json?.cuenta;
+          if (!cuenta) return;
+          setValores((v) => precargar(v, cuenta.email, cuenta.cliente));
+          setDirecciones(cuenta.direcciones);
+        },
+      )
+      .catch(() => {});
+    return () => controlador.abort();
+  }, []);
+
+  function elegirDireccion(id: string) {
+    setDireccionElegida(id);
+    const d = direcciones.find((x) => x.id === id);
+    setValores((v) => ({
+      ...v,
+      departamentoId: d?.departamentoId ?? "",
+      ciudadId: d?.ciudadId ?? "",
+      direccion: d?.direccion ?? "",
+      indicaciones: d?.indicaciones ?? "",
+    }));
+    setErrores((e) => ({
+      ...e,
+      departamentoId: undefined,
+      ciudadId: undefined,
+      direccion: undefined,
+      indicaciones: undefined,
+    }));
+  }
 
   const envio = valores.metodoEntrega === "envio_otra_ciudad";
   const departamento = ciudades.departamentos.find((d) => d.id === valores.departamentoId);
@@ -602,6 +652,27 @@ function Formulario({
 
           {envio && (
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {direcciones.length > 0 && (
+                <div className="sm:col-span-2">
+                  <Campo campo="direccionGuardada" etiqueta="Dirección guardada">
+                    {(p) => (
+                      <select
+                        {...p}
+                        value={direccionElegida}
+                        onChange={(e) => elegirDireccion(e.target.value)}
+                        className={claseControl(undefined)}
+                      >
+                        <option value="">Escribir otra dirección</option>
+                        {direcciones.map((d) => (
+                          <option key={d.id} value={d.id}>
+                            {d.direccion}, {d.ciudad}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                  </Campo>
+                </div>
+              )}
               <Campo campo="departamentoId" etiqueta="Departamento" error={errores.departamentoId}>
                 {(p) => (
                   <select

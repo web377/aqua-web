@@ -5,8 +5,8 @@ import { connection } from "next/server";
 import { OPCIONES_COOKIE_SESION } from "./cookies-sesion";
 
 // Cliente de Supabase atado a la sesión de la petición actual (llave
-// publicable). Sirve para autenticar; los datos del panel se leen con
-// crearClienteServidor() después de comprobar el rol. No existe cliente de
+// publicable). Sirve para autenticar; los datos del panel y de las cuentas se
+// leen con crearClienteServidor() después de comprobar la sesión. No existe cliente de
 // Supabase para el navegador.
 export async function crearClienteSesion() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -21,8 +21,7 @@ export async function crearClienteSesion() {
   }
   // Supabase Auth compara el vencimiento de la sesión con Date.now(). Leer las
   // cookies no basta para Next 16: connection() deja todo lo que sigue para la
-  // petición real. Aquí cubre requerirAdmin (layout, páginas y acciones) y la
-  // página de ingreso.
+  // petición real. Aquí cubre todo lo que lee la sesión.
   await connection();
   const almacen = await cookies();
   return createServerClient(url, llave, {

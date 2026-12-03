@@ -2,6 +2,8 @@ import { after } from "next/server";
 import { business } from "@content/business";
 import { correosPedidoCreado } from "@/lib/correo/eventos";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
+import { idDeSesion } from "@/lib/cuenta/acceso";
+import { parametrosCrearPedido } from "@/lib/pedidos/parametros";
 import { validarEntradaPedido } from "@/lib/pedidos/validar-entrada";
 import { verificarTurnstile } from "@/lib/pedidos/turnstile";
 
@@ -37,43 +39,14 @@ export async function POST(request: Request) {
     return responder({ error: "verificacion_fallida" }, 403);
   }
 
-  const envio = d.entrega.metodo === "envio_otra_ciudad" ? d.entrega : null;
+  // El usuario sale de la sesión; lo que diga el cuerpo no se mira.
+  const userId = await idDeSesion();
 
   let data: unknown;
   let error: { code?: string; message: string } | null;
-  let esNuevo = false;
   try {
-    const supabase = crearClienteServidor();
-    // crear_pedido devuelve el pedido existente cuando la clave se repite y no lo
-    // distingue: se mira antes. Si no se puede saber, no se envían correos, para
-    // no repetirlos.
-    const previo = await supabase
-      .from("pedidos")
-      .select("id", { count: "exact", head: true })
-      .eq("clave_idempotencia", d.claveIdempotencia);
-    esNuevo = !previo.error && previo.count === 0;
-
-    ({ data, error } = await supabase.rpc("crear_pedido", {
-      p: {
-        clave_idempotencia: d.claveIdempotencia,
-        tipo_documento: d.tipoDocumento,
-        numero_documento: d.numeroDocumento,
-        nombre: d.nombre,
-        email: d.email,
-        telefono: d.telefono,
-        metodo_entrega: d.entrega.metodo,
-        departamento: envio?.departamento ?? null,
-        ciudad: envio?.ciudad ?? null,
-        id_departamento_ribi: envio?.departamentoId ?? null,
-        id_ciudad_ribi: envio?.ciudadId ?? null,
-        direccion: envio?.direccion ?? null,
-        indicaciones: envio?.indicaciones ?? null,
-        zona: null,
-        lineas: d.lineas,
-        // El domicilio por zona se conecta con el mapa; por ahora no aplica.
-        tarifa_domicilio: null,
-        domicilio_gratis_desde: business.domicilioGratisDesde,
-      },
+    ({ data, error } = await crearClienteServidor().rpc("crear_pedido", {
+      p: parametrosCrearPedido(d, userId, business.domicilioGratisDesde),
     }));
   } catch {
     console.error("pedidos: fallo al llamar crear_pedido");
@@ -100,6 +73,7 @@ export async function POST(request: Request) {
     subtotal_cop?: unknown;
     domicilio_cop?: unknown;
     total_cop?: unknown;
+    nuevo?: unknown;
   } | null;
   if (
     !r ||
@@ -114,7 +88,8 @@ export async function POST(request: Request) {
 
   // Después de responder: el comprador no espera al servidor de correo.
   const { numero } = r;
-  if (esNuevo) after(() => correosPedidoCreado(numero));
+  // Si la clave se repitió, el pedido ya existía y sus correos ya salieron.
+  if (r.nuevo === true) after(() => correosPedidoCreado(numero));
 
   return responder(
     {

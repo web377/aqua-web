@@ -65,6 +65,14 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "private, no-store" },
         ],
       },
+      // Lo mismo para las cuentas de clientes y su ingreso.
+      ...["/cuenta/:path*", "/ingresar"].map((source) => ({
+        source,
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
+      })),
       {
         source: "/:path*",
         headers: [

@@ -117,7 +117,15 @@ export function resumirPedido(
   ahora: Date,
 ): ResumenPedido | null {
   if (!pedido || pedido.email.trim().toLowerCase() !== email) return null;
+  return armarResumen(numero, pedido, ahora);
+}
 
+/** Quien llama debe haber comprobado antes que el pedido es de quien lo pide. */
+export function armarResumen(
+  numero: string,
+  pedido: Omit<PedidoConsultado, "email">,
+  ahora: Date,
+): ResumenPedido {
   const estado = estadoVisible(pedido, ahora);
   const envio =
     estado === "enviado"

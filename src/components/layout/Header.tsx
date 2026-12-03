@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { PackageSearch } from "lucide-react";
+import { PackageSearch, UserRound } from "lucide-react";
 import { business } from "@content/business";
 import { HeaderControls } from "./HeaderControls";
 import { InfoMenu } from "./InfoMenu";
@@ -39,6 +39,17 @@ export function Header() {
         >
           <PackageSearch aria-hidden="true" className="size-5" />
           Consultar pedido
+        </Link>
+
+        {/* No lee la sesión: así las páginas públicas siguen prerenderizadas. Sin
+            precarga, porque /cuenta depende de cada petición. */}
+        <Link
+          href="/cuenta"
+          prefetch={false}
+          className="hidden min-h-11 shrink-0 items-center gap-2 rounded-md px-2 text-sm font-semibold text-primary hover:underline lg:inline-flex"
+        >
+          <UserRound aria-hidden="true" className="size-5" />
+          Mi cuenta
         </Link>
 
         <HeaderControls />

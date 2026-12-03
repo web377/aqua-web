@@ -188,6 +188,11 @@ export function HeaderControls() {
                 Consultar pedido
               </MenuLink>
             </li>
+            <li>
+              <MenuLink href="/cuenta" onNavigate={closeMenu} prefetch={false}>
+                Mi cuenta
+              </MenuLink>
+            </li>
           </ul>
         </nav>
       </dialog>
@@ -201,15 +206,18 @@ const menuLinkClase =
 function MenuLink({
   href,
   onNavigate,
+  prefetch,
   children,
 }: {
   href: string;
   onNavigate: () => void;
+  prefetch?: false;
   children: React.ReactNode;
 }) {
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       // La navegación la hace <Link>; el clic solo cierra el panel.
       onClick={onNavigate}
       className={menuLinkClase}

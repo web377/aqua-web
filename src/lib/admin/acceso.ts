@@ -15,6 +15,25 @@ export function esAdmin(
 }
 
 /**
+ * El claim amr dice cómo se inició la sesión. Llega como lista de objetos
+ * ({ method }) o de textos; cualquier otra cosa se toma como "sin contraseña".
+ */
+export function ingresoConContrasena(amr: unknown): boolean {
+  return (
+    Array.isArray(amr) &&
+    amr.some((m) => m === "password" || (m as { method?: unknown } | null)?.method === "password")
+  );
+}
+
+// getClaims verifica la firma del token antes de entregar sus datos.
+export async function sesionConContrasena(
+  supabase: Awaited<ReturnType<typeof crearClienteSesion>>,
+): Promise<boolean> {
+  const { data } = await supabase.auth.getClaims();
+  return ingresoConContrasena(data?.claims.amr);
+}
+
+/**
  * Exige una sesión de administradora. Toda página y Server Action del panel la
  * llama antes de usar el cliente de servidor. cache() evita repetir la consulta
  * dentro de una misma petición.
@@ -27,9 +46,9 @@ export const requerirAdmin = cache(async () => {
   } = await supabase.auth.getUser();
 
   if (!user) redirect("/admin/ingresar");
-  if (!esAdmin(user)) {
-    await supabase.auth.signOut();
-    redirect("/admin/ingresar?error=sin_acceso");
-  }
+  // No se cierra la sesión: puede ser un cliente con su cuenta abierta.
+  if (!esAdmin(user)) redirect("/admin/ingresar?error=sin_acceso");
+  // El código por correo de /ingresar sirve para /cuenta, no para el panel.
+  if (!(await sesionConContrasena(supabase))) redirect("/admin/ingresar");
   return user;
 });
