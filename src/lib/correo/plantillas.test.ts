@@ -49,6 +49,7 @@ describe("los datos del usuario van escapados en el HTML", () => {
         ],
         domicilioCop: 0,
         totalCop: 1000,
+        enlaceConsulta: null,
       }).html,
     );
   });
@@ -64,6 +65,7 @@ describe("contenido de los correos", () => {
       ],
       domicilioCop: 0,
       totalCop: 30000,
+      enlaceConsulta: "https://ejemplo.co/consultar-pedido",
     });
     for (const version of [correo.html, correo.texto]) {
       expect(version).toContain("AQ-2026-000007");
@@ -71,6 +73,7 @@ describe("contenido de los correos", () => {
       expect(version).toContain("30.000");
       expect(version).toContain("link de pago por WhatsApp");
       expect(version).toContain("24 horas");
+      expect(version).toContain("https://ejemplo.co/consultar-pedido");
     }
   });
 

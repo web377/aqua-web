@@ -20,7 +20,7 @@ export function escaparHtml(texto: string): string {
   return texto.replace(/[&<>"']/g, (c) => ENTIDADES[c]);
 }
 
-/** Enlace al panel a partir de SITE_URL; null si falta o no es una URL web. */
+/** Enlace a una página del sitio o del panel a partir de SITE_URL; null si falta o no es una URL web. */
 export function enlacePanel(
   base: string | undefined,
   ruta: string,
@@ -106,6 +106,8 @@ export type PedidoParaCorreo = {
   }[];
   domicilioCop: number;
   totalCop: number;
+  /** Página para consultar el pedido; null si no hay SITE_URL. */
+  enlaceConsulta: string | null;
 };
 
 export function correoPedidoCreado(pedido: PedidoParaCorreo): Correo {
@@ -125,6 +127,10 @@ export function correoPedidoCreado(pedido: PedidoParaCorreo): Correo {
       parrafo(
         "Aqua te enviará el link de pago por WhatsApp. El pedido vence en 24 horas si no se paga.",
       ),
+      // Sin datos en la dirección: el número y el correo se escriben en la página.
+      ...(pedido.enlaceConsulta
+        ? [{ tipo: "enlace" as const, texto: "Consultar tu pedido", url: pedido.enlaceConsulta }]
+        : []),
     ],
   );
 }

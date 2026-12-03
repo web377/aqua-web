@@ -485,7 +485,9 @@ function Formulario({
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
-      <form onSubmit={enviar} noValidate className="space-y-6">
+      {/* method="post": si se envía antes de que cargue el JavaScript, el
+          navegador no pone los datos en la URL. */}
+      <form method="post" onSubmit={enviar} noValidate className="space-y-6">
         <section aria-labelledby="titulo-datos" className={tarjeta}>
           <h2 id="titulo-datos" className="mb-4 text-xl font-bold text-primary">
             Tus datos
@@ -702,7 +704,7 @@ function Formulario({
               <label htmlFor="campo-autorizaDatos" className="py-1">
                 Autorizo el tratamiento de mis datos personales según la{" "}
                 <Link
-                  href="/politica-de-datos"
+                  href="/legal/datos"
                   target="_blank"
                   rel="noopener"
                   className="font-semibold text-primary underline underline-offset-2 hover:no-underline"

@@ -6,7 +6,7 @@ import { formatHorario } from "@/lib/format";
 
 const helpLinks = [
   { label: "Consultar pedido", href: "/consultar-pedido" },
-  { label: "Devoluciones", href: "/devoluciones" },
+  { label: "Devoluciones", href: "/legal/devoluciones" },
   { label: "Peticiones, quejas y reclamos", href: "/pqr" },
   { label: "Términos y condiciones", href: "/legal/terminos" },
   { label: "Política de tratamiento de datos", href: "/legal/datos" },
@@ -31,7 +31,6 @@ export async function Footer() {
           <h2 id="pie-negocio" className="mb-3 text-lg font-bold">
             {business.tradeName}
           </h2>
-          <p>{business.legalName}</p>
           <p>NIT {business.nit}</p>
           <p className="mb-2">
             {address.street}, {address.city}, {address.region}

@@ -184,7 +184,10 @@ function Formulario({
   }
 
   return (
+    // method="post": si se envía antes de que cargue el JavaScript, el navegador
+    // no pone los datos en la URL.
     <form
+      method="post"
       onSubmit={enviar}
       noValidate
       className="space-y-4 rounded-lg border border-gray-line bg-white p-4 sm:p-6"
@@ -340,7 +343,7 @@ function Formulario({
           <label htmlFor="campo-autorizaDatos" className="py-1">
             Autorizo el tratamiento de mis datos personales según la{" "}
             <Link
-              href="/politica-de-datos"
+              href="/legal/datos"
               target="_blank"
               rel="noopener"
               className="font-semibold text-primary underline underline-offset-2 hover:no-underline"

@@ -67,6 +67,7 @@ export async function correosPedidoCreado(numero: string): Promise<void> {
           })),
           domicilioCop: pedido.domicilio_cop,
           totalCop: pedido.total_cop,
+          enlaceConsulta: enlacePanel(process.env.SITE_URL, "/consultar-pedido"),
         }),
       ),
       enviarCorreo(
