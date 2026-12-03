@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { ingresar, type EstadoIngreso } from "@/app/admin/acciones";
+import { useTurnstile } from "@/components/turnstile/useTurnstile";
 
 // Mínimo 16 px (text-base) para que el celular no haga zoom al enfocar.
 const control =
@@ -17,13 +18,28 @@ export function FormularioIngreso({ errorInicial }: { errorInicial?: string }) {
   // el servidor.
   const [email, setEmail] = useState("");
 
-  // Tras un intento fallido el foco vuelve al primer campo.
+  const { contenedor, token, fallo: falloWidget, reiniciar } = useTurnstile();
+  const [faltaToken, setFaltaToken] = useState(false);
+
+  // Tras un intento fallido el foco vuelve al primer campo y se pide un token
+  // nuevo: el anterior ya no sirve.
   useEffect(() => {
-    if (estado.fallo) correo.current?.focus();
-  }, [estado]);
+    if (!estado.fallo) return;
+    correo.current?.focus();
+    reiniciar();
+  }, [estado, reiniciar]);
 
   return (
-    <form action={accion} className="space-y-4">
+    <form
+      action={accion}
+      onSubmit={(e) => {
+        // Sin token no se envía: el servidor lo rechazaría igual.
+        setFaltaToken(!token);
+        if (!token) e.preventDefault();
+      }}
+      className="space-y-4"
+    >
+      <input type="hidden" name="turnstileToken" value={token} />
       <div>
         <label htmlFor="email" className="mb-1 block font-semibold">
           Correo
@@ -58,8 +74,20 @@ export function FormularioIngreso({ errorInicial }: { errorInicial?: string }) {
           className={control}
         />
       </div>
+      {/* El widget mide 300 px: se sale del relleno de la tarjeta para caber. */}
+      <div ref={contenedor} className="-mx-4 flex min-h-[65px] justify-center" />
       <div aria-live="polite">
-        {estado.error && !enviando && (
+        {falloWidget && (
+          <p className="font-semibold text-brand-red">
+            No pudimos cargar la verificación. Recarga la página e intenta de nuevo.
+          </p>
+        )}
+        {faltaToken && !token && !falloWidget && (
+          <p className="font-semibold text-brand-red">
+            Completa la verificación para continuar.
+          </p>
+        )}
+        {estado.error && !enviando && !(faltaToken && !token) && (
           <p id="error-ingreso" className="font-semibold text-brand-red">
             {estado.error}
           </p>

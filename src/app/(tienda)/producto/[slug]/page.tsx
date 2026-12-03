@@ -7,6 +7,7 @@ import { business, whatsappUrl } from "@content/business";
 import { AgregarAlCarrito } from "@/components/carrito/AgregarAlCarrito";
 import { ImagenProducto } from "@/components/catalogo/ImagenProducto";
 import { TarjetaProducto } from "@/components/catalogo/TarjetaProducto";
+import { datosEstructurados } from "@/lib/catalogo/datos-estructurados";
 import { obtenerCatalogo } from "@/lib/catalogo/obtener-catalogo";
 import type { Producto, Variante } from "@/lib/catalogo/tipos";
 import {
@@ -119,36 +120,6 @@ function MigasDePan({ producto }: { producto: Producto }) {
       </ol>
     </nav>
   );
-}
-
-// Datos estructurados de schema.org. Sin brand, valoraciones, reseñas ni
-// imagen: no hay datos reales de eso. Sin precios, no se incluye "offers".
-function datosEstructurados(producto: Producto, variante: Variante) {
-  const conPrecio = producto.variantes.filter(
-    (v): v is Variante & { precioCop: number } => v.precioCop !== null,
-  );
-  const datos: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: producto.nombre,
-    ...(producto.descripcion ? { description: producto.descripcion } : {}),
-    sku: variante.codigo,
-    category: producto.linea.nombre,
-  };
-  if (conPrecio.length > 0) {
-    const precios = conPrecio.map((v) => v.precioCop);
-    datos.offers = {
-      "@type": "AggregateOffer",
-      priceCurrency: "COP",
-      lowPrice: Math.min(...precios),
-      highPrice: Math.max(...precios),
-      offerCount: conPrecio.length,
-      availability: conPrecio.some((v) => v.disponible)
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-    };
-  }
-  return datos;
 }
 
 function textoWhatsapp(producto: Producto, variante: Variante): string {

@@ -8,6 +8,7 @@ import {
   marcarEntregado,
   type EstadoAccion,
 } from "@/app/admin/(panel)/pedidos/acciones";
+import { DialogoPanel } from "@/components/admin/DialogoPanel";
 import { MAXIMO_MOTIVO, type AccionPedido } from "@/lib/admin/estado-pedido";
 
 const boton =
@@ -114,8 +115,7 @@ export function AccionesPedido({
   );
 }
 
-// Botón y diálogo propio de confirmación (<dialog> modal: atrapa el foco, cierra
-// con Escape y devuelve el foco al botón).
+// Botón y diálogo de confirmación; al cerrar, el foco vuelve al botón.
 function Accion({
   accion,
   numero,
@@ -164,16 +164,12 @@ function Accion({
         {texto.abrir}
       </button>
 
-      <dialog
+      <DialogoPanel
         ref={dialogo}
-        aria-labelledby={idTitulo}
-        aria-describedby={idDetalle}
-        // Mientras se guarda no se cierra con Escape.
-        onCancel={(e) => {
-          if (enviando) e.preventDefault();
-        }}
-        onClose={() => abrir.current?.focus()}
-        className="m-auto w-[calc(100%-2rem)] max-w-md overscroll-contain rounded-2xl bg-white p-6 text-ink shadow-suave backdrop:bg-ink/50"
+        idTitulo={idTitulo}
+        idDetalle={idDetalle}
+        bloqueado={enviando}
+        alCerrar={() => abrir.current?.focus()}
       >
         <form action={enviar} onSubmit={alEnviar}>
           <input type="hidden" name="numero" value={numero} />
@@ -226,7 +222,7 @@ function Accion({
             </button>
           </div>
         </form>
-      </dialog>
+      </DialogoPanel>
     </>
   );
 }

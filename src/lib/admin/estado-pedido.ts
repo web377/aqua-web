@@ -21,7 +21,7 @@ export type MetodoEntrega =
 
 /**
  * Un pendiente cuyo plazo ya pasó se muestra como vencido aunque en la base
- * siga "pendiente_pago" (todavía no hay un proceso que lo marque).
+ * siga "pendiente_pago": marcar_pedidos_vencidos solo corre cada 15 minutos.
  */
 export function estadoVisible(
   pedido: { estado: EstadoPedido; vence_en: string | Date },
@@ -147,7 +147,6 @@ export const PESTANAS = [
     vacio: "No hay pedidos esperando confirmación de pago.",
   },
   { id: "vencidos", etiqueta: "Vencidos", vacio: "No hay pedidos vencidos." },
-  { id: "pagados", etiqueta: "Pagados", vacio: "Todavía no hay pedidos pagados." },
   {
     id: "por_despachar",
     etiqueta: "Por despachar",
@@ -178,8 +177,6 @@ export function filtroDePestana(pestana: Pestana): FiltroPestana {
       return { tipo: "pendientes_vigentes" };
     case "vencidos":
       return { tipo: "vencidos" };
-    case "pagados":
-      return { tipo: "estados", estados: ["pagado", "enviado_a_ribisoft"] };
     case "por_despachar":
       return { tipo: "estados", estados: ["pagado"] };
     case "enviados":

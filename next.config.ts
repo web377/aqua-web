@@ -42,9 +42,9 @@ const nextConfig: NextConfig = {
       : [],
   },
   experimental: {
-    // Para subir fotos desde el panel (el máximo por defecto es 1 MB). Queda
-    // por debajo del límite de 4.5 MB de Vercel.
-    serverActions: { bodySizeLimit: "4.2mb" },
+    // Para subir fotos desde el panel (el máximo por defecto es 1 MB). El
+    // navegador las reduce antes de enviarlas.
+    serverActions: { bodySizeLimit: "2mb" },
   },
   turbopack: {
     rules: {

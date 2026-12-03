@@ -5,6 +5,7 @@ import { requerirAdmin } from "@/lib/admin/acceso";
 import { MAXIMO_DESCRIPCION, esUuid } from "@/lib/admin/validar";
 import { guardarFoto, quitarFoto } from "@/lib/imagenes/guardar";
 import { ImagenInvalida, procesarImagen } from "@/lib/imagenes/procesar";
+import { MAXIMO_BYTES_FOTO } from "@/lib/imagenes/reduccion";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 
 // Ninguna acción registra nada. Reciben FormData porque en desarrollo Next
@@ -13,8 +14,6 @@ import { crearClienteServidor } from "@/lib/supabase/servidor";
 export type EstadoProducto = { error?: string; mensaje?: string };
 
 const ERROR = "No pudimos guardar el cambio. Intenta de nuevo.";
-// El navegador ya reduce la foto; esto es el tope que se acepta en el servidor.
-const MAXIMO_BYTES = 4 * 1024 * 1024;
 
 export async function guardarProducto(
   _anterior: EstadoProducto,
@@ -112,8 +111,9 @@ export async function subirFoto(
   if (!(archivo instanceof File) || archivo.size === 0) {
     return { error: "Elige una foto." };
   }
-  if (archivo.size > MAXIMO_BYTES) {
-    return { error: "La foto pesa demasiado. Usa una de menos de 4 MB." };
+  // El navegador ya reduce la foto; esto es el tope que se acepta en el servidor.
+  if (archivo.size > MAXIMO_BYTES_FOTO) {
+    return { error: "La foto pesa demasiado. Intenta con otra." };
   }
 
   try {

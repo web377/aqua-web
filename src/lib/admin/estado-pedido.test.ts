@@ -60,8 +60,8 @@ describe("tiempoRestante", () => {
 describe("leerFiltros", () => {
   it("acepta valores válidos", () => {
     expect(
-      leerFiltros({ pestana: "pagados", q: " AQ-2026-000001 ", pagina: "3" }),
-    ).toEqual({ pestana: "pagados", q: "AQ-2026-000001", pagina: 3 });
+      leerFiltros({ pestana: "enviados", q: " AQ-2026-000001 ", pagina: "3" }),
+    ).toEqual({ pestana: "enviados", q: "AQ-2026-000001", pagina: 3 });
   });
 
   it("sin parámetros o con valores inválidos usa los valores por defecto", () => {
@@ -117,7 +117,14 @@ describe("leerFiltros", () => {
   });
 
   it("si un parámetro llega repetido toma el primero", () => {
-    expect(leerFiltros({ pestana: ["todos", "pagados"] }).pestana).toBe("todos");
+    expect(leerFiltros({ pestana: ["todos", "enviados"] }).pestana).toBe("todos");
+  });
+});
+
+describe("pestañas", () => {
+  it('ya no existe "Pagados": una URL antigua cae a la pestaña por defecto', () => {
+    expect(leerFiltros({ pestana: "pagados" }).pestana).toBe("por_confirmar");
+    expect(leerFiltros({ pestana: "por_despachar" }).pestana).toBe("por_despachar");
   });
 });
 

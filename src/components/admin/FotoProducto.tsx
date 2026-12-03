@@ -1,16 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import { startTransition, useActionState, useRef, useState } from "react";
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import {
   eliminarFoto,
   subirFoto,
   type EstadoProducto,
 } from "@/app/admin/(panel)/productos/acciones";
-
-const LADO_MAXIMO = 1600;
-// Por debajo del límite de 4.5 MB por petición de Vercel, con margen.
-const MAXIMO_BYTES = 4 * 1024 * 1024;
+import { DialogoPanel } from "@/components/admin/DialogoPanel";
+import {
+  CALIDAD_ENVIO,
+  MAXIMO_BYTES_FOTO,
+  medidasReducidas,
+} from "@/lib/imagenes/reduccion";
 
 // Reduce la foto en el navegador antes de enviarla. El servidor la vuelve a
 // validar y procesar de todos modos.
@@ -18,28 +27,22 @@ async function reducir(archivo: File): Promise<Blob> {
   const imagen = await createImageBitmap(archivo, {
     imageOrientation: "from-image",
   });
-  const escala = Math.min(1, LADO_MAXIMO / Math.max(imagen.width, imagen.height));
+  const { ancho, alto } = medidasReducidas(imagen.width, imagen.height);
   const lienzo = document.createElement("canvas");
-  lienzo.width = Math.max(1, Math.round(imagen.width * escala));
-  lienzo.height = Math.max(1, Math.round(imagen.height * escala));
+  lienzo.width = ancho;
+  lienzo.height = alto;
   const contexto = lienzo.getContext("2d");
   if (!contexto) throw new Error("sin_canvas");
-  contexto.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-
-  const exportar = (tipo: string) =>
-    new Promise<Blob | null>((listo) => lienzo.toBlob(listo, tipo, 0.85));
-
-  let blob = await exportar("image/webp");
-  // Safari no genera WebP y devuelve PNG, que puede pesar demasiado: JPEG
-  // sobre fondo blanco (no tiene transparencia).
-  if (blob?.type !== "image/webp") {
-    contexto.globalCompositeOperation = "destination-over";
-    contexto.fillStyle = "#ffffff";
-    contexto.fillRect(0, 0, lienzo.width, lienzo.height);
-    blob = await exportar("image/jpeg");
-  }
+  // JPEG no tiene transparencia: sin fondo blanco quedaría negra.
+  contexto.fillStyle = "#ffffff";
+  contexto.fillRect(0, 0, ancho, alto);
+  contexto.drawImage(imagen, 0, 0, ancho, alto);
   imagen.close();
-  if (!blob || blob.size > MAXIMO_BYTES) throw new Error("foto_muy_grande");
+
+  const blob = await new Promise<Blob | null>((listo) =>
+    lienzo.toBlob(listo, "image/jpeg", CALIDAD_ENVIO),
+  );
+  if (!blob || blob.size > MAXIMO_BYTES_FOTO) throw new Error("foto_muy_grande");
   return blob;
 }
 
@@ -67,8 +70,25 @@ export function FotoProducto({
   const [aviso, setAviso] = useState("");
   const [ultima, setUltima] = useState<"subir" | "quitar" | null>(null);
   const entrada = useRef<HTMLInputElement>(null);
+  const dialogo = useRef<HTMLDialogElement>(null);
+  const abrirDialogo = useRef<HTMLButtonElement>(null);
+  const idTitulo = useId();
+  const idDetalle = useId();
   const ocupado = preparando || subiendo || borrando;
   const resultado = ultima === "subir" ? subida : ultima === "quitar" ? borrado : {};
+
+  // Al terminar se cierra; el resultado se anuncia debajo de la foto.
+  useEffect(() => {
+    dialogo.current?.close();
+  }, [borrado]);
+
+  function quitar() {
+    const datos = new FormData();
+    datos.set("id", id);
+    setAviso("");
+    setUltima("quitar");
+    startTransition(() => borrar(datos));
+  }
 
   async function alElegir(archivo: File | undefined) {
     if (!archivo) return;
@@ -116,20 +136,51 @@ export function FotoProducto({
 
       {url && (
         <button
+          ref={abrirDialogo}
           type="button"
+          aria-haspopup="dialog"
           disabled={ocupado}
-          onClick={() => {
-            const datos = new FormData();
-            datos.set("id", id);
-            setAviso("");
-            setUltima("quitar");
-            startTransition(() => borrar(datos));
-          }}
+          onClick={() => dialogo.current?.showModal()}
           className={`${boton} mt-3 border border-brand-red bg-white text-brand-red`}
         >
           Quitar foto
         </button>
       )}
+
+      {/* Fuera del condicional: sigue montado cuando la foto desaparece. */}
+      <DialogoPanel
+        ref={dialogo}
+        idTitulo={idTitulo}
+        idDetalle={idDetalle}
+        bloqueado={borrando}
+        // Si la foto ya no está, el botón tampoco: el foco va al campo.
+        alCerrar={() => (abrirDialogo.current ?? entrada.current)?.focus()}
+      >
+        <h3 id={idTitulo} className="text-xl font-bold text-primary">
+          ¿Quitar la foto?
+        </h3>
+        <p id={idDetalle} className="mt-2">
+          La foto de {nombre} se borrará. Esta acción no se puede deshacer.
+        </p>
+        <div className="mt-4 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+          <button
+            type="button"
+            disabled={borrando}
+            onClick={() => dialogo.current?.close()}
+            className={`${boton} border border-primary bg-white text-primary`}
+          >
+            Volver
+          </button>
+          <button
+            type="button"
+            disabled={ocupado}
+            onClick={quitar}
+            className={`${boton} bg-brand-red text-white focus-visible:outline-brand-red`}
+          >
+            {borrando ? "Quitando…" : "Sí, quitar foto"}
+          </button>
+        </div>
+      </DialogoPanel>
 
       <p aria-live="polite" className="mt-3 font-semibold">
         {ocupado ? (
