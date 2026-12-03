@@ -22,13 +22,12 @@ export default async function PaginaMiPedido({
     <>
       <Link
         href="/cuenta"
-        prefetch={false}
         className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 hover:no-underline"
       >
         Volver a mis pedidos
       </Link>
       <section className="mt-2 rounded-lg border border-gray-line bg-white p-4 sm:p-6">
-        <h1 className="text-2xl font-bold tabular-nums text-primary">Pedido {pedido.numero}</h1>
+        <h1 className="acento text-2xl font-bold tabular-nums text-primary">Pedido {pedido.numero}</h1>
         <DetalleDelPedido pedido={pedido} />
       </section>
     </>

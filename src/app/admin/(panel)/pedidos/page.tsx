@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Inbox, SearchX } from "lucide-react";
+import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { BuscadorPedidos } from "@/components/admin/BuscadorPedidos";
 import { ListaPedidos } from "@/components/admin/ListaPedidos";
 import { requerirAdmin } from "@/lib/admin/acceso";
@@ -15,10 +17,8 @@ export const metadata: Metadata = { title: "Pedidos · Panel" };
 // Redirige si no hay sesión: no puede ser una navegación instantánea.
 export const instant = false;
 
-const enlace =
-  "inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 hover:no-underline";
 const botonPagina =
-  "inline-flex min-h-11 items-center rounded-md border px-4 font-semibold";
+  "pulsable inline-flex min-h-11 items-center rounded-md border px-4 font-semibold";
 
 export default async function PaginaPedidos({
   searchParams,
@@ -38,7 +38,7 @@ export default async function PaginaPedidos({
 
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold tracking-tight text-primary">
+      <h1 className="acento mb-6 text-3xl font-bold tracking-tight text-primary">
         Pedidos
       </h1>
 
@@ -49,10 +49,8 @@ export default async function PaginaPedidos({
               <Link
                 href={urlLista({ pestana: p.id, q })}
                 aria-current={p.id === pestana ? "page" : undefined}
-                className={`flex min-h-11 items-center gap-2 whitespace-nowrap border-b-4 px-3 font-semibold ${
-                  p.id === pestana
-                    ? "border-primary text-primary"
-                    : "border-transparent text-gray-text hover:text-primary"
+                className={`pestana flex min-h-11 items-center gap-2 whitespace-nowrap px-3 font-semibold ${
+                  p.id === pestana ? "text-primary" : "text-gray-text hover:text-primary"
                 }`}
               >
                 {p.etiqueta}
@@ -80,28 +78,41 @@ export default async function PaginaPedidos({
         qActual={q}
       >
         {filas.length === 0 ? (
-          <div className="rounded-2xl border border-gray-line bg-white p-8 text-center">
-            <p className="text-gray-text">
-              {pagina > 1
-                ? "No hay pedidos en esta página."
-                : q
-                  ? "No encontramos pedidos con esa búsqueda en esta pestaña."
-                  : PESTANAS.find((p) => p.id === pestana)?.vacio}
-            </p>
-            {pagina > 1 && (
-              <Link href={urlLista({ pestana, q })} className={enlace}>
-                Ir a la primera página
-              </Link>
-            )}
-            {pagina === 1 && q && pestana !== "todos" && (
-              <Link href={urlLista({ pestana: "todos", q })} className={enlace}>
-                Buscar en “Todos”
-              </Link>
-            )}
+          <div className="rounded-2xl border border-gray-line bg-white">
+            <EstadoVacio
+              Icono={q ? SearchX : Inbox}
+              mensaje={
+                (pagina > 1
+                  ? "No hay pedidos en esta página."
+                  : q
+                    ? "No encontramos pedidos con esa búsqueda en esta pestaña."
+                    : PESTANAS.find((p) => p.id === pestana)?.vacio) ?? ""
+              }
+            >
+              {pagina > 1 ? (
+                <Link href={urlLista({ pestana, q })} className={botonVacio}>
+                  Ir a la primera página
+                </Link>
+              ) : q && pestana !== "todos" ? (
+                <Link href={urlLista({ pestana: "todos", q })} className={botonVacio}>
+                  Buscar en “Todos”
+                </Link>
+              ) : pestana !== "todos" ? (
+                <Link href={urlLista({ pestana: "todos" })} className={botonVacio}>
+                  Ver todos los pedidos
+                </Link>
+              ) : (
+                <Link href="/admin" className={botonVacio}>
+                  Ir al inicio del panel
+                </Link>
+              )}
+            </EstadoVacio>
           </div>
         ) : (
           <>
-            <ListaPedidos filas={filas} />
+            <div key={`${pestana}|${pagina}`} className="aparecer">
+              <ListaPedidos filas={filas} />
+            </div>
             <nav
               aria-label="Paginación"
               className="mt-4 flex flex-wrap items-center justify-between gap-3"

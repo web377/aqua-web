@@ -1,0 +1,23 @@
+import { Cargando, Hueso } from "@/components/ui/Esqueleto";
+
+export default function CargandoPanel() {
+  return (
+    <Cargando texto="Cargando destacados">
+      <Hueso className="mb-6 h-9 w-48" />
+      <div className="grid items-start gap-6 xl:grid-cols-2">
+        <div className="space-y-4 rounded-2xl border border-gray-line bg-white p-5">
+          <Hueso className="h-6 w-48" />
+          {Array.from({ length: 5 }, (_, i) => (
+            <Hueso key={i} className="h-11 w-full" />
+          ))}
+        </div>
+        <div className="space-y-4 rounded-2xl border border-gray-line bg-white p-5">
+          <Hueso className="h-6 w-48" />
+          {Array.from({ length: 5 }, (_, i) => (
+            <Hueso key={i} className="h-11 w-full" />
+          ))}
+        </div>
+      </div>
+    </Cargando>
+  );
+}

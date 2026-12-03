@@ -93,7 +93,7 @@ export function BarraAdmin({
         onClick={(e) => {
           if (e.target === e.currentTarget) cerrar();
         }}
-        className="fixed inset-y-0 left-0 m-0 hidden h-full max-h-none w-[85%] max-w-72 flex-col overscroll-contain bg-primary p-0 text-white backdrop:bg-ink/50 open:flex lg:hidden"
+        className="panel-izquierda fixed inset-y-0 left-0 m-0 hidden h-full max-h-none w-[85%] max-w-72 flex-col overscroll-contain bg-primary p-0 text-white backdrop:bg-ink/50 open:flex lg:hidden"
       >
         <div className="flex items-center justify-between pr-2">
           <Marca />

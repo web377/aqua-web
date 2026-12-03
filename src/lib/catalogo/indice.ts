@@ -13,6 +13,8 @@ export type ProductoIndice = {
   /** Ruta en Supabase Storage; null = todavía sin imagen. */
   foto: string | null;
   precioDesde: number | null;
+  /** Para las sugerencias del carrito vacío. */
+  destacado: boolean;
 };
 
 /** Conserva el orden recibido (por nombre), el mismo de /catalogo. */
@@ -24,5 +26,6 @@ export function construirIndice(productos: Producto[]): ProductoIndice[] {
     linea: p.linea.slug,
     foto: p.imagenPath,
     precioDesde: precioDesde(p),
+    destacado: p.destacado,
   }));
 }

@@ -43,7 +43,7 @@ export default async function PaginaNosotros() {
       <ActivarRevelado />
 
       <section data-revelar className="mb-10 max-w-3xl">
-        <h1 className="mb-4 text-3xl font-bold tracking-tight text-primary md:text-4xl">
+        <h1 className="acento mb-4 text-3xl font-bold tracking-tight text-primary md:text-4xl">
           Nosotros
         </h1>
         <p className="text-lg text-gray-text">

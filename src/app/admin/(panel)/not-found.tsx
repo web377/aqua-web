@@ -10,7 +10,7 @@ export default function NoEncontradoPanel() {
       </h1>
       <Link
         href="/admin/pedidos"
-        className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
+        className="pulsable inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
       >
         Ir a pedidos
       </Link>

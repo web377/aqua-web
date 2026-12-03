@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { SearchX } from "lucide-react";
+import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { buscarPorDigitos } from "@/app/admin/(panel)/pedidos/acciones";
 import {
   esBusquedaPorDigitos,
@@ -113,7 +115,8 @@ export function BuscadorPedidos({
       <div aria-live="polite">
         {aviso && <p className="mb-4 font-semibold text-brand-red">{aviso}</p>}
         {resultado && (
-          <p className="mb-3 text-sm text-gray-text">
+          // Sin resultados, el mensaje visible es el del estado vacío.
+          <p className={resultado.total === 0 ? "sr-only" : "mb-3 text-sm text-gray-text"}>
             {resultado.total === 0
               ? "No encontramos pedidos con ese documento."
               : `${resultado.total} ${resultado.total === 1 ? "resultado" : "resultados"} en todos los pedidos (máximo 25, los más recientes).`}
@@ -122,7 +125,15 @@ export function BuscadorPedidos({
       </div>
 
       {resultado ? (
-        resultado.filas.length > 0 && <ListaPedidos filas={resultado.filas} />
+        resultado.filas.length > 0 ? (
+          <ListaPedidos filas={resultado.filas} />
+        ) : (
+          <EstadoVacio Icono={SearchX} mensaje="No encontramos pedidos con ese documento.">
+            <button type="button" onClick={limpiar} className={botonVacio}>
+              Limpiar la búsqueda
+            </button>
+          </EstadoVacio>
+        )
       ) : (
         children
       )}

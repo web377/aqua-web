@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function PaginaPqr() {
   return (
     <main id="contenido" className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-      <h1 className="mb-3 text-3xl font-bold text-primary">
+      <h1 className="acento mb-3 text-3xl font-bold text-primary">
         Peticiones, quejas y reclamos
       </h1>
       <FormularioPqr />

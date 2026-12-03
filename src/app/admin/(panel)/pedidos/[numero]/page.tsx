@@ -50,7 +50,7 @@ export default async function PaginaDetallePedido({
       </Link>
       <header className="mb-6 mt-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
+          <h1 className="acento text-2xl font-bold tracking-tight text-primary md:text-3xl">
             Pedido {pedido.numero}
           </h1>
           <ChipEstado estado={estado} />
@@ -62,7 +62,7 @@ export default async function PaginaDetallePedido({
       </header>
 
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_22rem]">
-        <section aria-labelledby="titulo-productos" className={`${tarjeta} min-w-0`}>
+        <section aria-labelledby="titulo-productos" data-revelar className={`${tarjeta} min-w-0`}>
           <h2 id="titulo-productos" className={tituloTarjeta}>
             Productos
           </h2>
@@ -110,7 +110,7 @@ export default async function PaginaDetallePedido({
         </section>
 
         <div className="space-y-6">
-          <section aria-labelledby="titulo-comprador" className={tarjeta}>
+          <section aria-labelledby="titulo-comprador" data-revelar className={tarjeta}>
             <h2 id="titulo-comprador" className={tituloTarjeta}>
               Comprador
             </h2>
@@ -127,7 +127,7 @@ export default async function PaginaDetallePedido({
               href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
+              className="pulsable inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
             >
               <MessageCircle aria-hidden="true" className="size-5" />
               Escribir por WhatsApp
@@ -135,7 +135,7 @@ export default async function PaginaDetallePedido({
             </a>
           </section>
 
-          <section aria-labelledby="titulo-entrega" className={tarjeta}>
+          <section aria-labelledby="titulo-entrega" data-revelar className={tarjeta}>
             <h2 id="titulo-entrega" className={tituloTarjeta}>
               Entrega
             </h2>
@@ -160,7 +160,7 @@ export default async function PaginaDetallePedido({
         </div>
       </div>
 
-      <section aria-labelledby="titulo-historial" className={`${tarjeta} mt-6`}>
+      <section aria-labelledby="titulo-historial" data-revelar className={`${tarjeta} mt-6`}>
         <h2 id="titulo-historial" className={tituloTarjeta}>
           Historial
         </h2>

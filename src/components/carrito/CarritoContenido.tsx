@@ -1,17 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useCarrito } from "@/lib/carrito/useCarrito";
-import type {
-  EstadoLinea,
-  LineaValidada,
-  RespuestaValidacion,
-} from "@/lib/carrito/validar";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { Cargando, Hueso } from "@/components/ui/Esqueleto";
+import type { EstadoLinea, LineaValidada } from "@/lib/carrito/validar";
 import { formatCOP } from "@/lib/format";
+import { CarritoVacio } from "./CarritoVacio";
 import { SelectorCantidad } from "./SelectorCantidad";
-
-type Resultado = { clave: string; datos?: RespuestaValidacion; error?: true };
+import { useCarritoValidado } from "./useCarritoValidado";
 
 const AVISOS: Record<Exclude<EstadoLinea, "ok">, string> = {
   agotado: "Agotado",
@@ -24,10 +20,7 @@ const enlace =
 const botonSecundario =
   "inline-flex min-h-11 items-center justify-center rounded-md border border-primary px-5 font-semibold text-primary";
 
-// El navegador solo manda { codigo, cantidad }. Todo lo que tiene precio sale
-// de la respuesta de /api/carrito/validar.
 export function CarritoContenido() {
-  const { lineas, cambiarCantidad, quitar, vaciar } = useCarrito();
   // false en el servidor y en la hidratación: así no se muestra "carrito
   // vacío" por un instante antes de leer el carrito guardado.
   const hidratado = useSyncExternalStore(
@@ -35,70 +28,47 @@ export function CarritoContenido() {
     () => true,
     () => false,
   );
-  const [resultado, setResultado] = useState<Resultado | null>(null);
-  // Sube con cada "Reintentar" para que el efecto vuelva a pedir los datos
-  // aunque las líneas sean las mismas.
-  const [intento, setIntento] = useState(0);
+  const {
+    lineas,
+    cambiarCantidad,
+    quitar,
+    vaciar,
+    datos,
+    filas,
+    cantidadLocal,
+    actualizando,
+    fallo,
+    hayLineasConProblema,
+    puedeContinuar,
+    reintentar,
+  } = useCarritoValidado(hidratado);
   const [confirmando, setConfirmando] = useState(false);
   const [mensaje, setMensaje] = useState("");
   const listaRef = useRef<HTMLUListElement>(null);
   const devolverFocoAVaciar = useRef(false);
   const enfocarVacio = useRef(false);
 
-  const clave = JSON.stringify(lineas);
-
-  // Cada vez que cambian las líneas se vuelve a validar con el servidor.
-  useEffect(() => {
-    if (!hidratado || lineas.length === 0) return;
-    const controlador = new AbortController();
-    fetch("/api/carrito/validar", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ lineas }),
-      cache: "no-store",
-      signal: controlador.signal,
-    })
-      .then((respuesta) => {
-        if (!respuesta.ok) throw new Error("validacion_fallida");
-        return respuesta.json() as Promise<RespuestaValidacion>;
-      })
-      .then((datos) => setResultado({ clave: JSON.stringify(lineas), datos }))
-      .catch((error: unknown) => {
-        if (error instanceof Error && error.name === "AbortError") return;
-        setResultado({ clave: JSON.stringify(lineas), error: true });
-      });
-    return () => controlador.abort();
-  }, [hidratado, lineas, intento]);
-
   if (!hidratado) return <EsqueletoCarrito />;
 
   if (lineas.length === 0) {
     return (
-      <div className="py-8">
-        <p
-          tabIndex={-1}
-          ref={(el) => {
+      <>
+        <CarritoVacio
+          refMensaje={(el) => {
             if (el && enfocarVacio.current) {
               el.focus();
               enfocarVacio.current = false;
             }
           }}
-          className="mb-4 text-lg"
-        >
-          Tu carrito está vacío.
-        </p>
-        <Link href="/catalogo" className={enlace}>
-          Ver productos
-        </Link>
+        />
         <p role="status" className="sr-only">
           {mensaje}
         </p>
-      </div>
+      </>
     );
   }
 
-  const vigente = resultado?.clave === clave;
-  if (resultado?.error && vigente) {
+  if (fallo) {
     return (
       <div className="py-8">
         <p role="alert" className="mb-4 text-lg">
@@ -106,10 +76,7 @@ export function CarritoContenido() {
         </p>
         <button
           type="button"
-          onClick={() => {
-            setResultado(null);
-            setIntento((n) => n + 1);
-          }}
+          onClick={reintentar}
           className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
         >
           Reintentar
@@ -118,16 +85,7 @@ export function CarritoContenido() {
     );
   }
 
-  const datos = resultado?.datos;
   if (!datos) return <EsqueletoCarrito />;
-  const actualizando = !vigente;
-
-  const cantidadLocal = new Map(lineas.map((l) => [l.codigo, l.cantidad]));
-  const filas = datos.lineas.filter((l) => cantidadLocal.has(l.codigo));
-  // Se continúa solo si todas las líneas están "ok" y los precios están al día.
-  const hayLineasConProblema = filas.some((l) => l.estado !== "ok");
-  const puedeContinuar =
-    filas.length > 0 && !hayLineasConProblema && !actualizando;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_20rem]" aria-busy={actualizando}>
@@ -206,12 +164,12 @@ export function CarritoContenido() {
         aria-labelledby="resumen-carrito"
         className="h-fit rounded-lg border border-gray-line bg-neutral p-4"
       >
-        <h2 id="resumen-carrito" className="mb-3 text-xl font-bold text-primary">
+        <h2 id="resumen-carrito" className="acento mb-4 text-xl font-bold text-primary">
           Resumen
         </h2>
         <dl className="flex items-baseline justify-between gap-2">
           <dt className="font-semibold">Subtotal</dt>
-          <dd className="text-2xl font-bold tabular-nums text-primary">
+          <dd className="text-2xl font-bold tabular-nums text-brand-red">
             {formatCOP(datos.subtotalCop)}
           </dd>
         </dl>
@@ -226,7 +184,7 @@ export function CarritoContenido() {
             {puedeContinuar ? (
               <Link
                 href="/checkout"
-                className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
+                className="pulsable inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
               >
                 Continuar con el pedido
               </Link>
@@ -261,26 +219,34 @@ export function CarritoContenido() {
   );
 }
 
-function FilaCarrito({
+export function FilaCarrito({
   linea,
   cantidad,
   onCantidad,
   onQuitar,
+  enPanel = false,
+  onNavegar,
 }: {
   linea: LineaValidada;
   cantidad: number;
   onCantidad: (cantidad: number) => void;
   onQuitar: () => void;
+  /** En el panel lateral va apilada y con ids propios. */
+  enPanel?: boolean;
+  onNavegar?: () => void;
 }) {
   const nombre = linea.producto?.nombre ?? `Código ${linea.codigo}`;
   const detalle = [linea.presentacion, linea.aroma].filter(Boolean).join(" · ");
 
   return (
-    <li className="flex flex-col gap-3 py-4 sm:flex-row sm:items-start sm:justify-between">
+    <li
+      className={`flex flex-col gap-3 py-4 ${enPanel ? "" : "sm:flex-row sm:items-start sm:justify-between"}`}
+    >
       <div className="min-w-0 flex-1">
         {linea.producto ? (
           <Link
             href={`/producto/${linea.producto.slug}?v=${encodeURIComponent(linea.codigo)}`}
+            onClick={onNavegar}
             className="inline-flex min-h-11 items-center text-lg font-semibold text-primary underline underline-offset-2 hover:no-underline"
           >
             {nombre}
@@ -292,7 +258,7 @@ function FilaCarrito({
         {linea.estado === "ok" ? (
           <p className="mt-1 text-sm text-gray-text">
             Precio unitario:{" "}
-            <span className="font-semibold tabular-nums text-ink">
+            <span className="font-semibold tabular-nums text-brand-red">
               {formatCOP(linea.precioCop as number)}
             </span>
           </p>
@@ -301,17 +267,17 @@ function FilaCarrito({
         )}
       </div>
 
-      <div className="flex flex-wrap items-end gap-4 sm:justify-end">
+      <div className={`flex flex-wrap items-end gap-4 ${enPanel ? "justify-between" : "sm:justify-end"}`}>
         {linea.estado === "ok" && (
           <>
             <SelectorCantidad
-              id={`cantidad-${linea.codigo}`}
+              id={`${enPanel ? "panel-" : ""}cantidad-${linea.codigo}`}
               etiqueta={`Cantidad de ${nombre}`}
               ocultarEtiqueta
               valor={cantidad}
               onChange={onCantidad}
             />
-            <p className="min-w-28 text-right text-lg font-bold tabular-nums">
+            <p className="min-w-28 text-right text-lg font-bold tabular-nums text-brand-red">
               <span className="sr-only">Subtotal: </span>
               {formatCOP(linea.subtotalCop as number)}
             </p>
@@ -332,18 +298,30 @@ function FilaCarrito({
 
 function EsqueletoCarrito() {
   return (
-    <div>
-      <p role="status" className="sr-only">
-        Cargando tu carrito
-      </p>
-      <div aria-hidden="true" className="grid gap-8 lg:grid-cols-[1fr_20rem]">
-        <div className="space-y-4">
-          {[0, 1].map((i) => (
-            <div key={i} className="h-24 animate-pulse rounded-lg bg-neutral" />
-          ))}
-        </div>
-        <div className="h-48 animate-pulse rounded-lg bg-neutral" />
+    <Cargando texto="Cargando tu carrito" className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <FilasCarritoEsqueleto />
+      <div className="h-fit space-y-4 rounded-lg border border-gray-line p-4">
+        <Hueso className="h-6 w-28" />
+        <Hueso className="h-8 w-full" />
+        <Hueso className="h-11 w-full" />
       </div>
+    </Cargando>
+  );
+}
+
+export function FilasCarritoEsqueleto() {
+  return (
+    <div className="divide-y divide-gray-line">
+      {[0, 1].map((i) => (
+        <div key={i} className="space-y-3 py-4">
+          <Hueso className="h-5 w-3/5" />
+          <Hueso className="h-4 w-2/5" />
+          <div className="flex items-center justify-between gap-4">
+            <Hueso className="h-11 w-40" />
+            <Hueso className="h-6 w-24" />
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

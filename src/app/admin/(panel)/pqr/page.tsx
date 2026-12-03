@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Inbox, SearchX } from "lucide-react";
+import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { BuscadorPqr } from "@/components/admin/BuscadorPqr";
 import { ChipPqr } from "@/components/admin/ChipPqr";
 import { requerirAdmin } from "@/lib/admin/acceso";
@@ -14,7 +16,7 @@ export const metadata: Metadata = { title: "PQR · Panel" };
 export const instant = false;
 
 const botonPagina =
-  "inline-flex min-h-11 items-center rounded-md border border-primary bg-white px-4 font-semibold text-primary";
+  "pulsable inline-flex min-h-11 items-center rounded-md border border-primary bg-white px-4 font-semibold text-primary";
 
 export default async function PaginaPqr({
   searchParams,
@@ -27,7 +29,7 @@ export default async function PaginaPqr({
 
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold tracking-tight text-primary">PQR</h1>
+      <h1 className="acento mb-6 text-3xl font-bold tracking-tight text-primary">PQR</h1>
 
       <nav aria-label="Estado de las PQR" className="mb-5 overflow-x-auto">
         <ul className="flex gap-1 border-b border-gray-line">
@@ -36,10 +38,8 @@ export default async function PaginaPqr({
               <Link
                 href={urlPqr({ pestana: p.id })}
                 aria-current={p.id === pestana && !q ? "page" : undefined}
-                className={`flex min-h-11 items-center whitespace-nowrap border-b-4 px-3 font-semibold ${
-                  p.id === pestana && !q
-                    ? "border-primary text-primary"
-                    : "border-transparent text-gray-text hover:text-primary"
+                className={`pestana flex min-h-11 items-center whitespace-nowrap px-3 font-semibold ${
+                  p.id === pestana && !q ? "text-primary" : "text-gray-text hover:text-primary"
                 }`}
               >
                 {p.etiqueta}
@@ -52,23 +52,34 @@ export default async function PaginaPqr({
       <BuscadorPqr key={q} pestana={pestana} qActual={q} />
 
       {filas.length === 0 ? (
-        <div className="rounded-2xl border border-gray-line bg-white p-8 text-center">
-          <p className="text-gray-text">
-            {q
-              ? "No encontramos una PQR con ese radicado."
-              : pagina > 1
-                ? "No hay PQR en esta página."
-                : PESTANAS_PQR.find((p) => p.id === pestana)?.vacio}
-          </p>
-          {pagina > 1 && (
-            <Link href={urlPqr({ pestana })} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2">
-              Ir a la primera página
-            </Link>
-          )}
+        <div className="rounded-2xl border border-gray-line bg-white">
+          <EstadoVacio
+            Icono={q ? SearchX : Inbox}
+            mensaje={
+              (q
+                ? "No encontramos una PQR con ese radicado."
+                : pagina > 1
+                  ? "No hay PQR en esta página."
+                  : PESTANAS_PQR.find((p) => p.id === pestana)?.vacio) ?? ""
+            }
+          >
+            {pagina > 1 || q ? (
+              <Link href={urlPqr({ pestana })} className={botonVacio}>
+                {q ? "Ver la lista" : "Ir a la primera página"}
+              </Link>
+            ) : (
+              <Link href="/admin" className={botonVacio}>
+                Ir al inicio del panel
+              </Link>
+            )}
+          </EstadoVacio>
         </div>
       ) : (
         <>
-          <ul className="divide-y divide-gray-line rounded-2xl border border-gray-line bg-white shadow-suave">
+          <ul
+            key={`${pestana}|${pagina}`}
+            className="aparecer divide-y divide-gray-line rounded-2xl border border-gray-line bg-white shadow-suave"
+          >
             {filas.map((p) => (
               <li key={p.radicado}>
                 <Link

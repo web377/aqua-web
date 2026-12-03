@@ -11,6 +11,7 @@ import {
 import { business, whatsappUrl } from "@content/business";
 import ciudades from "../../../data/ciudades-ribi.json";
 import { useTurnstile } from "@/components/turnstile/useTurnstile";
+import { Hueso } from "@/components/ui/Esqueleto";
 import type { LineaCarrito } from "@/lib/carrito/carrito";
 import { useCarrito } from "@/lib/carrito/useCarrito";
 import type { DireccionGuardada } from "@/lib/cuenta/datos";
@@ -1026,10 +1027,10 @@ function Esqueleto() {
       <div aria-hidden="true" className="grid gap-8 lg:grid-cols-[1fr_24rem]">
         <div className="space-y-4">
           {[0, 1].map((i) => (
-            <div key={i} className="h-40 animate-pulse rounded-lg bg-neutral" />
+            <Hueso key={i} className="h-40 rounded-lg" />
           ))}
         </div>
-        <div className="h-48 animate-pulse rounded-lg bg-neutral" />
+        <Hueso className="h-48 rounded-lg" />
       </div>
     </div>
   );

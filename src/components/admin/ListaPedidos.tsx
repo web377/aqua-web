@@ -58,7 +58,7 @@ export function ListaPedidos({ filas }: { filas: FilaPedido[] }) {
           <li key={p.numero}>
             <Link
               href={`/admin/pedidos/${p.numero}`}
-              className="block rounded-2xl border border-gray-line bg-white p-4 shadow-suave"
+              className="pulsable block rounded-2xl border border-gray-line bg-white p-4 shadow-suave"
             >
               <span className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold text-primary">{p.numero}</span>

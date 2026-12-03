@@ -16,7 +16,7 @@ export default async function PaginaIngresar() {
 
   return (
     <main id="contenido" className="mx-auto w-full max-w-md flex-1 px-4 py-8">
-      <h1 className="mb-3 text-3xl font-bold text-primary">Ingresar</h1>
+      <h1 className="acento mb-3 text-3xl font-bold text-primary">Ingresar</h1>
       <FormularioIngresoCliente />
     </main>
   );

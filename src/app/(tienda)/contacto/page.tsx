@@ -54,7 +54,7 @@ export default function PaginaContacto() {
         dangerouslySetInnerHTML={{ __html: jsonLd(datosDeContacto()) }}
       />
       <ActivarRevelado />
-      <h1 className="mb-8 text-3xl font-bold tracking-tight text-primary md:text-4xl">
+      <h1 className="acento mb-8 text-3xl font-bold tracking-tight text-primary md:text-4xl">
         Contacto
       </h1>
 

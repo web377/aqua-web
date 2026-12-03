@@ -35,7 +35,7 @@ export default async function PaginaDetallePqr({
       </Link>
       <header className="mb-6 mt-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
+          <h1 className="acento text-2xl font-bold tracking-tight text-primary md:text-3xl">
             {TIPOS_PQR[pqr.tipo]} {pqr.radicado}
           </h1>
           <ChipPqr estado={pqr.estado} />
@@ -47,7 +47,7 @@ export default async function PaginaDetallePqr({
 
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_22rem]">
         <div className="min-w-0 space-y-6">
-          <section aria-labelledby="titulo-mensaje" className={tarjeta}>
+          <section aria-labelledby="titulo-mensaje" data-revelar className={tarjeta}>
             <h2 id="titulo-mensaje" className={tituloTarjeta}>
               Mensaje
             </h2>
@@ -55,7 +55,7 @@ export default async function PaginaDetallePqr({
           </section>
 
           {pqr.respuesta && (
-            <section aria-labelledby="titulo-respuesta" className={tarjeta}>
+            <section aria-labelledby="titulo-respuesta" data-revelar className={tarjeta}>
               <h2 id="titulo-respuesta" className={tituloTarjeta}>
                 Respuesta
               </h2>
@@ -69,7 +69,7 @@ export default async function PaginaDetallePqr({
         </div>
 
         <div className="space-y-6">
-          <section aria-labelledby="titulo-solicitante" className={tarjeta}>
+          <section aria-labelledby="titulo-solicitante" data-revelar className={tarjeta}>
             <h2 id="titulo-solicitante" className={tituloTarjeta}>
               Solicitante
             </h2>

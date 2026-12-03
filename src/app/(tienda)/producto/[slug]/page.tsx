@@ -7,6 +7,9 @@ import { business, whatsappUrl } from "@content/business";
 import { AgregarAlCarrito } from "@/components/carrito/AgregarAlCarrito";
 import { ImagenProducto } from "@/components/catalogo/ImagenProducto";
 import { TarjetaProducto } from "@/components/catalogo/TarjetaProducto";
+import { retraso } from "@/components/inicio/estilos";
+import { Cargando, Hueso } from "@/components/ui/Esqueleto";
+import { Etiquetas } from "@/components/ui/Etiquetas";
 import { datosEstructurados } from "@/lib/catalogo/datos-estructurados";
 import { obtenerCatalogo } from "@/lib/catalogo/obtener-catalogo";
 import type { Producto, Variante } from "@/lib/catalogo/tipos";
@@ -78,12 +81,12 @@ export default async function PaginaProducto({
 
       {relacionados.length > 0 && (
         <section aria-labelledby="mas-de-linea" className="mt-12">
-          <h2 id="mas-de-linea" className="mb-4 text-2xl font-bold text-primary">
+          <h2 id="mas-de-linea" className="acento mb-5 text-2xl font-bold text-primary">
             Más de {producto.linea.nombre}
           </h2>
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            {relacionados.map((p) => (
-              <TarjetaProducto key={p.slug} producto={p} />
+            {relacionados.map((p, i) => (
+              <TarjetaProducto key={p.slug} producto={p} revelar style={retraso(i)} />
             ))}
           </ul>
         </section>
@@ -160,8 +163,8 @@ async function DetalleProducto({
       rel="noopener noreferrer"
       className={
         sinPrecio
-          ? "inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 py-2 text-center font-semibold text-white focus-visible:outline-primary sm:w-auto"
-          : "inline-flex min-h-11 w-full items-center justify-center rounded-md border border-primary px-5 py-2 text-center font-semibold text-primary sm:w-auto"
+          ? "pulsable inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 py-2 text-center font-semibold text-white focus-visible:outline-primary sm:w-auto"
+          : "pulsable inline-flex min-h-11 w-full items-center justify-center rounded-md border border-primary px-5 py-2 text-center font-semibold text-primary sm:w-auto"
       }
     >
       {sinPrecio ? "Consultar precio por WhatsApp" : "Preguntar por WhatsApp"}
@@ -194,6 +197,7 @@ async function DetalleProducto({
 
         <div className="flex flex-col gap-5">
           <div>
+            <Etiquetas nuevo={producto.nuevo} destacado={producto.destacado} className="mb-2" />
             <p className="text-sm text-gray-text">{producto.linea.nombre}</p>
             <h1 className="text-3xl font-bold text-primary">{producto.nombre}</h1>
           </div>
@@ -262,9 +266,9 @@ async function DetalleProducto({
 
           <div>
             {sinPrecio ? (
-              <p className="text-2xl font-bold text-primary">Consultar precio</p>
+              <p className="text-2xl font-bold text-brand-red">Consultar precio</p>
             ) : (
-              <p className="text-3xl font-bold tabular-nums text-primary">
+              <p className="text-3xl font-bold tabular-nums text-brand-red">
                 {formatCOP(variante.precioCop as number)}{" "}
                 <span className="text-base font-normal text-gray-text">
                   IVA incluido
@@ -306,7 +310,7 @@ async function DetalleProducto({
 
           {producto.descripcion && (
             <section aria-labelledby="descripcion">
-              <h2 id="descripcion" className="mb-2 text-xl font-bold text-primary">
+              <h2 id="descripcion" className="acento mb-3 text-xl font-bold text-primary">
                 Descripción
               </h2>
               {/* Texto plano: se respetan sus saltos de línea. */}
@@ -321,19 +325,29 @@ async function DetalleProducto({
 
 function EsqueletoFicha() {
   return (
-    <div>
-      <p role="status" className="sr-only">
-        Cargando producto
-      </p>
-      <div aria-hidden="true" className="grid gap-8 lg:grid-cols-2">
-        <div className="aspect-square animate-pulse rounded-lg bg-neutral" />
-        <div className="flex flex-col gap-4">
-          <div className="h-5 w-32 animate-pulse rounded bg-gray-line" />
-          <div className="h-9 w-3/4 animate-pulse rounded bg-gray-line" />
-          <div className="h-11 w-full animate-pulse rounded bg-neutral" />
-          <div className="h-11 w-full animate-pulse rounded bg-neutral" />
+    <Cargando texto="Cargando producto" className="grid gap-8 lg:grid-cols-2">
+      <Hueso className="aspect-square self-start rounded-lg" />
+      <div className="flex flex-col gap-5">
+        <div className="space-y-2">
+          <Hueso className="h-4 w-32" />
+          <Hueso className="h-9 w-3/4" />
         </div>
+        <div className="space-y-2">
+          <Hueso className="h-5 w-28" />
+          <div className="flex flex-wrap gap-2">
+            <Hueso className="h-11 w-24" />
+            <Hueso className="h-11 w-24" />
+            <Hueso className="h-11 w-24" />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <Hueso className="h-9 w-44" />
+          <Hueso className="h-4 w-28" />
+        </div>
+        <Hueso className="h-11 w-40" />
+        <Hueso className="h-11 w-full sm:w-48" />
+        <Hueso className="h-11 w-full sm:w-52" />
       </div>
-    </div>
+    </Cargando>
   );
 }

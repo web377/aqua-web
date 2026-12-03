@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { ArrowDown, ArrowUp, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Star, X } from "lucide-react";
+import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import {
   cambiarDestacados,
   type EstadoDestacados,
@@ -65,6 +66,7 @@ export function SeccionDestacados({
   return (
     <section
       aria-labelledby={`titulo-${id}`}
+      data-revelar
       className="rounded-2xl border border-gray-line bg-white p-5 shadow-suave"
     >
       <h2 id={`titulo-${id}`} className="mb-1 text-lg font-bold text-primary">
@@ -75,7 +77,15 @@ export function SeccionDestacados({
       </p>
 
       {productos.length === 0 ? (
-        <p className="mb-4 text-gray-text">No hay productos en esta sección.</p>
+        <EstadoVacio Icono={Star} mensaje="No hay productos en esta sección.">
+          <button
+            type="button"
+            onClick={() => document.getElementById(idSelect)?.focus()}
+            className={botonVacio}
+          >
+            Elegir un producto
+          </button>
+        </EstadoVacio>
       ) : (
         <ol className="mb-4 divide-y divide-gray-line border-y border-gray-line">
           {productos.map((p, i) => (

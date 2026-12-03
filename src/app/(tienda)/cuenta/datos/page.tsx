@@ -1,6 +1,4 @@
-import { EliminarCuenta } from "@/components/cuenta/EliminarCuenta";
 import { FormularioDatos } from "@/components/cuenta/FormularioDatos";
-import { esAdmin } from "@/lib/admin/acceso";
 import { requerirCliente } from "@/lib/cuenta/acceso";
 import { leerDatosCliente } from "@/lib/cuenta/datos";
 
@@ -12,9 +10,8 @@ export default async function PaginaMisDatos() {
 
   return (
     <>
-      <h1 className="mb-4 text-3xl font-bold text-primary">Mis datos</h1>
+      <h1 className="acento mb-6 text-3xl font-bold text-primary">Mis datos</h1>
       <FormularioDatos inicial={datos} />
-      {!esAdmin(usuario) && <EliminarCuenta />}
     </>
   );
 }

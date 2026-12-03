@@ -11,11 +11,11 @@ export const claseControl = (error: string | undefined) =>
 export const claseError = "mt-1 text-sm font-semibold text-brand-red";
 export const claseTarjeta = "space-y-4 rounded-lg border border-gray-line bg-white p-4 sm:p-6";
 export const botonPrimario =
-  "inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-80";
+  "pulsable inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-80";
 export const botonSecundario =
-  "inline-flex min-h-11 items-center justify-center rounded-md border border-primary bg-white px-5 font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-70";
+  "pulsable inline-flex min-h-11 items-center justify-center rounded-md border border-primary bg-white px-5 font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-70";
 export const botonPeligro =
-  "inline-flex min-h-11 items-center justify-center rounded-md bg-brand-red px-5 font-semibold text-white focus-visible:outline-brand-red disabled:cursor-not-allowed disabled:opacity-70";
+  "pulsable inline-flex min-h-11 items-center justify-center rounded-md bg-brand-red px-5 font-semibold text-white focus-visible:outline-brand-red disabled:cursor-not-allowed disabled:opacity-70";
 
 export const enfocarCampo = (campo: string) =>
   document.getElementById(`campo-${campo}`)?.focus();

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { ExternalLink, Menu, Search, ShoppingCart, X } from "lucide-react";
 import { productLines } from "@content/lines";
+import { subscribe } from "@/lib/carrito/almacen";
+import { abrirCarrito } from "@/lib/carrito/panel";
 import { useCarrito } from "@/lib/carrito/useCarrito";
 import { infoLinks } from "./nav-links";
 import { SearchForm } from "./SearchForm";
@@ -17,6 +19,10 @@ export function HeaderControls() {
   // Es 0 en el servidor y en la primera pasada del cliente, así que no hay
   // diferencias de hidratación; el valor real aparece justo después.
   const { totalUnidades: unidades } = useCarrito();
+  // Sube con cada cambio hecho al carrito (no al leer el guardado al cargar):
+  // reinicia el rebote del contador.
+  const [cambios, setCambios] = useState(0);
+  useEffect(() => subscribe(() => setCambios((n) => n + 1)), []);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const searchPanelId = useId();
@@ -71,13 +77,21 @@ export function HeaderControls() {
       <Link
         href="/carrito"
         aria-label={`Carrito, ${unidades} ${unidades === 1 ? "unidad" : "unidades"}`}
-        className={`${iconButton} relative`}
+        className={`${iconButton} pulsable relative`}
+        // Sigue siendo un enlace a /carrito (sin JavaScript o en otra pestaña);
+        // el clic normal abre el panel, salvo que ya se esté en esa página.
+        onClick={(e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || location.pathname === "/carrito") return;
+          e.preventDefault();
+          abrirCarrito();
+        }}
       >
         <ShoppingCart aria-hidden="true" className="size-6" />
         {unidades > 0 && (
           <span
+            key={cambios}
             aria-hidden="true"
-            className="absolute -right-1 -top-1 inline-flex min-w-5 items-center justify-center rounded-full bg-brand-red px-1 text-xs font-bold leading-5 tabular-nums text-white"
+            className={`${cambios > 0 ? "rebote " : ""}absolute -right-1 -top-1 inline-flex min-w-5 items-center justify-center rounded-full bg-brand-red px-1 text-xs font-bold leading-5 tabular-nums text-white`}
           >
             {unidades > 99 ? "99+" : unidades}
           </span>
@@ -129,7 +143,7 @@ export function HeaderControls() {
         onClick={(event) => {
           if (event.target === event.currentTarget) closeMenu();
         }}
-        className="fixed inset-y-0 left-0 m-0 hidden h-full max-h-none w-[85%] max-w-sm flex-col overscroll-contain bg-white p-0 text-ink backdrop:bg-ink/50 open:flex xl:hidden"
+        className="panel-izquierda fixed inset-y-0 left-0 m-0 hidden h-full max-h-none w-[85%] max-w-sm flex-col overscroll-contain bg-white p-0 text-ink backdrop:bg-ink/50 open:flex xl:hidden"
       >
         <div className="flex items-center justify-between border-b border-gray-line px-4 py-2">
           <span className="font-bold text-primary">Menú</span>

@@ -4,11 +4,14 @@ import { formatCOP } from "@/lib/format";
 
 export function AnnouncementBar() {
   return (
-    <div className="bg-brand-red px-4 text-white">
-      {/* En celular el texto y el enlace van en líneas separadas y el "·" se
-          oculta; desde 768 px van en una fila separados por el "·". */}
-      <p className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-x-1.5 py-1 text-center text-sm md:flex-row md:flex-wrap">
-        <span>
+    <div className="bg-brand-red px-2 text-white md:px-4">
+      {/* En celular todo cabe en una línea con textos cortos y sin el "·"; la
+          letra se encoge en pantallas muy angostas para no partirse. */}
+      <p className="mx-auto flex max-w-7xl items-center justify-center gap-x-2 whitespace-nowrap py-1 text-center text-[length:min(0.75rem,3.1vw)] md:flex-wrap md:gap-x-1.5 md:whitespace-normal md:text-sm">
+        <span className="md:hidden">
+          Domicilio gratis desde {formatCOP(business.domicilioGratisDesde)} en Villavicencio
+        </span>
+        <span className="hidden md:inline">
           Domicilio gratis por compras desde {formatCOP(business.domicilioGratisDesde)} en Villavicencio
         </span>
         <span aria-hidden="true" className="hidden md:inline">
@@ -18,7 +21,8 @@ export function AnnouncementBar() {
           href="/legal/terminos"
           className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2 hover:no-underline focus-visible:outline-white"
         >
-          Aplican términos y condiciones
+          <span className="md:hidden">Aplican T&amp;C</span>
+          <span className="hidden md:inline">Aplican términos y condiciones</span>
         </Link>
       </p>
     </div>

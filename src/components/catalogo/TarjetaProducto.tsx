@@ -4,6 +4,7 @@ import { precioDesde } from "@/lib/catalogo/filtrar";
 import type { Producto } from "@/lib/catalogo/tipos";
 import { formatCOP } from "@/lib/format";
 import { bloqueEnlazado } from "@/components/inicio/estilos";
+import { Etiquetas } from "@/components/ui/Etiquetas";
 import { ImagenProducto } from "./ImagenProducto";
 
 function plural(cantidad: number, singular: string, pluralTexto: string) {
@@ -63,7 +64,7 @@ export function TarjetaProducto({
           teñida al pasar el mouse; al presionar se encoge un poco. */}
       <Link
         href={`/producto/${producto.slug}`}
-        className={`flex h-full flex-col overflow-hidden border border-gray-line bg-white hover:border-primary motion-safe:active:scale-[0.98] ${bloqueEnlazado} ${
+        className={`relative flex h-full flex-col overflow-hidden border border-gray-line bg-white hover:border-primary motion-safe:active:scale-[0.98] ${bloqueEnlazado} ${
           destacada ? "rounded-2xl" : "rounded-lg"
         }`}
       >
@@ -72,6 +73,11 @@ export function TarjetaProducto({
           foto={producto.imagenPath}
           alt=""
           tamanos="(min-width: 1280px) 304px, (min-width: 768px) 25vw, 50vw"
+        />
+        <Etiquetas
+          nuevo={producto.nuevo}
+          destacado={producto.destacado}
+          className="absolute left-2 top-2"
         />
         <div className="flex flex-1 flex-col gap-1 p-3">
           <Titulo className="text-base font-semibold text-ink">

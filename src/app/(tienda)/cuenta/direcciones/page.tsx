@@ -10,7 +10,7 @@ export default async function PaginaDirecciones() {
 
   return (
     <>
-      <h1 className="mb-4 text-3xl font-bold text-primary">Direcciones</h1>
+      <h1 className="acento mb-6 text-3xl font-bold text-primary">Direcciones</h1>
       <Direcciones direcciones={direcciones} />
     </>
   );

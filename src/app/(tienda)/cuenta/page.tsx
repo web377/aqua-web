@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { Package } from "lucide-react";
+import { retraso } from "@/components/inicio/estilos";
+import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { requerirCliente } from "@/lib/cuenta/acceso";
 import { pedidosDeCliente } from "@/lib/cuenta/datos";
 import { clienteDeUsuario } from "@/lib/cuenta/pedidos";
@@ -11,25 +14,24 @@ export default async function PaginaMisPedidos() {
 
   return (
     <>
-      <h1 className="mb-4 text-3xl font-bold text-primary">Mis pedidos</h1>
+      <h1 className="acento mb-6 text-3xl font-bold text-primary">Mis pedidos</h1>
       {pedidos.length === 0 ? (
-        <>
-          <p>Todavía no tienes pedidos.</p>
-          <Link
-            href="/catalogo"
-            className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 hover:no-underline"
-          >
+        <EstadoVacio
+          Icono={Package}
+          mensaje="Todavía no tienes pedidos."
+          detalle="Cuando hagas uno, aquí verás en qué va."
+        >
+          <Link href="/catalogo" className={botonVacio}>
             Ver productos
           </Link>
-        </>
+        </EstadoVacio>
       ) : (
         <ul className="space-y-3">
-          {pedidos.map((p) => (
-            <li key={p.numero}>
+          {pedidos.map((p, i) => (
+            <li key={p.numero} data-revelar style={retraso(i)}>
               <Link
                 href={`/cuenta/pedidos/${p.numero}`}
-                prefetch={false}
-                className="block rounded-lg border border-gray-line bg-white p-4 hover:border-primary"
+                className="pulsable block rounded-xl border border-gray-line bg-white p-4 hover:border-primary"
               >
                 <span className="flex flex-wrap justify-between gap-2 font-bold tabular-nums text-primary">
                   <span>{p.numero}</span>

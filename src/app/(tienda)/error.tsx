@@ -29,13 +29,13 @@ export default function Error({
         <button
           type="button"
           onClick={() => retry()}
-          className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
+          className="pulsable inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
         >
           Intentar de nuevo
         </button>
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-md border border-primary px-5 font-semibold text-primary"
+          className="pulsable inline-flex min-h-11 items-center rounded-md border border-primary px-5 font-semibold text-primary"
         >
           Ir al inicio
         </Link>

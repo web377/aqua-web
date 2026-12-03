@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { SearchX } from "lucide-react";
 import { business } from "@content/business";
 import { FiltrosCatalogo } from "@/components/catalogo/FiltrosCatalogo";
 import { Paginacion } from "@/components/catalogo/Paginacion";
 import { TarjetaProducto } from "@/components/catalogo/TarjetaProducto";
+import { retraso } from "@/components/inicio/estilos";
+import { Cargando, Hueso, TarjetasEsqueleto } from "@/components/ui/Esqueleto";
+import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import {
   ORDENES,
   filtrarCatalogo,
@@ -85,7 +89,7 @@ async function ContenidoCatalogo({
 
   return (
     <>
-      <h1 className="mb-2 text-3xl font-bold text-primary">
+      <h1 className="acento mb-4 text-3xl font-bold text-primary">
         {linea?.nombre ?? "Productos"}
       </h1>
       {q && (
@@ -104,22 +108,25 @@ async function ContenidoCatalogo({
       />
 
       {resultado.items.length === 0 ? (
-        <div className="py-12">
-          <p className="mb-4 text-lg">
-            No encontramos productos con esos filtros.
-          </p>
-          <Link
-            href="/catalogo"
-            className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 hover:no-underline"
-          >
+        <EstadoVacio
+          Icono={SearchX}
+          mensaje="No encontramos productos con esos filtros."
+          detalle="Prueba con otra palabra o con otra línea."
+        >
+          <Link href="/catalogo" className={botonVacio}>
             Ver todos los productos
           </Link>
-        </div>
+        </EstadoVacio>
       ) : (
         <>
           <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-            {resultado.items.map((producto) => (
-              <TarjetaProducto key={producto.slug} producto={producto} />
+            {resultado.items.map((producto, i) => (
+              <TarjetaProducto
+                key={producto.slug}
+                producto={producto}
+                revelar
+                style={retraso(i % 4)}
+              />
             ))}
           </ul>
           <Paginacion
@@ -137,19 +144,19 @@ async function ContenidoCatalogo({
 
 function EsqueletoCatalogo() {
   return (
-    <div>
-      <p role="status" className="sr-only">
-        Cargando productos
-      </p>
-      <div aria-hidden="true">
-        <div className="mb-6 h-9 w-48 animate-pulse rounded bg-gray-line" />
-        <div className="mb-6 h-24 animate-pulse rounded bg-neutral" />
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-          {Array.from({ length: 8 }, (_, i) => (
-            <div key={i} className="aspect-[3/4] animate-pulse rounded-lg bg-neutral" />
-          ))}
-        </div>
+    <Cargando texto="Cargando productos">
+      <Hueso className="mb-6 h-9 w-48" />
+      <Hueso className="mb-6 h-11 w-full md:hidden" />
+      <div className="mb-6 hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="space-y-2">
+            <Hueso className="h-4 w-20" />
+            <Hueso className="h-11 w-full" />
+          </div>
+        ))}
+        <Hueso className="h-11 w-24" />
       </div>
-    </div>
+      <TarjetasEsqueleto cantidad={8} />
+    </Cargando>
   );
 }

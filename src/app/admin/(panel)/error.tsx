@@ -11,7 +11,7 @@ export default function ErrorPanel({ retry }: { retry: () => void }) {
       <button
         type="button"
         onClick={() => retry()}
-        className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
+        className="pulsable inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
       >
         Reintentar
       </button>

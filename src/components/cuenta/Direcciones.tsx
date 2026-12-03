@@ -2,8 +2,10 @@
 
 import { unstable_rethrow } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { MapPin } from "lucide-react";
 import ciudades from "../../../data/ciudades-ribi.json";
 import { borrarDireccion, guardarDireccion } from "@/app/(tienda)/cuenta/acciones";
+import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import type { DireccionGuardada } from "@/lib/cuenta/datos";
 import {
   MAXIMO_DIRECCIONES,
@@ -56,7 +58,17 @@ export function Direcciones({ direcciones }: { direcciones: DireccionGuardada[] 
       <p aria-live="polite" className="font-semibold text-green-800">
         {aviso}
       </p>
-      {direcciones.length === 0 && <p>Todavía no tienes direcciones guardadas.</p>}
+      {direcciones.length === 0 && editando === null && (
+        <EstadoVacio
+          Icono={MapPin}
+          mensaje="Todavía no tienes direcciones guardadas."
+          detalle="Guarda una para elegirla al hacer tu pedido."
+        >
+          <button type="button" onClick={() => abrir("")} className={botonVacio}>
+            Agregar dirección
+          </button>
+        </EstadoVacio>
+      )}
       <ul className="space-y-3">
         {direcciones.map((d) => (
           <li key={d.id} className="rounded-lg border border-gray-line bg-white p-4">
@@ -108,7 +120,7 @@ export function Direcciones({ direcciones }: { direcciones: DireccionGuardada[] 
             if (guardada) setAviso("Dirección guardada.");
           }}
         />
-      ) : puedeAgregarDireccion(direcciones.length) ? (
+      ) : direcciones.length === 0 ? null : puedeAgregarDireccion(direcciones.length) ? (
         <button type="button" onClick={() => abrir("")} className={botonPrimario}>
           Agregar dirección
         </button>

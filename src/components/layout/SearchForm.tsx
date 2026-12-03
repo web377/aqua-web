@@ -3,11 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, SearchX } from "lucide-react";
 import {
   ICONOS_LINEA,
   ICONO_POR_DEFECTO,
 } from "@/components/inicio/iconos-linea";
+import { descargarIndice } from "@/lib/catalogo/descargar-indice";
 import { coincideBusqueda } from "@/lib/catalogo/filtrar";
 import type { ProductoIndice } from "@/lib/catalogo/indice";
 import { formatCOP } from "@/lib/format";
@@ -15,24 +16,6 @@ import { urlFoto } from "@/lib/imagenes/url";
 
 const MINIMO_CARACTERES = 2;
 const MAXIMO_SUGERENCIAS = 6;
-
-// Fuera del componente: el buscador de escritorio y el de celular comparten una
-// sola descarga mientras la página siga abierta.
-let descarga: Promise<ProductoIndice[]> | null = null;
-
-function descargarIndice(): Promise<ProductoIndice[]> {
-  descarga ??= fetch("/api/catalogo/indice")
-    .then((respuesta) => {
-      if (!respuesta.ok) throw new Error("indice_no_disponible");
-      return respuesta.json() as Promise<ProductoIndice[]>;
-    })
-    .catch((error: unknown) => {
-      // Se olvida el intento fallido para reintentar en el próximo foco.
-      descarga = null;
-      throw error;
-    });
-  return descarga;
-}
 
 type SearchFormProps = {
   /** Se usa para enlazar label e input; debe ser único en la página. */
@@ -225,11 +208,42 @@ export function SearchForm({ id, autoFocus, onNavegar }: SearchFormProps) {
           onMouseDown={(event) => event.preventDefault()}
           className="absolute inset-x-0 top-full z-50 mt-1 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-md border border-gray-line bg-white text-left shadow-lg"
         >
-          {mensaje && (
-            <p className="px-3 py-3 text-sm wrap-anywhere text-gray-text">
-              {mensaje}
-            </p>
-          )}
+          {mensaje &&
+            (!indice && !fallo ? (
+              // Cargando: filas con la forma de las sugerencias.
+              <div aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="flex min-h-11 items-center gap-3 px-3 py-2">
+                    <div className="esqueleto size-11 shrink-0" />
+                    <div className="flex-1 space-y-2">
+                      <div className="esqueleto h-4 w-3/4" />
+                      <div className="esqueleto h-3 w-1/4" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="px-3 py-4 text-center">
+                {indice && (
+                  <SearchX
+                    aria-hidden="true"
+                    strokeWidth={1.5}
+                    className="mx-auto mb-2 size-10 text-primary"
+                  />
+                )}
+                <p className="text-sm wrap-anywhere text-gray-text">{mensaje}</p>
+                {indice && (
+                  <Link
+                    href="/catalogo"
+                    prefetch={false}
+                    onClick={elegir}
+                    className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2"
+                  >
+                    Ver todo el catálogo
+                  </Link>
+                )}
+              </div>
+            ))}
           <ul
             id={idLista}
             role="listbox"

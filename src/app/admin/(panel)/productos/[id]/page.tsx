@@ -35,7 +35,7 @@ export default async function PaginaEditarProducto({
         Volver a productos
       </Link>
       <header className="mb-6 mt-2">
-        <h1 className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
+        <h1 className="acento text-2xl font-bold tracking-tight text-primary md:text-3xl">
           {producto.nombre}
         </h1>
         <p className="text-gray-text">{producto.lineas.nombre}</p>
@@ -43,7 +43,7 @@ export default async function PaginaEditarProducto({
 
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_22rem]">
         <div className="min-w-0 space-y-6">
-          <section aria-labelledby="titulo-codigos" className={tarjeta}>
+          <section aria-labelledby="titulo-codigos" data-revelar className={tarjeta}>
             <h2 id="titulo-codigos" className={tituloTarjeta}>
               Códigos y precios
             </h2>
@@ -67,7 +67,7 @@ export default async function PaginaEditarProducto({
             </ul>
           </section>
 
-          <section aria-labelledby="titulo-datos" className={tarjeta}>
+          <section aria-labelledby="titulo-datos" data-revelar className={tarjeta}>
             <h2 id="titulo-datos" className={tituloTarjeta}>
               Datos en la tienda
             </h2>
@@ -87,7 +87,7 @@ export default async function PaginaEditarProducto({
           </section>
         </div>
 
-        <section aria-labelledby="titulo-foto" className={tarjeta}>
+        <section aria-labelledby="titulo-foto" data-revelar className={tarjeta}>
           <h2 id="titulo-foto" className={tituloTarjeta}>
             Foto
           </h2>

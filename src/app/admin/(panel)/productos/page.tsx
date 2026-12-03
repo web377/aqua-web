@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ImageOff } from "lucide-react";
+import { ImageOff, SearchX } from "lucide-react";
+import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import { listarProductosAdmin } from "@/lib/admin/productos";
 import { coincideBusqueda } from "@/lib/catalogo/filtrar";
@@ -46,7 +47,7 @@ export default async function PaginaProductos({
 
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold tracking-tight text-primary">
+      <h1 className="acento mb-6 text-3xl font-bold tracking-tight text-primary">
         Productos
       </h1>
 
@@ -96,7 +97,7 @@ export default async function PaginaProductos({
         </label>
         <button
           type="submit"
-          className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
+          className="pulsable inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
         >
           Filtrar
         </button>
@@ -115,9 +116,13 @@ export default async function PaginaProductos({
       </p>
 
       {productos.length === 0 ? (
-        <p className="rounded-2xl border border-gray-line bg-white p-8 text-center text-gray-text">
-          No hay productos con esos filtros.
-        </p>
+        <div className="rounded-2xl border border-gray-line bg-white">
+          <EstadoVacio Icono={SearchX} mensaje="No hay productos con esos filtros.">
+            <Link href="/admin/productos" className={botonVacio}>
+              Ver todos los productos
+            </Link>
+          </EstadoVacio>
+        </div>
       ) : (
         <ul className="divide-y divide-gray-line rounded-2xl border border-gray-line bg-white shadow-suave">
           {productos.map((p) => {

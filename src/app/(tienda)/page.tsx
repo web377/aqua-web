@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { banners } from "@content/banners";
 import { business } from "@content/business";
 import { datosDelNegocio, jsonLd } from "@/lib/datos-negocio";
-import { ActivarRevelado } from "@/components/inicio/ActivarRevelado";
 import { CarruselBanners } from "@/components/inicio/CarruselBanners";
 import { BeneficiosFranja } from "@/components/inicio/BeneficiosFranja";
 import { LineasDeProducto } from "@/components/inicio/LineasDeProducto";
@@ -33,7 +32,6 @@ export default async function Inicio() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(datosDelNegocio()) }}
       />
-      <ActivarRevelado />
       {/* Arriba de todo; la Portada (con el h1) sigue debajo siempre. */}
       {banners.length > 0 && <CarruselBanners banners={banners} />}
       <Portada lineas={lineas} productos={productos} />

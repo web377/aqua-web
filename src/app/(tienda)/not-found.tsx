@@ -20,13 +20,13 @@ export default function NotFound() {
       <div className="flex flex-wrap gap-3">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
+          className="pulsable inline-flex min-h-11 items-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
         >
           Ir al inicio
         </Link>
         <Link
           href="/catalogo"
-          className="inline-flex min-h-11 items-center rounded-md border border-primary px-5 font-semibold text-primary"
+          className="pulsable inline-flex min-h-11 items-center rounded-md border border-primary px-5 font-semibold text-primary"
         >
           Ver productos
         </Link>

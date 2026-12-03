@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CircleCheck, Inbox, TriangleAlert } from "lucide-react";
+import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import { listarPorConfirmar } from "@/lib/admin/pedidos";
 import { listarPqrRecibidas } from "@/lib/admin/pqr";
@@ -26,18 +28,20 @@ export default async function PaginaInicioPanel() {
 
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold tracking-tight text-primary">
+      <h1 className="acento mb-6 text-3xl font-bold tracking-tight text-primary">
         Inicio
       </h1>
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_22rem]">
-        <section aria-labelledby="titulo-por-confirmar" className={tarjeta}>
-          <h2 id="titulo-por-confirmar" className={tituloTarjeta}>
+        <section aria-labelledby="titulo-por-confirmar" className={tarjeta} data-revelar>
+          <h2 id="titulo-por-confirmar" className={`acento ${tituloTarjeta}`}>
             Pedidos por confirmar
           </h2>
           {pedidos.length === 0 ? (
-            <p className="text-gray-text">
-              No hay pedidos esperando confirmación de pago.
-            </p>
+            <EstadoVacio Icono={CircleCheck} mensaje="No hay pedidos esperando confirmación de pago.">
+              <Link href="/admin/pedidos?pestana=todos" className={botonVacio}>
+                Ver todos los pedidos
+              </Link>
+            </EstadoVacio>
           ) : (
             <ul className="divide-y divide-gray-line border-y border-gray-line">
               {pedidos.map((p) => (
@@ -60,14 +64,22 @@ export default async function PaginaInicioPanel() {
           )}
         </section>
 
-        <section aria-labelledby="titulo-pqr" className={tarjeta}>
-          <h2 id="titulo-pqr" className={tituloTarjeta}>
+        <section aria-labelledby="titulo-pqr" className={tarjeta} data-revelar>
+          <h2 id="titulo-pqr" className={`acento ${tituloTarjeta}`}>
             PQR recibidas
           </h2>
           {pqr === null ? (
-            <p className="text-gray-text">No pudimos cargar las PQR.</p>
+            <EstadoVacio Icono={TriangleAlert} mensaje="No pudimos cargar las PQR.">
+              <Link href="/admin/pqr" className={botonVacio}>
+                Abrir PQR
+              </Link>
+            </EstadoVacio>
           ) : pqr.length === 0 ? (
-            <p className="text-gray-text">No hay PQR por atender.</p>
+            <EstadoVacio Icono={Inbox} mensaje="No hay PQR por atender.">
+              <Link href="/admin/pqr" className={botonVacio}>
+                Ver PQR
+              </Link>
+            </EstadoVacio>
           ) : (
             <ul className="divide-y divide-gray-line border-y border-gray-line">
               {pqr.map((p) => (

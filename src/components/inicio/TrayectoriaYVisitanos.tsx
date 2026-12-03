@@ -32,7 +32,7 @@ export async function TrayectoriaYVisitanos() {
           className="rounded-2xl border border-gray-line bg-white p-6 shadow-suave md:p-8"
           style={{ "--retraso": "120ms" } as React.CSSProperties}
         >
-          <h2 className="mb-4 text-2xl font-bold tracking-tight text-primary">
+          <h2 className="acento mb-4 text-2xl font-bold tracking-tight text-primary">
             Visítanos
           </h2>
           <p className="font-semibold">{business.tradeName}</p>

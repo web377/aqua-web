@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function PaginaConsultarPedido() {
   return (
     <main id="contenido" className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-      <h1 className="mb-3 text-3xl font-bold text-primary">Consultar pedido</h1>
+      <h1 className="acento mb-3 text-3xl font-bold text-primary">Consultar pedido</h1>
       <p className="mb-4">
         Escribe el número del pedido y el correo que usaste al hacerlo.
       </p>

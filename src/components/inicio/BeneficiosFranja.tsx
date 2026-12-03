@@ -58,7 +58,7 @@ export async function BeneficiosFranja() {
   ];
 
   return (
-    <section aria-label="Beneficios" className="border-b border-gray-line bg-white">
+    <section aria-label="Beneficios" className="border-b border-t-2 border-b-gray-line border-t-brand-red bg-white">
       <ul
         className={`${contenedor} grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-gray-line`}
       >
@@ -69,7 +69,7 @@ export async function BeneficiosFranja() {
             className="flex items-start gap-3 lg:px-6 lg:first:pl-0 lg:last:pr-0"
             style={retraso(i)}
           >
-            <Icono aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-primary" />
+            <Icono aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-brand-red" />
             <div>
               <p className="font-semibold text-ink">{titulo}</p>
               <p className="text-sm text-gray-text">{detalle}</p>

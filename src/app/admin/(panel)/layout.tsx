@@ -1,4 +1,5 @@
 import { BarraAdmin } from "@/components/admin/BarraAdmin";
+import { ActivarRevelado } from "@/components/inicio/ActivarRevelado";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import { contarPorConfirmar } from "@/lib/admin/pedidos";
 
@@ -25,6 +26,7 @@ export default async function LayoutPanel({
         className="min-w-0 flex-1 bg-neutral px-4 py-8 md:px-8 lg:ml-64"
       >
         {children}
+        <ActivarRevelado />
       </main>
     </div>
   );

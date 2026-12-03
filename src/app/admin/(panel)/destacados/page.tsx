@@ -15,7 +15,7 @@ export default async function PaginaDestacados() {
 
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold tracking-tight text-primary">
+      <h1 className="acento mb-6 text-3xl font-bold tracking-tight text-primary">
         Destacados
       </h1>
       <div className="grid items-start gap-6 xl:grid-cols-2">
