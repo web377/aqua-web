@@ -56,6 +56,42 @@ export const CHIPS: Record<EstadoPedido, { texto: string; clases: string }> = {
   },
 };
 
+export type AccionPedido = "confirmar" | "cancelar";
+
+/**
+ * Qué acciones se ofrecen según el estado visible. Es solo para la interfaz: la
+ * que manda es cambiar_estado_pedido en la base.
+ */
+export function accionesPermitidas(estado: EstadoPedido): AccionPedido[] {
+  return estado === "pendiente_pago" || estado === "vencido"
+    ? ["confirmar", "cancelar"]
+    : [];
+}
+
+/**
+ * Mensaje para la persona a partir del error de la base. Nunca se muestra el
+ * texto original: podría traer datos del comprador.
+ */
+export function mensajeDeErrorDeCambio(error: { message?: string }): string {
+  return error.message?.includes("TRANSICION_INVALIDA")
+    ? "Este pedido ya cambió de estado. Recarga la página."
+    : "No pudimos guardar el cambio. Intenta de nuevo.";
+}
+
+export function esNumeroDePedido(numero: string): boolean {
+  return /^AQ-\d{4}-\d{6}$/.test(numero);
+}
+
+export const MAXIMO_MOTIVO = 200;
+
+/** Motivo de cancelación recortado (null si no hay); false si es muy largo. */
+export function leerMotivo(valor: string): string | null | false {
+  // El formulario envía los saltos de línea como \r\n; el campo los cuenta como uno.
+  const motivo = valor.replace(/\r\n/g, "\n").trim();
+  if (motivo.length > MAXIMO_MOTIVO) return false;
+  return motivo === "" ? null : motivo;
+}
+
 export const ETIQUETAS_METODO: Record<MetodoEntrega, string> = {
   domicilio: "Domicilio",
   recoger_en_tienda: "Recoge en tienda",

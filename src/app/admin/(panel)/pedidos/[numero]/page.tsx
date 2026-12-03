@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, MessageCircle } from "lucide-react";
+import { AccionesPedido } from "@/components/admin/AccionesPedido";
 import { ChipEstado } from "@/components/admin/ChipEstado";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import {
   CHIPS,
   ETIQUETAS_METODO,
+  accionesPermitidas,
   estadoVisible,
   textoDomicilio,
   tiempoRestante,
@@ -149,8 +151,12 @@ export default async function PaginaDetallePedido({
             )}
           </section>
 
-          {/* Espacio reservado para las acciones del pedido ("Confirmar pago" y
-              "Cancelar"): llegan en la tarea 9b. */}
+          {/* La key evita que un aviso pase de un pedido a otro. */}
+          <AccionesPedido
+            key={pedido.numero}
+            numero={pedido.numero}
+            acciones={accionesPermitidas(estado)}
+          />
         </div>
       </div>
 

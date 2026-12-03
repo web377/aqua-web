@@ -9,7 +9,7 @@ import {
   ETIQUETAS_METODO,
   estadoVisible,
   filtroDePestana,
-  interpretarBusqueda,
+  tiempoRestante,
   type EstadoPedido,
   type Filtros,
   type MetodoEntrega,
@@ -37,6 +37,33 @@ function fallo(): never {
   throw new Error("pedidos_consulta_fallida");
 }
 
+const COLUMNAS_LISTA =
+  "numero, estado, creado_en, vence_en, nombre, tipo_documento, numero_documento, metodo_entrega, total_cop";
+
+type FilaCruda = {
+  numero: string;
+  estado: EstadoPedido;
+  creado_en: string;
+  vence_en: string;
+  nombre: string;
+  tipo_documento: string;
+  numero_documento: string;
+  metodo_entrega: MetodoEntrega;
+  total_cop: number;
+};
+
+function aFila(p: FilaCruda, ahora: Date): FilaPedido {
+  return {
+    numero: p.numero,
+    fecha: formatFechaHora(p.creado_en),
+    nombre: p.nombre,
+    documento: `${p.tipo_documento} ${p.numero_documento}`,
+    metodo: ETIQUETAS_METODO[p.metodo_entrega],
+    total: formatCOP(p.total_cop),
+    estado: estadoVisible(p, ahora),
+  };
+}
+
 export async function listarPedidos({
   pestana,
   q,
@@ -45,10 +72,7 @@ export async function listarPedidos({
   const ahora = new Date();
   let consulta = crearClienteServidor()
     .from("pedidos")
-    .select(
-      "numero, estado, creado_en, vence_en, nombre, tipo_documento, numero_documento, metodo_entrega, total_cop",
-      { count: "exact" },
-    );
+    .select(COLUMNAS_LISTA, { count: "exact" });
 
   const filtro = filtroDePestana(pestana);
   // La fecha la genera el servidor: no hay texto del usuario en este or().
@@ -63,16 +87,9 @@ export async function listarPedidos({
     consulta = consulta.in("estado", filtro.estados);
   }
 
-  const busqueda = interpretarBusqueda(q);
-  if (busqueda?.tipo === "numero") {
-    consulta = consulta.eq("numero", busqueda.valor);
-  } else if (busqueda?.tipo === "digitos") {
-    // interpretarBusqueda garantiza que valor son solo dígitos, por eso puede
-    // ir dentro de or().
-    consulta = consulta.or(
-      `numero_documento.eq.${busqueda.valor},numero.like.*${busqueda.valor}`,
-    );
-  }
+  // q solo puede ser un número de pedido (leerFiltros). La búsqueda por
+  // documento va aparte, en buscarPorDocumento.
+  if (q) consulta = consulta.eq("numero", q);
 
   const desde = (pagina - 1) * POR_PAGINA;
   const { data, error, count } = await consulta
@@ -83,19 +100,71 @@ export async function listarPedidos({
   if (error?.code === "PGRST103") return { filas: [], total: 0 };
   if (error || !data) fallo();
 
-  const filas = data.map((p) => ({
-    numero: p.numero as string,
-    fecha: formatFechaHora(p.creado_en as string),
-    nombre: p.nombre as string,
-    documento: `${p.tipo_documento} ${p.numero_documento}`,
-    metodo: ETIQUETAS_METODO[p.metodo_entrega as MetodoEntrega],
-    total: formatCOP(p.total_cop as number),
-    estado: estadoVisible(
-      { estado: p.estado as EstadoPedido, vence_en: p.vence_en as string },
-      ahora,
-    ),
-  }));
+  const filas = (data as unknown as FilaCruda[]).map((p) => aFila(p, ahora));
   return { filas, total: count ?? filas.length };
+}
+
+/**
+ * Pedidos de un documento, de todas las pestañas (máximo 25, lo fija la función
+ * SQL). rpc envía el documento en el cuerpo: no queda en la URL de la petición.
+ */
+export async function buscarPorDocumento(
+  documento: string,
+): Promise<ListaDePedidos> {
+  const { data, error } = await crearClienteServidor().rpc(
+    "buscar_pedidos_por_documento",
+    { p_documento: documento },
+  );
+  if (error || !data) fallo();
+
+  const ahora = new Date();
+  const filas = (data as FilaCruda[]).map((p) => aFila(p, ahora));
+  return { filas, total: filas.length };
+}
+
+export type PedidoPorConfirmar = {
+  numero: string;
+  total: string;
+  restante: string;
+};
+
+/** Pendientes con plazo vigente, del más antiguo al más reciente. */
+export async function listarPorConfirmar(): Promise<PedidoPorConfirmar[]> {
+  const ahora = new Date();
+  const { data, error } = await crearClienteServidor()
+    .from("pedidos")
+    .select("numero, total_cop, vence_en")
+    .eq("estado", "pendiente_pago")
+    .gte("vence_en", ahora.toISOString())
+    .order("creado_en", { ascending: true });
+  if (error || !data) fallo();
+
+  return data.map((p) => ({
+    numero: p.numero as string,
+    total: formatCOP(p.total_cop as number),
+    restante: tiempoRestante(p.vence_en as string, ahora) ?? "Vence ahora",
+  }));
+}
+
+/**
+ * Llama a la función SQL que valida y registra el cambio. Devuelve solo el
+ * error (o null); quien llama lo traduce sin registrarlo.
+ */
+export async function cambiarEstadoPedido(cambio: {
+  numero: string;
+  nuevo: "pagado" | "cancelado";
+  adminId: string;
+  actor: string;
+  nota: string | null;
+}): Promise<{ message: string } | null> {
+  const { error } = await crearClienteServidor().rpc("cambiar_estado_pedido", {
+    p_numero: cambio.numero,
+    p_nuevo: cambio.nuevo,
+    p_admin: cambio.adminId,
+    p_actor: cambio.actor,
+    p_nota: cambio.nota,
+  });
+  return error;
 }
 
 export async function contarPorConfirmar(): Promise<number> {

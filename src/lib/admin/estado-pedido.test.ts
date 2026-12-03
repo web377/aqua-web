@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  accionesPermitidas,
   esBusquedaPorDigitos,
+  esNumeroDePedido,
   estadoVisible,
   interpretarBusqueda,
   leerFiltros,
+  leerMotivo,
+  mensajeDeErrorDeCambio,
   textoDomicilio,
   tiempoRestante,
   urlLista,
@@ -151,6 +155,54 @@ describe("esBusquedaPorDigitos", () => {
     for (const q of ["", "1234", "1".repeat(16), "12345a", "123 45", "123-45", "AQ-12345"]) {
       expect(esBusquedaPorDigitos(q)).toBe(false);
     }
+  });
+});
+
+describe("accionesPermitidas", () => {
+  it("un pendiente o un vencido se puede confirmar o cancelar", () => {
+    expect(accionesPermitidas("pendiente_pago")).toEqual(["confirmar", "cancelar"]);
+    expect(accionesPermitidas("vencido")).toEqual(["confirmar", "cancelar"]);
+  });
+
+  it("los demás estados no ofrecen acciones", () => {
+    for (const estado of [
+      "pagado",
+      "enviado_a_ribisoft",
+      "error_envio_ribisoft",
+      "cancelado",
+    ] as const) {
+      expect(accionesPermitidas(estado)).toEqual([]);
+    }
+  });
+});
+
+describe("errores al cambiar de estado", () => {
+  it("TRANSICION_INVALIDA pide recargar", () => {
+    expect(mensajeDeErrorDeCambio({ message: "TRANSICION_INVALIDA" })).toBe(
+      "Este pedido ya cambió de estado. Recarga la página.",
+    );
+  });
+
+  it("cualquier otro error da un mensaje genérico, sin el texto original", () => {
+    const generico = "No pudimos guardar el cambio. Intenta de nuevo.";
+    expect(mensajeDeErrorDeCambio({ message: "fila de ana@x.co" })).toBe(generico);
+    expect(mensajeDeErrorDeCambio({})).toBe(generico);
+  });
+
+  it("solo acepta un número de pedido completo", () => {
+    expect(esNumeroDePedido("AQ-2026-000012")).toBe(true);
+    for (const numero of ["", "AQ-2026-12", "aq-2026-000012", "AQ-2026-000012 "]) {
+      expect(esNumeroDePedido(numero)).toBe(false);
+    }
+  });
+
+  it("recorta el motivo y rechaza más de 200 caracteres", () => {
+    expect(leerMotivo("  ")).toBeNull();
+    expect(leerMotivo(" no pagó ")).toBe("no pagó");
+    expect(leerMotivo("a".repeat(200))).toHaveLength(200);
+    expect(leerMotivo("a".repeat(201))).toBe(false);
+    // Un salto de línea cuenta como un carácter aunque llegue como \r\n.
+    expect(leerMotivo(`${"a".repeat(198)}\r\nb`)).toHaveLength(200);
   });
 });
 

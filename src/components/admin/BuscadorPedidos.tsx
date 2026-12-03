@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { buscarPorDigitos } from "@/app/admin/(panel)/pedidos/acciones";
@@ -16,9 +15,9 @@ import { ListaPedidos } from "./ListaPedidos";
 const boton =
   "inline-flex min-h-11 items-center justify-center rounded-md px-5 font-semibold";
 
-// Un solo campo para número o documento. Un número "AQ-…" va a la URL; unos
-// dígitos (pueden ser un documento) se buscan con una Server Action y los
-// resultados solo viven en memoria. children es la lista normal de la pestaña.
+// Un solo campo para número o documento. Un número "AQ-…" va a la URL; un
+// documento se busca con una Server Action en todos los pedidos (no solo en la
+// pestaña) y los resultados solo viven en memoria. children es la lista normal.
 export function BuscadorPedidos({
   pestana,
   qActual,
@@ -49,14 +48,13 @@ export function BuscadorPedidos({
     ) {
       setResultado(null);
       setAviso(
-        "Escribe el número de pedido completo (AQ-AAAA-NNNNNN) o de 5 a 15 dígitos.",
+        "Escribe el número de pedido completo (AQ-AAAA-NNNNNN) o un documento de 5 a 15 dígitos.",
       );
     } else if (busqueda.tipo === "numero") {
       setResultado(null);
       router.push(urlLista({ pestana, q: busqueda.valor }));
     } else {
       const datos = new FormData();
-      datos.set("pestana", pestana);
       datos.set("q", busqueda.valor);
       iniciar(async () => {
         try {
@@ -117,26 +115,14 @@ export function BuscadorPedidos({
         {resultado && (
           <p className="mb-3 text-sm text-gray-text">
             {resultado.total === 0
-              ? "No encontramos pedidos con esos dígitos en esta pestaña."
-              : resultado.total > resultado.filas.length
-                ? `Se muestran los ${resultado.filas.length} más recientes de ${resultado.total} resultados.`
-                : `${resultado.total} ${resultado.total === 1 ? "resultado" : "resultados"}.`}
+              ? "No encontramos pedidos con ese documento."
+              : `${resultado.total} ${resultado.total === 1 ? "resultado" : "resultados"} en todos los pedidos (máximo 25, los más recientes).`}
           </p>
         )}
       </div>
 
       {resultado ? (
-        <>
-          {resultado.filas.length > 0 && <ListaPedidos filas={resultado.filas} />}
-          {resultado.total === 0 && pestana !== "todos" && (
-            <Link
-              href={urlLista({ pestana: "todos" })}
-              className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2"
-            >
-              Buscar en “Todos”
-            </Link>
-          )}
-        </>
+        resultado.filas.length > 0 && <ListaPedidos filas={resultado.filas} />
       ) : (
         children
       )}
