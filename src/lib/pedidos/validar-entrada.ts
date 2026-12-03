@@ -40,8 +40,8 @@ export type ResultadoEntrada =
 const DEPARTAMENTO_VILLAVICENCIO = "50";
 const CIUDAD_VILLAVICENCIO = "001";
 
-const TIPOS_DOCUMENTO: readonly string[] = ["CC", "CE", "NIT"];
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const TIPOS_DOCUMENTO: readonly string[] = ["CC", "CE", "NIT"];
+export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_V4 =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 

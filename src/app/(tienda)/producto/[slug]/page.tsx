@@ -48,6 +48,11 @@ export async function generateMetadata({
   };
 }
 
+// params se lee fuera de Suspense a propósito: un slug que no existe debe
+// responder 404 real, y con un Suspense encima la respuesta ya habría empezado
+// con 200. Por eso se declara que esta ruta puede bloquear al navegar.
+export const instant = false;
+
 export default async function PaginaProducto({
   params,
   searchParams,

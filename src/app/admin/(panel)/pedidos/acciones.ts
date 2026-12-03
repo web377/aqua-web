@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import {
   MAXIMO_MOTIVO,
@@ -14,6 +15,7 @@ import {
   cambiarEstadoPedido,
   type ListaDePedidos,
 } from "@/lib/admin/pedidos";
+import { correoDeEstadoPedido } from "@/lib/correo/eventos";
 
 // Ninguna acción registra nada: el documento y el motivo pueden ser datos
 // personales. Reciben FormData porque en desarrollo Next imprime los argumentos
@@ -66,6 +68,11 @@ async function cambiarEstado(
     if (error) return { error: mensajeDeErrorDeCambio(error) };
   } catch {
     return { error: ERROR_GENERICO };
+  }
+
+  // Solo si el cambio se guardó; el correo no puede hacer fallar la acción.
+  if (nuevo === "pagado" || nuevo === "enviado") {
+    after(() => correoDeEstadoPedido(numero, nuevo, nota));
   }
 
   // Todo el layout de /admin: así se actualiza también el contador del menú.

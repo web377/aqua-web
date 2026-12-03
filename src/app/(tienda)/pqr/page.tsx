@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import { business } from "@content/business";
+import { FormularioPqr } from "@/components/pqr/FormularioPqr";
+
+export const metadata: Metadata = {
+  title: "Peticiones, quejas y reclamos",
+  description: `Radica una petición, queja, reclamo o sugerencia ante ${business.tradeName}.`,
+  alternates: { canonical: "/pqr" },
+};
+
+export default function PaginaPqr() {
+  return (
+    <main id="contenido" className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+      <h1 className="mb-3 text-3xl font-bold text-primary">
+        Peticiones, quejas y reclamos
+      </h1>
+      <FormularioPqr />
+    </main>
+  );
+}

@@ -1,4 +1,6 @@
+import { after } from "next/server";
 import { business } from "@content/business";
+import { correosPedidoCreado } from "@/lib/correo/eventos";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { validarEntradaPedido } from "@/lib/pedidos/validar-entrada";
 import { verificarTurnstile } from "@/lib/pedidos/turnstile";
@@ -39,8 +41,19 @@ export async function POST(request: Request) {
 
   let data: unknown;
   let error: { code?: string; message: string } | null;
+  let esNuevo = false;
   try {
-    ({ data, error } = await crearClienteServidor().rpc("crear_pedido", {
+    const supabase = crearClienteServidor();
+    // crear_pedido devuelve el pedido existente cuando la clave se repite y no lo
+    // distingue: se mira antes. Si no se puede saber, no se envían correos, para
+    // no repetirlos.
+    const previo = await supabase
+      .from("pedidos")
+      .select("id", { count: "exact", head: true })
+      .eq("clave_idempotencia", d.claveIdempotencia);
+    esNuevo = !previo.error && previo.count === 0;
+
+    ({ data, error } = await supabase.rpc("crear_pedido", {
       p: {
         clave_idempotencia: d.claveIdempotencia,
         tipo_documento: d.tipoDocumento,
@@ -98,6 +111,10 @@ export async function POST(request: Request) {
     console.error("pedidos: respuesta inesperada de crear_pedido");
     return responder({ error: "no_se_pudo_crear" }, 500);
   }
+
+  // Después de responder: el comprador no espera al servidor de correo.
+  const { numero } = r;
+  if (esNuevo) after(() => correosPedidoCreado(numero));
 
   return responder(
     {

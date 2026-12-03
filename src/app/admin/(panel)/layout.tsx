@@ -7,6 +7,7 @@ import { contarPorConfirmar } from "@/lib/admin/pedidos";
 // contenido).
 export const instant = false;
 
+// requerirAdmin() va primero: antes de él no hay consultas ni cálculos de tiempo.
 export default async function LayoutPanel({
   children,
 }: {

@@ -1,17 +1,16 @@
 "use server";
 
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { esAdmin } from "@/lib/admin/acceso";
-import { intentarIngreso, type ResultadoCredenciales } from "@/lib/admin/ingreso";
-import { verificarTurnstile } from "@/lib/pedidos/turnstile";
+import { resultadoDeIngreso, type ResultadoIngreso } from "@/lib/admin/ingreso";
 import { crearClienteSesion } from "@/lib/supabase/sesion";
 
 // El estado no lleva el correo: vuelve como argumento en el siguiente intento y
 // en desarrollo Next imprime los argumentos de las acciones en la terminal.
 export type EstadoIngreso = { error?: string; fallo?: boolean };
 
-// Cualquier fallo muestra el mismo mensaje, para no revelar si el correo existe.
+// Cualquier fallo de credenciales muestra el mismo mensaje, para no revelar si
+// el correo existe.
 const CREDENCIALES = "Correo o contraseña incorrectos.";
 
 const ERRORES = {
@@ -20,21 +19,26 @@ const ERRORES = {
   sin_acceso: "Esta cuenta no tiene acceso al panel.",
 };
 
+// El token de Turnstile es de un solo uso: no se comprueba aquí, lo verifica
+// Supabase Auth con su protección CAPTCHA.
 async function autenticar(
   email: string,
   password: string,
-): Promise<ResultadoCredenciales> {
+  captchaToken: string,
+): Promise<ResultadoIngreso> {
   const supabase = await crearClienteSesion();
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
+    options: { captchaToken },
   });
-  if (error || !data.user) return "credenciales";
-  if (!esAdmin(data.user)) {
-    await supabase.auth.signOut();
-    return "sin_acceso";
-  }
-  return "ok";
+  const resultado = resultadoDeIngreso({
+    codigoError: error ? (error.code ?? "") : undefined,
+    hayUsuario: Boolean(data.user),
+    esAdmin: esAdmin(data.user),
+  });
+  if (resultado === "sin_acceso") await supabase.auth.signOut();
+  return resultado;
 }
 
 // El correo y la contraseña nunca se registran en logs.
@@ -46,16 +50,11 @@ export async function ingresar(
   const password = String(datos.get("password") ?? "");
   if (!email || !password) return { error: CREDENCIALES, fallo: true };
 
-  const ip =
-    (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || null;
-
   try {
-    const resultado = await intentarIngreso(
-      { token: String(datos.get("turnstileToken") ?? ""), ip },
-      {
-        verificar: verificarTurnstile,
-        autenticar: () => autenticar(email, password),
-      },
+    const resultado = await autenticar(
+      email,
+      password,
+      String(datos.get("turnstileToken") ?? ""),
     );
     if (resultado !== "ok") return { error: ERRORES[resultado], fallo: true };
   } catch {

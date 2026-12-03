@@ -1,21 +1,22 @@
-// Orden del ingreso al panel, sin Next ni Supabase para poder probarlo: primero
-// Turnstile y solo si pasa se comprueban las credenciales.
+// Qué pasó con un intento de ingreso al panel, sin Next ni Supabase para poder
+// probarlo. El CAPTCHA lo comprueba Supabase Auth dentro de signInWithPassword.
 
-export type ResultadoCredenciales = "ok" | "credenciales" | "sin_acceso";
-export type ResultadoIngreso = ResultadoCredenciales | "verificacion";
+export type ResultadoIngreso =
+  | "ok"
+  | "verificacion"
+  | "credenciales"
+  | "sin_acceso";
 
-// Un token de Turnstile no pasa de 2048 caracteres.
-const MAXIMO_TOKEN = 2048;
-
-export async function intentarIngreso(
-  datos: { token: string; ip: string | null },
-  pasos: {
-    verificar: (token: string, ip: string | null) => Promise<boolean>;
-    autenticar: () => Promise<ResultadoCredenciales>;
-  },
-): Promise<ResultadoIngreso> {
-  const { token, ip } = datos;
-  if (!token || token.length > MAXIMO_TOKEN) return "verificacion";
-  if (!(await pasos.verificar(token, ip))) return "verificacion";
-  return pasos.autenticar();
+export function resultadoDeIngreso({
+  codigoError,
+  hayUsuario,
+  esAdmin,
+}: {
+  codigoError: string | undefined;
+  hayUsuario: boolean;
+  esAdmin: boolean;
+}): ResultadoIngreso {
+  if (codigoError === "captcha_failed") return "verificacion";
+  if (codigoError !== undefined || !hayUsuario) return "credenciales";
+  return esAdmin ? "ok" : "sin_acceso";
 }

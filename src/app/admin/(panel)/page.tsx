@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import { listarPorConfirmar } from "@/lib/admin/pedidos";
+import { listarPqrRecibidas } from "@/lib/admin/pqr";
+import { formatFechaHora } from "@/lib/format";
+import { TIPOS_PQR } from "@/lib/pqr/validar-entrada";
 
 export const metadata: Metadata = { title: "Inicio del panel" };
 
@@ -15,7 +18,11 @@ export default async function PaginaInicioPanel() {
   // Cada página comprueba la sesión: el layout no se vuelve a ejecutar al
   // navegar entre secciones.
   await requerirAdmin();
-  const pedidos = await listarPorConfirmar();
+  const [pedidos, pqr] = await Promise.all([
+    listarPorConfirmar(),
+    // Un fallo en las PQR no debe tumbar los pedidos por confirmar.
+    listarPqrRecibidas().catch(() => null),
+  ]);
 
   return (
     <>
@@ -55,11 +62,32 @@ export default async function PaginaInicioPanel() {
 
         <section aria-labelledby="titulo-pqr" className={tarjeta}>
           <h2 id="titulo-pqr" className={tituloTarjeta}>
-            PQR
+            PQR recibidas
           </h2>
-          <p className="text-gray-text">
-            Este bloque se construye en una próxima tarea.
-          </p>
+          {pqr === null ? (
+            <p className="text-gray-text">No pudimos cargar las PQR.</p>
+          ) : pqr.length === 0 ? (
+            <p className="text-gray-text">No hay PQR por atender.</p>
+          ) : (
+            <ul className="divide-y divide-gray-line border-y border-gray-line">
+              {pqr.map((p) => (
+                <li key={p.radicado}>
+                  <Link
+                    href={`/admin/pqr/${p.radicado}`}
+                    className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 hover:bg-neutral"
+                  >
+                    <span className="font-semibold tabular-nums text-primary underline underline-offset-2">
+                      {p.radicado}
+                    </span>
+                    <span className="font-semibold">{TIPOS_PQR[p.tipo]}</span>
+                    <span className="w-full text-sm tabular-nums text-gray-text">
+                      {formatFechaHora(p.creado_en)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       </div>
     </>
