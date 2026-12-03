@@ -108,7 +108,14 @@ export function HeaderControls() {
         }}
         className="absolute inset-x-0 top-full z-30 border-b border-gray-line bg-white px-4 py-3 shadow-md lg:hidden"
       >
-        {searchOpen && <SearchForm id="buscar-movil" autoFocus />}
+        {searchOpen && (
+          <SearchForm
+            id="buscar-movil"
+            autoFocus
+            // El encabezado no se recarga al navegar: hay que cerrar el panel.
+            onNavegar={() => setSearchOpen(false)}
+          />
+        )}
       </div>
 
       <dialog

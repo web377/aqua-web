@@ -1,36 +1,284 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
+import {
+  ICONOS_LINEA,
+  ICONO_POR_DEFECTO,
+} from "@/components/inicio/iconos-linea";
+import { coincideBusqueda } from "@/lib/catalogo/filtrar";
+import type { ProductoIndice } from "@/lib/catalogo/indice";
+import { formatCOP } from "@/lib/format";
+
+const MINIMO_CARACTERES = 2;
+const MAXIMO_SUGERENCIAS = 6;
+
+// Fuera del componente: el buscador de escritorio y el de celular comparten una
+// sola descarga mientras la página siga abierta.
+let descarga: Promise<ProductoIndice[]> | null = null;
+
+function descargarIndice(): Promise<ProductoIndice[]> {
+  descarga ??= fetch("/api/catalogo/indice")
+    .then((respuesta) => {
+      if (!respuesta.ok) throw new Error("indice_no_disponible");
+      return respuesta.json() as Promise<ProductoIndice[]>;
+    })
+    .catch((error: unknown) => {
+      // Se olvida el intento fallido para reintentar en el próximo foco.
+      descarga = null;
+      throw error;
+    });
+  return descarga;
+}
 
 type SearchFormProps = {
   /** Se usa para enlazar label e input; debe ser único en la página. */
   id: string;
   autoFocus?: boolean;
+  /** Al elegir una sugerencia: el encabezado de celular cierra su panel. */
+  onNavegar?: () => void;
 };
 
-// Formulario GET puro: funciona sin JavaScript y deja la búsqueda en la URL.
-export function SearchForm({ id, autoFocus }: SearchFormProps) {
+// Sigue siendo un formulario GET a /catalogo (funciona sin JavaScript); con
+// JavaScript agrega sugerencias con el patrón combobox de ARIA.
+export function SearchForm({ id, autoFocus, onNavegar }: SearchFormProps) {
+  const [texto, setTexto] = useState("");
+  const [abierto, setAbierto] = useState(false);
+  const [activa, setActiva] = useState(-1);
+  const [indice, setIndice] = useState<ProductoIndice[] | null>(null);
+  const [fallo, setFallo] = useState(false);
+  const contenedorRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const consulta = texto.trim();
+  const visible = abierto && consulta.length >= MINIMO_CARACTERES;
+  // Se filtra en el navegador: escribir no genera peticiones al servidor.
+  const sugerencias =
+    visible && indice
+      ? indice
+          .filter((p) => coincideBusqueda(p.nombre, p.codigos, consulta))
+          .slice(0, MAXIMO_SUGERENCIAS)
+      : [];
+  const expandido = sugerencias.length > 0;
+  // La última opción es "Ver todos los resultados".
+  const totalOpciones = expandido ? sugerencias.length + 1 : 0;
+
+  const idLista = `${id}-sugerencias`;
+  const idOpcion = (i: number) => `${id}-opcion-${i}`;
+
+  let mensaje = "";
+  if (visible && !expandido) {
+    if (indice) mensaje = `No encontramos productos con «${consulta}»`;
+    else if (fallo) {
+      mensaje =
+        "No pudimos cargar las sugerencias. Presiona Enter para buscar en el catálogo.";
+    } else mensaje = "Cargando sugerencias…";
+  }
+
+  function cargar() {
+    if (indice) return;
+    setFallo(false);
+    descargarIndice().then(setIndice, () => setFallo(true));
+  }
+
+  function cerrar() {
+    setAbierto(false);
+    setActiva(-1);
+  }
+
+  function elegir() {
+    cerrar();
+    onNavegar?.();
+  }
+
+  useEffect(() => {
+    if (!visible) return;
+    function alPulsarFuera(event: PointerEvent) {
+      if (!contenedorRef.current?.contains(event.target as Node)) {
+        setAbierto(false);
+        setActiva(-1);
+      }
+    }
+    document.addEventListener("pointerdown", alPulsarFuera);
+    return () => document.removeEventListener("pointerdown", alPulsarFuera);
+  }, [visible]);
+
+  // La opción activa se mantiene a la vista al recorrer con las flechas.
+  useEffect(() => {
+    if (activa < 0) return;
+    document
+      .getElementById(`${id}-opcion-${activa}`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [activa, id]);
+
+  function alPresionarTecla(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing) return;
+
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (consulta.length < MINIMO_CARACTERES) return;
+      event.preventDefault();
+      if (!visible) {
+        setAbierto(true);
+        return;
+      }
+      if (totalOpciones === 0) return;
+      const paso = event.key === "ArrowDown" ? 1 : -1;
+      setActiva((actual) =>
+        actual < 0
+          ? paso === 1
+            ? 0
+            : totalOpciones - 1
+          : (actual + paso + totalOpciones) % totalOpciones,
+      );
+    } else if (event.key === "Enter") {
+      // Sin opción activa, Enter envía el formulario como siempre.
+      if (!expandido || activa < 0) return;
+      event.preventDefault();
+      // El clic sobre el <Link> hace la navegación.
+      document.getElementById(idOpcion(activa))?.click();
+    } else if (event.key === "Escape" && visible) {
+      // El primer Escape solo cierra las sugerencias: no borra el texto ni
+      // cierra el panel de búsqueda de celular.
+      event.preventDefault();
+      event.stopPropagation();
+      cerrar();
+    }
+  }
+
+  const claseOpcion = (i: number) =>
+    `flex min-h-11 items-center gap-3 px-3 py-2 ${
+      i === activa ? "bg-neutral ring-2 ring-inset ring-primary" : ""
+    }`;
+
+  const propsOpcion = (i: number) => ({
+    id: idOpcion(i),
+    role: "option",
+    "aria-selected": i === activa,
+    // Se recorren con las flechas, no con Tab.
+    tabIndex: -1,
+    // Sin precarga: pediría páginas al servidor a medida que se escribe.
+    prefetch: false,
+    onClick: elegir,
+    onMouseMove: () => setActiva(i),
+    className: claseOpcion(i),
+  });
+
   return (
     <form action="/catalogo" method="get" role="search" className="w-full">
       <label htmlFor={id} className="sr-only">
         Buscar productos
       </label>
-      <div className="flex">
-        <input
-          id={id}
-          name="q"
-          type="search"
-          placeholder="Buscar por nombre o código"
-          autoComplete="off"
-          autoFocus={autoFocus}
-          className="h-11 min-w-0 flex-1 rounded-l-md border border-r-0 border-gray-muted bg-white px-3 text-base text-ink placeholder:text-gray-muted"
-        />
-        <button
-          type="submit"
-          aria-label="Buscar"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-r-md bg-primary text-white focus-visible:outline-primary"
+      <div ref={contenedorRef} className="relative">
+        <div className="flex">
+          <input
+            id={id}
+            name="q"
+            type="search"
+            placeholder="Buscar por nombre o código"
+            autoComplete="off"
+            autoFocus={autoFocus}
+            // El mismo tope que aplica /catalogo a la búsqueda.
+            maxLength={100}
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={expandido}
+            aria-controls={idLista}
+            aria-activedescendant={
+              expandido && activa >= 0 ? idOpcion(activa) : undefined
+            }
+            onFocus={() => {
+              cargar();
+              setAbierto(true);
+            }}
+            onClick={() => setAbierto(true)}
+            onChange={(event) => {
+              // Por si el campo ya tenía el foco antes de cargar JavaScript.
+              cargar();
+              setTexto(event.target.value);
+              setActiva(-1);
+              setAbierto(true);
+            }}
+            onKeyDown={alPresionarTecla}
+            onBlur={(event) => {
+              // Salir con Tab cierra; el clic fuera lo maneja el efecto.
+              const destino = event.relatedTarget;
+              if (destino && !panelRef.current?.contains(destino)) cerrar();
+            }}
+            className="h-11 min-w-0 flex-1 rounded-l-md border border-r-0 border-gray-muted bg-white px-3 text-base text-ink placeholder:text-gray-muted"
+          />
+          <button
+            type="submit"
+            aria-label="Buscar"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-r-md bg-primary text-white focus-visible:outline-primary"
+          >
+            <Search aria-hidden="true" className="size-5" />
+          </button>
+        </div>
+
+        <div
+          ref={panelRef}
+          hidden={!visible}
+          // Evita que el campo pierda el foco al pulsar sobre las sugerencias.
+          onMouseDown={(event) => event.preventDefault()}
+          className="absolute inset-x-0 top-full z-50 mt-1 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-md border border-gray-line bg-white text-left shadow-lg"
         >
-          <Search aria-hidden="true" className="size-5" />
-        </button>
+          {mensaje && (
+            <p className="px-3 py-3 text-sm wrap-anywhere text-gray-text">
+              {mensaje}
+            </p>
+          )}
+          <ul
+            id={idLista}
+            role="listbox"
+            aria-label="Sugerencias de productos"
+            hidden={!expandido}
+          >
+            {sugerencias.map((producto, i) => {
+              // Todavía no se muestran fotos en la tienda (tampoco en las
+              // tarjetas): va el marcador con el ícono de la línea.
+              const Icono = ICONOS_LINEA[producto.linea] ?? ICONO_POR_DEFECTO;
+              return (
+                <li key={producto.slug} role="presentation">
+                  <Link href={`/producto/${producto.slug}`} {...propsOpcion(i)}>
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bg-primary/10">
+                      <Icono aria-hidden="true" className="size-5 text-primary" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold wrap-anywhere text-ink">
+                        {producto.nombre}
+                      </span>
+                      <span className="block text-sm tabular-nums text-gray-text">
+                        {producto.precioDesde === null
+                          ? "Consultar precio"
+                          : `desde ${formatCOP(producto.precioDesde)}`}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+            {expandido && (
+              <li role="presentation" className="border-t border-gray-line">
+                <Link
+                  href={`/catalogo?q=${encodeURIComponent(consulta)}`}
+                  {...propsOpcion(sugerencias.length)}
+                >
+                  <span className="font-semibold text-primary">
+                    Ver todos los resultados
+                  </span>
+                </Link>
+              </li>
+            )}
+          </ul>
+        </div>
       </div>
+
+      <p aria-live="polite" className="sr-only">
+        {expandido
+          ? `${sugerencias.length} ${sugerencias.length === 1 ? "sugerencia" : "sugerencias"}`
+          : mensaje}
+      </p>
     </form>
   );
 }

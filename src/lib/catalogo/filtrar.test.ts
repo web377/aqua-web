@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   PRODUCTOS_POR_PAGINA,
+  coincideBusqueda,
   filtrarCatalogo,
   precioDesde,
 } from "./filtrar";
@@ -70,6 +71,37 @@ describe("precioDesde", () => {
 
   it("devuelve null si ninguna variante tiene precio", () => {
     expect(precioDesde(producto("A", { precios: [null, null] }))).toBeNull();
+  });
+});
+
+describe("coincideBusqueda", () => {
+  const coincide = (consulta: string) =>
+    coincideBusqueda("Ácido muriático", ["AC003", "AC010"], consulta);
+
+  it("ignora las tildes en el nombre y en la consulta", () => {
+    expect(coincide("acido muriatico")).toBe(true);
+    expect(coincide("ÁCIDO")).toBe(true);
+    expect(coincideBusqueda("Jabon", [], "jabón")).toBe(true);
+  });
+
+  it("ignora las mayúsculas", () => {
+    expect(coincide("MURIÁTICO")).toBe(true);
+    expect(coincide("ac003")).toBe(true);
+  });
+
+  it("encuentra un código parcial de cualquier variante", () => {
+    expect(coincide("c00")).toBe(true);
+    expect(coincide("010")).toBe(true);
+    expect(coincide("AC9")).toBe(false);
+  });
+
+  it("recorta espacios; una consulta vacía coincide con todo", () => {
+    expect(coincide("  muri  ")).toBe(true);
+    expect(coincide("   ")).toBe(true);
+  });
+
+  it("no coincide si no está ni en el nombre ni en los códigos", () => {
+    expect(coincide("cloro")).toBe(false);
   });
 });
 

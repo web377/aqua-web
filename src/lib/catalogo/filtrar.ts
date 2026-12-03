@@ -42,6 +42,24 @@ function normalizar(texto: string): string {
     .toLowerCase();
 }
 
+/**
+ * Coincidencia por nombre o por parte de un código. La usan /catalogo y las
+ * sugerencias del encabezado para que den los mismos resultados. Una consulta
+ * vacía coincide con todo.
+ */
+export function coincideBusqueda(
+  nombre: string,
+  codigos: string[],
+  consulta: string,
+): boolean {
+  const q = normalizar(consulta.trim());
+  return (
+    q === "" ||
+    normalizar(nombre).includes(q) ||
+    codigos.some((codigo) => normalizar(codigo).includes(q))
+  );
+}
+
 function porNombre(a: Producto, b: Producto): number {
   return a.nombre.localeCompare(b.nombre, "es");
 }
@@ -56,12 +74,14 @@ export function filtrarCatalogo(
     resultado = resultado.filter((p) => p.linea.slug === filtros.linea);
   }
 
-  const q = normalizar((filtros.q ?? "").trim());
+  const q = (filtros.q ?? "").trim();
   if (q !== "") {
-    resultado = resultado.filter(
-      (p) =>
-        normalizar(p.nombre).includes(q) ||
-        p.variantes.some((v) => normalizar(v.codigo).includes(q)),
+    resultado = resultado.filter((p) =>
+      coincideBusqueda(
+        p.nombre,
+        p.variantes.map((v) => v.codigo),
+        q,
+      ),
     );
   }
 
