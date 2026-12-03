@@ -36,6 +36,7 @@ function producto(
     destacado: false,
     nuevo: false,
     ordenDestacado: 0,
+    ordenNuevo: 0,
     linea: { slug: linea, nombre: linea },
     variantes: precios.map((precioCop, i) =>
       variante({

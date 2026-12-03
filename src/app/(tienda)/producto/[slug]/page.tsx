@@ -208,7 +208,12 @@ async function DetalleProducto({
       <div className="grid gap-8 lg:grid-cols-2">
         <ImagenProducto
           lineaSlug={producto.linea.slug}
-          className="rounded-lg border border-gray-line"
+          foto={producto.imagenPath}
+          alt={producto.nombre}
+          tamanos="(min-width: 1280px) 608px, (min-width: 1024px) 50vw, 100vw"
+          principal
+          // self-start: la columna de texto no debe estirar el recuadro.
+          className="self-start rounded-lg border border-gray-line"
         />
 
         <div className="flex flex-col gap-5">
@@ -328,7 +333,8 @@ async function DetalleProducto({
               <h2 id="descripcion" className="mb-2 text-xl font-bold text-primary">
                 Descripción
               </h2>
-              <p className="text-ink">{producto.descripcion}</p>
+              {/* Texto plano: se respetan sus saltos de línea. */}
+              <p className="whitespace-pre-line text-ink">{producto.descripcion}</p>
             </section>
           )}
         </div>

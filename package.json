@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "catalogo:cargar": "node --env-file=.env.local scripts/cargar-catalogo.ts",
+    "fotos:cargar": "node --env-file=.env.local scripts/cargar-fotos.ts",
     "precios:sincronizar": "node --env-file=.env.local scripts/sincronizar-precios.ts"
   },
   "dependencies": {
@@ -23,7 +24,8 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

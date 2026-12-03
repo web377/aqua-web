@@ -32,6 +32,7 @@ function producto(variantes: Variante[]): Producto {
     destacado: false,
     nuevo: false,
     ordenDestacado: 0,
+    ordenNuevo: 0,
     linea: { slug: "l", nombre: "L" },
     variantes,
   };

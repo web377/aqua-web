@@ -4,6 +4,8 @@ import { useActionState, useEffect, useId, useRef, useState } from "react";
 import {
   cancelarPedido,
   confirmarPago,
+  marcarEnviado,
+  marcarEntregado,
   type EstadoAccion,
 } from "@/app/admin/(panel)/pedidos/acciones";
 import { MAXIMO_MOTIVO, type AccionPedido } from "@/lib/admin/estado-pedido";
@@ -21,6 +23,8 @@ const TEXTOS = {
     detalle: "El pedido pasará a pagado. Esta acción no se puede deshacer.",
     enviar: "Sí, confirmar pago",
     enviando: "Confirmando…",
+    hecho: "Pago confirmado.",
+    campo: null,
   },
   cancelar: {
     abrir: "Cancelar pedido",
@@ -28,6 +32,26 @@ const TEXTOS = {
     detalle: "El pedido pasará a cancelado. Esta acción no se puede deshacer.",
     enviar: "Sí, cancelar pedido",
     enviando: "Cancelando…",
+    hecho: "Pedido cancelado.",
+    campo: "Motivo (opcional)",
+  },
+  enviar: {
+    abrir: "Marcar enviado",
+    titulo: "¿Marcar como enviado?",
+    detalle: "El pedido pasará a enviado. Esta acción no se puede deshacer.",
+    enviar: "Sí, marcar enviado",
+    enviando: "Guardando…",
+    hecho: "Pedido marcado como enviado.",
+    campo: "Número de guía o nota (opcional)",
+  },
+  entregar: {
+    abrir: "Marcar entregado",
+    titulo: "¿Marcar como entregado?",
+    detalle: "El pedido pasará a entregado. Esta acción no se puede deshacer.",
+    enviar: "Sí, marcar entregado",
+    enviando: "Guardando…",
+    hecho: "Pedido marcado como entregado.",
+    campo: null,
   },
 } as const;
 
@@ -44,15 +68,19 @@ export function AccionesPedido({
 }) {
   const [pago, confirmar, confirmando] = useActionState(confirmarPago, {});
   const [cancelacion, cancelar, cancelando] = useActionState(cancelarPedido, {});
+  const [envio, enviarPedido, despachando] = useActionState(marcarEnviado, {});
+  const [entrega, entregar, entregando] = useActionState(marcarEntregado, {});
   const porAccion = {
     confirmar: { estado: pago, enviar: confirmar, enviando: confirmando },
     cancelar: { estado: cancelacion, enviar: cancelar, enviando: cancelando },
+    enviar: { estado: envio, enviar: enviarPedido, enviando: despachando },
+    entregar: { estado: entrega, enviar: entregar, enviando: entregando },
   };
-  const aviso = pago.hecho
-    ? "Pago confirmado."
-    : cancelacion.hecho
-      ? "Pedido cancelado."
-      : "";
+  // Un pedido pasa por varias acciones seguidas (pagar, enviar, entregar): el
+  // aviso es el de la última que se envió.
+  const [ultima, setUltima] = useState<AccionPedido | null>(null);
+  const aviso =
+    ultima && porAccion[ultima].estado.hecho ? TEXTOS[ultima].hecho : "";
 
   return (
     <div>
@@ -73,8 +101,9 @@ export function AccionesPedido({
                 key={accion}
                 accion={accion}
                 numero={numero}
-                // Una acción en curso bloquea también la otra.
-                ocupado={confirmando || cancelando}
+                // Una acción en curso bloquea también las demás.
+                ocupado={Object.values(porAccion).some((a) => a.enviando)}
+                alEnviar={() => setUltima(accion)}
                 {...porAccion[accion]}
               />
             ))}
@@ -91,6 +120,7 @@ function Accion({
   accion,
   numero,
   ocupado,
+  alEnviar,
   estado,
   enviar,
   enviando,
@@ -98,6 +128,7 @@ function Accion({
   accion: AccionPedido;
   numero: string;
   ocupado: boolean;
+  alEnviar: () => void;
   estado: EstadoAccion;
   enviar: (datos: FormData) => void;
   enviando: boolean;
@@ -105,12 +136,12 @@ function Accion({
   const texto = TEXTOS[accion];
   const dialogo = useRef<HTMLDialogElement>(null);
   const abrir = useRef<HTMLButtonElement>(null);
-  const [motivo, setMotivo] = useState("");
+  const [nota, setNota] = useState("");
   // Al volver a abrir no se muestra el error del intento anterior.
   const [visto, setVisto] = useState<EstadoAccion | null>(null);
   const idTitulo = useId();
   const idDetalle = useId();
-  const idMotivo = useId();
+  const idNota = useId();
   const error = estado !== visto ? estado.error : undefined;
 
   useEffect(() => {
@@ -128,7 +159,7 @@ function Accion({
           setVisto(estado);
           dialogo.current?.showModal();
         }}
-        className={accion === "confirmar" ? primario : secundario}
+        className={accion === "cancelar" ? secundario : primario}
       >
         {texto.abrir}
       </button>
@@ -144,7 +175,7 @@ function Accion({
         onClose={() => abrir.current?.focus()}
         className="m-auto w-[calc(100%-2rem)] max-w-md overscroll-contain rounded-2xl bg-white p-6 text-ink shadow-suave backdrop:bg-ink/50"
       >
-        <form action={enviar}>
+        <form action={enviar} onSubmit={alEnviar}>
           <input type="hidden" name="numero" value={numero} />
           <h3 id={idTitulo} className="text-xl font-bold text-primary">
             {texto.titulo}
@@ -153,22 +184,22 @@ function Accion({
             Pedido {numero}. {texto.detalle}
           </p>
 
-          {accion === "cancelar" && (
+          {texto.campo && (
             <div className="mt-4">
-              <label htmlFor={idMotivo} className="mb-1 block text-sm font-semibold">
-                Motivo (opcional)
+              <label htmlFor={idNota} className="mb-1 block text-sm font-semibold">
+                {texto.campo}
               </label>
               <textarea
-                id={idMotivo}
-                name="motivo"
+                id={idNota}
+                name="nota"
                 rows={3}
                 maxLength={MAXIMO_MOTIVO}
-                value={motivo}
-                onChange={(e) => setMotivo(e.target.value)}
+                value={nota}
+                onChange={(e) => setNota(e.target.value)}
                 className="w-full rounded-md border border-gray-muted bg-white p-3 text-base"
               />
               <p className="text-right text-sm tabular-nums text-gray-text">
-                {motivo.length}/{MAXIMO_MOTIVO}
+                {nota.length}/{MAXIMO_MOTIVO}
               </p>
             </div>
           )}
@@ -189,7 +220,7 @@ function Accion({
             <button
               type="submit"
               disabled={ocupado}
-              className={accion === "confirmar" ? primario : peligro}
+              className={accion === "cancelar" ? peligro : primario}
             >
               {enviando ? texto.enviando : texto.enviar}
             </button>

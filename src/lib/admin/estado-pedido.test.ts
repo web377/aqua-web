@@ -159,19 +159,40 @@ describe("esBusquedaPorDigitos", () => {
 });
 
 describe("accionesPermitidas", () => {
+  const metodos = ["domicilio", "recoger_en_tienda", "envio_otra_ciudad"] as const;
+
   it("un pendiente o un vencido se puede confirmar o cancelar", () => {
-    expect(accionesPermitidas("pendiente_pago")).toEqual(["confirmar", "cancelar"]);
-    expect(accionesPermitidas("vencido")).toEqual(["confirmar", "cancelar"]);
+    for (const metodo of metodos) {
+      expect(accionesPermitidas("pendiente_pago", metodo)).toEqual(["confirmar", "cancelar"]);
+      expect(accionesPermitidas("vencido", metodo)).toEqual(["confirmar", "cancelar"]);
+    }
+  });
+
+  it("un pagado con envío o domicilio solo se puede marcar enviado", () => {
+    expect(accionesPermitidas("pagado", "domicilio")).toEqual(["enviar"]);
+    expect(accionesPermitidas("pagado", "envio_otra_ciudad")).toEqual(["enviar"]);
+  });
+
+  it("un pagado que se recoge en tienda solo se puede marcar entregado", () => {
+    expect(accionesPermitidas("pagado", "recoger_en_tienda")).toEqual(["entregar"]);
+  });
+
+  it("un enviado se puede marcar entregado", () => {
+    for (const metodo of metodos) {
+      expect(accionesPermitidas("enviado", metodo)).toEqual(["entregar"]);
+    }
   });
 
   it("los demás estados no ofrecen acciones", () => {
     for (const estado of [
-      "pagado",
+      "entregado",
       "enviado_a_ribisoft",
       "error_envio_ribisoft",
       "cancelado",
     ] as const) {
-      expect(accionesPermitidas(estado)).toEqual([]);
+      for (const metodo of metodos) {
+        expect(accionesPermitidas(estado, metodo)).toEqual([]);
+      }
     }
   });
 });

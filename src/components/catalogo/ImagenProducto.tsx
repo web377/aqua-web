@@ -1,8 +1,10 @@
+import Image from "next/image";
 import { shortNameOf } from "@content/lines";
 import {
   ICONOS_LINEA,
   ICONO_POR_DEFECTO,
 } from "@/components/inicio/iconos-linea";
+import { urlFoto } from "@/lib/imagenes/url";
 
 // Tinte inicial del degradado de cada línea. Las clases van completas para que
 // Tailwind las detecte. Si la línea no está en el mapa, se usa el de secondary.
@@ -17,15 +19,44 @@ const TINTES: Record<string, string> = {
 };
 const TINTE_POR_DEFECTO = "from-secondary/15";
 
-// Mientras no haya foto de Storage, el recuadro 1:1 muestra el ícono y el
-// nombre corto de la línea del producto.
+// Recuadro 1:1 con la foto de Storage; sin foto, el ícono y el nombre corto de
+// la línea del producto.
 export function ImagenProducto({
   lineaSlug,
+  foto,
+  alt,
+  tamanos,
+  principal = false,
   className = "",
 }: {
   lineaSlug: string;
+  /** Ruta en Storage; null = sin foto. */
+  foto: string | null;
+  /** "" si el nombre del producto ya está al lado. */
+  alt: string;
+  /** Atributo sizes: ancho al que se ve en cada pantalla. */
+  tamanos: string;
+  /** Foto visible al cargar la página: no se difiere. */
+  principal?: boolean;
   className?: string;
 }) {
+  const url = urlFoto(foto);
+  if (url) {
+    return (
+      <div className={`relative aspect-square overflow-hidden bg-white ${className}`}>
+        <Image
+          src={url}
+          alt={alt}
+          fill
+          sizes={tamanos}
+          loading={principal ? "eager" : "lazy"}
+          fetchPriority={principal ? "high" : "auto"}
+          className="object-contain"
+        />
+      </div>
+    );
+  }
+
   // Se elige del mapa (no con una función) para que el ícono sea un componente
   // estable y no uno creado en cada render.
   const Icono = ICONOS_LINEA[lineaSlug] ?? ICONO_POR_DEFECTO;

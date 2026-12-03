@@ -24,8 +24,10 @@ export type Producto = {
   destacado: boolean;
   /** Aparece en "Recién llegados a la tienda en línea" del inicio. */
   nuevo: boolean;
-  /** Posición en esas secciones; menor primero. */
+  /** Posición en "Productos destacados"; menor primero. */
   ordenDestacado: number;
+  /** Posición en "Recién llegados"; menor primero. */
+  ordenNuevo: number;
   linea: { slug: string; nombre: string };
   variantes: Variante[];
 };

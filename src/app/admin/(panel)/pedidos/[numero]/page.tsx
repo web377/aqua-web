@@ -155,7 +155,7 @@ export default async function PaginaDetallePedido({
           <AccionesPedido
             key={pedido.numero}
             numero={pedido.numero}
-            acciones={accionesPermitidas(estado)}
+            acciones={accionesPermitidas(estado, pedido.metodo_entrega)}
           />
         </div>
       </div>

@@ -37,7 +37,7 @@ const ERROR_GENERICO = mensajeDeErrorDeCambio({});
 
 async function cambiarEstado(
   datos: FormData,
-  nuevo: "pagado" | "cancelado",
+  nuevo: "pagado" | "cancelado" | "enviado" | "entregado",
 ): Promise<EstadoAccion> {
   // El admin sale de la sesión validada en el servidor, nunca del formulario.
   const admin = await requerirAdmin();
@@ -45,11 +45,13 @@ async function cambiarEstado(
   const numero = String(datos.get("numero") ?? "");
   if (!esNumeroDePedido(numero)) return { error: ERROR_GENERICO };
 
-  // El motivo solo existe al cancelar.
+  // Solo al cancelar (motivo) y al enviar (guía) hay texto opcional.
   const nota =
-    nuevo === "cancelado" ? leerMotivo(String(datos.get("motivo") ?? "")) : null;
+    nuevo === "cancelado" || nuevo === "enviado"
+      ? leerMotivo(String(datos.get("nota") ?? ""))
+      : null;
   if (nota === false) {
-    return { error: `El motivo admite máximo ${MAXIMO_MOTIVO} caracteres.` };
+    return { error: `El texto admite máximo ${MAXIMO_MOTIVO} caracteres.` };
   }
 
   try {
@@ -83,4 +85,18 @@ export async function cancelarPedido(
   datos: FormData,
 ): Promise<EstadoAccion> {
   return cambiarEstado(datos, "cancelado");
+}
+
+export async function marcarEnviado(
+  _anterior: EstadoAccion,
+  datos: FormData,
+): Promise<EstadoAccion> {
+  return cambiarEstado(datos, "enviado");
+}
+
+export async function marcarEntregado(
+  _anterior: EstadoAccion,
+  datos: FormData,
+): Promise<EstadoAccion> {
+  return cambiarEstado(datos, "entregado");
 }

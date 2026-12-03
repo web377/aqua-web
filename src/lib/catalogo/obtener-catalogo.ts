@@ -20,6 +20,8 @@ type FilaProducto = {
   destacado: boolean;
   nuevo: boolean;
   orden_destacado: number;
+  /** No viene mientras no se aplique la migración 0008. */
+  orden_nuevo?: number;
   variantes: FilaVariante[];
 };
 
@@ -41,12 +43,14 @@ export async function obtenerCatalogo(): Promise<{
   cacheTag("catalogo");
 
   const supabase = crearClientePublico();
+  // productos(*): así la tienda sigue compilando y funcionando antes y después
+  // de la migración 0008, que agrega orden_nuevo.
   // Una sola consulta anidada: las políticas RLS ya dejan solo líneas activas,
   // productos publicados y sus variantes.
   const { data, error } = await supabase
     .from("lineas")
     .select(
-      "slug, nombre, orden, productos(slug, nombre, descripcion, imagen_path, destacado, nuevo, orden_destacado, variantes(codigo_ribi, presentacion, aroma, precio_cop, disponible, orden))",
+      "slug, nombre, orden, productos(*, variantes(codigo_ribi, presentacion, aroma, precio_cop, disponible, orden))",
     )
     .order("orden")
     .order("nombre", { referencedTable: "productos" })
@@ -75,6 +79,7 @@ export async function obtenerCatalogo(): Promise<{
           destacado: producto.destacado,
           nuevo: producto.nuevo,
           ordenDestacado: producto.orden_destacado,
+          ordenNuevo: producto.orden_nuevo ?? producto.orden_destacado,
           linea: { slug: linea.slug, nombre: linea.nombre },
           variantes: producto.variantes.map(
             (variante): Variante => ({

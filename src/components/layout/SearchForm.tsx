@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
@@ -10,6 +11,7 @@ import {
 import { coincideBusqueda } from "@/lib/catalogo/filtrar";
 import type { ProductoIndice } from "@/lib/catalogo/indice";
 import { formatCOP } from "@/lib/format";
+import { urlFoto } from "@/lib/imagenes/url";
 
 const MINIMO_CARACTERES = 2;
 const MAXIMO_SUGERENCIAS = 6;
@@ -235,15 +237,25 @@ export function SearchForm({ id, autoFocus, onNavegar }: SearchFormProps) {
             hidden={!expandido}
           >
             {sugerencias.map((producto, i) => {
-              // Todavía no se muestran fotos en la tienda (tampoco en las
-              // tarjetas): va el marcador con el ícono de la línea.
+              // Sin foto va el marcador con el ícono de la línea.
+              const foto = urlFoto(producto.foto);
               const Icono = ICONOS_LINEA[producto.linea] ?? ICONO_POR_DEFECTO;
               return (
                 <li key={producto.slug} role="presentation">
                   <Link href={`/producto/${producto.slug}`} {...propsOpcion(i)}>
-                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bg-primary/10">
-                      <Icono aria-hidden="true" className="size-5 text-primary" />
-                    </span>
+                    {foto ? (
+                      <Image
+                        src={foto}
+                        alt=""
+                        width={44}
+                        height={44}
+                        className="size-11 shrink-0 rounded-md bg-white object-contain"
+                      />
+                    ) : (
+                      <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bg-primary/10">
+                        <Icono aria-hidden="true" className="size-5 text-primary" />
+                      </span>
+                    )}
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold wrap-anywhere text-ink">
                         {producto.nombre}

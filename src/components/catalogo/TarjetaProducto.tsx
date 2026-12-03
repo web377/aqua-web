@@ -67,7 +67,12 @@ export function TarjetaProducto({
           destacada ? "rounded-2xl" : "rounded-lg"
         }`}
       >
-        <ImagenProducto lineaSlug={producto.linea.slug} />
+        <ImagenProducto
+          lineaSlug={producto.linea.slug}
+          foto={producto.imagenPath}
+          alt=""
+          tamanos="(min-width: 1280px) 304px, (min-width: 768px) 25vw, 50vw"
+        />
         <div className="flex flex-1 flex-col gap-1 p-3">
           <Titulo className="text-base font-semibold text-ink">
             {producto.nombre}

@@ -7,6 +7,8 @@ import { formatCOP } from "../format";
 export type EstadoPedido =
   | "pendiente_pago"
   | "pagado"
+  | "enviado"
+  | "entregado"
   | "enviado_a_ribisoft"
   | "error_envio_ribisoft"
   | "vencido"
@@ -42,6 +44,8 @@ export const CHIPS: Record<EstadoPedido, { texto: string; clases: string }> = {
   },
   vencido: { texto: "Vencido", clases: "bg-gray-line text-ink" },
   pagado: { texto: "Pagado", clases: "bg-green-100 text-green-900" },
+  enviado: { texto: "Enviado", clases: "bg-indigo-100 text-indigo-900" },
+  entregado: { texto: "Entregado", clases: "bg-teal-100 text-teal-900" },
   enviado_a_ribisoft: {
     texto: "Enviado a Ribisoft",
     clases: "bg-sky-100 text-sky-900",
@@ -56,16 +60,28 @@ export const CHIPS: Record<EstadoPedido, { texto: string; clases: string }> = {
   },
 };
 
-export type AccionPedido = "confirmar" | "cancelar";
+export type AccionPedido = "confirmar" | "cancelar" | "enviar" | "entregar";
 
 /**
- * Qué acciones se ofrecen según el estado visible. Es solo para la interfaz: la
- * que manda es cambiar_estado_pedido en la base.
+ * Qué acciones se ofrecen según el estado visible y la entrega. Es solo para la
+ * interfaz: la que manda es cambiar_estado_pedido en la base.
  */
-export function accionesPermitidas(estado: EstadoPedido): AccionPedido[] {
-  return estado === "pendiente_pago" || estado === "vencido"
-    ? ["confirmar", "cancelar"]
-    : [];
+export function accionesPermitidas(
+  estado: EstadoPedido,
+  metodo: MetodoEntrega,
+): AccionPedido[] {
+  switch (estado) {
+    case "pendiente_pago":
+    case "vencido":
+      return ["confirmar", "cancelar"];
+    case "pagado":
+      // Lo que se recoge en la tienda no pasa por "enviado".
+      return metodo === "recoger_en_tienda" ? ["entregar"] : ["enviar"];
+    case "enviado":
+      return ["entregar"];
+    default:
+      return [];
+  }
 }
 
 /**
@@ -84,7 +100,10 @@ export function esNumeroDePedido(numero: string): boolean {
 
 export const MAXIMO_MOTIVO = 200;
 
-/** Motivo de cancelación recortado (null si no hay); false si es muy largo. */
+/**
+ * Texto opcional del historial (motivo de cancelación, o guía al enviar),
+ * recortado: null si no hay y false si es muy largo.
+ */
 export function leerMotivo(valor: string): string | null | false {
   // El formulario envía los saltos de línea como \r\n; el campo los cuenta como uno.
   const motivo = valor.replace(/\r\n/g, "\n").trim();
@@ -130,6 +149,13 @@ export const PESTANAS = [
   { id: "vencidos", etiqueta: "Vencidos", vacio: "No hay pedidos vencidos." },
   { id: "pagados", etiqueta: "Pagados", vacio: "Todavía no hay pedidos pagados." },
   {
+    id: "por_despachar",
+    etiqueta: "Por despachar",
+    vacio: "No hay pedidos pagados por despachar.",
+  },
+  { id: "enviados", etiqueta: "Enviados", vacio: "No hay pedidos enviados." },
+  { id: "entregados", etiqueta: "Entregados", vacio: "No hay pedidos entregados." },
+  {
     id: "con_error",
     etiqueta: "Con error",
     vacio: "No hay pedidos con error de envío a Ribisoft.",
@@ -154,6 +180,12 @@ export function filtroDePestana(pestana: Pestana): FiltroPestana {
       return { tipo: "vencidos" };
     case "pagados":
       return { tipo: "estados", estados: ["pagado", "enviado_a_ribisoft"] };
+    case "por_despachar":
+      return { tipo: "estados", estados: ["pagado"] };
+    case "enviados":
+      return { tipo: "estados", estados: ["enviado"] };
+    case "entregados":
+      return { tipo: "estados", estados: ["entregado"] };
     case "con_error":
       return { tipo: "estados", estados: ["error_envio_ribisoft"] };
     case "todos":

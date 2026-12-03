@@ -11,6 +11,7 @@ const catalogo: Producto[] = [
     destacado: false,
     nuevo: false,
     ordenDestacado: 0,
+    ordenNuevo: 0,
     linea: { slug: "quimicos", nombre: "Químicos" },
     variantes: [
       { codigo: "AC001", presentacion: "500 ml", aroma: null, precioCop: 2900, disponible: true, orden: 0 },
@@ -26,6 +27,7 @@ const catalogo: Producto[] = [
     destacado: false,
     nuevo: false,
     ordenDestacado: 0,
+    ordenNuevo: 0,
     linea: { slug: "aseo", nombre: "Aseo" },
     variantes: [
       { codigo: "AMB001", presentacion: "Galón", aroma: "Canela", precioCop: 9300, disponible: true, orden: 0 },

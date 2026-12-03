@@ -2,10 +2,15 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
-// Google Maps, Turnstile y Supabase se agregan a la CSP en sus tareas.
+// Las fotos de productos se sirven desde Storage: solo se permite ese host.
+const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL
+  ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL)
+  : null;
+
+// Google Maps se agrega a la CSP en su tarea.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob:${supabase ? ` ${supabase.origin}` : ""}`,
   "font-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   // En desarrollo React usa eval para reconstruir en el navegador las pilas de
@@ -24,6 +29,23 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    remotePatterns: supabase
+      ? [
+          {
+            protocol: supabase.protocol === "http:" ? "http" : "https",
+            hostname: supabase.hostname,
+            port: supabase.port,
+            pathname: "/storage/v1/object/public/productos/**",
+          },
+        ]
+      : [],
+  },
+  experimental: {
+    // Para subir fotos desde el panel (el máximo por defecto es 1 MB). Queda
+    // por debajo del límite de 4.5 MB de Vercel.
+    serverActions: { bodySizeLimit: "4.2mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

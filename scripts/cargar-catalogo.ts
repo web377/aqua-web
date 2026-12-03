@@ -1,7 +1,8 @@
 // Carga data/catalogo.json en Supabase (lineas, productos y variantes).
 // Por defecto solo simula y muestra un resumen; con --aplicar escribe.
 // Nunca borra filas ni toca precios, disponibilidad de variantes existentes,
-// "activa", "publicado" ni "imagen_path": esos datos se administran aparte.
+// "activa", "publicado", "imagen_path" ni la descripción de productos que ya
+// existen: esos datos se administran aparte (panel).
 //
 // Uso:  npm run catalogo:cargar            (simulación)
 //       npm run catalogo:cargar -- --aplicar
@@ -23,7 +24,6 @@ type ProductoDb = {
   slug: string;
   nombre: string;
   linea_id: string;
-  descripcion: string | null;
 };
 type VarianteDb = {
   id: string;
@@ -107,7 +107,7 @@ async function leerExistente(supabase: SupabaseClient): Promise<Existente> {
     productos: await leerTabla<ProductoDb>(
       supabase,
       "productos",
-      "id, slug, nombre, linea_id, descripcion",
+      "id, slug, nombre, linea_id",
     ),
     variantes: await leerTabla<VarianteDb>(
       supabase,
@@ -143,7 +143,8 @@ function calcularPlan(catalogo: Catalogo, existente: Existente): PlanCompleto {
     }
   }
 
-  // Productos: en las existentes solo nombre, línea y descripción. Nunca
+  // Productos: en las existentes solo nombre y línea. La descripción del archivo
+  // se usa al crear; después se edita en el panel y aquí no se pisa. Nunca
   // "publicado" ni "imagen_path": publicar y subir imágenes se hace aparte, y
   // enviarlos aquí podría despublicar o borrar la imagen de un producto.
   for (const producto of catalogo.productos) {
@@ -158,8 +159,7 @@ function calcularPlan(catalogo: Catalogo, existente: Existente): PlanCompleto {
       productos.crear.push(deseado);
     } else if (
       actual.nombre !== producto.nombre ||
-      slugLineaPorId.get(actual.linea_id) !== producto.linea ||
-      actual.descripcion !== producto.descripcion
+      slugLineaPorId.get(actual.linea_id) !== producto.linea
     ) {
       productos.actualizar.push(deseado);
     } else {
@@ -284,12 +284,14 @@ async function aplicar(
       slug: p.slug,
       nombre: p.nombre,
       linea_id,
-      descripcion: p.descripcion,
     };
   };
   await escribirEnLotes(
     "productos (crear)",
-    plan.productos.crear.map(filaProducto),
+    plan.productos.crear.map((p) => ({
+      ...filaProducto(p),
+      descripcion: p.descripcion,
+    })),
     (lote) => supabase.from("productos").insert(lote),
   );
   await escribirEnLotes(
@@ -307,7 +309,7 @@ async function aplicar(
       await leerTabla<ProductoDb>(
         supabase,
         "productos",
-        "id, slug, nombre, linea_id, descripcion",
+        "id, slug, nombre, linea_id",
       )
     ).map((p) => [p.slug, p.id]),
   );

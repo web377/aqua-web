@@ -10,6 +10,10 @@ function porOrdenDestacado(a: Producto, b: Producto): number {
   );
 }
 
+function porOrdenNuevo(a: Producto, b: Producto): number {
+  return a.ordenNuevo - b.ordenNuevo || a.nombre.localeCompare(b.nombre, "es");
+}
+
 /** Productos marcados como destacados, por ordenDestacado (menor primero). */
 export function productosDestacados(
   productos: Producto[],
@@ -21,14 +25,14 @@ export function productosDestacados(
     .slice(0, max);
 }
 
-/** Productos marcados como recién llegados, por ordenDestacado (menor primero). */
+/** Productos marcados como recién llegados, por ordenNuevo (menor primero). */
 export function productosRecienLlegados(
   productos: Producto[],
   max: number = MAX_EN_INICIO,
 ): Producto[] {
   return productos
     .filter((p) => p.nuevo)
-    .sort(porOrdenDestacado)
+    .sort(porOrdenNuevo)
     .slice(0, max);
 }
 

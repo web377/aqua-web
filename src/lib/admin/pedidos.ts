@@ -152,7 +152,7 @@ export async function listarPorConfirmar(): Promise<PedidoPorConfirmar[]> {
  */
 export async function cambiarEstadoPedido(cambio: {
   numero: string;
-  nuevo: "pagado" | "cancelado";
+  nuevo: EstadoPedido;
   adminId: string;
   actor: string;
   nota: string | null;

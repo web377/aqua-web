@@ -20,6 +20,7 @@ function p(
     destacado: false,
     nuevo: false,
     ordenDestacado: 0,
+    ordenNuevo: 0,
     linea: { slug: linea, nombre: linea },
     variantes: [],
     ...extra,
@@ -30,8 +31,8 @@ const catalogo = [
   p("Zeta", "a", { destacado: true, ordenDestacado: 2 }),
   p("Beta", "a", { destacado: true, ordenDestacado: 1 }),
   p("Alfa", "a"),
-  p("Gama", "b", { nuevo: true, ordenDestacado: 2 }),
-  p("Delta", "b", { nuevo: true, ordenDestacado: 1 }),
+  p("Gama", "b", { nuevo: true, ordenNuevo: 2 }),
+  p("Delta", "b", { nuevo: true, ordenNuevo: 1 }),
   p("Epsilon", "b", { destacado: true, ordenDestacado: 3 }),
 ];
 
@@ -60,7 +61,7 @@ describe("productosDestacados", () => {
 });
 
 describe("productosRecienLlegados", () => {
-  it("solo los marcados como nuevos, por ordenDestacado", () => {
+  it("solo los marcados como nuevos, por ordenNuevo", () => {
     expect(productosRecienLlegados(catalogo).map((x) => x.nombre)).toEqual([
       "Delta",
       "Gama",
