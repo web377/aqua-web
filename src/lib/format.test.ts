@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCOP, formatDate, formatHora, formatHorario } from "./format";
+import { formatCOP, formatDate, formatFechaHora, formatHora, formatHorario } from "./format";
 
 // Se compara contra Intl y no contra texto escrito a mano: Intl usa espacios
 // no separables y cambiarían de versión a versión.
@@ -110,5 +110,13 @@ describe("formatHorario", () => {
   it("dice Cerrado si no hay horario", () => {
     expect(formatHorario({ abre: null, cierra: null })).toBe("Cerrado");
     expect(formatHorario({ abre: "08:00", cierra: null })).toBe("Cerrado");
+  });
+});
+
+describe("formatFechaHora", () => {
+  it("usa la hora de Bogotá, no la UTC", () => {
+    // 03:30 UTC del 2 de diciembre son las 10:30 p. m. del 1 en Bogotá.
+    const texto = formatFechaHora("2026-12-02T03:30:00Z").replace(/\s/g, " ");
+    expect(texto).toBe("01/12/2026, 10:30 p. m.");
   });
 });

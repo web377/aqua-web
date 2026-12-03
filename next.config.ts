@@ -34,10 +34,14 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      // El panel nunca debe aparecer en buscadores.
+      // El panel nunca debe aparecer en buscadores y, como muestra datos
+      // personales, ni el navegador ni un intermediario deben guardarlo.
       {
         source: "/admin/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
       },
       {
         source: "/:path*",

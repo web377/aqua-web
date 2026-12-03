@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { ingresar, type EstadoIngreso } from "@/app/admin/acciones";
 
 // Mínimo 16 px (text-base) para que el celular no haga zoom al enfocar.
@@ -13,10 +13,13 @@ export function FormularioIngreso({ errorInicial }: { errorInicial?: string }) {
     { error: errorInicial },
   );
   const correo = useRef<HTMLInputElement>(null);
+  // Controlado: así se conserva lo escrito tras un fallo sin devolverlo desde
+  // el servidor.
+  const [email, setEmail] = useState("");
 
   // Tras un intento fallido el foco vuelve al primer campo.
   useEffect(() => {
-    if (estado.email !== undefined) correo.current?.focus();
+    if (estado.fallo) correo.current?.focus();
   }, [estado]);
 
   return (
@@ -35,7 +38,8 @@ export function FormularioIngreso({ errorInicial }: { errorInicial?: string }) {
           autoCorrect="off"
           spellCheck={false}
           required
-          defaultValue={estado.email}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           aria-describedby={estado.error ? "error-ingreso" : undefined}
           className={control}
         />

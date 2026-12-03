@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 import { esAdmin } from "@/lib/admin/acceso";
 import { crearClienteSesion } from "@/lib/supabase/sesion";
 
-export type EstadoIngreso = { error?: string; email?: string };
+// El estado no lleva el correo: vuelve como argumento en el siguiente intento y
+// en desarrollo Next imprime los argumentos de las acciones en la terminal.
+export type EstadoIngreso = { error?: string; fallo?: boolean };
 
 // Cualquier fallo muestra el mismo mensaje, para no revelar si el correo existe.
 const CREDENCIALES = "Correo o contraseña incorrectos.";
@@ -16,7 +18,7 @@ export async function ingresar(
 ): Promise<EstadoIngreso> {
   const email = String(datos.get("email") ?? "").trim();
   const password = String(datos.get("password") ?? "");
-  if (!email || !password) return { error: CREDENCIALES, email };
+  if (!email || !password) return { error: CREDENCIALES, fallo: true };
 
   try {
     const supabase = await crearClienteSesion();
@@ -24,13 +26,13 @@ export async function ingresar(
       email,
       password,
     });
-    if (error || !data.user) return { error: CREDENCIALES, email };
+    if (error || !data.user) return { error: CREDENCIALES, fallo: true };
     if (!esAdmin(data.user)) {
       await supabase.auth.signOut();
-      return { error: "Esta cuenta no tiene acceso al panel.", email };
+      return { error: "Esta cuenta no tiene acceso al panel.", fallo: true };
     }
   } catch {
-    return { error: CREDENCIALES, email };
+    return { error: CREDENCIALES, fallo: true };
   }
   // Fuera del try: redirect() funciona lanzando una excepción.
   redirect("/admin");

@@ -30,7 +30,13 @@ const botonIcono =
 
 // Barra lateral fija en escritorio; en celular, barra superior con un panel
 // lateral (<dialog> modal, como el menú de la tienda).
-export function BarraAdmin({ correo }: { correo: string }) {
+export function BarraAdmin({
+  correo,
+  porConfirmar,
+}: {
+  correo: string;
+  porConfirmar: number;
+}) {
   const [abierto, setAbierto] = useState(false);
   const botonMenu = useRef<HTMLButtonElement>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -52,7 +58,7 @@ export function BarraAdmin({ correo }: { correo: string }) {
     <>
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-primary text-white lg:flex">
         <Marca />
-        <MenuSecciones />
+        <MenuSecciones porConfirmar={porConfirmar} />
         <Sesion correo={correo} />
       </aside>
 
@@ -100,7 +106,7 @@ export function BarraAdmin({ correo }: { correo: string }) {
             <X aria-hidden="true" className="size-6" />
           </button>
         </div>
-        <MenuSecciones alNavegar={cerrar} />
+        <MenuSecciones porConfirmar={porConfirmar} alNavegar={cerrar} />
         <Sesion correo={correo} />
       </dialog>
     </>
@@ -125,7 +131,13 @@ function Marca() {
   );
 }
 
-function MenuSecciones({ alNavegar }: { alNavegar?: () => void }) {
+function MenuSecciones({
+  porConfirmar,
+  alNavegar,
+}: {
+  porConfirmar: number;
+  alNavegar?: () => void;
+}) {
   const ruta = usePathname();
   return (
     <nav
@@ -153,6 +165,12 @@ function MenuSecciones({ alNavegar }: { alNavegar?: () => void }) {
               >
                 <Icono aria-hidden="true" className="size-5 shrink-0" />
                 {label}
+                {href === "/admin/pedidos" && porConfirmar > 0 && (
+                  <span className="ml-auto rounded-full bg-white px-2 text-sm tabular-nums text-primary">
+                    {porConfirmar}
+                    <span className="sr-only"> por confirmar pago</span>
+                  </span>
+                )}
               </Link>
             </li>
           );

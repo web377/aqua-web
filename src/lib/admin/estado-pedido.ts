@@ -1,0 +1,191 @@
+// Lógica pura del panel de pedidos: estados visibles, etiquetas, pestañas,
+// filtros y textos. Sin acceso a datos, para poder probarla. Import relativo
+// porque vitest no resuelve los alias.
+
+import { formatCOP } from "../format";
+
+export type EstadoPedido =
+  | "pendiente_pago"
+  | "pagado"
+  | "enviado_a_ribisoft"
+  | "error_envio_ribisoft"
+  | "vencido"
+  | "cancelado";
+
+export type MetodoEntrega =
+  | "domicilio"
+  | "recoger_en_tienda"
+  | "envio_otra_ciudad";
+
+/**
+ * Un pendiente cuyo plazo ya pasó se muestra como vencido aunque en la base
+ * siga "pendiente_pago" (todavía no hay un proceso que lo marque).
+ */
+export function estadoVisible(
+  pedido: { estado: EstadoPedido; vence_en: string | Date },
+  ahora: Date,
+): EstadoPedido {
+  if (
+    pedido.estado === "pendiente_pago" &&
+    new Date(pedido.vence_en).getTime() < ahora.getTime()
+  ) {
+    return "vencido";
+  }
+  return pedido.estado;
+}
+
+// El chip siempre lleva texto; el color solo refuerza. Pares con contraste AA.
+export const CHIPS: Record<EstadoPedido, { texto: string; clases: string }> = {
+  pendiente_pago: {
+    texto: "Pendiente de pago",
+    clases: "bg-amber-100 text-amber-900",
+  },
+  vencido: { texto: "Vencido", clases: "bg-gray-line text-ink" },
+  pagado: { texto: "Pagado", clases: "bg-green-100 text-green-900" },
+  enviado_a_ribisoft: {
+    texto: "Enviado a Ribisoft",
+    clases: "bg-sky-100 text-sky-900",
+  },
+  error_envio_ribisoft: {
+    texto: "Error de envío a Ribisoft",
+    clases: "bg-red-100 text-red-900",
+  },
+  cancelado: {
+    texto: "Cancelado",
+    clases: "border border-gray-muted bg-white text-gray-text",
+  },
+};
+
+export const ETIQUETAS_METODO: Record<MetodoEntrega, string> = {
+  domicilio: "Domicilio",
+  recoger_en_tienda: "Recoge en tienda",
+  envio_otra_ciudad: "Envío a otra ciudad",
+};
+
+/** "Vence en 18 h" o "Vence en 40 min"; null si ya venció. */
+export function tiempoRestante(
+  venceEn: string | Date,
+  ahora: Date,
+): string | null {
+  const ms = new Date(venceEn).getTime() - ahora.getTime();
+  if (!(ms > 0)) return null;
+  const minutos = Math.floor(ms / 60_000);
+  if (minutos >= 60) return `Vence en ${Math.floor(minutos / 60)} h`;
+  // Con menos de un minuto se dice "1 min", nunca "0 min".
+  return `Vence en ${Math.max(1, minutos)} min`;
+}
+
+/** Texto de la línea de domicilio en los totales. */
+export function textoDomicilio(
+  metodo: MetodoEntrega,
+  domicilioCop: number,
+): string {
+  if (metodo === "recoger_en_tienda") return "Recoge en tienda";
+  if (metodo === "envio_otra_ciudad") return "Flete por coordinar";
+  return domicilioCop === 0 ? "Gratis" : formatCOP(domicilioCop);
+}
+
+export const PESTANAS = [
+  {
+    id: "por_confirmar",
+    etiqueta: "Por confirmar pago",
+    vacio: "No hay pedidos esperando confirmación de pago.",
+  },
+  { id: "vencidos", etiqueta: "Vencidos", vacio: "No hay pedidos vencidos." },
+  { id: "pagados", etiqueta: "Pagados", vacio: "Todavía no hay pedidos pagados." },
+  {
+    id: "con_error",
+    etiqueta: "Con error",
+    vacio: "No hay pedidos con error de envío a Ribisoft.",
+  },
+  { id: "todos", etiqueta: "Todos", vacio: "Todavía no hay pedidos." },
+] as const;
+
+export type Pestana = (typeof PESTANAS)[number]["id"];
+
+export type FiltroPestana =
+  | { tipo: "pendientes_vigentes" }
+  | { tipo: "vencidos" }
+  | { tipo: "estados"; estados: EstadoPedido[] }
+  | { tipo: "todos" };
+
+/** Qué pedidos entran en cada pestaña. */
+export function filtroDePestana(pestana: Pestana): FiltroPestana {
+  switch (pestana) {
+    case "por_confirmar":
+      return { tipo: "pendientes_vigentes" };
+    case "vencidos":
+      return { tipo: "vencidos" };
+    case "pagados":
+      return { tipo: "estados", estados: ["pagado", "enviado_a_ribisoft"] };
+    case "con_error":
+      return { tipo: "estados", estados: ["error_envio_ribisoft"] };
+    case "todos":
+      return { tipo: "todos" };
+  }
+}
+
+export type Filtros = {
+  pestana: Pestana;
+  /** Número de pedido completo, o "". */
+  q: string;
+  pagina: number;
+  /** La URL traía una búsqueda que no es un número de pedido: se ignora. */
+  qRechazada?: true;
+};
+
+const NUMERO_PEDIDO = /^AQ-\d{4}-\d{6}$/i;
+
+type Parametro = string | string[] | undefined;
+
+const primero = (valor: Parametro) => (Array.isArray(valor) ? valor[0] : valor);
+
+/** Todo valor inválido cae al valor por defecto. */
+export function leerFiltros(parametros: Record<string, Parametro>): Filtros {
+  const pestanaPedida = primero(parametros.pestana);
+  const pestana =
+    PESTANAS.find((p) => p.id === pestanaPedida)?.id ?? "por_confirmar";
+
+  // En la URL solo se acepta un número de pedido AQ-AAAA-NNNNNN. Los dígitos
+  // (pueden ser un documento) se buscan por POST, y con cualquier otro texto no
+  // se consulta nada.
+  const qPedida = (primero(parametros.q) ?? "").trim();
+  const q = NUMERO_PEDIDO.test(qPedida) ? qPedida.toUpperCase() : "";
+
+  const paginaPedida = primero(parametros.pagina) ?? "";
+  const pagina = /^[1-9]\d{0,5}$/.test(paginaPedida) ? Number(paginaPedida) : 1;
+
+  return {
+    pestana,
+    q,
+    pagina,
+    ...(qPedida !== "" && q === "" ? { qRechazada: true as const } : {}),
+  };
+}
+
+/**
+ * Cómo se busca: AQ-AAAA-NNNNNN es un número de pedido; solo dígitos puede ser
+ * un documento o el final de un número. Cualquier otra cosa no busca nada.
+ */
+export function interpretarBusqueda(
+  q: string,
+): { tipo: "numero" | "digitos"; valor: string } | null {
+  if (NUMERO_PEDIDO.test(q)) return { tipo: "numero", valor: q.toUpperCase() };
+  if (/^\d+$/.test(q)) return { tipo: "digitos", valor: q };
+  return null;
+}
+
+/** Lo que acepta la búsqueda por POST: de 5 a 15 dígitos, como un documento. */
+export function esBusquedaPorDigitos(q: string): boolean {
+  return /^\d{5,15}$/.test(q);
+}
+
+/** URL de la lista. Solo se usa con números de pedido: nunca con documentos. */
+export function urlLista({ pestana, q, pagina }: Partial<Filtros>): string {
+  const parametros = new URLSearchParams();
+  if (pestana) parametros.set("pestana", pestana);
+  if (q) parametros.set("q", q);
+  if (pagina && pagina > 1) parametros.set("pagina", String(pagina));
+  const consulta = parametros.toString();
+  return consulta ? `/admin/pedidos?${consulta}` : "/admin/pedidos";
+}

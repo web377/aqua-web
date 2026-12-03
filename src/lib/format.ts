@@ -69,3 +69,16 @@ export function formatHorario(dia: {
     ? `${formatHora(dia.abre)} – ${formatHora(dia.cierra)}`
     : "Cerrado";
 }
+
+const horaBogota = new Intl.DateTimeFormat("es-CO", {
+  timeZone: "America/Bogota",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+
+/** Fecha corta y hora de un instante, en hora de Bogotá. */
+export function formatFechaHora(fecha: Date | string): string {
+  const date = typeof fecha === "string" ? new Date(fecha) : fecha;
+  return `${formatDate(date)}, ${horaBogota.format(date)}`;
+}
