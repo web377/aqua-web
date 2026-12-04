@@ -8,6 +8,7 @@ import {
   leerFiltros,
   leerMotivo,
   mensajeDeErrorDeCambio,
+  sugerirNumeros,
   textoDomicilio,
   tiempoRestante,
   urlLista,
@@ -238,5 +239,19 @@ describe("textoDomicilio", () => {
     expect(textoDomicilio("envio_otra_ciudad", 0)).toBe("Flete por coordinar");
     expect(textoDomicilio("domicilio", 0)).toBe("Gratis");
     expect(textoDomicilio("domicilio", 8000)).toContain("8.000");
+  });
+});
+
+describe("sugerirNumeros", () => {
+  const pedidos = Array.from({ length: 10 }, (_, i) => ({ numero: `AQ-2026-00012${i}` }));
+
+  it("sugiere por cualquier parte del número, sin importar mayúsculas", () => {
+    expect(sugerirNumeros(pedidos, "00123")).toEqual([{ numero: "AQ-2026-000123" }]);
+    expect(sugerirNumeros(pedidos, " aq-2026-000124 ")).toEqual([{ numero: "AQ-2026-000124" }]);
+  });
+
+  it("pide al menos 2 caracteres y muestra máximo 6", () => {
+    expect(sugerirNumeros(pedidos, "A")).toEqual([]);
+    expect(sugerirNumeros(pedidos, "aq")).toHaveLength(6);
   });
 });

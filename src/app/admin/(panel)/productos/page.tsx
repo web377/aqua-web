@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus, SearchX } from "lucide-react";
+import { BuscadorProductos } from "@/components/admin/BuscadorProductos";
 import { ListaProductos, type FilaProducto } from "@/components/admin/ListaProductos";
 import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { requerirAdmin } from "@/lib/admin/acceso";
@@ -93,14 +94,18 @@ export default async function PaginaProductos({
           <label htmlFor="buscar-producto" className="mb-1 block text-sm font-semibold">
             Nombre o código
           </label>
-          <input
-            id="buscar-producto"
-            name="q"
-            type="search"
-            defaultValue={q}
-            autoComplete="off"
-            maxLength={100}
-            className={campo}
+          <BuscadorProductos
+            filtros={filtros}
+            productos={todos.map((p) => {
+              const precio = precioMinimo(p);
+              return {
+                id: p.id,
+                nombre: p.nombre,
+                codigos: p.variantes.map((v) => v.codigo_ribi),
+                foto: urlFoto(p.imagen_path),
+                precio: precio === null ? null : formatCOP(precio),
+              };
+            })}
           />
         </div>
         <div className="w-full sm:w-60">

@@ -1,18 +1,24 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { SearchX } from "lucide-react";
 import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
-import { buscarPorDigitos } from "@/app/admin/(panel)/pedidos/acciones";
+import { buscarPorDigitos, numerosRecientes } from "@/app/admin/(panel)/pedidos/acciones";
 import {
   esBusquedaPorDigitos,
+  MAXIMO_SUGERENCIAS,
   interpretarBusqueda,
+  sugerirNumeros,
   urlLista,
   type Pestana,
 } from "@/lib/admin/estado-pedido";
-import type { ListaDePedidos } from "@/lib/admin/pedidos";
+import type { ListaDePedidos, NumeroReciente } from "@/lib/admin/pedidos";
+import { CampoSugerencias, type Sugerencia } from "./CampoSugerencias";
 import { ListaPedidos } from "./ListaPedidos";
+
+// Espera a que se deje de escribir antes de consultar un documento.
+const PAUSA_DOCUMENTO_MS = 400;
 
 const boton =
   "inline-flex min-h-11 items-center justify-center rounded-md px-5 font-semibold";
@@ -34,6 +40,74 @@ export function BuscadorPedidos({
   const [resultado, setResultado] = useState<ListaDePedidos | null>(null);
   const [aviso, setAviso] = useState("");
   const [buscando, iniciar] = useTransition();
+  // Sugerencias: números recientes (se piden al entrar al campo) y pedidos del
+  // documento escrito completo. Solo viven en memoria.
+  const [numeros, setNumeros] = useState<NumeroReciente[] | null>(null);
+  const [porDocumento, setPorDocumento] = useState<{
+    documento: string;
+    lista: ListaDePedidos;
+  } | null>(null);
+  const [falloSugerencias, setFalloSugerencias] = useState(false);
+  const pidiendoNumeros = useRef(false);
+
+  const consulta = texto.trim();
+  const documento = esBusquedaPorDigitos(consulta) ? consulta : "";
+  const delDocumento =
+    documento && porDocumento?.documento === documento ? porDocumento.lista.filas : null;
+
+  useEffect(() => {
+    if (!documento) return;
+    let vigente = true;
+    const espera = setTimeout(() => {
+      const datos = new FormData();
+      datos.set("q", documento);
+      buscarPorDigitos(datos).then(
+        (lista) => vigente && setPorDocumento({ documento, lista }),
+        () => vigente && setFalloSugerencias(true),
+      );
+    }, PAUSA_DOCUMENTO_MS);
+    return () => {
+      vigente = false;
+      clearTimeout(espera);
+    };
+  }, [documento]);
+
+  function cargarNumeros() {
+    if (numeros || pidiendoNumeros.current) return;
+    pidiendoNumeros.current = true;
+    setFalloSugerencias(false);
+    numerosRecientes()
+      .then(setNumeros, () => setFalloSugerencias(true))
+      .finally(() => (pidiendoNumeros.current = false));
+  }
+
+  const opciones: Sugerencia[] = [
+    ...(delDocumento ?? []).map((p) => ({
+      clave: p.numero,
+      href: `/admin/pedidos/${p.numero}`,
+      titulo: p.numero,
+      detalle: `${p.nombre} · ${p.fecha} · ${p.total}`,
+    })),
+    ...sugerirNumeros(numeros ?? [], consulta)
+      .filter((p) => !delDocumento?.some((d) => d.numero === p.numero))
+      .map((p) => ({
+        clave: p.numero,
+        href: `/admin/pedidos/${p.numero}`,
+        titulo: p.numero,
+        detalle: `${p.fecha} · ${p.total}`,
+      })),
+  ].slice(0, MAXIMO_SUGERENCIAS);
+
+  let mensajeSugerencias = "";
+  if (opciones.length === 0) {
+    if (falloSugerencias) {
+      mensajeSugerencias = "No pudimos cargar las sugerencias. Presiona Enter para buscar.";
+    } else if (!numeros || (documento && !delDocumento)) {
+      mensajeSugerencias = "Buscando sugerencias…";
+    } else {
+      mensajeSugerencias = "Sin sugerencias. Escribe el número de pedido o el documento completo.";
+    }
+  }
 
   // Con una función como action, sin JavaScript el formulario no se envía: el
   // documento nunca termina en la URL por un GET accidental.
@@ -84,14 +158,18 @@ export function BuscadorPedidos({
           <label htmlFor="buscar-pedido" className="mb-1 block text-sm font-semibold">
             Número de pedido o documento
           </label>
-          <input
+          <CampoSugerencias
             id="buscar-pedido"
-            type="search"
-            autoComplete="off"
-            spellCheck={false}
             value={texto}
-            onChange={(e) => setTexto(e.target.value)}
-            className="min-h-11 w-full rounded-md border border-gray-muted bg-white px-3 text-base text-ink"
+            onCambio={(valor) => {
+              setTexto(valor);
+              setFalloSugerencias(false);
+              cargarNumeros();
+            }}
+            onEntrar={cargarNumeros}
+            opciones={opciones}
+            mensaje={mensajeSugerencias}
+            etiquetaLista="Pedidos sugeridos"
           />
         </div>
         <button

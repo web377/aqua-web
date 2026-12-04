@@ -124,6 +124,23 @@ export async function buscarPorDocumento(
   return { filas, total: filas.length };
 }
 
+export type NumeroReciente = { numero: string; fecha: string; total: string };
+
+/** Para las sugerencias por número: los 1000 más recientes, sin datos personales. */
+export async function listarNumerosRecientes(): Promise<NumeroReciente[]> {
+  const { data, error } = await crearClienteServidor()
+    .from("pedidos")
+    .select("numero, creado_en, total_cop")
+    .order("creado_en", { ascending: false })
+    .limit(1000);
+  if (error || !data) fallo();
+  return (data as { numero: string; creado_en: string; total_cop: number }[]).map((p) => ({
+    numero: p.numero,
+    fecha: formatFechaHora(p.creado_en),
+    total: formatCOP(p.total_cop),
+  }));
+}
+
 export type PedidoPorConfirmar = {
   numero: string;
   total: string;

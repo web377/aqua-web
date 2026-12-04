@@ -13,7 +13,9 @@ import {
 import {
   buscarPorDocumento,
   cambiarEstadoPedido,
+  listarNumerosRecientes,
   type ListaDePedidos,
+  type NumeroReciente,
 } from "@/lib/admin/pedidos";
 import { correoDeEstadoPedido } from "@/lib/correo/eventos";
 import { enviarPagadoARibi, enviarYRegistrar } from "@/lib/ribi/envio-pedido";
@@ -32,6 +34,12 @@ export async function buscarPorDigitos(
   const documento = String(datos.get("q") ?? "").trim();
   if (!esBusquedaPorDigitos(documento)) return { filas: [], total: 0 };
   return buscarPorDocumento(documento);
+}
+
+/** Números para sugerir mientras se escribe; el filtro es en el navegador. */
+export async function numerosRecientes(): Promise<NumeroReciente[]> {
+  await requerirAdmin();
+  return listarNumerosRecientes();
 }
 
 export type EstadoAccion = { error?: string; hecho?: boolean };

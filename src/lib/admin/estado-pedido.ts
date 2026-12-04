@@ -237,6 +237,21 @@ export function esBusquedaPorDigitos(q: string): boolean {
   return /^\d{5,15}$/.test(q);
 }
 
+export const MAXIMO_SUGERENCIAS = 6;
+
+/**
+ * Pedidos cuyo número contiene lo escrito (desde 2 caracteres). Se filtra en el
+ * navegador: lo escrito puede ser parte de un documento y así no sale de ahí.
+ */
+export function sugerirNumeros<T extends { numero: string }>(
+  pedidos: T[],
+  texto: string,
+): T[] {
+  const buscado = texto.trim().toUpperCase();
+  if (buscado.length < 2) return [];
+  return pedidos.filter((p) => p.numero.includes(buscado)).slice(0, MAXIMO_SUGERENCIAS);
+}
+
 /** URL de la lista. Solo se usa con números de pedido: nunca con documentos. */
 export function urlLista({ pestana, q, pagina }: Partial<Filtros>): string {
   const parametros = new URLSearchParams();
