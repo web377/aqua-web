@@ -66,7 +66,7 @@ describe("leerFiltros", () => {
   });
 
   it("sin parámetros o con valores inválidos usa los valores por defecto", () => {
-    const porDefecto = { pestana: "por_confirmar", q: "", pagina: 1 };
+    const porDefecto = { pestana: "todos", q: "", pagina: 1 };
     expect(leerFiltros({})).toEqual(porDefecto);
     for (const pagina of ["0", "-1", "1.5", "abc", "9999999999"]) {
       expect(leerFiltros({ pestana: "otra", pagina })).toEqual(porDefecto);
@@ -90,7 +90,7 @@ describe("leerFiltros", () => {
 
   it("de la URL solo toma un número de pedido completo", () => {
     expect(leerFiltros({ q: "aq-2026-000012" })).toEqual({
-      pestana: "por_confirmar",
+      pestana: "todos",
       q: "AQ-2026-000012",
       pagina: 1,
     });
@@ -118,13 +118,13 @@ describe("leerFiltros", () => {
   });
 
   it("si un parámetro llega repetido toma el primero", () => {
-    expect(leerFiltros({ pestana: ["todos", "enviados"] }).pestana).toBe("todos");
+    expect(leerFiltros({ pestana: ["enviados", "todos"] }).pestana).toBe("enviados");
   });
 });
 
 describe("pestañas", () => {
   it('ya no existe "Pagados": una URL antigua cae a la pestaña por defecto', () => {
-    expect(leerFiltros({ pestana: "pagados" }).pestana).toBe("por_confirmar");
+    expect(leerFiltros({ pestana: "pagados" }).pestana).toBe("todos");
     expect(leerFiltros({ pestana: "por_despachar" }).pestana).toBe("por_despachar");
   });
 });

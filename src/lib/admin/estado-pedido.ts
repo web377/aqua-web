@@ -201,7 +201,7 @@ const primero = (valor: Parametro) => (Array.isArray(valor) ? valor[0] : valor);
 export function leerFiltros(parametros: Record<string, Parametro>): Filtros {
   const pestanaPedida = primero(parametros.pestana);
   const pestana =
-    PESTANAS.find((p) => p.id === pestanaPedida)?.id ?? "por_confirmar";
+    PESTANAS.find((p) => p.id === pestanaPedida)?.id ?? "todos";
 
   // En la URL solo se acepta un número de pedido AQ-AAAA-NNNNNN. Los dígitos
   // (pueden ser un documento) se buscan por POST, y con cualquier otro texto no
