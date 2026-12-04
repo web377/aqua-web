@@ -10,9 +10,11 @@ type FilaVariante = {
   precio_cop: number | null;
   disponible: boolean;
   orden: number;
+  actualizado_en: string;
 };
 
 type FilaProducto = {
+  actualizado_en: string;
   slug: string;
   nombre: string;
   descripcion: string | null;
@@ -26,6 +28,7 @@ type FilaProducto = {
 };
 
 type FilaLinea = {
+  actualizado_en: string;
   slug: string;
   nombre: string;
   orden: number;
@@ -50,7 +53,7 @@ export async function obtenerCatalogo(): Promise<{
   const { data, error } = await supabase
     .from("lineas")
     .select(
-      "slug, nombre, orden, productos(*, variantes(codigo_ribi, presentacion, aroma, precio_cop, disponible, orden))",
+      "slug, nombre, orden, actualizado_en, productos(*, variantes(codigo_ribi, presentacion, aroma, precio_cop, disponible, orden, actualizado_en))",
     )
     .order("orden")
     .order("nombre", { referencedTable: "productos" })
@@ -63,10 +66,11 @@ export async function obtenerCatalogo(): Promise<{
   }
 
   const filas = data as unknown as FilaLinea[];
-  const lineas: Linea[] = filas.map(({ slug, nombre, orden }) => ({
+  const lineas: Linea[] = filas.map(({ slug, nombre, orden, actualizado_en }) => ({
     slug,
     nombre,
     orden,
+    actualizadoEn: actualizado_en,
   }));
   const productos: Producto[] = filas
     .flatMap((linea) =>
@@ -81,6 +85,9 @@ export async function obtenerCatalogo(): Promise<{
           ordenDestacado: producto.orden_destacado,
           ordenNuevo: producto.orden_nuevo ?? producto.orden_destacado,
           linea: { slug: linea.slug, nombre: linea.nombre },
+          actualizadoEn: [producto, ...producto.variantes]
+            .map((fila) => fila.actualizado_en)
+            .reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a)),
           variantes: producto.variantes.map(
             (variante): Variante => ({
               codigo: variante.codigo_ribi,

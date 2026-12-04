@@ -15,8 +15,10 @@ import {
   productosRecienLlegados,
 } from "@/lib/catalogo/inicio";
 import { obtenerCatalogo } from "@/lib/catalogo/obtener-catalogo";
+import { canonica } from "@/lib/seo/sitio";
 
 export const metadata: Metadata = {
+  alternates: canonica("/"),
   title: {
     absolute: "Aqua Suministros | Químicos, aseo y piscinas en Villavicencio",
   },

@@ -4,9 +4,15 @@
 // Su script solo se carga después de aceptar y fuera de las zonas privadas.
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Link from "next/link";
+import { instagram } from "@content/instagram";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useSyncExternalStore } from "react";
-import { idDeAnalitica, rutaSinAnalitica, type Decision } from "@/lib/analitica/consentimiento";
+import {
+  idDeAnalitica,
+  rutaSinAnalitica,
+  textoAvisoCookies,
+  type Decision,
+} from "@/lib/analitica/consentimiento";
 import {
   HAY_COOKIES_DE_TERCEROS,
   decidir,
@@ -116,8 +122,7 @@ function Aviso({ id }: { id: string | null }) {
             Cookies
           </h2>
           <p className="text-sm">
-            Usamos cookies de Google Analytics para medir las visitas y de
-            Instagram para mostrar nuestras publicaciones.
+            {textoAvisoCookies(id !== null, instagram.posts.length > 0)}
           </p>
           <Link
             href="/legal/cookies"

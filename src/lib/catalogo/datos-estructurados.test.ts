@@ -26,6 +26,35 @@ function producto(imagenPath: string | null): Producto {
   };
 }
 
+describe("datosEstructurados: offers", () => {
+  it("con una presentación es una Offer con precio y disponibilidad", () => {
+    expect(datosEstructurados(producto(null), variante).offers).toMatchObject({
+      "@type": "Offer",
+      price: 1000,
+      priceCurrency: "COP",
+      availability: "https://schema.org/InStock",
+    });
+  });
+
+  it("con varias las agrupa y cada una lleva su precio", () => {
+    const dos = producto(null);
+    dos.variantes = [variante, { ...variante, codigo: "AC004", precioCop: 3000, disponible: false }];
+    expect(datosEstructurados(dos, variante).offers).toMatchObject({
+      "@type": "AggregateOffer",
+      lowPrice: 1000,
+      highPrice: 3000,
+      offerCount: 2,
+      offers: [{ price: 1000 }, { price: 3000, availability: "https://schema.org/OutOfStock" }],
+    });
+  });
+
+  it("sin precio no hay offers", () => {
+    const sin = producto(null);
+    sin.variantes = [{ ...variante, precioCop: null }];
+    expect(datosEstructurados(sin, variante)).not.toHaveProperty("offers");
+  });
+});
+
 describe("datosEstructurados: image", () => {
   afterEach(() => vi.unstubAllEnvs());
 

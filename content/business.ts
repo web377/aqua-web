@@ -91,7 +91,7 @@ export const business: Business = {
       abre: "08:00",
       cierra: "17:00",
     },
-    { label: "Sábados", dias: ["Saturday"], abre: "08:00", cierra: "12:30" },
+    { label: "Sábados", dias: ["Saturday"], abre: "08:00", cierra: "12:00" },
     {
       label: "Domingos y festivos",
       dias: ["Sunday"],

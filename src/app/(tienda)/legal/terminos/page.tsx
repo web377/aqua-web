@@ -1,11 +1,14 @@
 // Políticas de venta. El texto sale de content/legal: aquí solo se presenta.
 import type { Metadata } from "next";
+import { canonica } from "@/lib/seo/sitio";
 import Link from "next/link";
 import { terminos } from "@content/legal/terminos";
 import type { BloqueLegal } from "@content/legal/types";
 import { contenedor } from "@/components/inicio/estilos";
+import { formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
+  alternates: canonica("/legal/terminos"),
   title: terminos.title,
 };
 
@@ -42,7 +45,12 @@ export default function PaginaTerminos() {
             <Bloque key={i} bloque={bloque} />
           ))}
 
-          <nav aria-label="Índice" className="my-8 rounded-2xl border border-gray-line bg-neutral p-4">
+          <p className="mt-8 text-sm text-gray-text">
+            Vigente desde el{" "}
+            {formatDate(`${terminos.effectiveDate}T12:00:00-05:00`, "larga")} · versión{" "}
+            {terminos.version}
+          </p>
+          <nav aria-label="Índice" className="mb-8 mt-2 rounded-2xl border border-gray-line bg-neutral p-4">
             <ul>
               {terminos.sections.map((s) => (
                 <li key={s.id} className={s.nivel === 3 ? "pl-5" : ""}>

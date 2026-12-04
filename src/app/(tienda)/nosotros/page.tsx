@@ -4,6 +4,7 @@
 // superioridad.
 
 import type { Metadata } from "next";
+import { canonica } from "@/lib/seo/sitio";
 import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle, Store, Truck, Waves } from "lucide-react";
 import { business, mensajeServicioPiscinas, whatsappUrl } from "@content/business";
@@ -25,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const nombres = lineas.map((l) => l.nombre.toLowerCase()).join(", ");
   return {
     title: "Nosotros",
+    alternates: canonica("/nosotros"),
     description: `${business.tradeName} es una empresa de ${address.city} que desde ${business.foundedYear} vende ${nombres}.`,
   };
 }

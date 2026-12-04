@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { canonica } from "@/lib/seo/sitio";
 import type { LucideIcon } from "lucide-react";
 import { AtSign, Clock, LifeBuoy, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { business, whatsappUrl } from "@content/business";
@@ -10,6 +11,7 @@ import { formatHorario } from "@/lib/format";
 const { address } = business;
 
 export const metadata: Metadata = {
+  alternates: canonica("/contacto"),
   title: "Contacto",
   description: `${business.tradeName}: ${address.street}, ${address.city}. Escríbenos por WhatsApp, llámanos o visítanos.`,
 };

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { business } from "../../content/business";
 import { datosDelNegocio, jsonLd } from "./datos-negocio";
 
@@ -26,10 +26,21 @@ describe("datosDelNegocio", () => {
     }
   });
 
-  it("no inventa url, logo, image, priceRange ni aggregateRating", () => {
-    for (const clave of ["url", "logo", "image", "priceRange", "aggregateRating"]) {
+  it("no inventa priceRange ni aggregateRating", () => {
+    for (const clave of ["priceRange", "aggregateRating"]) {
       expect(datos).not.toHaveProperty(clave);
     }
+  });
+
+  it("publica url y logo solo con SITE_URL", () => {
+    vi.stubEnv("SITE_URL", "");
+    expect(datosDelNegocio()).not.toHaveProperty("url");
+    vi.stubEnv("SITE_URL", "https://tienda.example");
+    expect(datosDelNegocio()).toMatchObject({
+      url: "https://tienda.example/",
+      logo: "https://tienda.example/brand/logo-aqua-header.png",
+    });
+    vi.unstubAllEnvs();
   });
 });
 

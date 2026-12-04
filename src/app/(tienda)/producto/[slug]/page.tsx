@@ -11,7 +11,7 @@ import { TarjetaProducto } from "@/components/catalogo/TarjetaProducto";
 import { retraso } from "@/components/inicio/estilos";
 import { Cargando, Hueso } from "@/components/ui/Esqueleto";
 import { Etiquetas } from "@/components/ui/Etiquetas";
-import { datosEstructurados } from "@/lib/catalogo/datos-estructurados";
+import { datosEstructurados, migasDePan } from "@/lib/catalogo/datos-estructurados";
 import { obtenerCatalogo } from "@/lib/catalogo/obtener-catalogo";
 import type { Producto, Variante } from "@/lib/catalogo/tipos";
 import {
@@ -20,7 +20,10 @@ import {
   presentacionesPara,
   varianteAlCambiarAroma,
 } from "@/lib/catalogo/variantes";
+import { urlFoto } from "@/lib/imagenes/url";
 import { formatCOP } from "@/lib/format";
+import { jsonLd } from "@/lib/datos-negocio";
+import { metadatosDePagina } from "@/lib/seo/sitio";
 
 async function buscarProducto(slug: string) {
   const { productos } = await obtenerCatalogo();
@@ -43,13 +46,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const { producto } = await buscarProducto(slug);
   if (!producto) notFound();
-  return {
-    title: producto.nombre,
-    description:
+  const presentaciones = [...new Set(producto.variantes.map((v) => v.presentacion))];
+  return metadatosDePagina({
+    titulo: producto.nombre,
+    descripcion:
       producto.descripcion ??
-      `${producto.nombre} en ${business.tradeName}, ${business.address.city}.`,
-    alternates: { canonical: `/producto/${producto.slug}` },
-  };
+      `${producto.nombre} (${producto.linea.nombre}) en ${business.tradeName}, ${business.address.city}. Presentaciones: ${presentaciones.join(", ")}.`,
+    ruta: `/producto/${producto.slug}`,
+    imagen: urlFoto(producto.imagenPath),
+  });
 }
 
 // params se lee fuera de Suspense a propósito: un slug que no existe debe
@@ -101,6 +106,20 @@ function MigasDePan({ producto }: { producto: Producto }) {
     "inline-flex min-h-11 items-center text-primary underline underline-offset-2 hover:no-underline";
   return (
     <nav aria-label="Migas de pan" className="mb-4">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            migasDePan([
+              {
+                nombre: producto.linea.nombre,
+                ruta: `/catalogo?linea=${producto.linea.slug}`,
+              },
+              { nombre: producto.nombre, ruta: `/producto/${producto.slug}` },
+            ]),
+          ),
+        }}
+      />
       <ol className="flex flex-wrap items-center gap-x-1 text-sm">
         <li>
           <Link href="/" className={enlace}>
@@ -177,13 +196,7 @@ async function DetalleProducto({
     <>
       <script
         type="application/ld+json"
-        // "<" escapado para que el JSON nunca cierre la etiqueta <script>.
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(datosEstructurados(producto, variante)).replace(
-            /</g,
-            "\\u003c",
-          ),
-        }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(datosEstructurados(producto, variante)) }}
       />
       {variante.precioCop !== null && (
         // La key repite el evento al elegir otra presentación.

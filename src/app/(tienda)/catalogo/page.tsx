@@ -14,7 +14,10 @@ import {
   filtrarCatalogo,
   type Orden,
 } from "@/lib/catalogo/filtrar";
+import { migasDePan } from "@/lib/catalogo/datos-estructurados";
 import { obtenerCatalogo } from "@/lib/catalogo/obtener-catalogo";
+import { jsonLd } from "@/lib/datos-negocio";
+import { metadatosDePagina } from "@/lib/seo/sitio";
 import type { Linea } from "@/lib/catalogo/tipos";
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -41,16 +44,28 @@ function leerParametros(params: SearchParams, lineas: Linea[]) {
 export async function generateMetadata({
   searchParams,
 }: PageProps<"/catalogo">): Promise<Metadata> {
-  const [params, { lineas }] = await Promise.all([
+  const [params, { lineas, productos }] = await Promise.all([
     searchParams,
     obtenerCatalogo(),
   ]);
-  const { linea } = leerParametros(params, lineas);
+  const { linea, q, pagina } = leerParametros(params, lineas);
   const titulo = linea?.nombre ?? "Productos";
-  return {
-    title: titulo,
-    description: `${titulo} en ${business.tradeName}, ${business.address.city}.`,
-  };
+  const lugar = `${titulo} en ${business.tradeName}, ${business.address.city}`;
+  // En una línea, la descripción nombra algunos de sus productos.
+  const ejemplos = linea
+    ? productos.filter((p) => p.linea.slug === linea.slug).slice(0, 4)
+    : [];
+  // La canónica ignora el orden y la búsqueda; cada página del listado es suya.
+  const consulta = new URLSearchParams();
+  if (linea) consulta.set("linea", linea.slug);
+  if (!q && pagina && pagina > 1) consulta.set("pagina", String(pagina));
+  return metadatosDePagina({
+    titulo,
+    descripcion: ejemplos.length
+      ? `${lugar}: ${ejemplos.map((p) => p.nombre).join(", ")}.`
+      : `${lugar}.`,
+    ruta: consulta.size ? `/catalogo?${consulta}` : "/catalogo",
+  });
 }
 
 export default function PaginaCatalogo({ searchParams }: PageProps<"/catalogo">) {
@@ -89,6 +104,16 @@ async function ContenidoCatalogo({
 
   return (
     <>
+      {linea && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLd(
+              migasDePan([{ nombre: linea.nombre, ruta: `/catalogo?linea=${linea.slug}` }]),
+            ),
+          }}
+        />
+      )}
       <h1 className="acento mb-4 text-3xl font-bold text-primary">
         {linea?.nombre ?? "Productos"}
       </h1>

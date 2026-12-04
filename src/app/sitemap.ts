@@ -1,13 +1,8 @@
 import type { MetadataRoute } from "next";
-import { enlacePanel } from "@/lib/correo/plantillas";
+import { obtenerCatalogo } from "@/lib/catalogo/obtener-catalogo";
+import { mapaDelSitio } from "@/lib/seo/rastreo";
 
-// Páginas públicas fijas que se pueden indexar. Sin SITE_URL no hay direcciones
-// absolutas que publicar y el mapa sale vacío.
-const RUTAS = ["/", "/catalogo", "/nosotros", "/contacto", "/pqr", "/legal/terminos"];
-
-export default function sitemap(): MetadataRoute.Sitemap {
-  return RUTAS.flatMap((ruta) => {
-    const url = enlacePanel(process.env.SITE_URL, ruta);
-    return url ? [{ url }] : [];
-  });
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { lineas, productos } = await obtenerCatalogo();
+  return mapaDelSitio(lineas, productos);
 }

@@ -2,6 +2,8 @@ export type Linea = {
   slug: string;
   nombre: string;
   orden: number;
+  /** Para el lastModified del sitemap. */
+  actualizadoEn?: string;
 };
 
 export type Variante = {
@@ -30,4 +32,6 @@ export type Producto = {
   ordenNuevo: number;
   linea: { slug: string; nombre: string };
   variantes: Variante[];
+  /** Último cambio del producto o de sus variantes. */
+  actualizadoEn?: string;
 };

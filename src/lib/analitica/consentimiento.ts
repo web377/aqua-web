@@ -25,6 +25,15 @@ export function leerDecision(texto: string | null, ahora: number): Decision | nu
   }
 }
 
+/** Texto del aviso: nombra solo los servicios que de verdad se usan. */
+export function textoAvisoCookies(hayAnalitica: boolean, hayInstagram: boolean): string {
+  const partes = [
+    ...(hayAnalitica ? ["de Google Analytics para medir las visitas"] : []),
+    ...(hayInstagram ? ["de Instagram para mostrar nuestras publicaciones"] : []),
+  ];
+  return `Usamos cookies ${partes.join(" y ")}.`;
+}
+
 /** Zonas privadas: ahí Google Analytics no se carga ni envía nada. */
 export function rutaSinAnalitica(ruta: string): boolean {
   return /^\/(admin|cuenta|ingresar)(\/|$)/.test(ruta);

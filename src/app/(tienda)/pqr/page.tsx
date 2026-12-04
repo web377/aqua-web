@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { canonica } from "@/lib/seo/sitio";
 import { business } from "@content/business";
 import { FormularioPqr } from "@/components/pqr/FormularioPqr";
 
 export const metadata: Metadata = {
+  alternates: canonica("/pqr"),
   title: "Peticiones, quejas y reclamos",
   description: `Radica una petición, queja, reclamo o sugerencia ante ${business.tradeName}.`,
-  alternates: { canonical: "/pqr" },
 };
 
 export default function PaginaPqr() {
