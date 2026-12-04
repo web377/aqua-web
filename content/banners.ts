@@ -1,15 +1,25 @@
-import { formatCOP } from "../src/lib/format";
-import { business } from "./business";
+import type { StaticImageData } from "next/image";
+import escritorio1 from "../public/banners/banner-1-escritorio.webp";
+import movil1 from "../public/banners/banner-1-movil.webp";
+import escritorio2 from "../public/banners/banner-2-escritorio.webp";
+import movil2 from "../public/banners/banner-2-movil.webp";
+import escritorio3 from "../public/banners/banner-3-escritorio.webp";
+import movil3 from "../public/banners/banner-3-movil.webp";
+import escritorio4 from "../public/banners/banner-4-escritorio.webp";
+import movil4 from "../public/banners/banner-4-movil.webp";
 
-// Banner de imagen: diseño final (1920×640 en escritorio, 1080×1350 en celular).
+// Banner de imagen: diseño final (1920×640 en escritorio, 1080×1080 en celular).
+// El botón viene dibujado en la imagen: todo el banner es el enlace.
 export type BannerImagen = {
   tipo: "imagen";
   id: string;
-  desktop: { src: string; width: 1920; height: 640 };
-  mobile: { src: string; width: 1080; height: 1350 };
+  // Importadas de forma estática: traen sus dimensiones y la miniatura para el
+  // desenfoque mientras cargan.
+  desktop: StaticImageData;
+  mobile: StaticImageData;
+  /** Describe la imagen, incluido el texto dibujado: es el nombre del enlace. */
   alt: string;
-  title: string;
-  cta?: { label: string; href: string };
+  href: string;
 };
 
 // Banner diseñado con código, con información real del negocio. "primario" es
@@ -29,34 +39,45 @@ export type BannerDiseno = {
 
 export type Banner = BannerImagen | BannerDiseno;
 
-// Si está vacío, el inicio no muestra el carrusel. Cuando lleguen los diseños
-// de la clienta se agregan banners de tipo "imagen".
+// Los archivos viven en public/banners/.
+function bannerImagen(
+  numero: number,
+  desktop: StaticImageData,
+  mobile: StaticImageData,
+  href: string,
+  alt: string,
+): BannerImagen {
+  return { tipo: "imagen", id: `banner-${numero}`, desktop, mobile, alt, href };
+}
+
+// Si está vacío, el inicio no muestra el carrusel.
 export const banners: Banner[] = [
-  {
-    tipo: "diseno",
-    id: "envio-gratis",
-    titulo: `Envío gratis desde ${formatCOP(business.domicilioGratisDesde)}`,
-    texto: "En tus pedidos dentro de Villavicencio.",
-    nota: "Aplican términos y condiciones.",
-    cta: { label: "Ver productos", href: "/catalogo" },
-    tono: "primario",
-  },
-  {
-    tipo: "diseno",
-    id: "piscinas",
-    titulo: "Todo para el cuidado de tu piscina",
-    texto: "Químicos y accesorios en un solo lugar.",
-    lineaSlug: "piscinas-y-accesorios",
-    cta: { label: "Ver piscinas", href: "/catalogo?linea=piscinas-y-accesorios" },
-    tono: "secundario",
-  },
-  {
-    tipo: "diseno",
-    id: "aseo",
-    titulo: "Aseo para tu hogar y tu negocio",
-    texto: "Productos de aseo en varias presentaciones.",
-    lineaSlug: "aseo-hogar-e-institucional",
-    cta: { label: "Ver aseo", href: "/catalogo?linea=aseo-hogar-e-institucional" },
-    tono: "primario",
-  },
+  bannerImagen(
+    1,
+    escritorio1,
+    movil1,
+    "/catalogo",
+    "Aqua Suministros: todo para tu limpieza. Hogar, negocios y empresas. Venta al por mayor y al detal. Explorar productos.",
+  ),
+  bannerImagen(
+    2,
+    escritorio2,
+    movil2,
+    "/catalogo?q=ropa",
+    "Línea de lavandería: el cuidado de cada prenda. Detergente líquido y suavizante para ropa. Ver productos.",
+  ),
+  bannerImagen(
+    3,
+    escritorio3,
+    movil3,
+    "/catalogo?linea=aromas-y-esencias",
+    "Aromas para tus espacios: dale tu aroma a cada espacio. Descubre nuestros perfumantes para telas. Explorar aromas.",
+  ),
+  bannerImagen(
+    4,
+    escritorio4,
+    movil4,
+    "/catalogo?linea=cuidado-automotriz",
+    "Línea automotriz: el cuidado de tu vehículo. Silicona y llantina para tu rutina de cuidado. Ver línea automotriz.",
+  ),
 ];

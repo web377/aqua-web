@@ -2,7 +2,14 @@
 
 import { getImageProps } from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import type { Banner, BannerDiseno, BannerImagen } from "@content/banners";
 import { indiceAnterior, indiceSiguiente } from "@/lib/carrusel";
@@ -102,7 +109,6 @@ export function CarruselBanners({ banners }: { banners: Banner[] }) {
     <section
       aria-roledescription="carrusel"
       aria-label="Banners principales"
-      className="relative"
       onMouseEnter={() => setEncima(true)}
       onMouseLeave={() => setEncima(false)}
       onFocus={() => setConFoco(true)}
@@ -110,7 +116,7 @@ export function CarruselBanners({ banners }: { banners: Banner[] }) {
         if (!e.currentTarget.contains(e.relatedTarget)) setConFoco(false);
       }}
     >
-      {/* Mismo tamaño para los dos tipos: cambiar a imágenes no mueve nada. */}
+      {/* Mismo tamaño para los dos tipos: 1:1 en celular y 3:1 en escritorio. */}
       <div
         ref={pista}
         aria-live={avanzandoSolo ? "off" : "polite"}
@@ -118,16 +124,19 @@ export function CarruselBanners({ banners }: { banners: Banner[] }) {
         onWheel={(e) => {
           if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) manual();
         }}
-        className="flex aspect-[4/5] snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:aspect-[3/1] [&::-webkit-scrollbar]:hidden"
+        className="flex aspect-square snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:aspect-[3/1] [&::-webkit-scrollbar]:hidden"
       >
         {banners.map((banner, i) => (
           <div
             key={banner.id}
             role="group"
             aria-roledescription="diapositiva"
-            aria-label={`${i + 1} de ${total}: ${
-              banner.tipo === "imagen" ? banner.title : banner.titulo
-            }`}
+            // En los de imagen, el nombre lo da el alt del enlace.
+            aria-label={
+              banner.tipo === "imagen"
+                ? `${i + 1} de ${total}`
+                : `${i + 1} de ${total}: ${banner.titulo}`
+            }
             data-indice={i}
             // Las que no se ven no reciben foco ni lectura de pantalla.
             inert={i !== actual}
@@ -142,69 +151,71 @@ export function CarruselBanners({ banners }: { banners: Banner[] }) {
         ))}
       </div>
 
+      {/* Franja debajo de la imagen: los controles nunca la tapan. En celular
+          va sin márgenes para que quepan los botones de 44 px. */}
       {total > 1 && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-3">
-          <div className={`${contenedor} flex items-center justify-between gap-2`}>
-            <div className="pointer-events-auto rounded-full bg-white/90 shadow-md">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center py-1 md:px-6">
+          <div className="flex justify-self-start">
+            <button
+              type="button"
+              aria-label={activo ? "Pausar carrusel" : "Reproducir carrusel"}
+              onClick={() => setReproduciendo(!activo)}
+              className={botonControl}
+            >
+              {activo ? (
+                <Pause aria-hidden="true" className="size-5" />
+              ) : (
+                <Play aria-hidden="true" className="size-5" />
+              )}
+            </button>
+            <button
+              type="button"
+              aria-label="Banner anterior"
+              onClick={() => {
+                manual();
+                irA(indiceAnterior(actual, total));
+              }}
+              className={botonControl}
+            >
+              <ChevronLeft aria-hidden="true" className="size-6" />
+            </button>
+          </div>
+          <div className="flex">
+            {banners.map((banner, i) => (
               <button
+                key={banner.id}
                 type="button"
-                aria-label={activo ? "Pausar carrusel" : "Reproducir carrusel"}
-                onClick={() => setReproduciendo(!activo)}
-                className={botonControl}
-              >
-                {activo ? (
-                  <Pause aria-hidden="true" className="size-5" />
-                ) : (
-                  <Play aria-hidden="true" className="size-5" />
-                )}
-              </button>
-            </div>
-            <div className="pointer-events-auto flex items-center rounded-full bg-white/90 shadow-md">
-              <button
-                type="button"
-                aria-label="Banner anterior"
+                aria-label={`Ir al banner ${i + 1}`}
+                aria-current={i === actual ? "true" : undefined}
                 onClick={() => {
                   manual();
-                  irA(indiceAnterior(actual, total));
+                  irA(i);
                 }}
-                className={botonControl}
+                className="inline-flex size-11 items-center justify-center"
               >
-                <ChevronLeft aria-hidden="true" className="size-6" />
+                {/* Activo = píldora llena y ancha; inactivo = círculo vacío.
+                    Se distinguen por forma, no solo por color. */}
+                <span
+                  aria-hidden="true"
+                  className={`h-3 rounded-full border-2 border-primary ${
+                    i === actual ? "w-6 bg-primary" : "w-3 bg-white"
+                  }`}
+                />
               </button>
-              {banners.map((banner, i) => (
-                <button
-                  key={banner.id}
-                  type="button"
-                  aria-label={`Ir al banner ${i + 1}`}
-                  aria-current={i === actual ? "true" : undefined}
-                  onClick={() => {
-                    manual();
-                    irA(i);
-                  }}
-                  className="inline-flex size-11 items-center justify-center"
-                >
-                  {/* Activo = píldora llena y ancha; inactivo = círculo vacío.
-                      Se distinguen por forma, no solo por color. */}
-                  <span
-                    aria-hidden="true"
-                    className={`h-3 rounded-full border-2 border-primary ${
-                      i === actual ? "w-6 bg-primary" : "w-3 bg-white"
-                    }`}
-                  />
-                </button>
-              ))}
-              <button
-                type="button"
-                aria-label="Banner siguiente"
-                onClick={() => {
-                  manual();
-                  irA(indiceSiguiente(actual, total));
-                }}
-                className={botonControl}
-              >
-                <ChevronRight aria-hidden="true" className="size-6" />
-              </button>
-            </div>
+            ))}
+          </div>
+          <div className="justify-self-end">
+            <button
+              type="button"
+              aria-label="Banner siguiente"
+              onClick={() => {
+                manual();
+                irA(indiceSiguiente(actual, total));
+              }}
+              className={botonControl}
+            >
+              <ChevronRight aria-hidden="true" className="size-6" />
+            </button>
           </div>
         </div>
       )}
@@ -253,9 +264,8 @@ function SlideDiseno({ banner }: { banner: BannerDiseno }) {
           }`}
         />
       )}
-      {/* El contenido se alinea con el contenedor de la página; el espacio
-          inferior deja libres los controles. */}
-      <div className={`${contenedor} relative flex flex-col justify-center pb-20 pt-8 md:pb-16`}>
+      {/* El contenido se alinea con el contenedor de la página. */}
+      <div className={`${contenedor} relative flex flex-col justify-center py-8`}>
         <h2 className="max-w-2xl text-3xl font-bold tracking-tight md:text-5xl">
           {banner.titulo}
         </h2>
@@ -293,30 +303,40 @@ function SlideImagen({
   prioritaria: boolean;
 }) {
   // Dos getImageProps dentro de <picture>: el navegador descarga solo la
-  // imagen que corresponde al ancho de pantalla.
-  const comun = { alt: banner.alt, sizes: "100vw", priority: prioritaria };
+  // imagen que corresponde al ancho de pantalla. El carrusel ocupa todo el
+  // ancho, de ahí sizes="100vw". La prioridad se pide con loading y
+  // fetchPriority porque `priority` está obsoleta desde Next 16.
+  const comun = {
+    alt: banner.alt,
+    sizes: "100vw",
+    loading: prioritaria ? ("eager" as const) : ("lazy" as const),
+    fetchPriority: prioritaria ? ("high" as const) : undefined,
+  };
   const {
     props: { srcSet: srcSetEscritorio },
-  } = getImageProps({ ...comun, ...banner.desktop });
+  } = getImageProps({ ...comun, src: banner.desktop });
   const {
     props: { srcSet: srcSetCelular, ...img },
-  } = getImageProps({ ...comun, ...banner.mobile });
+  } = getImageProps({ ...comun, src: banner.mobile });
+  // Con getImageProps no sirve placeholder="blur" (nunca se quitaría), así que
+  // la miniatura va de fondo y la imagen la tapa al llegar. Una por formato.
+  const miniaturas = {
+    "--miniatura-movil": `url("${banner.mobile.blurDataURL}")`,
+    "--miniatura-escritorio": `url("${banner.desktop.blurDataURL}")`,
+  } as CSSProperties;
 
   return (
-    <>
+    // El contorno de foco va hacia dentro: por fuera lo recortaría la pista.
+    <Link
+      href={banner.href}
+      style={miniaturas}
+      className="block h-full w-full bg-(image:--miniatura-movil) bg-cover focus-visible:-outline-offset-4 md:bg-(image:--miniatura-escritorio)"
+    >
       <picture>
-        <source media="(min-width: 768px)" srcSet={srcSetEscritorio} />
-        <source media="(max-width: 767px)" srcSet={srcSetCelular} />
+        <source media="(min-width: 768px)" srcSet={srcSetEscritorio} sizes="100vw" />
+        <source media="(max-width: 767px)" srcSet={srcSetCelular} sizes="100vw" />
         <img {...img} alt={banner.alt} className="h-full w-full object-cover" />
       </picture>
-      {banner.cta && (
-        <Link
-          href={banner.cta.href}
-          className="absolute bottom-16 left-4 inline-flex min-h-11 items-center rounded-md bg-white px-5 font-semibold text-primary shadow-md md:left-6"
-        >
-          {banner.cta.label}
-        </Link>
-      )}
-    </>
+    </Link>
   );
 }
