@@ -865,6 +865,18 @@ function Formulario({
             Al confirmar, te llevamos a WhatsApp para enviarte el link de pago. Tienes 24 horas para
             pagar.
           </p>
+          {/* En pestaña nueva para no perder lo escrito en el formulario. */}
+          <p className="mt-2 text-sm text-gray-text">
+            Al confirmar aceptas nuestras{" "}
+            <Link
+              href="/legal/terminos"
+              target="_blank"
+              rel="noopener"
+              className="py-3 font-semibold text-primary underline underline-offset-2 hover:no-underline"
+            >
+              políticas de venta
+            </Link>
+          </p>
           <button type="submit" disabled={enviando || hayProblemas} className={`${botonPrincipal} mt-3`}>
             {enviando ? (
               <>

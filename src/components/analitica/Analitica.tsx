@@ -1,13 +1,14 @@
 "use client";
 
-// Aviso de consentimiento y carga de Google Analytics. El script solo se carga
-// después de aceptar y fuera de las zonas privadas.
+// Aviso de consentimiento (Google Analytics e Instagram) y carga de Analytics.
+// Su script solo se carga después de aceptar y fuera de las zonas privadas.
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useSyncExternalStore } from "react";
 import { idDeAnalitica, rutaSinAnalitica, type Decision } from "@/lib/analitica/consentimiento";
 import {
+  HAY_COOKIES_DE_TERCEROS,
   decidir,
   leerEstado,
   leerEstadoServidor,
@@ -58,7 +59,7 @@ function borrarCookiesDeGoogle() {
 }
 
 export function Analitica() {
-  if (!ID) return null;
+  if (!HAY_COOKIES_DE_TERCEROS) return null;
   return (
     // usePathname exige Suspense en rutas con parámetros.
     <Suspense>
@@ -67,7 +68,8 @@ export function Analitica() {
   );
 }
 
-function Aviso({ id }: { id: string }) {
+/** `id` es null si no hay Analytics (solo Instagram). */
+function Aviso({ id }: { id: string | null }) {
   const ruta = usePathname();
   const { listo, decision, reabierto } = useSyncExternalStore(
     subscribir,
@@ -79,7 +81,7 @@ function Aviso({ id }: { id: string }) {
   const cargar = decision === "aceptado" && !privada;
 
   useEffect(() => {
-    if (listo) vigilarRutas(id);
+    if (listo && id) vigilarRutas(id);
   }, [id, listo, decision, ruta]);
 
   // Al abrirlo desde el pie, el foco va al aviso.
@@ -92,7 +94,7 @@ function Aviso({ id }: { id: string }) {
     decidir(nueva);
     if (habiaAceptado && nueva === "rechazado") {
       // Recargar es la forma segura de quitar un script que ya corría.
-      vigilarRutas(id);
+      if (id) vigilarRutas(id);
       borrarCookiesDeGoogle();
       window.location.reload();
     }
@@ -102,7 +104,7 @@ function Aviso({ id }: { id: string }) {
 
   return (
     <>
-      {cargar && <GoogleAnalytics gaId={id} />}
+      {cargar && id && <GoogleAnalytics gaId={id} />}
       {visible && (
         <section
           ref={region}
@@ -111,11 +113,11 @@ function Aviso({ id }: { id: string }) {
           className="aparecer fixed inset-x-3 bottom-3 z-40 mx-auto max-w-3xl rounded-2xl border border-gray-line bg-white p-4 text-ink shadow-suave"
         >
           <h2 id="titulo-consentimiento" className="font-bold text-primary">
-            Cookies de analítica
+            Cookies
           </h2>
           <p className="text-sm">
-            Si aceptas, usamos Google Analytics para saber qué productos se
-            consultan. No le enviamos tus datos personales.
+            Usamos cookies de Google Analytics para medir las visitas y de
+            Instagram para mostrar nuestras publicaciones.
           </p>
           <Link
             href="/legal/cookies"

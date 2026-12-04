@@ -18,7 +18,7 @@ export function AnnouncementBar() {
           ·
         </span>
         <Link
-          href="/legal/terminos"
+          href="/legal/terminos#domicilios-en-villavicencio"
           className="inline-flex min-h-11 min-w-11 items-center justify-center font-semibold underline underline-offset-2 hover:no-underline focus-visible:outline-white"
         >
           <span className="md:hidden">T&amp;C</span>

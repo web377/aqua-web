@@ -26,9 +26,10 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   // En desarrollo React usa eval para reconstruir en el navegador las pilas de
   // errores del servidor; en producción no se necesita.
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${analitica.script}${isDev ? " 'unsafe-eval'" : ""}`,
-  // El widget de Turnstile se muestra dentro de un iframe de Cloudflare.
-  "frame-src 'self' https://challenges.cloudflare.com",
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.instagram.com${analitica.script}${isDev ? " 'unsafe-eval'" : ""}`,
+  // Iframes: el widget de Turnstile y los embeds de Instagram (embed.js, que
+  // solo se carga con consentimiento, los crea en www.instagram.com).
+  "frame-src 'self' https://challenges.cloudflare.com https://www.instagram.com",
   `connect-src 'self'${analitica.connect}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",

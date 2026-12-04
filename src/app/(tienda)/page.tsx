@@ -6,6 +6,7 @@ import { CarruselBanners } from "@/components/inicio/CarruselBanners";
 import { BeneficiosFranja } from "@/components/inicio/BeneficiosFranja";
 import { LineasDeProducto } from "@/components/inicio/LineasDeProducto";
 import { Portada } from "@/components/inicio/Portada";
+import { SeccionInstagram } from "@/components/inicio/SeccionInstagram";
 import { SeccionProductos } from "@/components/inicio/SeccionProductos";
 import { ServicioDePiscinas } from "@/components/inicio/ServicioDePiscinas";
 import { TrayectoriaYVisitanos } from "@/components/inicio/TrayectoriaYVisitanos";
@@ -50,6 +51,7 @@ export default async function Inicio() {
       />
       <ServicioDePiscinas productos={productos} />
       <TrayectoriaYVisitanos />
+      <SeccionInstagram />
     </main>
   );
 }

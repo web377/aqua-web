@@ -1,11 +1,10 @@
 "use client";
 
 // Enlace del pie para cambiar la decisión. Es un botón: no navega.
-import { idDeAnalitica } from "@/lib/analitica/consentimiento";
-import { reabrirAviso } from "./almacen-consentimiento";
+import { HAY_COOKIES_DE_TERCEROS, reabrirAviso } from "./almacen-consentimiento";
 
 export function ConfigurarCookies({ className }: { className: string }) {
-  if (!idDeAnalitica(process.env.NEXT_PUBLIC_GA_ID)) return null;
+  if (!HAY_COOKIES_DE_TERCEROS) return null;
   return (
     <li>
       <button type="button" onClick={reabrirAviso} className={className}>
