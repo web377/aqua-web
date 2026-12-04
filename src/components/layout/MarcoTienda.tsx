@@ -1,3 +1,4 @@
+import { Analitica } from "@/components/analitica/Analitica";
 import { CarritoLateral } from "@/components/carrito/CarritoLateral";
 import { ActivarRevelado } from "@/components/inicio/ActivarRevelado";
 import { AnnouncementBar } from "./AnnouncementBar";
@@ -15,6 +16,7 @@ export function MarcoTienda({ children }: { children: React.ReactNode }) {
       <Footer />
       <CarritoLateral />
       <ActivarRevelado />
+      <Analitica />
     </>
   );
 }

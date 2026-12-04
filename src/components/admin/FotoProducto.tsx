@@ -1,5 +1,8 @@
 "use client";
 
+// Foto del producto: arrastrar y soltar o elegir, con vista previa. La foto
+// nueva no se sube aquí: la guarda la barra de guardar del editor. Quitar la
+// foto actual sí es inmediato, con confirmación.
 import Image from "next/image";
 import {
   startTransition,
@@ -9,9 +12,9 @@ import {
   useRef,
   useState,
 } from "react";
+import { ImageUp } from "lucide-react";
 import {
   eliminarFoto,
-  subirFoto,
   type EstadoProducto,
 } from "@/app/admin/(panel)/productos/acciones";
 import { DialogoPanel } from "@/components/admin/DialogoPanel";
@@ -20,6 +23,11 @@ import {
   MAXIMO_BYTES_FOTO,
   medidasReducidas,
 } from "@/lib/imagenes/reduccion";
+
+export type FotoPendiente = { blob: Blob; vista: string };
+
+const TIPOS = ["image/jpeg", "image/png", "image/webp"];
+const NO_SE_PUDO_LEER = "No pudimos leer esa foto. Usa un archivo JPG, PNG o WebP.";
 
 // Reduce la foto en el navegador antes de enviarla. El servidor la vuelve a
 // validar y procesar de todos modos.
@@ -53,29 +61,33 @@ export function FotoProducto({
   id,
   nombre,
   url,
+  pendiente,
+  ocupado,
+  onElegir,
 }: {
   id: string;
   nombre: string;
   url: string | null;
+  pendiente: FotoPendiente | null;
+  /** Mientras se guarda no se cambia la foto. */
+  ocupado: boolean;
+  onElegir: (foto: FotoPendiente | null) => void;
 }) {
-  const [subida, subir, subiendo] = useActionState<EstadoProducto, FormData>(
-    subirFoto,
-    {},
-  );
   const [borrado, borrar, borrando] = useActionState<EstadoProducto, FormData>(
     eliminarFoto,
     {},
   );
   const [preparando, setPreparando] = useState(false);
   const [aviso, setAviso] = useState("");
-  const [ultima, setUltima] = useState<"subir" | "quitar" | null>(null);
+  const [encima, setEncima] = useState(false);
   const entrada = useRef<HTMLInputElement>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
   const abrirDialogo = useRef<HTMLButtonElement>(null);
   const idTitulo = useId();
   const idDetalle = useId();
-  const ocupado = preparando || subiendo || borrando;
-  const resultado = ultima === "subir" ? subida : ultima === "quitar" ? borrado : {};
+  const idCampo = useId();
+  const bloqueado = ocupado || preparando || borrando;
+  const vista = pendiente?.vista ?? url;
 
   // Al terminar se cierra; el resultado se anuncia debajo de la foto.
   useEffect(() => {
@@ -86,24 +98,22 @@ export function FotoProducto({
     const datos = new FormData();
     datos.set("id", id);
     setAviso("");
-    setUltima("quitar");
     startTransition(() => borrar(datos));
   }
 
   async function alElegir(archivo: File | undefined) {
-    if (!archivo) return;
+    if (!archivo || bloqueado) return;
     setAviso("");
-    setUltima(null);
+    if (!TIPOS.includes(archivo.type)) {
+      setAviso(NO_SE_PUDO_LEER);
+      return;
+    }
     setPreparando(true);
     try {
-      const datos = new FormData();
-      datos.set("id", id);
-      // El nombre no importa: el servidor lo ignora.
-      datos.set("foto", await reducir(archivo), "foto");
-      setUltima("subir");
-      startTransition(() => subir(datos));
+      const blob = await reducir(archivo);
+      onElegir({ blob, vista: URL.createObjectURL(blob) });
     } catch {
-      setAviso("No pudimos leer esa foto. Usa un archivo JPG, PNG o WebP.");
+      setAviso(NO_SE_PUDO_LEER);
     } finally {
       setPreparando(false);
       // Permite volver a elegir el mismo archivo.
@@ -113,38 +123,89 @@ export function FotoProducto({
 
   return (
     <div>
-      <div className="relative mb-4 flex aspect-square items-center justify-center overflow-hidden rounded-lg border border-gray-line bg-white">
-        {url ? (
-          <Image src={url} alt={`Foto de ${nombre}`} fill sizes="320px" className="object-contain" />
+      {/* Soltar es un atajo; con teclado se usa el campo de archivo. */}
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setEncima(true);
+        }}
+        onDragLeave={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setEncima(false);
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          setEncima(false);
+          alElegir(e.dataTransfer.files[0]);
+        }}
+        className={`relative mb-3 flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border-2 border-dashed bg-white p-4 text-center ${
+          encima ? "border-primary bg-primary/[0.06]" : "border-gray-line"
+        }`}
+      >
+        {vista ? (
+          <Image
+            src={vista}
+            alt={pendiente ? `Vista previa de la foto de ${nombre}` : `Foto de ${nombre}`}
+            fill
+            sizes="320px"
+            // La vista previa es un blob: local: el optimizador no puede leerla.
+            unoptimized={Boolean(pendiente)}
+            className="object-contain"
+          />
         ) : (
-          <p className="text-gray-text">Sin foto</p>
+          <>
+            <ImageUp aria-hidden="true" strokeWidth={1.5} className="size-12 text-gray-muted" />
+            <p className="font-semibold">Sin foto</p>
+            <p className="text-sm text-gray-text">Arrastra una imagen aquí</p>
+          </>
+        )}
+        {encima && vista && (
+          <p className="absolute inset-x-0 bottom-0 bg-primary py-2 font-semibold text-white">
+            Suelta para cambiarla
+          </p>
         )}
       </div>
+      <p className="mb-2 text-sm text-gray-text">
+        JPG, PNG o WebP. Puedes arrastrarla al recuadro o elegirla.
+      </p>
 
-      <label htmlFor="foto" className="mb-1 block font-semibold">
-        {url ? "Cambiar foto" : "Subir foto"}
+      <label htmlFor={idCampo} className="mb-1 block font-semibold">
+        {url ? "Cambiar foto" : "Elegir foto"}
       </label>
       <input
         ref={entrada}
-        id="foto"
+        id={idCampo}
         type="file"
-        accept="image/jpeg,image/png,image/webp"
-        disabled={ocupado}
+        accept={TIPOS.join(",")}
+        disabled={bloqueado}
         onChange={(e) => alElegir(e.target.files?.[0])}
         className="block min-h-11 w-full text-base file:mr-3 file:min-h-11 file:rounded-md file:border file:border-primary file:bg-white file:px-4 file:font-semibold file:text-primary"
       />
 
-      {url && (
+      {pendiente ? (
         <button
-          ref={abrirDialogo}
           type="button"
-          aria-haspopup="dialog"
           disabled={ocupado}
-          onClick={() => dialogo.current?.showModal()}
-          className={`${boton} mt-3 border border-brand-red bg-white text-brand-red`}
+          onClick={() => {
+            onElegir(null);
+            entrada.current?.focus();
+          }}
+          className={`${boton} mt-3 border border-primary bg-white text-primary`}
         >
-          Quitar foto
+          Descartar foto nueva
         </button>
+      ) : (
+        url && (
+          <button
+            ref={abrirDialogo}
+            type="button"
+            aria-haspopup="dialog"
+            disabled={bloqueado}
+            onClick={() => dialogo.current?.showModal()}
+            className={`${boton} mt-3 border border-brand-red bg-white text-brand-red`}
+          >
+            Quitar foto
+          </button>
+        )
       )}
 
       {/* Fuera del condicional: sigue montado cuando la foto desaparece. */}
@@ -173,7 +234,7 @@ export function FotoProducto({
           </button>
           <button
             type="button"
-            disabled={ocupado}
+            disabled={bloqueado}
             onClick={quitar}
             className={`${boton} bg-brand-red text-white focus-visible:outline-brand-red`}
           >
@@ -183,12 +244,14 @@ export function FotoProducto({
       </DialogoPanel>
 
       <p aria-live="polite" className="mt-3 font-semibold">
-        {ocupado ? (
-          <span className="text-gray-text">Guardando la foto…</span>
-        ) : aviso || resultado.error ? (
-          <span className="text-brand-red">{aviso || resultado.error}</span>
+        {preparando ? (
+          <span className="text-gray-text">Preparando la foto…</span>
+        ) : aviso || borrado.error ? (
+          <span className="text-brand-red">{aviso || borrado.error}</span>
+        ) : pendiente ? (
+          <span className="text-gray-text">Vista previa: falta guardar.</span>
         ) : (
-          <span className="text-green-800">{resultado.mensaje}</span>
+          <span className="text-green-800">{borrado.mensaje}</span>
         )}
       </p>
     </div>

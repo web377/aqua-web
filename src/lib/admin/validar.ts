@@ -7,3 +7,20 @@ export function esUuid(valor: string): boolean {
     valor,
   );
 }
+
+export const ACCIONES_MASIVAS = ["publicar", "ocultar", "agotar", "disponer"] as const;
+export type AccionMasiva = (typeof ACCIONES_MASIVAS)[number];
+export const MAXIMO_MASIVA = 100;
+
+/** Acción sobre varios productos; null si la entrada no es válida. */
+export function validarAccionMasiva(
+  datos: FormData,
+): { accion: AccionMasiva; ids: string[] } | null {
+  const accion = ACCIONES_MASIVAS.find((a) => a === datos.get("accion"));
+  const ids = datos.getAll("id");
+  if (!accion || ids.length === 0 || ids.length > MAXIMO_MASIVA) return null;
+  if (!ids.every((id): id is string => typeof id === "string" && esUuid(id))) {
+    return null;
+  }
+  return { accion, ids: [...new Set(ids)] };
+}

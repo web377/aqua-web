@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { business, whatsappUrl } from "@content/business";
+import { ConfigurarCookies } from "@/components/analitica/ConfigurarCookies";
 import { productLines } from "@content/lines";
 import { formatHorario } from "@/lib/format";
 
@@ -117,6 +118,7 @@ export async function Footer() {
                 </Link>
               </li>
             ))}
+            <ConfigurarCookies className={linkClass} />
           </ul>
         </nav>
       </div>

@@ -11,6 +11,7 @@ export type VarianteAdmin = {
   aroma: string | null;
   precio_cop: number | null;
   disponible: boolean;
+  actualizado_en: string;
 };
 
 export type ProductoAdmin = {
@@ -19,13 +20,15 @@ export type ProductoAdmin = {
   descripcion: string | null;
   imagen_path: string | null;
   publicado: boolean;
+  destacado: boolean;
+  actualizado_en: string;
   lineas: { slug: string; nombre: string };
   variantes: VarianteAdmin[];
 };
 
-const COLUMNAS = `id, nombre, descripcion, imagen_path, publicado,
+const COLUMNAS = `id, nombre, descripcion, imagen_path, publicado, destacado, actualizado_en,
   lineas (slug, nombre),
-  variantes (id, codigo_ribi, presentacion, aroma, precio_cop, disponible)`;
+  variantes (id, codigo_ribi, presentacion, aroma, precio_cop, disponible, actualizado_en)`;
 
 function consulta() {
   return crearClienteServidor()

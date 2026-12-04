@@ -10,6 +10,8 @@ import {
 } from "react";
 import { business, whatsappUrl } from "@content/business";
 import ciudades from "../../../data/ciudades-ribi.json";
+import { RegistrarAlMostrar } from "@/components/analitica/RegistrarAlMostrar";
+import { registrarEvento, type ProductoDeEvento } from "@/lib/analitica/eventos";
 import { useTurnstile } from "@/components/turnstile/useTurnstile";
 import { Hueso } from "@/components/ui/Esqueleto";
 import type { LineaCarrito } from "@/lib/carrito/carrito";
@@ -351,6 +353,15 @@ export function FormularioCheckout() {
 // Formulario
 // ---------------------------------------------------------------------------
 
+/** Lo que la analítica puede saber de las líneas: nada del comprador. */
+function productosDeEvento(filas: RespuestaValidacion["lineas"]): ProductoDeEvento[] {
+  return filas.flatMap((l) =>
+    l.estado === "ok" && l.producto && l.precioCop !== null
+      ? [{ codigo: l.codigo, nombre: l.producto.nombre, cantidad: l.cantidad, precioCop: l.precioCop }]
+      : [],
+  );
+}
+
 function Formulario({
   lineas,
   filas,
@@ -499,6 +510,8 @@ function Formulario({
       const r = json as { numero?: unknown; totalCop?: unknown } | null;
       if (typeof r?.numero === "string" && typeof r.totalCop === "number") {
         const entrega = datos.entrega;
+        // El valor es el total que calculó el servidor; el número no se envía.
+        registrarEvento("pedido_creado", productosDeEvento(filas), r.totalCop);
         onCreado({
           numero: r.numero,
           totalCop: r.totalCop,
@@ -536,6 +549,7 @@ function Formulario({
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
+      <RegistrarAlMostrar nombre="begin_checkout" productos={productosDeEvento(filas)} />
       {/* method="post": si se envía antes de que cargue el JavaScript, el
           navegador no pone los datos en la URL. */}
       <form method="post" onSubmit={enviar} noValidate className="space-y-6">

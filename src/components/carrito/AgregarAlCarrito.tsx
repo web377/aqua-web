@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { registrarEvento } from "@/lib/analitica/eventos";
 import { getSnapshot } from "@/lib/carrito/almacen";
 import { abrirCarrito } from "@/lib/carrito/panel";
 import { useCarrito } from "@/lib/carrito/useCarrito";
@@ -12,7 +13,16 @@ function cantidadEnCarrito(codigo: string): number {
 
 // Recibe solo el código de la variante: el servidor valida precio y
 // disponibilidad cuando se muestra el carrito.
-export function AgregarAlCarrito({ codigo }: { codigo: string }) {
+// nombre y precioCop son solo para la analítica.
+export function AgregarAlCarrito({
+  codigo,
+  nombre,
+  precioCop,
+}: {
+  codigo: string;
+  nombre: string;
+  precioCop: number;
+}) {
   const idCampo = useId();
   const { agregar } = useCarrito();
   const [cantidad, setCantidad] = useState(1);
@@ -20,6 +30,10 @@ export function AgregarAlCarrito({ codigo }: { codigo: string }) {
   function alAgregar() {
     const antes = cantidadEnCarrito(codigo);
     agregar(codigo, cantidad);
+    const agregadas = cantidadEnCarrito(codigo) - antes;
+    if (agregadas > 0) {
+      registrarEvento("add_to_cart", [{ codigo, nombre, cantidad: agregadas, precioCop }]);
+    }
     // Si la cantidad no cambió, se alcanzó un tope (99 unidades o 50 líneas).
     abrirCarrito(
       cantidadEnCarrito(codigo) !== antes

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Check, ChevronRight } from "lucide-react";
 import { business, whatsappUrl } from "@content/business";
+import { RegistrarAlMostrar } from "@/components/analitica/RegistrarAlMostrar";
 import { AgregarAlCarrito } from "@/components/carrito/AgregarAlCarrito";
 import { ImagenProducto } from "@/components/catalogo/ImagenProducto";
 import { TarjetaProducto } from "@/components/catalogo/TarjetaProducto";
@@ -184,6 +185,21 @@ async function DetalleProducto({
           ),
         }}
       />
+      {variante.precioCop !== null && (
+        // La key repite el evento al elegir otra presentación.
+        <RegistrarAlMostrar
+          key={variante.codigo}
+          nombre="view_item"
+          productos={[
+            {
+              codigo: variante.codigo,
+              nombre: producto.nombre,
+              cantidad: 1,
+              precioCop: variante.precioCop,
+            },
+          ]}
+        />
+      )}
       <div className="grid gap-8 lg:grid-cols-2">
         <ImagenProducto
           lineaSlug={producto.linea.slug}
@@ -292,7 +308,12 @@ async function DetalleProducto({
               <>
                 {variante.disponible ? (
                   // key: al cambiar de variante se reinicia la cantidad y el aviso.
-                  <AgregarAlCarrito key={variante.codigo} codigo={variante.codigo} />
+                  <AgregarAlCarrito
+                    key={variante.codigo}
+                    codigo={variante.codigo}
+                    nombre={producto.nombre}
+                    precioCop={variante.precioCop as number}
+                  />
                 ) : (
                   <button
                     type="button"

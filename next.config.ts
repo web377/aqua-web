@@ -7,18 +7,29 @@ const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL
   ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL)
   : null;
 
+// Google Analytics 4: sus dominios solo entran a la CSP si está activado. Sin
+// los de publicidad (Google Signals).
+const analitica = process.env.NEXT_PUBLIC_GA_ID
+  ? {
+      script: " https://*.googletagmanager.com",
+      img: " https://*.google-analytics.com https://*.googletagmanager.com",
+      connect:
+        " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+    }
+  : { script: "", img: "", connect: "" };
+
 // Google Maps se agrega a la CSP en su tarea.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `img-src 'self' data: blob:${supabase ? ` ${supabase.origin}` : ""}`,
+  `img-src 'self' data: blob:${supabase ? ` ${supabase.origin}` : ""}${analitica.img}`,
   "font-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   // En desarrollo React usa eval para reconstruir en el navegador las pilas de
   // errores del servidor; en producción no se necesita.
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${analitica.script}${isDev ? " 'unsafe-eval'" : ""}`,
   // El widget de Turnstile se muestra dentro de un iframe de Cloudflare.
   "frame-src 'self' https://challenges.cloudflare.com",
-  "connect-src 'self'",
+  `connect-src 'self'${analitica.connect}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

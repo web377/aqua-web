@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { CircleCheck, Inbox, TriangleAlert } from "lucide-react";
+import {
+  EsqueletoEstadisticas,
+  SeccionEstadisticas,
+} from "@/components/admin/Estadisticas";
 import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import { listarPorConfirmar } from "@/lib/admin/pedidos";
@@ -31,6 +36,10 @@ export default async function PaginaInicioPanel() {
       <h1 className="acento mb-6 text-3xl font-bold tracking-tight text-primary">
         Inicio
       </h1>
+      {/* Aparte: los pendientes no esperan a las estadísticas. */}
+      <Suspense fallback={<EsqueletoEstadisticas />}>
+        <SeccionEstadisticas />
+      </Suspense>
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_22rem]">
         <section aria-labelledby="titulo-por-confirmar" className={tarjeta} data-revelar>
           <h2 id="titulo-por-confirmar" className={`acento ${tituloTarjeta}`}>

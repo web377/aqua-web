@@ -109,6 +109,11 @@ html:has(dialog:modal) {
     background: var(--color-brand-red);
   }
 
+  /* En el panel el rojo queda solo para estados de problema. */
+  [data-panel] .acento::after {
+    background: var(--color-primary);
+  }
+
   /* Marcador de carga: bloque gris con un brillo que lo recorre. */
   .esqueleto {
     position: relative;

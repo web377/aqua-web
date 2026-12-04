@@ -2,7 +2,11 @@
 
 import { updateTag } from "next/cache";
 import { requerirAdmin } from "@/lib/admin/acceso";
-import { MAXIMO_DESCRIPCION, esUuid } from "@/lib/admin/validar";
+import {
+  MAXIMO_DESCRIPCION,
+  esUuid,
+  validarAccionMasiva,
+} from "@/lib/admin/validar";
 import { guardarFoto, quitarFoto } from "@/lib/imagenes/guardar";
 import { ImagenInvalida, procesarImagen } from "@/lib/imagenes/procesar";
 import { MAXIMO_BYTES_FOTO } from "@/lib/imagenes/reduccion";
@@ -157,4 +161,65 @@ export async function eliminarFoto(
 
   updateTag("catalogo");
   return { mensaje: "Foto quitada." };
+}
+
+// Acciones rápidas de la lista. La pantalla ya muestra el cambio; si devuelven
+// error, lo revierte.
+export type ResultadoRapido = { error?: string };
+
+export async function cambiarDisponibilidad(
+  datos: FormData,
+): Promise<ResultadoRapido> {
+  await requerirAdmin();
+
+  const producto = String(datos.get("producto") ?? "");
+  const variante = String(datos.get("variante") ?? "");
+  const disponible = datos.get("disponible");
+  if (!esUuid(producto) || !esUuid(variante)) return { error: ERROR };
+  if (disponible !== "1" && disponible !== "0") return { error: ERROR };
+
+  try {
+    const { data, error } = await crearClienteServidor()
+      .from("variantes")
+      .update({ disponible: disponible === "1" })
+      // producto_id: no se pueden tocar variantes de otro producto.
+      .eq("producto_id", producto)
+      .eq("id", variante)
+      .select("id");
+    if (error || data?.length !== 1) return { error: ERROR };
+  } catch {
+    return { error: ERROR };
+  }
+
+  updateTag("catalogo");
+  return {};
+}
+
+export async function accionMasiva(datos: FormData): Promise<ResultadoRapido> {
+  await requerirAdmin();
+
+  const entrada = validarAccionMasiva(datos);
+  if (!entrada) return { error: ERROR };
+  const { accion, ids } = entrada;
+
+  try {
+    const supabase = crearClienteServidor();
+    const consulta =
+      accion === "publicar" || accion === "ocultar"
+        ? supabase
+            .from("productos")
+            .update({ publicado: accion === "publicar" })
+            .in("id", ids)
+        : supabase
+            .from("variantes")
+            .update({ disponible: accion === "disponer" })
+            .in("producto_id", ids);
+    const { data, error } = await consulta.select("id");
+    if (error || !data?.length) return { error: ERROR };
+  } catch {
+    return { error: ERROR };
+  }
+
+  updateTag("catalogo");
+  return {};
 }

@@ -23,6 +23,7 @@ export default async function LayoutPanel({
       <BarraAdmin correo={usuario.email ?? ""} porConfirmar={porConfirmar} />
       <main
         id="contenido"
+        data-panel
         className="min-w-0 flex-1 bg-neutral px-4 py-8 md:px-8 lg:ml-64"
       >
         {children}

@@ -82,3 +82,18 @@ export function formatFechaHora(fecha: Date | string): string {
   const date = typeof fecha === "string" ? new Date(fecha) : fecha;
   return `${formatDate(date)}, ${horaBogota.format(date)}`;
 }
+
+const diaMes = new Intl.DateTimeFormat("es-CO", {
+  timeZone: "America/Bogota",
+  day: "numeric",
+  month: "short",
+});
+
+/** "2026-12-04" → "4 dic". Un día sin hora se toma al mediodía de Bogotá. */
+export function formatDiaMes(dia: string): string {
+  const date = new Date(`${dia}T12:00:00-05:00`);
+  if (Number.isNaN(date.getTime())) {
+    throw new Error("formatDiaMes: fecha no válida");
+  }
+  return diaMes.format(date);
+}
