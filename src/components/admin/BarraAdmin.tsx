@@ -10,6 +10,7 @@ import {
   Menu,
   MessageSquareWarning,
   Package,
+  RefreshCw,
   ShoppingBag,
   Star,
   X,
@@ -22,6 +23,7 @@ const SECCIONES = [
   { href: "/admin/pedidos", label: "Pedidos", Icono: ShoppingBag },
   { href: "/admin/productos", label: "Productos", Icono: Package },
   { href: "/admin/destacados", label: "Destacados", Icono: Star },
+  { href: "/admin/precios", label: "Precios Ribi", Icono: RefreshCw },
   { href: "/admin/pqr", label: "PQR", Icono: MessageSquareWarning },
 ];
 

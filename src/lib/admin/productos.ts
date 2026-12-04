@@ -11,6 +11,8 @@ export type VarianteAdmin = {
   aroma: string | null;
   precio_cop: number | null;
   disponible: boolean;
+  /** Sin la migración 0015 no viene. */
+  ribi_activa?: boolean;
   actualizado_en: string;
 };
 
@@ -28,13 +30,22 @@ export type ProductoAdmin = {
 
 const COLUMNAS = `id, nombre, descripcion, imagen_path, publicado, destacado, actualizado_en,
   lineas (slug, nombre),
-  variantes (id, codigo_ribi, presentacion, aroma, precio_cop, disponible, actualizado_en)`;
+  variantes (*)`;
 
 function consulta() {
   return crearClienteServidor()
     .from("productos")
     .select(COLUMNAS)
     .order("orden", { referencedTable: "variantes" });
+}
+
+export async function listarLineasAdmin(): Promise<{ id: string; nombre: string }[]> {
+  const { data, error } = await crearClienteServidor()
+    .from("lineas")
+    .select("id, nombre")
+    .order("orden");
+  if (error || !data) throw new Error("lineas_consulta_fallida");
+  return data as { id: string; nombre: string }[];
 }
 
 export async function listarProductosAdmin(): Promise<ProductoAdmin[]> {

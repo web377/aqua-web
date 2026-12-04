@@ -11,6 +11,7 @@ import {
   contarPorConfirmar,
   listarPedidos,
 } from "@/lib/admin/pedidos";
+import { revisarInterrumpidos } from "@/lib/ribi/envio-pedido";
 
 export const metadata: Metadata = { title: "Pedidos · Panel" };
 
@@ -26,6 +27,8 @@ export default async function PaginaPedidos({
   await requerirAdmin();
   const filtros = leerFiltros(await searchParams);
   const { pestana, q, pagina, qRechazada } = filtros;
+  // Antes de listar, para que la pestaña de errores ya los incluya.
+  await revisarInterrumpidos();
   const [{ filas, total }, porConfirmar] = await Promise.all([
     listarPedidos(filtros),
     contarPorConfirmar(),

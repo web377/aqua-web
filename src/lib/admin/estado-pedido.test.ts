@@ -193,8 +193,6 @@ describe("accionesPermitidas", () => {
   it("los demás estados no ofrecen acciones", () => {
     for (const estado of [
       "entregado",
-      "enviado_a_ribisoft",
-      "error_envio_ribisoft",
       "cancelado",
     ] as const) {
       for (const metodo of metodos) {

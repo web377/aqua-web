@@ -13,7 +13,9 @@ export type TipoCorreo =
   | "pedido_enviado"
   | "pqr_acuse"
   | "pqr_aviso"
-  | "pqr_respuesta";
+  | "pqr_respuesta"
+  | "alerta_sincronizacion"
+  | "alerta_pedido_ribi";
 
 /**
  * Solo el tipo y el número: el error de SMTP suele traer direcciones, así que no
@@ -28,13 +30,13 @@ export async function enviarCorreo(
   numero: string,
   para: string | undefined,
   correo: Correo,
-): Promise<void> {
+): Promise<boolean> {
   try {
     const usuario = process.env.SMTP_USER;
     const clave = process.env.SMTP_PASSWORD;
     if (!usuario || !clave || !para) {
       registrarFalloCorreo(tipo, numero);
-      return;
+      return false;
     }
     const transporte = nodemailer.createTransport({
       host: "smtp.gmail.com",
@@ -54,7 +56,9 @@ export async function enviarCorreo(
       html: correo.html,
       text: correo.texto,
     });
+    return true;
   } catch {
     registrarFalloCorreo(tipo, numero);
+    return false;
   }
 }

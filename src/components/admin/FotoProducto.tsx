@@ -26,12 +26,12 @@ import {
 
 export type FotoPendiente = { blob: Blob; vista: string };
 
-const TIPOS = ["image/jpeg", "image/png", "image/webp"];
+export const TIPOS_DE_FOTO = ["image/jpeg", "image/png", "image/webp"];
 const NO_SE_PUDO_LEER = "No pudimos leer esa foto. Usa un archivo JPG, PNG o WebP.";
 
 // Reduce la foto en el navegador antes de enviarla. El servidor la vuelve a
 // validar y procesar de todos modos.
-async function reducir(archivo: File): Promise<Blob> {
+export async function reducir(archivo: File): Promise<Blob> {
   const imagen = await createImageBitmap(archivo, {
     imageOrientation: "from-image",
   });
@@ -104,7 +104,7 @@ export function FotoProducto({
   async function alElegir(archivo: File | undefined) {
     if (!archivo || bloqueado) return;
     setAviso("");
-    if (!TIPOS.includes(archivo.type)) {
+    if (!TIPOS_DE_FOTO.includes(archivo.type)) {
       setAviso(NO_SE_PUDO_LEER);
       return;
     }
@@ -175,7 +175,7 @@ export function FotoProducto({
         ref={entrada}
         id={idCampo}
         type="file"
-        accept={TIPOS.join(",")}
+        accept={TIPOS_DE_FOTO.join(",")}
         disabled={bloqueado}
         onChange={(e) => alElegir(e.target.files?.[0])}
         className="block min-h-11 w-full text-base file:mr-3 file:min-h-11 file:rounded-md file:border file:border-primary file:bg-white file:px-4 file:font-semibold file:text-primary"

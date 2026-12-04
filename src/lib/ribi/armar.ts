@@ -1,0 +1,135 @@
+// Arma los cuerpos de POST /api/Clientes y POST /api/Pedidos a partir de un
+// pedido de la web. Funciones puras: lo que no está definido es un error, nunca
+// un valor inventado.
+
+import type { ParametrosRibi } from "./config.ts";
+
+export type PedidoParaRibi = {
+  numero: string;
+  tipo_documento: "CC" | "CE" | "NIT";
+  numero_documento: string;
+  nombre: string;
+  email: string;
+  telefono: string;
+  metodo_entrega: "domicilio" | "recoger_en_tienda" | "envio_otra_ciudad";
+  id_departamento_ribi: string | null;
+  id_ciudad_ribi: string | null;
+  direccion: string | null;
+  domicilio_cop: number;
+  items: {
+    codigo_ribi: string;
+    cantidad: number;
+    /** Con IVA incluido. */
+    precio_unitario_cop: number;
+    iva_porcentaje: number | null;
+  }[];
+};
+
+export type ClienteNuevoRibi = {
+  idCliente: string;
+  nombres: string;
+  idTipoTercero: string;
+  tipo: string;
+  idPais: string;
+  idCiudad: string;
+  idDepartamento: string;
+  direccion: string;
+  telefono: string;
+  email: string;
+  listaPrecio: number;
+};
+
+export type PedidoNuevoRibi = {
+  nit: string;
+  idUsuario: string;
+  idBodega: string;
+  vendedor: string;
+  idCentroCosto?: string;
+  observaciones: string;
+  detalle: { idReferencia: string; cantidad: number; valor: number; iva: number }[];
+};
+
+export class ErrorArmado extends Error {
+  readonly code: string;
+
+  constructor(code: string) {
+    super(code);
+    this.name = "ErrorArmado";
+    this.code = code;
+  }
+}
+
+const TIPOS_DE_TERCERO = { CC: "13", CE: "22", NIT: "31" } as const;
+// Villavicencio, Meta.
+const CIUDAD_LOCAL = "001";
+const DEPARTAMENTO_LOCAL = "50";
+const COLOMBIA = "169";
+
+export function armarCliente(
+  pedido: PedidoParaRibi,
+  parametros: ParametrosRibi,
+): ClienteNuevoRibi {
+  // Falta definir con Ribi el régimen de las empresas.
+  if (pedido.tipo_documento === "NIT") throw new ErrorArmado("REGIMEN_NIT_PENDIENTE");
+  // Ribi exige dirección y un pedido para recoger no la tiene.
+  if (!pedido.direccion) throw new ErrorArmado("DIRECCION_PENDIENTE");
+
+  const local = pedido.metodo_entrega !== "envio_otra_ciudad";
+  const idCiudad = local ? CIUDAD_LOCAL : pedido.id_ciudad_ribi;
+  const idDepartamento = local ? DEPARTAMENTO_LOCAL : pedido.id_departamento_ribi;
+  if (!idCiudad || !idDepartamento) throw new ErrorArmado("CIUDAD_PENDIENTE");
+
+  return {
+    idCliente: pedido.numero_documento,
+    nombres: pedido.nombre,
+    idTipoTercero: TIPOS_DE_TERCERO[pedido.tipo_documento],
+    tipo: "RS",
+    idPais: COLOMBIA,
+    idCiudad,
+    idDepartamento,
+    direccion: pedido.direccion,
+    telefono: pedido.telefono,
+    email: pedido.email,
+    listaPrecio: parametros.listaPrecio,
+  };
+}
+
+export function armarPedido(
+  pedido: PedidoParaRibi,
+  parametros: ParametrosRibi,
+  idUsuario: string,
+): PedidoNuevoRibi {
+  const incluyeIva = parametros.valorIncluyeIva;
+  if (incluyeIva === null) throw new ErrorArmado("VALOR_IVA_PENDIENTE");
+
+  const detalle = pedido.items.map((item) => {
+    if (item.iva_porcentaje === null) throw new ErrorArmado("IVA_PENDIENTE");
+    const iva = Number(item.iva_porcentaje);
+    return {
+      idReferencia: item.codigo_ribi,
+      cantidad: item.cantidad,
+      valor: incluyeIva
+        ? item.precio_unitario_cop
+        : Math.round((item.precio_unitario_cop / (1 + iva / 100)) * 100) / 100,
+      iva,
+    };
+  });
+  if (pedido.domicilio_cop > 0) {
+    detalle.push({
+      idReferencia: parametros.refDomicilio,
+      cantidad: 1,
+      valor: pedido.domicilio_cop,
+      iva: 0,
+    });
+  }
+
+  return {
+    nit: pedido.numero_documento,
+    idUsuario,
+    idBodega: parametros.bodega,
+    vendedor: parametros.vendedor,
+    ...(parametros.centroCosto ? { idCentroCosto: parametros.centroCosto } : {}),
+    observaciones: `WEB ${pedido.numero}`,
+    detalle,
+  };
+}

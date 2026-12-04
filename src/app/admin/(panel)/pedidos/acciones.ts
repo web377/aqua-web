@@ -16,6 +16,7 @@ import {
   type ListaDePedidos,
 } from "@/lib/admin/pedidos";
 import { correoDeEstadoPedido } from "@/lib/correo/eventos";
+import { enviarPagadoARibi, enviarYRegistrar } from "@/lib/ribi/envio-pedido";
 
 // Ninguna acción registra nada: el documento y el motivo pueden ser datos
 // personales. Reciben FormData porque en desarrollo Next imprime los argumentos
@@ -75,9 +76,44 @@ async function cambiarEstado(
     after(() => correoDeEstadoPedido(numero, nuevo, nota));
   }
 
+  // Envío a Ribi (si está activo) sin hacer esperar a quien confirma el pago.
+  if (nuevo === "pagado") after(() => enviarPagadoARibi(numero));
+
   // Todo el layout de /admin: así se actualiza también el contador del menú.
   revalidatePath("/admin", "layout");
   return { hecho: true };
+}
+
+async function enviarAMano(datos: FormData, desde: "pendiente" | "error"): Promise<EstadoAccion> {
+  await requerirAdmin();
+
+  const numero = String(datos.get("numero") ?? "");
+  if (!esNumeroDePedido(numero)) return { error: ERROR_GENERICO };
+
+  let codigo: string | null;
+  try {
+    codigo = await enviarYRegistrar(numero, desde, datos.get("revisado") === "si");
+  } catch {
+    return { error: ERROR_GENERICO };
+  }
+  revalidatePath("/admin", "layout");
+  return codigo ? { error: `No se pudo enviar a Ribi: ${codigo}.` } : { hecho: true };
+}
+
+/** Pedidos pagados con el envío apagado. */
+export async function enviarARibi(
+  _anterior: EstadoAccion,
+  datos: FormData,
+): Promise<EstadoAccion> {
+  return enviarAMano(datos, "pendiente");
+}
+
+/** Reenvío manual: solo pedidos en error y sin número de Ribi. */
+export async function reenviarARibi(
+  _anterior: EstadoAccion,
+  datos: FormData,
+): Promise<EstadoAccion> {
+  return enviarAMano(datos, "error");
 }
 
 export async function confirmarPago(

@@ -19,6 +19,7 @@ type Variante = {
   /** Precio ya formateado. */
   precio: string;
   disponible: boolean;
+  inactivaEnRibi: boolean;
 };
 
 const tarjeta = "rounded-2xl border border-gray-line bg-white p-5 shadow-suave";
@@ -222,6 +223,11 @@ export function EditorProducto({
                 <li key={v.id} className="flex flex-wrap items-center justify-between gap-x-4 py-2">
                   <span className="min-w-0">
                     <span className="block font-semibold">{v.etiqueta}</span>
+                    {v.inactivaEnRibi && (
+                      <span className="inline-block rounded-full bg-amber-100 px-2 text-sm font-semibold text-amber-900">
+                        Inactiva en Ribi
+                      </span>
+                    )}
                     <span className="block text-sm tabular-nums text-gray-text">
                       Código {v.codigo} · {v.precio}
                     </span>

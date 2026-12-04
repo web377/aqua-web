@@ -4,7 +4,7 @@
 
 import { business } from "../../../content/business";
 import { textoDomicilio, type MetodoEntrega } from "../admin/estado-pedido";
-import { formatCOP } from "../format";
+import { formatCOP, formatFechaHora } from "../format";
 
 export type Correo = { asunto: string; html: string; texto: string };
 
@@ -197,4 +197,70 @@ export function correoPqrRespuesta(radicado: string, respuesta: string): Correo 
     `Respuesta a tu solicitud ${radicado}`,
     [parrafo(respuesta)],
   );
+}
+
+// ---------------------------------------------------------------------------
+// Alertas de Ribi. Sin datos de clientes: solo número de pedido y códigos.
+// ---------------------------------------------------------------------------
+
+const enPanel = (url: string | null): Bloque =>
+  url ? { tipo: "enlace", texto: "Ver en el panel", url } : parrafo("Revísalo en el panel.");
+
+export function correoAlertaSincronizacionFallida(alerta: {
+  codigo: string;
+  enlace: string | null;
+}): Correo {
+  const titulo = "Falló la sincronización de precios con Ribi";
+  return armar(titulo, titulo, [
+    parrafo(`Código del error: ${alerta.codigo}`),
+    parrafo("No se cambió ningún precio."),
+    enPanel(alerta.enlace),
+  ]);
+}
+
+export function correoAlertaDesactivacionesRetenidas(alerta: {
+  cantidad: number;
+  enlace: string | null;
+}): Correo {
+  const titulo = "La sincronización con Ribi retuvo desactivaciones";
+  return armar(titulo, titulo, [
+    parrafo(
+      `${alerta.cantidad} presentaciones figuran inactivas en Ribi (más del 10 %). No se desactivaron.`,
+    ),
+    parrafo("Los precios y el IVA sí se aplicaron."),
+    enPanel(alerta.enlace),
+  ]);
+}
+
+export function correoAlertaSincronizacionAtrasada(alerta: {
+  ultimaExitosa: string | null;
+  enlace: string | null;
+}): Correo {
+  const titulo = "Los precios de Ribi no se están sincronizando";
+  return armar(titulo, titulo, [
+    parrafo("Pasaron más de 26 horas sin una sincronización exitosa."),
+    parrafo(
+      alerta.ultimaExitosa
+        ? `Última exitosa: ${formatFechaHora(alerta.ultimaExitosa)}`
+        : "Todavía no ha habido una exitosa.",
+    ),
+    enPanel(alerta.enlace),
+  ]);
+}
+
+export function correoAlertaPedidoRibi(alerta: {
+  numero: string;
+  codigo: string;
+  /** Incluye este; null si no se pudo contar. */
+  enError: number | null;
+  enlace: string | null;
+}): Correo {
+  const titulo = `El pedido ${alerta.numero} no quedó bien en Ribi`;
+  return armar(titulo, titulo, [
+    parrafo(`Código del error: ${alerta.codigo}`),
+    ...(alerta.enError === null
+      ? []
+      : [parrafo(`Pedidos en error en este momento: ${alerta.enError}`)]),
+    enPanel(alerta.enlace),
+  ]);
 }

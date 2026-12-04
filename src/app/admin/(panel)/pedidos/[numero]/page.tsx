@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, MessageCircle } from "lucide-react";
 import { AccionesPedido } from "@/components/admin/AccionesPedido";
+import { BloqueRibi } from "@/components/admin/BloqueRibi";
 import { ChipEstado } from "@/components/admin/ChipEstado";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import {
@@ -15,6 +16,8 @@ import {
 } from "@/lib/admin/estado-pedido";
 import { obtenerPedido } from "@/lib/admin/pedidos";
 import { formatCOP, formatFechaHora } from "@/lib/format";
+import { envioActivo } from "@/lib/ribi/config";
+import { leerRibiDePedido, revisarInterrumpidos } from "@/lib/ribi/envio-pedido";
 
 export const metadata: Metadata = { title: "Detalle del pedido · Panel" };
 
@@ -33,6 +36,8 @@ export default async function PaginaDetallePedido({
   const { numero } = await params;
   const pedido = await obtenerPedido(numero);
   if (!pedido) notFound();
+  await revisarInterrumpidos();
+  const ribi = await leerRibiDePedido(pedido.numero);
 
   const ahora = new Date();
   const estado = estadoVisible(pedido, ahora);
@@ -156,6 +161,13 @@ export default async function PaginaDetallePedido({
             key={pedido.numero}
             numero={pedido.numero}
             acciones={accionesPermitidas(estado, pedido.metodo_entrega)}
+          />
+
+          <BloqueRibi
+            key={`ribi-${pedido.numero}`}
+            numero={pedido.numero}
+            ribi={ribi}
+            activo={envioActivo(process.env)}
           />
         </div>
       </div>

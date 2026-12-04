@@ -1,70 +1,56 @@
-// Sincroniza precio_cop e iva_porcentaje de las variantes desde la lista de
-// precios de Ribisoft indicada en RIBI_PRICE_LIST.
-// Por defecto solo simula y muestra un resumen; con --aplicar escribe.
-// Solo actualiza precio_cop, iva_porcentaje y precio_actualizado_en: no crea
-// ni borra filas.
+// Sincroniza precios e IVA con Ribi usando la misma lógica del panel y del cron:
+// todo o nada, retiene los cambios de más del 50 % y deja el registro en
+// ribi_sincronizaciones. Por defecto solo simula; con --aplicar escribe.
 //
 // Uso:  npm run precios:sincronizar            (simulación)
 //       npm run precios:sincronizar -- --aplicar
 
 import { createClient } from "@supabase/supabase-js";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { calcularCambiosDePrecio } from "../src/lib/precios/calcular-cambios.ts";
-import type {
-  CambioDePrecio,
-  VariantePrecio,
-} from "../src/lib/precios/calcular-cambios.ts";
+import { filasDeVariantes } from "../src/lib/precios/detalle.ts";
+import { sincronizarConRegistro, type Ficha } from "../src/lib/precios/registro.ts";
+import type { Calculo } from "../src/lib/precios/sincronizacion.ts";
 import { crearClienteRibi } from "../src/lib/ribi/cliente.ts";
-import { obtenerTodasLasReferencias } from "../src/lib/ribi/referencias.ts";
+import { leerConexion, leerParametros } from "../src/lib/ribi/config.ts";
 
-const TAMANO_PAGINA = 1000;
-const PETICIONES_SIMULTANEAS = 10;
+const precio = (valor: number | null) => (valor === null ? "sin precio" : String(valor));
 
-function mensaje(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
-async function leerVariantes(supabase: SupabaseClient): Promise<VariantePrecio[]> {
-  const filas: VariantePrecio[] = [];
-  // PostgREST devuelve como máximo 1000 filas por consulta: se lee por páginas.
-  for (let desde = 0; ; desde += TAMANO_PAGINA) {
-    const { data, error } = await supabase
-      .from("variantes")
-      .select("codigo_ribi, precio_cop, iva_porcentaje")
-      .order("id")
-      .range(desde, desde + TAMANO_PAGINA - 1);
-    if (error) throw new Error(`No se pudo leer "variantes": ${error.message}`);
-    filas.push(...(data as unknown as VariantePrecio[]));
-    if (data.length < TAMANO_PAGINA) break;
-  }
-  return filas;
-}
-
-async function conConcurrencia<T>(
-  elementos: T[],
-  limite: number,
-  tarea: (elemento: T) => Promise<void>,
-): Promise<void> {
-  let siguiente = 0;
-  const trabajadores = Array.from(
-    { length: Math.min(limite, elementos.length) },
-    async () => {
-      while (siguiente < elementos.length) {
-        await tarea(elementos[siguiente++]);
-      }
-    },
-  );
-  await Promise.all(trabajadores);
-}
-
-function lista(titulo: string, codigos: string[]): void {
+function lista(titulo: string, elementos: string[]): void {
   console.log(
-    `${titulo} (${codigos.length})${codigos.length ? `: ${codigos.join(", ")}` : ": ninguna"}`,
+    `${titulo} (${elementos.length})${elementos.length ? `: ${elementos.join(", ")}` : ""}`,
+  );
+}
+
+export function resumen(calculo: Calculo, fichas: Map<string, Ficha>): void {
+  const variantes = (titulo: string, codigos: string[]) => {
+    console.log(`${titulo} (${codigos.length})`);
+    for (const f of filasDeVariantes(codigos, fichas)) {
+      console.log(`  - ${[f.producto, f.detalle, `código ${f.codigo}`].filter(Boolean).join(" · ")}`);
+    }
+  };
+  const cambian = (activa: boolean) =>
+    calculo.activas.filter((a) => a.activa === activa).map((a) => a.codigo_ribi);
+  const cambio = (c: { codigo_ribi: string; anterior: number | null; nuevo: number | null }) =>
+    `${c.codigo_ribi} ${precio(c.anterior)} → ${precio(c.nuevo)}`;
+  lista("Precios que cambian", calculo.cambios.map(cambio));
+  lista("Retenidos (más del 50 %), esperan aprobación en el panel", calculo.retenidos.map(cambio));
+  console.log(`Sin cambio (${calculo.sinCambio.length})`);
+  lista("Sin precio en Ribi", calculo.sinPrecio);
+  lista("Códigos de la web que no vinieron de Ribi", calculo.faltantes);
+  lista("Precio no válido en Ribi (con decimales o negativo)", calculo.invalidos);
+  lista(
+    "IVA que cambia",
+    calculo.ivas.map((i) => `${i.codigo_ribi} ${i.anterior ?? "sin IVA"} → ${i.nuevo}`),
+  );
+  lista("IVA no utilizable en Ribi (se conserva el de la web)", calculo.sinIva);
+  variantes("Presentaciones que pasan a inactivas", cambian(false));
+  variantes("Presentaciones que vuelven a estar activas", cambian(true));
+  variantes(
+    "Desactivaciones retenidas (más del 10 %): se deciden en el panel",
+    calculo.desactivacionesRetenidas,
   );
 }
 
 export async function main(argumentos: string[]): Promise<number> {
-  // 1. Solo se acepta --aplicar.
   const desconocidos = argumentos.filter((a) => a !== "--aplicar");
   if (desconocidos.length > 0) {
     console.error(
@@ -74,109 +60,47 @@ export async function main(argumentos: string[]): Promise<number> {
   }
   const aplicar = argumentos.includes("--aplicar");
 
-  // 2. Variables de entorno: se dice cuál falta o es inválida, nunca su valor.
   const env = process.env;
-  const requeridas = [
-    "NEXT_PUBLIC_SUPABASE_URL",
-    "SUPABASE_SECRET_KEY",
-    "RIBI_API_URL",
-    "RIBI_USER",
-    "RIBI_PASSWORD",
-    "RIBI_API_KEY",
-    "RIBI_PRICE_LIST",
-  ];
-  const faltantes = requeridas.filter((nombre) => !env[nombre]);
-  if (faltantes.length > 0) {
-    console.error(`Falta la variable de entorno: ${faltantes.join(", ")}.`);
-    return 1;
-  }
-  if (!/^[1-5]$/.test(env.RIBI_PRICE_LIST as string)) {
-    console.error("RIBI_PRICE_LIST debe ser un entero de 1 a 5.");
-    return 1;
-  }
-  const listaDePrecios = Number(env.RIBI_PRICE_LIST);
-
   try {
-    // 3. Referencias de Ribi: si falla, no se toca Supabase.
-    const ribi = crearClienteRibi({
-      url: env.RIBI_API_URL as string,
-      usuario: env.RIBI_USER as string,
-      clave: env.RIBI_PASSWORD as string,
-      apiKey: env.RIBI_API_KEY as string,
-    });
-    const { referencias, paginas } = await obtenerTodasLasReferencias(ribi);
+    // Se dice cuál variable falta o es inválida, nunca su valor.
+    const faltantes = ["NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SECRET_KEY"].filter((n) => !env[n]);
+    if (faltantes.length > 0) {
+      throw new Error(`Falta la variable de entorno: ${faltantes.join(", ")}.`);
+    }
+    const conexion = leerConexion(env);
+    const { listaPrecio } = leerParametros(env);
 
-    // 4. Variantes de Supabase.
-    const supabase = createClient(
-      env.NEXT_PUBLIC_SUPABASE_URL as string,
-      env.SUPABASE_SECRET_KEY as string,
-      { auth: { persistSession: false, autoRefreshToken: false } },
-    );
-    const variantes = await leerVariantes(supabase);
-
-    // 5 y 6. Cálculo y resumen.
-    const cambios = calcularCambiosDePrecio(variantes, referencias, listaDePrecios);
     console.log(
       aplicar
         ? "Modo: APLICAR (se escribe en Supabase)."
-        : "Modo: SIMULACIÓN (no se escribe nada). Usa --aplicar para escribir.",
+        : "Modo: SIMULACIÓN (no cambia precios). Usa --aplicar para escribir.",
     );
-    console.log(`Lista de precios de Ribisoft: ${listaDePrecios}`);
-    console.log(
-      `Referencias descargadas: ${referencias.length} (${paginas} páginas)`,
-    );
-    console.log(`Variantes en la base: ${variantes.length}`);
-    console.log(`Variantes a actualizar: ${cambios.aplicar.length}`);
-    console.log(`Variantes sin cambio: ${cambios.sinCambio}`);
-    lista("No encontradas en Ribi", cambios.noEncontradas);
-    lista("Precio o IVA inválido en Ribi", cambios.precioInvalido);
-    console.log(
-      `Cambio de más del 50 %, NO se aplican (${cambios.cambioGrande.length})${
-        cambios.cambioGrande.length
-          ? `: ${cambios.cambioGrande.map((c) => `${c.codigo_ribi} ${c.anterior} → ${c.nuevo}`).join(", ")}`
-          : ": ninguno"
-      }`,
-    );
-    lista("Inactivas en Ribi (igual se actualizan)", cambios.inactivasEnRibi);
+    console.log(`Lista de precios de Ribi: ${listaPrecio}`);
 
-    // 7. Sin --aplicar se termina aquí.
-    if (!aplicar) return 0;
-
-    // 8. Escritura: solo precio_cop, iva_porcentaje y precio_actualizado_en.
-    const ahora = new Date().toISOString();
-    const fallidas: string[] = [];
-    let actualizadas = 0;
-    await conConcurrencia(
-      cambios.aplicar,
-      PETICIONES_SIMULTANEAS,
-      async (cambio: CambioDePrecio) => {
-        const { data, error } = await supabase
-          .from("variantes")
-          .update({
-            precio_cop: cambio.precio_cop,
-            iva_porcentaje: cambio.iva_porcentaje,
-            precio_actualizado_en: ahora,
-          })
-          .eq("codigo_ribi", cambio.codigo_ribi)
-          .select("codigo_ribi");
-        if (error) {
-          fallidas.push(`${cambio.codigo_ribi} (${error.message})`);
-        } else if (data.length !== 1) {
-          fallidas.push(`${cambio.codigo_ribi} (no se encontró la fila)`);
-        } else {
-          actualizadas++;
-        }
-      },
-    );
-    console.log("");
-    console.log(`Variantes actualizadas: ${actualizadas}`);
-    console.log(
-      `Variantes que fallaron (${fallidas.length})${fallidas.length ? `: ${fallidas.join(", ")}` : ""}`,
-    );
-    return fallidas.length > 0 ? 1 : 0;
+    const cliente = crearClienteRibi(conexion);
+    const resultado = await sincronizarConRegistro({
+      supabase: createClient(
+        env.NEXT_PUBLIC_SUPABASE_URL as string,
+        env.SUPABASE_SECRET_KEY as string,
+        { auth: { persistSession: false, autoRefreshToken: false } },
+      ),
+      ribi: () => cliente,
+      lista: () => listaPrecio,
+      modo: aplicar ? "aplicacion" : "simulacion",
+      origen: "script",
+    });
+    if (!resultado.ok) {
+      console.error(`La sincronización falló (${resultado.codigo}). No se cambió ningún precio.`);
+      return 1;
+    }
+    resumen(resultado.calculo, resultado.fichas);
+    if (aplicar) {
+      console.log("Precios aplicados. La tienda puede tardar cerca de una hora en mostrarlos.");
+    }
+    return 0;
   } catch (error) {
-    // Los errores de Ribi solo traen code y message; nunca token ni credenciales.
-    console.error(mensaje(error));
+    // Aquí solo llegan errores de configuración: nombran la variable, no su valor.
+    console.error(error instanceof Error ? error.message : String(error));
     return 1;
   }
 }

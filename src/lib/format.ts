@@ -14,6 +14,17 @@ export function formatCOP(valor: number): string {
   return copFormatter.format(valor);
 }
 
+const variacionFormatter = new Intl.NumberFormat("es-CO", {
+  style: "percent",
+  maximumFractionDigits: 1,
+  signDisplay: "exceptZero",
+});
+
+/** 0.25 → "+25 %"; -0.5 → "-50 %". */
+export function formatVariacion(fraccion: number): string {
+  return variacionFormatter.format(fraccion);
+}
+
 const dateFormatters = {
   corta: new Intl.DateTimeFormat("es-CO", {
     timeZone: "America/Bogota",

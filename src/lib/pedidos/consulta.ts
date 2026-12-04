@@ -55,15 +55,11 @@ export function validarConsulta(cuerpo: unknown): ResultadoConsulta {
   return { datos: { numero, email, turnstileToken } };
 }
 
-// Los dos estados de Ribisoft son internos y vienen después del pago: para el
-// comprador, su pedido está pagado y en preparación.
 const EN_PREPARACION = "Pago confirmado. Estamos preparando tu pedido.";
 
 const ESTADOS: Record<EstadoPedido, string> = {
   pendiente_pago: "Pendiente de pago.",
   pagado: EN_PREPARACION,
-  enviado_a_ribisoft: EN_PREPARACION,
-  error_envio_ribisoft: EN_PREPARACION,
   enviado: "Tu pedido fue enviado.",
   entregado: "Tu pedido fue entregado.",
   vencido: "El plazo para pagar venció.",

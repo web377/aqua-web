@@ -50,6 +50,7 @@ export default async function PaginaEditarProducto({
           etiqueta: [v.presentacion, v.aroma].filter(Boolean).join(" · "),
           precio: v.precio_cop === null ? "Sin precio" : formatCOP(v.precio_cop),
           disponible: v.disponible,
+          inactivaEnRibi: v.ribi_activa === false,
         }))}
       />
     </>

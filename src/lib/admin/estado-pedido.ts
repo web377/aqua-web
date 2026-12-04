@@ -9,8 +9,6 @@ export type EstadoPedido =
   | "pagado"
   | "enviado"
   | "entregado"
-  | "enviado_a_ribisoft"
-  | "error_envio_ribisoft"
   | "vencido"
   | "cancelado";
 
@@ -46,14 +44,6 @@ export const CHIPS: Record<EstadoPedido, { texto: string; clases: string }> = {
   pagado: { texto: "Pagado", clases: "bg-green-100 text-green-900" },
   enviado: { texto: "Enviado", clases: "bg-indigo-100 text-indigo-900" },
   entregado: { texto: "Entregado", clases: "bg-teal-100 text-teal-900" },
-  enviado_a_ribisoft: {
-    texto: "Enviado a Ribisoft",
-    clases: "bg-sky-100 text-sky-900",
-  },
-  error_envio_ribisoft: {
-    texto: "Error de envío a Ribisoft",
-    clases: "bg-red-100 text-red-900",
-  },
   cancelado: {
     texto: "Cancelado",
     clases: "border border-gray-muted bg-white text-gray-text",
@@ -157,7 +147,7 @@ export const PESTANAS = [
   {
     id: "con_error",
     etiqueta: "Con error",
-    vacio: "No hay pedidos con error de envío a Ribisoft.",
+    vacio: "No hay pedidos con error de envío a Ribi.",
   },
   { id: "todos", etiqueta: "Todos", vacio: "Todavía no hay pedidos." },
 ] as const;
@@ -168,6 +158,7 @@ export type FiltroPestana =
   | { tipo: "pendientes_vigentes" }
   | { tipo: "vencidos" }
   | { tipo: "estados"; estados: EstadoPedido[] }
+  | { tipo: "error_ribi" }
   | { tipo: "todos" };
 
 /** Qué pedidos entran en cada pestaña. */
@@ -184,7 +175,8 @@ export function filtroDePestana(pestana: Pestana): FiltroPestana {
     case "entregados":
       return { tipo: "estados", estados: ["entregado"] };
     case "con_error":
-      return { tipo: "estados", estados: ["error_envio_ribisoft"] };
+      // No es un estado del pedido: se mira el envío a Ribi (ribi_estado).
+      return { tipo: "error_ribi" };
     case "todos":
       return { tipo: "todos" };
   }

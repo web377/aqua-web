@@ -85,6 +85,8 @@ export async function listarPedidos({
     );
   } else if (filtro.tipo === "estados") {
     consulta = consulta.in("estado", filtro.estados);
+  } else if (filtro.tipo === "error_ribi") {
+    consulta = consulta.eq("ribi_estado", "error");
   }
 
   // q solo puede ser un número de pedido (leerFiltros). La búsqueda por

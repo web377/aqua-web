@@ -41,8 +41,8 @@ export async function obtenerCatalogo(): Promise<{
 }> {
   "use cache";
   cacheLife("hours");
-  // El script de precios y el panel invalidarán la etiqueta "catalogo" en
-  // tareas posteriores, para no esperar a que venza la hora.
+  // El panel y el cron invalidan la etiqueta "catalogo" para no esperar a que
+  // venza la hora. El script de precios corre fuera de Next y no puede hacerlo.
   cacheTag("catalogo");
 
   const supabase = crearClientePublico();
@@ -74,7 +74,9 @@ export async function obtenerCatalogo(): Promise<{
   }));
   const productos: Producto[] = filas
     .flatMap((linea) =>
-      linea.productos.map(
+      // La política de la base oculta las variantes inactivas en Ribi: si no
+      // queda ninguna, el producto tampoco se muestra.
+      linea.productos.filter((p) => p.variantes.length > 0).map(
         (producto): Producto => ({
           slug: producto.slug,
           nombre: producto.nombre,

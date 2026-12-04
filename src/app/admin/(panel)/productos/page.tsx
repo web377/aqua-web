@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SearchX } from "lucide-react";
+import { Plus, SearchX } from "lucide-react";
 import { ListaProductos, type FilaProducto } from "@/components/admin/ListaProductos";
 import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { requerirAdmin } from "@/lib/admin/acceso";
@@ -49,7 +49,12 @@ export default async function PaginaProductos({
       destacado: p.destacado,
       variantes: p.variantes.map((v) => ({
         id: v.id,
-        etiqueta: [v.presentacion, v.aroma, `código ${v.codigo_ribi}`]
+        etiqueta: [
+          v.presentacion,
+          v.aroma,
+          `código ${v.codigo_ribi}`,
+          v.ribi_activa === false && "Inactiva en Ribi",
+        ]
           .filter(Boolean)
           .join(" · "),
         disponible: v.disponible,
@@ -63,9 +68,16 @@ export default async function PaginaProductos({
 
   return (
     <>
-      <h1 className="acento mb-6 text-3xl font-bold tracking-tight text-primary">
-        Productos
-      </h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="acento text-3xl font-bold tracking-tight text-primary">Productos</h1>
+        <Link
+          href="/admin/productos/agregar"
+          className="pulsable inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary"
+        >
+          <Plus aria-hidden="true" className="size-5" />
+          Agregar desde Ribi
+        </Link>
+      </div>
 
       {/* Formulario GET: los filtros quedan en la URL. */}
       <form
