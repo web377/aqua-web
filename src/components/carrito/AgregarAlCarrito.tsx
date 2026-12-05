@@ -49,13 +49,14 @@ export function AgregarAlCarrito({
         etiqueta="Cantidad"
         valor={cantidad}
         onChange={setCantidad}
+        redondeo="rounded-2xl"
       />
       <div>
         <button
           type="button"
           aria-haspopup="dialog"
           onClick={alAgregar}
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 py-2 font-semibold text-white focus-visible:outline-primary sm:w-auto"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-primary px-5 py-2 font-semibold text-white focus-visible:outline-primary sm:w-auto"
         >
           Agregar al carrito
         </button>

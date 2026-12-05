@@ -31,7 +31,7 @@ function Bloque({ bloque }: { bloque: BloqueLegal }) {
 }
 
 // El margen de desplazamiento evita que el encabezado fijo tape el título.
-const ancla = "scroll-mt-24 lg:scroll-mt-36";
+const ancla = "scroll-mt-24";
 
 export default function PaginaTerminos() {
   return (

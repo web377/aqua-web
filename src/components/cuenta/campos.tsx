@@ -9,7 +9,7 @@ export const claseControl = (error: string | undefined) =>
   `${control} ${error ? "border-brand-red" : "border-gray-muted"}`;
 
 export const claseError = "mt-1 text-sm font-semibold text-brand-red";
-export const claseTarjeta = "space-y-4 rounded-lg border border-gray-line bg-white p-4 sm:p-6";
+export const claseTarjeta = "space-y-4 rounded-2xl border border-gray-line bg-white p-4 sm:p-6";
 export const botonPrimario =
   "pulsable inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-80";
 export const botonSecundario =

@@ -44,7 +44,7 @@ ${terminos.intro.slice(1, 2).flatMap(lineasDe).join("\n")}
 
 - Nombre comercial: ${business.tradeName}
 - Responsable: ${business.legalName}, NIT ${business.nit}
-- Desde ${business.foundedYear}
+- Desde el año ${business.foundedYear}
 
 ## Qué vende
 

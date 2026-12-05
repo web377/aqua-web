@@ -80,7 +80,7 @@ export function Portada({
               aria-hidden="true"
               className="size-2 rounded-full bg-brand-red"
             />
-            Villavicencio · desde {business.foundedYear}
+            Villavicencio · desde el año {business.foundedYear}
           </p>
           <h1 className="text-3xl font-bold tracking-tight text-primary lg:text-5xl">
             Químicos, aseo y piscinas con domicilio en Villavicencio

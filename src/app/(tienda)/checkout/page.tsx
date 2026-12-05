@@ -8,8 +8,11 @@ export const metadata: Metadata = {
 
 export default function PaginaCheckout() {
   return (
-    <main id="contenido" className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">
-      <h1 className="acento mb-6 text-3xl font-bold text-primary">Finalizar pedido</h1>
+    <main id="contenido" className="group/pedido mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      {/* Con el pedido ya creado, el protagonista es el agradecimiento. */}
+      <h1 className="acento mb-6 text-3xl font-bold text-primary group-has-[[data-confirmacion]]/pedido:sr-only">
+        Finalizar pedido
+      </h1>
       <FormularioCheckout />
     </main>
   );

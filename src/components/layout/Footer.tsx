@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import Image from "next/image";
 import Link from "next/link";
 import { business, whatsappUrl } from "@content/business";
 import { ConfigurarCookies } from "@/components/analitica/ConfigurarCookies";
@@ -29,6 +30,14 @@ export async function Footer() {
     <footer className="bg-primary text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <section aria-labelledby="pie-negocio">
+          {/* Decorativo: el nombre está justo debajo. */}
+          <Image
+            src="/brand/logo-aqua-header.png"
+            alt=""
+            width={216}
+            height={120}
+            className="mb-4 h-20 w-auto"
+          />
           <h2 id="pie-negocio" className="mb-3 text-lg font-bold">
             {business.tradeName}
           </h2>

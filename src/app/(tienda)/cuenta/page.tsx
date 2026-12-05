@@ -31,7 +31,7 @@ export default async function PaginaMisPedidos() {
             <li key={p.numero} data-revelar style={retraso(i)}>
               <Link
                 href={`/cuenta/pedidos/${p.numero}`}
-                className="pulsable block rounded-xl border border-gray-line bg-white p-4 hover:border-primary"
+                className="pulsable block rounded-2xl border border-gray-line bg-white p-4 hover:border-primary"
               >
                 <span className="flex flex-wrap justify-between gap-2 font-bold tabular-nums text-primary">
                   <span>{p.numero}</span>

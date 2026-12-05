@@ -20,14 +20,13 @@ const MAXIMO_SUGERENCIAS = 6;
 type SearchFormProps = {
   /** Se usa para enlazar label e input; debe ser único en la página. */
   id: string;
-  autoFocus?: boolean;
   /** Al elegir una sugerencia: el encabezado de celular cierra su panel. */
   onNavegar?: () => void;
 };
 
 // Sigue siendo un formulario GET a /catalogo (funciona sin JavaScript); con
 // JavaScript agrega sugerencias con el patrón combobox de ARIA.
-export function SearchForm({ id, autoFocus, onNavegar }: SearchFormProps) {
+export function SearchForm({ id, onNavegar }: SearchFormProps) {
   const [texto, setTexto] = useState("");
   const [abierto, setAbierto] = useState(false);
   const [activa, setActiva] = useState(-1);
@@ -162,7 +161,6 @@ export function SearchForm({ id, autoFocus, onNavegar }: SearchFormProps) {
             type="search"
             placeholder="Buscar por nombre o código"
             autoComplete="off"
-            autoFocus={autoFocus}
             // El mismo tope que aplica /catalogo a la búsqueda.
             maxLength={100}
             role="combobox"
@@ -190,12 +188,12 @@ export function SearchForm({ id, autoFocus, onNavegar }: SearchFormProps) {
               const destino = event.relatedTarget;
               if (destino && !panelRef.current?.contains(destino)) cerrar();
             }}
-            className="h-11 min-w-0 flex-1 rounded-l-md border border-r-0 border-gray-muted bg-white px-3 text-base text-ink placeholder:text-gray-muted"
+            className="h-11 min-w-0 flex-1 rounded-l-full border border-r-0 border-gray-muted bg-white pl-5 pr-3 text-base text-ink placeholder:text-gray-muted"
           />
           <button
             type="submit"
             aria-label="Buscar"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-r-md bg-primary text-white focus-visible:outline-primary"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-r-full bg-primary pr-1 text-white focus-visible:outline-primary"
           >
             <Search aria-hidden="true" className="size-5" />
           </button>
@@ -206,7 +204,7 @@ export function SearchForm({ id, autoFocus, onNavegar }: SearchFormProps) {
           hidden={!visible}
           // Evita que el campo pierda el foco al pulsar sobre las sugerencias.
           onMouseDown={(event) => event.preventDefault()}
-          className="absolute inset-x-0 top-full z-50 mt-1 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-md border border-gray-line bg-white text-left shadow-lg"
+          className="absolute inset-x-0 top-full z-50 mt-1 max-h-[60dvh] overflow-y-auto overscroll-contain rounded-2xl border border-gray-line bg-white text-left shadow-lg"
         >
           {mensaje &&
             (!indice && !fallo ? (

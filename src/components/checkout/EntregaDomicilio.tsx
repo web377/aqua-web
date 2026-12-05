@@ -6,7 +6,6 @@
 // las coordenadas viajan en el cuerpo (POST) y no se registran.
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MapPin } from "lucide-react";
 import { business } from "@content/business";
 import {
   cargarGoogleMaps,
@@ -116,8 +115,6 @@ export function EntregaDomicilio({
   errorDireccion,
   errorUbicacion,
   claseCampo,
-  turnstileToken,
-  reiniciarTurnstile,
   onEscribir,
   onPunto,
   onReintentar,
@@ -131,8 +128,6 @@ export function EntregaDomicilio({
   errorDireccion?: string;
   errorUbicacion?: string;
   claseCampo: string;
-  turnstileToken: string;
-  reiniciarTurnstile: () => void;
   /** Texto escrito a mano: un punto que salió de ese texto deja de valer. */
   onEscribir: (direccion: string) => void;
   /** Punto nuevo; con "direccion" si además se eligió una sugerencia. */
@@ -144,7 +139,6 @@ export function EntregaDomicilio({
   const [sugerencias, setSugerencias] = useState<Prediccion[]>([]);
   const [abierto, setAbierto] = useState(false);
   const [activa, setActiva] = useState(-1);
-  const [ubicando, setUbicando] = useState(false);
   const [aviso, setAviso] = useState("");
 
   const contenedorMapa = useRef<HTMLDivElement>(null);
@@ -186,7 +180,7 @@ export function EntregaDomicilio({
       if (anterior) mapa.current?.marcador?.setPosition(anterior);
       return;
     }
-    // Una respuesta pendiente (sugerencia o Ubicar) ya no debe mover el pin.
+    // Una respuesta pendiente (una sugerencia) ya no debe mover el pin.
     turno.current += 1;
     setAviso("");
     avisarPunto({ lat, lng }, { manual: true });
@@ -279,7 +273,7 @@ export function EntregaDomicilio({
           if (mio !== turno.current) return;
           setSugerencias(suggestions.flatMap((s) => s.placePrediction ?? []));
         },
-        // Sin sugerencias queda el botón "Ubicar en el mapa".
+        // Sin sugerencias queda marcar el punto en el mapa.
         () => mio === turno.current && setSugerencias([]),
       );
     }, PAUSA_SUGERENCIAS_MS);
@@ -304,52 +298,8 @@ export function EntregaDomicilio({
     } catch {
       if (mio !== turno.current) return;
       onEscribir(texto);
-      setAviso("No pudimos ubicar esa sugerencia. Usa el botón Ubicar o marca el mapa.");
+      setAviso("No pudimos ubicar esa sugerencia. Marca tu casa tocando el mapa.");
     }
-  }
-
-  async function ubicar() {
-    if (ubicando) return;
-    descartarSugerencias();
-    const mio = turno.current;
-    const texto = direccion.trim();
-    if (texto.length < 5) {
-      setAviso("Escribe la dirección completa para ubicarla.");
-      return;
-    }
-    if (!turnstileToken) {
-      setAviso("Completa la verificación del final del formulario y vuelve a intentarlo.");
-      return;
-    }
-    setUbicando(true);
-    setAviso("");
-    let mensaje = "";
-    try {
-      const r = await fetch("/api/domicilio/ubicar", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ direccion: texto, turnstileToken }),
-        cache: "no-store",
-      });
-      if (r.ok) {
-        const p = (await r.json()) as Punto;
-        // Si mientras tanto se cambió la dirección, este punto ya no sirve.
-        if (mio === turno.current) onPunto({ lat: p.lat, lng: p.lng }, { manual: false });
-      } else if (r.status === 404) {
-        mensaje =
-          "No encontramos esa dirección en Villavicencio. Agrega el barrio o elige una sugerencia.";
-      } else if (r.status === 403) {
-        mensaje = "No pudimos verificar la solicitud. Intenta de nuevo.";
-      } else {
-        mensaje = "No pudimos ubicar la dirección. Intenta de nuevo.";
-      }
-    } catch {
-      mensaje = "No pudimos ubicar la dirección. Intenta de nuevo.";
-    }
-    // Un token sirve una sola vez; el pedido necesitará otro.
-    reiniciarTurnstile();
-    setUbicando(false);
-    setAviso(mensaje);
   }
 
   const expandido = abierto && sugerencias.length > 0;
@@ -364,10 +314,9 @@ export function EntregaDomicilio({
       const total = sugerencias.length;
       setActiva(marcada < 0 ? (paso === 1 ? 0 : total - 1) : (marcada + paso + total) % total);
     } else if (evento.key === "Enter") {
-      // En este campo Enter ubica la dirección; no envía el pedido.
+      // En este campo Enter elige la sugerencia marcada; no envía el pedido.
       evento.preventDefault();
       if (expandido && marcada >= 0) void elegir(sugerencias[marcada]);
-      else void ubicar();
     } else if (evento.key === "Escape" && expandido) {
       evento.preventDefault();
       cerrar();
@@ -445,24 +394,10 @@ export function EntregaDomicilio({
             {errorDireccion}
           </p>
         )}
-      </div>
-
-      <div>
-        <button
-          type="button"
-          onClick={() => void ubicar()}
-          disabled={ubicando}
-          className="inline-flex min-h-11 items-center gap-2 rounded-md border border-primary px-4 font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-80"
-        >
-          <MapPin aria-hidden="true" className="size-5" />
-          {ubicando ? "Ubicando…" : "Ubicar en el mapa"}
-        </button>
         <div aria-live="polite">
           {aviso && <p className="mt-2 text-sm font-semibold text-brand-red">{aviso}</p>}
           {falloMapa && (
-            <p className="mt-2 text-sm text-gray-text">
-              No pudimos cargar el mapa ni las sugerencias.
-            </p>
+            <p className="mt-2 text-sm text-gray-text">No pudimos cargar el mapa ni las sugerencias.</p>
           )}
         </div>
       </div>

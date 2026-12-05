@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTurnstile } from "@/components/turnstile/useTurnstile";
+import { Cargando, Hueso } from "@/components/ui/Esqueleto";
 import { DetalleDelPedido } from "./DetalleDelPedido";
+import { DetalleEsqueleto } from "./DetalleEsqueleto";
 import {
   ORDEN_CAMPOS_CONSULTA,
   validarConsulta,
@@ -98,7 +100,7 @@ export function FormularioConsulta() {
         method="post"
         onSubmit={enviar}
         noValidate
-        className="space-y-4 rounded-lg border border-gray-line bg-white p-4 sm:p-6"
+        className="space-y-4 rounded-2xl border border-gray-line bg-white p-4 sm:p-6"
       >
         <div>
           <label htmlFor="campo-numero" className="mb-1 block font-semibold text-ink">
@@ -196,6 +198,15 @@ export function FormularioConsulta() {
         </button>
       </form>
 
+      {enviando && (
+        <Cargando
+          texto="Consultando tu pedido"
+          className="rounded-2xl border border-gray-line bg-white p-4 sm:p-6"
+        >
+          <Hueso className="h-7 w-52" />
+          <DetalleEsqueleto />
+        </Cargando>
+      )}
       {pedido && <Resultado pedido={pedido} />}
     </div>
   );
@@ -209,7 +220,7 @@ function Resultado({ pedido }: { pedido: ResumenPedido }) {
   return (
     <section
       aria-labelledby="resultado-pedido"
-      className="rounded-lg border border-gray-line bg-white p-4 sm:p-6"
+      className="rounded-2xl border border-gray-line bg-white p-4 sm:p-6"
     >
       <h2
         id="resultado-pedido"

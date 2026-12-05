@@ -62,6 +62,24 @@ function crearEmbed(post: PostInstagram) {
   return celda;
 }
 
+// Una etiqueta que falló nunca vuelve a cargar y, si se queda, impide pedir otra:
+// por eso se quita. Se reintenta una sola vez y solo si aún hay embeds en la
+// página (si no, se retiró el consentimiento o la persona ya salió).
+function cargarScript(reintentar: boolean) {
+  const script = document.createElement("script");
+  script.src = SCRIPT;
+  script.async = true;
+  // Cubre los embeds creados mientras el script todavía estaba en camino.
+  script.onload = () => window.instgrm?.Embeds.process();
+  script.onerror = () => {
+    script.remove();
+    if (reintentar && document.querySelector("blockquote.instagram-media")) {
+      cargarScript(false);
+    }
+  };
+  document.body.append(script);
+}
+
 export function SeccionInstagram() {
   const { decision } = useSyncExternalStore(subscribir, leerEstado, leerEstadoServidor);
   const aceptado = decision === "aceptado";
@@ -90,10 +108,7 @@ export function SeccionInstagram() {
     if (window.instgrm) {
       window.instgrm.Embeds.process();
     } else if (!document.querySelector(`script[src="${SCRIPT}"]`)) {
-      const script = document.createElement("script");
-      script.src = SCRIPT;
-      script.async = true;
-      document.body.append(script);
+      cargarScript(true);
     }
     // Al retirar el consentimiento se quitan los embeds.
     return () => destino.replaceChildren();

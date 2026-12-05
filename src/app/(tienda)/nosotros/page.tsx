@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Nosotros",
     alternates: canonica("/nosotros"),
-    description: `${business.tradeName} es una empresa de ${address.city} que desde ${business.foundedYear} vende ${nombres}.`,
+    description: `${business.tradeName} es una empresa de ${address.city} que desde el año ${business.foundedYear} vende ${nombres}.`,
   };
 }
 
@@ -49,7 +49,7 @@ export default async function PaginaNosotros() {
           Nosotros
         </h1>
         <p className="text-lg text-gray-text">
-          {business.tradeName} es una empresa de {address.city} que desde{" "}
+          {business.tradeName} es una empresa de {address.city} que desde el año{" "}
           {business.foundedYear} vende productos químicos, de aseo y para piscinas
           para hogares, negocios e instituciones.
         </p>

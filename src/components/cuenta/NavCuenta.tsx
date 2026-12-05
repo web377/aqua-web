@@ -29,7 +29,7 @@ export function NavCuenta() {
               <Link
                 href={href}
                 aria-current={activa ? "page" : undefined}
-                className={`pulsable flex h-full min-h-20 flex-col items-start justify-center gap-2 rounded-xl border p-3 font-semibold md:min-h-16 md:flex-row md:items-center md:justify-start md:gap-3 ${
+                className={`pulsable flex h-full min-h-20 flex-col items-start justify-center gap-2 rounded-2xl border p-3 font-semibold md:min-h-16 md:flex-row md:items-center md:justify-start md:gap-3 ${
                   activa
                     ? "border-primary bg-primary text-white"
                     : "border-gray-line bg-white text-primary hover:border-primary"

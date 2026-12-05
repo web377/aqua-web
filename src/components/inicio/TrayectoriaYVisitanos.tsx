@@ -19,7 +19,7 @@ export async function TrayectoriaYVisitanos() {
       <div className={`${contenedor} grid gap-10 lg:grid-cols-2 lg:items-center`}>
         <div data-revelar>
           <p className="text-5xl font-bold tracking-tight text-primary">
-            Desde {business.foundedYear}
+            Desde el año {business.foundedYear}
           </p>
           <p className="mt-3 max-w-md text-xl text-gray-text">
             {anios} {anios === 1 ? "año" : "años"} atendiendo a hogares y

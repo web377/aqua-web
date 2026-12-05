@@ -1,9 +1,9 @@
 import "server-only";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { cache } from "react";
+import { esSesionDeAdmin } from "@/lib/admin/acceso";
 import { crearClienteSesion } from "@/lib/supabase/sesion";
 
-// Cualquier usuario con sesión es cliente de su propia cuenta, también un admin.
 export const usuarioDeSesion = cache(async () => {
   const supabase = await crearClienteSesion();
   // getUser valida el token contra el servidor de Supabase; getSession no.
@@ -23,10 +23,20 @@ export async function requerirCliente() {
   return usuario;
 }
 
+/**
+ * El usuario de la sesión cuando es un cliente. Una sesión de administrador no se
+ * trata como cliente en la tienda.
+ */
+export async function clienteDeSesion() {
+  const usuario = await usuarioDeSesion();
+  if (!usuario || (await esSesionDeAdmin(usuario))) return null;
+  return usuario;
+}
+
 /** Para el checkout: si la sesión no se puede comprobar, se compra como invitado. */
 export async function idDeSesion(): Promise<string | null> {
   try {
-    return (await usuarioDeSesion())?.id ?? null;
+    return (await clienteDeSesion())?.id ?? null;
   } catch (error) {
     unstable_rethrow(error);
     console.error("cuenta: no se pudo comprobar la sesión");

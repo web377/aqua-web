@@ -26,7 +26,7 @@ export default async function PaginaMiPedido({
       >
         Volver a mis pedidos
       </Link>
-      <section className="mt-2 rounded-lg border border-gray-line bg-white p-4 sm:p-6">
+      <section className="mt-2 rounded-2xl border border-gray-line bg-white p-4 sm:p-6">
         <h1 className="acento text-2xl font-bold tabular-nums text-primary">Pedido {pedido.numero}</h1>
         <DetalleDelPedido pedido={pedido} />
       </section>

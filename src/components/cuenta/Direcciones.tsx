@@ -71,7 +71,7 @@ export function Direcciones({ direcciones }: { direcciones: DireccionGuardada[] 
       )}
       <ul className="space-y-3">
         {direcciones.map((d) => (
-          <li key={d.id} className="rounded-lg border border-gray-line bg-white p-4">
+          <li key={d.id} className="rounded-2xl border border-gray-line bg-white p-4">
             <p className="break-words font-semibold">{d.direccion}</p>
             <p className="text-gray-text">
               {d.ciudad}, {d.departamento}

@@ -1,8 +1,10 @@
 "use client";
 
+import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -205,6 +207,73 @@ const control =
 
 function claseControl(error: string | undefined) {
   return `${control} ${error ? "border-brand-red" : "border-gray-muted"}`;
+}
+
+const sinMovimiento = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * Cambio del panel de entrega: el que sale se desvanece, el que entra aparece y lo
+ * que está debajo se desliza a su nuevo sitio, sin saltos. Solo anima opacity y
+ * transform.
+ */
+function useTransicionDeEntrega(metodo: Metodo) {
+  // visible: el panel que está en pantalla; va detrás de metodo mientras sale.
+  const [visible, setVisible] = useState(metodo);
+  const panel = useRef<HTMLDivElement>(null);
+  const debajo = useRef<HTMLElement>(null);
+  const posicionPrevia = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (metodo === visible) return;
+    let vigente = true;
+    // Recoger en tienda no tiene panel: no hay nada que desvanecer.
+    const salida =
+      visible === "recoger_en_tienda" || sinMovimiento()
+        ? undefined
+        : panel.current?.animate(
+            [
+              { opacity: 1, transform: "none" },
+              { opacity: 0, transform: "translateY(-8px)" },
+            ],
+            { duration: 150, easing: "ease-out", fill: "forwards" },
+          );
+    Promise.resolve(salida?.finished).then(
+      () => {
+        if (!vigente) return;
+        posicionPrevia.current = debajo.current?.getBoundingClientRect().top ?? null;
+        setVisible(metodo);
+      },
+      // La animación se canceló porque se volvió a cambiar de método.
+      () => {},
+    );
+    return () => {
+      vigente = false;
+      salida?.cancel();
+    };
+  }, [metodo, visible]);
+
+  useLayoutEffect(() => {
+    const antes = posicionPrevia.current;
+    posicionPrevia.current = null;
+    if (antes === null || sinMovimiento()) return;
+    const opciones = { duration: 200, easing: "ease-out" };
+    panel.current?.animate(
+      [
+        { opacity: 0, transform: "translateY(8px)" },
+        { opacity: 1, transform: "none" },
+      ],
+      opciones,
+    );
+    const despues = debajo.current?.getBoundingClientRect().top;
+    if (despues !== undefined && despues !== antes) {
+      debajo.current?.animate(
+        [{ transform: `translateY(${antes - despues}px)` }, { transform: "none" }],
+        opciones,
+      );
+    }
+  }, [visible]);
+
+  return { visible, panel, debajo };
 }
 
 type PropsControl = {
@@ -461,6 +530,10 @@ function Formulario({
   const envio = valores.metodoEntrega === "envio_otra_ciudad";
   const domicilio = valores.metodoEntrega === "domicilio";
   const { cotizacion, reintentar } = useCotizacion(domicilio ? valores.punto : null);
+  const { visible, panel, debajo } = useTransicionDeEntrega(valores.metodoEntrega);
+  // Mientras se recalcula el domicilio se deja el valor anterior: el total no
+  // baja y vuelve a subir.
+  const [ultimoResumen, setUltimoResumen] = useState<{ texto: string; valor: number } | null>(null);
   const departamento = ciudades.departamentos.find((d) => d.id === valores.departamentoId);
   const opcionesCiudad = (departamento?.ciudades ?? []).filter(
     (c) => !(departamento?.id === DEPARTAMENTO_META && c.id === CIUDAD_VILLAVICENCIO),
@@ -493,8 +566,11 @@ function Formulario({
     }));
   }
 
+  // Desplazamiento suave hasta el campo, y el foco en él.
   function enfocar(campo: string) {
-    document.getElementById(`campo-${campo}`)?.focus();
+    const elemento = document.getElementById(`campo-${campo}`);
+    elemento?.focus({ preventScroll: true });
+    elemento?.scrollIntoView({ block: "center", behavior: sinMovimiento() ? "auto" : "smooth" });
   }
 
   // Cuando Turnstile entrega el token, su error deja de tener sentido.
@@ -617,11 +693,23 @@ function Formulario({
     }
   }
 
-  const resumenDomicilio = resumirDomicilio(cotizacion, subtotalCop);
+  const calculando = domicilio && cotizacion.estado === "calculando";
+  const resumenActual = resumirDomicilio(cotizacion, subtotalCop);
+  if (!calculando) {
+    const conValor =
+      cotizacion.estado === "con_tarifa" || cotizacion.estado === "fuera_de_zonas";
+    const nuevo = conValor ? resumenActual : null;
+    if (nuevo?.texto !== ultimoResumen?.texto || nuevo?.valor !== ultimoResumen?.valor) {
+      setUltimoResumen(nuevo);
+    }
+  }
+  const resumenDomicilio = (calculando && ultimoResumen) || resumenActual;
+  const claseCifra = `tabular-nums transition-opacity duration-200 ease-out ${calculando ? "opacity-60" : ""}`;
 
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
+    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <RegistrarAlMostrar nombre="begin_checkout" productos={productosDeEvento(filas)} />
+      {enviando && <CreandoPedido />}
       {/* method="post": si se envía antes de que cargue el JavaScript, el
           navegador no pone los datos en la URL. */}
       <form method="post" onSubmit={enviar} noValidate className="space-y-6">
@@ -738,126 +826,22 @@ function Formulario({
             />
           </div>
 
-          {domicilio && (
-            <div className="mt-4 space-y-4">
-              <EntregaDomicilio
-                direccion={valores.direccion}
-                punto={valores.punto}
-                puntoManual={valores.puntoManual}
-                cotizacion={cotizacion}
-                subtotalCop={subtotalCop}
-                errorDireccion={errores.direccion}
-                errorUbicacion={errores.ubicacion}
-                claseCampo={claseControl(errores.direccion)}
-                turnstileToken={tokenTurnstile}
-                reiniciarTurnstile={reiniciarTurnstile}
-                onEscribir={(direccion) => cambiar("direccion", direccion)}
-                onPunto={ubicarEn}
-                onReintentar={reintentar}
-              />
-              <Campo
-                campo="indicaciones"
-                etiqueta="Indicaciones (opcional)"
-                error={errores.indicaciones}
-              >
-                {(p) => (
-                  <textarea
-                    {...p}
-                    name="indicaciones"
-                    rows={3}
-                    maxLength={300}
-                    value={valores.indicaciones}
-                    onChange={(e) => cambiar("indicaciones", e.target.value)}
-                    className={`${claseControl(errores.indicaciones)} py-2`}
-                  />
-                )}
-              </Campo>
-            </div>
-          )}
-
-          {envio && (
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              {direcciones.length > 0 && (
-                <div className="sm:col-span-2">
-                  <Campo campo="direccionGuardada" etiqueta="Dirección guardada">
-                    {(p) => (
-                      <select
-                        {...p}
-                        value={direccionElegida}
-                        onChange={(e) => elegirDireccion(e.target.value)}
-                        className={claseControl(undefined)}
-                      >
-                        <option value="">Escribir otra dirección</option>
-                        {direcciones.map((d) => (
-                          <option key={d.id} value={d.id}>
-                            {d.direccion}, {d.ciudad}
-                          </option>
-                        ))}
-                      </select>
-                    )}
-                  </Campo>
-                </div>
-              )}
-              <Campo campo="departamentoId" etiqueta="Departamento" error={errores.departamentoId}>
-                {(p) => (
-                  <select
-                    {...p}
-                    name="departamentoId"
-                    autoComplete="address-level1"
-                    value={valores.departamentoId}
-                    onChange={(e) => {
-                      setValores((v) => ({ ...v, departamentoId: e.target.value, ciudadId: "" }));
-                      setErrores((er) => ({ ...er, departamentoId: undefined, ciudadId: undefined }));
-                    }}
-                    className={claseControl(errores.departamentoId)}
-                  >
-                    <option value="">Selecciona…</option>
-                    {ciudades.departamentos.map((d) => (
-                      <option key={d.id} value={d.id}>
-                        {d.nombre}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </Campo>
-              <Campo campo="ciudadId" etiqueta="Ciudad" error={errores.ciudadId}>
-                {(p) => (
-                  <select
-                    {...p}
-                    name="ciudadId"
-                    autoComplete="address-level2"
-                    disabled={!departamento}
-                    value={valores.ciudadId}
-                    onChange={(e) => cambiar("ciudadId", e.target.value)}
-                    className={claseControl(errores.ciudadId)}
-                  >
-                    <option value="">
-                      {departamento ? "Selecciona…" : "Primero elige el departamento"}
-                    </option>
-                    {opcionesCiudad.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.nombre}
-                      </option>
-                    ))}
-                  </select>
-                )}
-              </Campo>
-              <div className="sm:col-span-2">
-                <Campo campo="direccion" etiqueta="Dirección" error={errores.direccion}>
-                  {(p) => (
-                    <input
-                      {...p}
-                      name="direccion"
-                      type="text"
-                      autoComplete="street-address"
-                      value={valores.direccion}
-                      onChange={(e) => cambiar("direccion", e.target.value)}
-                      className={claseControl(errores.direccion)}
-                    />
-                  )}
-                </Campo>
-              </div>
-              <div className="sm:col-span-2">
+          <div key={visible} ref={panel}>
+            {visible === "domicilio" && (
+              <div className="mt-4 space-y-4">
+                <EntregaDomicilio
+                  direccion={valores.direccion}
+                  punto={valores.punto}
+                  puntoManual={valores.puntoManual}
+                  cotizacion={cotizacion}
+                  subtotalCop={subtotalCop}
+                  errorDireccion={errores.direccion}
+                  errorUbicacion={errores.ubicacion}
+                  claseCampo={claseControl(errores.direccion)}
+                  onEscribir={(direccion) => cambiar("direccion", direccion)}
+                  onPunto={ubicarEn}
+                  onReintentar={reintentar}
+                />
                 <Campo
                   campo="indicaciones"
                   etiqueta="Indicaciones (opcional)"
@@ -876,15 +860,119 @@ function Formulario({
                   )}
                 </Campo>
               </div>
-              <p className="rounded-md bg-neutral p-3 text-sm text-gray-text sm:col-span-2">
-                El flete lo pagas tú y lo coordinamos contigo por WhatsApp. Aqua no lo cobra en la
-                tienda en línea.
-              </p>
-            </div>
-          )}
+            )}
+
+            {visible === "envio_otra_ciudad" && (
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {direcciones.length > 0 && (
+                  <div className="sm:col-span-2">
+                    <Campo campo="direccionGuardada" etiqueta="Dirección guardada">
+                      {(p) => (
+                        <select
+                          {...p}
+                          value={direccionElegida}
+                          onChange={(e) => elegirDireccion(e.target.value)}
+                          className={claseControl(undefined)}
+                        >
+                          <option value="">Escribir otra dirección</option>
+                          {direcciones.map((d) => (
+                            <option key={d.id} value={d.id}>
+                              {d.direccion}, {d.ciudad}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </Campo>
+                  </div>
+                )}
+                <Campo campo="departamentoId" etiqueta="Departamento" error={errores.departamentoId}>
+                  {(p) => (
+                    <select
+                      {...p}
+                      name="departamentoId"
+                      autoComplete="address-level1"
+                      value={valores.departamentoId}
+                      onChange={(e) => {
+                        setValores((v) => ({ ...v, departamentoId: e.target.value, ciudadId: "" }));
+                        setErrores((er) => ({ ...er, departamentoId: undefined, ciudadId: undefined }));
+                      }}
+                      className={claseControl(errores.departamentoId)}
+                    >
+                      <option value="">Selecciona…</option>
+                      {ciudades.departamentos.map((d) => (
+                        <option key={d.id} value={d.id}>
+                          {d.nombre}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </Campo>
+                <Campo campo="ciudadId" etiqueta="Ciudad" error={errores.ciudadId}>
+                  {(p) => (
+                    <select
+                      {...p}
+                      name="ciudadId"
+                      autoComplete="address-level2"
+                      disabled={!departamento}
+                      value={valores.ciudadId}
+                      onChange={(e) => cambiar("ciudadId", e.target.value)}
+                      className={claseControl(errores.ciudadId)}
+                    >
+                      <option value="">
+                        {departamento ? "Selecciona…" : "Primero elige el departamento"}
+                      </option>
+                      {opcionesCiudad.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.nombre}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </Campo>
+                <div className="sm:col-span-2">
+                  <Campo campo="direccion" etiqueta="Dirección" error={errores.direccion}>
+                    {(p) => (
+                      <input
+                        {...p}
+                        name="direccion"
+                        type="text"
+                        autoComplete="street-address"
+                        value={valores.direccion}
+                        onChange={(e) => cambiar("direccion", e.target.value)}
+                        className={claseControl(errores.direccion)}
+                      />
+                    )}
+                  </Campo>
+                </div>
+                <div className="sm:col-span-2">
+                  <Campo
+                    campo="indicaciones"
+                    etiqueta="Indicaciones (opcional)"
+                    error={errores.indicaciones}
+                  >
+                    {(p) => (
+                      <textarea
+                        {...p}
+                        name="indicaciones"
+                        rows={3}
+                        maxLength={300}
+                        value={valores.indicaciones}
+                        onChange={(e) => cambiar("indicaciones", e.target.value)}
+                        className={`${claseControl(errores.indicaciones)} py-2`}
+                      />
+                    )}
+                  </Campo>
+                </div>
+                <p className="rounded-md bg-neutral p-3 text-sm text-gray-text sm:col-span-2">
+                  El flete lo pagas tú y lo coordinamos contigo por WhatsApp. Aqua no lo cobra en la
+                  tienda en línea.
+                </p>
+              </div>
+            )}
+          </div>
         </fieldset>
 
-        <section className={tarjeta}>
+        <section ref={debajo} className={tarjeta}>
           <div>
             <div className="flex items-start gap-3">
               <input
@@ -990,17 +1078,7 @@ function Formulario({
           <button type="submit" disabled={enviando || hayProblemas} className={`${botonPrincipal} mt-3`}>
             {enviando ? (
               <>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="size-5 motion-safe:animate-spin"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                >
-                  <circle cx="12" cy="12" r="9" opacity="0.3" />
-                  <path d="M21 12a9 9 0 0 0-9-9" strokeLinecap="round" />
-                </svg>
+                <Girando className="size-5" />
                 Creando pedido…
               </>
             ) : (
@@ -1012,6 +1090,7 @@ function Formulario({
 
       <aside
         aria-labelledby="resumen-checkout"
+        // Fijo al bajar por el formulario, debajo del encabezado.
         className={`${tarjeta} lg:sticky lg:top-24`}
       >
         <h2 id="resumen-checkout" className="mb-3 text-xl font-bold text-primary">
@@ -1045,13 +1124,13 @@ function Formulario({
           </div>
           <div className="flex items-baseline justify-between gap-2">
             <dt>{envio ? "Flete" : domicilio ? "Domicilio" : "Recoges en tienda"}</dt>
-            <dd className="font-semibold tabular-nums">
+            <dd className={`font-semibold ${claseCifra}`}>
               {envio ? "por coordinar" : domicilio ? resumenDomicilio.texto : formatCOP(0)}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-2 border-t border-gray-line pt-2">
             <dt className="font-semibold">Total</dt>
-            <dd className="text-2xl font-bold tabular-nums text-primary">
+            <dd className={`text-2xl font-bold text-primary ${claseCifra}`}>
               {formatCOP(subtotalCop + (domicilio ? resumenDomicilio.valor : 0))}
             </dd>
           </div>
@@ -1132,8 +1211,10 @@ function OpcionEntrega({
 
 function ConfirmacionPedido({ confirmacion }: { confirmacion: Confirmacion }) {
   const titulo = useRef<HTMLHeadingElement>(null);
+  // La confirmación empieza arriba aunque el pedido se enviara desde el final.
   useEffect(() => {
-    titulo.current?.focus();
+    window.scrollTo(0, 0);
+    titulo.current?.focus({ preventScroll: true });
   }, []);
 
   const mensaje = mensajeWhatsappPedido(confirmacion);
@@ -1149,16 +1230,22 @@ function ConfirmacionPedido({ confirmacion }: { confirmacion: Confirmacion }) {
   const soloProductos = confirmacion.metodo !== "domicilio" || confirmacion.domicilioPorCoordinar;
 
   return (
-    <section aria-labelledby="titulo-confirmacion" className={`${tarjeta} max-w-2xl`}>
+    <section
+      data-confirmacion
+      aria-labelledby="titulo-confirmacion"
+      className="aparecer mx-auto max-w-xl rounded-2xl border border-gray-line bg-white p-6 text-center shadow-suave sm:p-8"
+    >
+      <CircleCheck aria-hidden="true" strokeWidth={1.5} className="mx-auto size-16 text-green-700" />
       <h2
         id="titulo-confirmacion"
         ref={titulo}
         tabIndex={-1}
-        className="mb-4 text-2xl font-bold text-primary"
+        className="mt-4 text-2xl font-bold text-primary"
       >
-        Pedido {confirmacion.numero} creado
+        ¡Gracias por tu pedido!
       </h2>
-      <dl className="mb-4 space-y-2">
+      <p className="mt-1 text-lg tabular-nums">Pedido {confirmacion.numero} creado</p>
+      <dl className="my-5 space-y-2 border-y border-gray-line py-4 text-left">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <dt>{soloProductos ? "Total en productos" : "Total"}</dt>
           <dd className="text-xl font-bold tabular-nums text-primary">
@@ -1173,10 +1260,40 @@ function ConfirmacionPedido({ confirmacion }: { confirmacion: Confirmacion }) {
       <p className="mb-4 text-gray-text">
         Continúa en WhatsApp para recibir el link de pago. Tienes 24 horas para pagar.
       </p>
-      <a href={whatsappUrl(mensaje)} className={botonPrincipal}>
+      <a href={whatsappUrl(mensaje)} className={`${botonPrincipal} pulsable`}>
         Continuar en WhatsApp
       </a>
     </section>
+  );
+}
+
+// Cubre la página mientras se crea el pedido, hasta que aparece la confirmación.
+function CreandoPedido() {
+  return (
+    <div
+      role="status"
+      className="aparecer fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-white/95 px-4 text-center"
+    >
+      <Girando className="size-14 text-primary" />
+      <p className="text-xl font-bold text-primary">Creando tu pedido…</p>
+      <p className="text-gray-text">No cierres esta página.</p>
+    </div>
+  );
+}
+
+function Girando({ className }: { className: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className={`motion-safe:animate-spin ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+    >
+      <circle cx="12" cy="12" r="9" opacity="0.3" />
+      <path d="M21 12a9 9 0 0 0-9-9" strokeLinecap="round" />
+    </svg>
   );
 }
 
@@ -1186,7 +1303,7 @@ function Esqueleto() {
       <p role="status" className="sr-only">
         Cargando tu pedido
       </p>
-      <div aria-hidden="true" className="grid gap-8 lg:grid-cols-[1fr_24rem]">
+      <div aria-hidden="true" className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-4">
           {[0, 1].map((i) => (
             <Hueso key={i} className="h-40 rounded-lg" />

@@ -11,10 +11,12 @@ type Props = {
   ocultarEtiqueta?: boolean;
   valor: number;
   onChange: (cantidad: number) => void;
+  /** Redondeo de botones y campo; la ficha del producto usa uno mayor. */
+  redondeo?: string;
 };
 
 const boton =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-gray-muted bg-white text-xl font-semibold text-primary disabled:cursor-not-allowed disabled:text-gray-muted";
+  "inline-flex size-11 shrink-0 items-center justify-center border border-gray-muted bg-white text-xl font-semibold text-primary disabled:cursor-not-allowed disabled:text-gray-muted";
 
 // Selector de 1 a 99 con botones − y +. Mientras se escribe, el texto puede
 // estar vacío o a medias; solo se avisa un valor cuando es una cantidad válida.
@@ -24,6 +26,7 @@ export function SelectorCantidad({
   ocultarEtiqueta,
   valor,
   onChange,
+  redondeo = "rounded-md",
 }: Props) {
   const [texto, setTexto] = useState(String(valor));
   const [valorPrevio, setValorPrevio] = useState(valor);
@@ -47,7 +50,7 @@ export function SelectorCantidad({
           aria-label="Disminuir cantidad"
           disabled={valor <= 1}
           onClick={() => onChange(valor - 1)}
-          className={boton}
+          className={`${boton} ${redondeo}`}
         >
           <span aria-hidden="true">−</span>
         </button>
@@ -68,14 +71,14 @@ export function SelectorCantidad({
             }
           }}
           onBlur={() => setTexto(String(valor))}
-          className="h-11 w-16 rounded-md border border-gray-muted bg-white px-2 text-center text-base tabular-nums text-ink"
+          className={`h-11 w-16 ${redondeo} border border-gray-muted bg-white px-2 text-center text-base tabular-nums text-ink`}
         />
         <button
           type="button"
           aria-label="Aumentar cantidad"
           disabled={valor >= MAX_CANTIDAD}
           onClick={() => onChange(valor + 1)}
-          className={boton}
+          className={`${boton} ${redondeo}`}
         >
           <span aria-hidden="true">+</span>
         </button>

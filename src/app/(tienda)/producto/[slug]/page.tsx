@@ -156,7 +156,7 @@ function textoWhatsapp(producto: Producto, variante: Variante): string {
 }
 
 const opcionBase =
-  "inline-flex min-h-11 items-center gap-1.5 rounded-md px-4 py-2 text-base";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-2xl border px-4 py-2 text-base";
 
 async function DetalleProducto({
   producto,
@@ -183,8 +183,8 @@ async function DetalleProducto({
       rel="noopener noreferrer"
       className={
         sinPrecio
-          ? "pulsable inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 py-2 text-center font-semibold text-white focus-visible:outline-primary sm:w-auto"
-          : "pulsable inline-flex min-h-11 w-full items-center justify-center rounded-md border border-primary px-5 py-2 text-center font-semibold text-primary sm:w-auto"
+          ? "pulsable inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-primary px-5 py-2 text-center font-semibold text-white focus-visible:outline-primary sm:w-auto"
+          : "pulsable inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-primary px-5 py-2 text-center font-semibold text-primary sm:w-auto"
       }
     >
       {sinPrecio ? "Consultar precio por WhatsApp" : "Preguntar por WhatsApp"}
@@ -248,8 +248,8 @@ async function DetalleProducto({
                         aria-current={activo ? "true" : undefined}
                         className={`${opcionBase} ${
                           activo
-                            ? "border-2 border-primary bg-neutral font-semibold text-primary"
-                            : "border border-gray-muted text-ink hover:border-primary"
+                            ? "border-primary bg-neutral font-semibold text-primary"
+                            : "border-gray-muted text-ink hover:border-primary"
                         }`}
                       >
                         {activo && <Check aria-hidden="true" className="size-4" />}
@@ -277,8 +277,8 @@ async function DetalleProducto({
                       aria-current={activa ? "true" : undefined}
                       className={`${opcionBase} ${
                         activa
-                          ? "border-2 border-primary bg-neutral font-semibold text-primary"
-                          : "border border-gray-muted hover:border-primary"
+                          ? "border-primary bg-neutral font-semibold text-primary"
+                          : "border-gray-muted hover:border-primary"
                       } ${opcion.disponible ? "text-ink" : "text-gray-muted line-through"}`}
                     >
                       {activa && <Check aria-hidden="true" className="size-4" />}
@@ -332,7 +332,7 @@ async function DetalleProducto({
                     type="button"
                     disabled
                     aria-disabled="true"
-                    className="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-md bg-gray-line px-5 py-2 font-semibold text-gray-text sm:w-auto"
+                    className="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-2xl bg-gray-line px-5 py-2 font-semibold text-gray-text sm:w-auto"
                   >
                     Agotado
                   </button>
@@ -369,18 +369,18 @@ function EsqueletoFicha() {
         <div className="space-y-2">
           <Hueso className="h-5 w-28" />
           <div className="flex flex-wrap gap-2">
-            <Hueso className="h-11 w-24" />
-            <Hueso className="h-11 w-24" />
-            <Hueso className="h-11 w-24" />
+            <Hueso className="h-11 w-24 rounded-2xl" />
+            <Hueso className="h-11 w-24 rounded-2xl" />
+            <Hueso className="h-11 w-24 rounded-2xl" />
           </div>
         </div>
         <div className="space-y-2">
           <Hueso className="h-9 w-44" />
           <Hueso className="h-4 w-28" />
         </div>
-        <Hueso className="h-11 w-40" />
-        <Hueso className="h-11 w-full sm:w-48" />
-        <Hueso className="h-11 w-full sm:w-52" />
+        <Hueso className="h-11 w-40 rounded-2xl" />
+        <Hueso className="h-11 w-full rounded-2xl sm:w-48" />
+        <Hueso className="h-11 w-full rounded-2xl sm:w-52" />
       </div>
     </Cargando>
   );

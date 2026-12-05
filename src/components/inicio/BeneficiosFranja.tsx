@@ -37,7 +37,7 @@ export async function BeneficiosFranja() {
     },
     {
       Icono: CalendarDays,
-      titulo: `Desde ${business.foundedYear}`,
+      titulo: `Desde el año ${business.foundedYear}`,
       detalle: `${anios} ${anios === 1 ? "año" : "años"} en ${business.address.city}`,
     },
     {

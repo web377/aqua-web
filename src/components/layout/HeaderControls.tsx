@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { ExternalLink, Menu, Search, ShoppingCart, X } from "lucide-react";
+import {
+  ExternalLink,
+  Menu,
+  PackageSearch,
+  Search,
+  ShoppingCart,
+  UserRound,
+  X,
+} from "lucide-react";
 import { productLines } from "@content/lines";
 import { subscribe } from "@/lib/carrito/almacen";
 import { abrirCarrito } from "@/lib/carrito/panel";
@@ -13,8 +21,8 @@ import { SearchForm } from "./SearchForm";
 const iconButton =
   "inline-flex size-11 items-center justify-center rounded-md text-primary hover:bg-neutral";
 
-// Botones del encabezado: búsqueda (menos de 1024 px), menú (menos de 1280 px)
-// y carrito (siempre).
+// Botones del encabezado: búsqueda y carrito (siempre), consultar pedido y mi
+// cuenta (desde 1024 px) y menú (menos de 1280 px).
 export function HeaderControls() {
   // Es 0 en el servidor y en la primera pasada del cliente, así que no hay
   // diferencias de hidratación; el valor real aparece justo después.
@@ -27,28 +35,47 @@ export function HeaderControls() {
   const [menuOpen, setMenuOpen] = useState(false);
   const searchPanelId = useId();
   const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const searchPanelRef = useRef<HTMLDivElement>(null);
+  // Sube en cada apertura: el buscador empieza vacío.
+  const [aperturas, setAperturas] = useState(0);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  // Si la ventana crece con un panel abierto, se cierra: un <dialog> modal
-  // oculto dejaría el resto de la página inerte. El buscador de celular se
-  // oculta desde 1024 px y el menú lateral desde 1280 px.
+  // Si la ventana crece con el menú abierto, se cierra: un <dialog> modal oculto
+  // dejaría el resto de la página inerte. El menú lateral se oculta desde 1280 px.
   useEffect(() => {
-    const searchQuery = window.matchMedia("(min-width: 1024px)");
     const menuQuery = window.matchMedia("(min-width: 1280px)");
-    function onSearchChange(event: MediaQueryListEvent) {
-      if (event.matches) setSearchOpen(false);
-    }
     function onMenuChange(event: MediaQueryListEvent) {
       if (event.matches) dialogRef.current?.close();
     }
-    searchQuery.addEventListener("change", onSearchChange);
     menuQuery.addEventListener("change", onMenuChange);
-    return () => {
-      searchQuery.removeEventListener("change", onSearchChange);
-      menuQuery.removeEventListener("change", onMenuChange);
-    };
+    return () => menuQuery.removeEventListener("change", onMenuChange);
   }, []);
+
+  useEffect(() => {
+    if (searchOpen) searchPanelRef.current?.querySelector("input")?.focus({ preventScroll: true });
+  }, [searchOpen, aperturas]);
+
+  function cerrarBusqueda() {
+    setSearchOpen(false);
+    searchButtonRef.current?.focus();
+  }
+
+  // Al salir del campo vacío la búsqueda se cierra y el foco vuelve a la lupa.
+  function alSalirDeBusqueda(event: React.FocusEvent<HTMLDivElement>) {
+    const panel = event.currentTarget;
+    const destino = event.relatedTarget as Element | null;
+    if (destino && panel.contains(destino)) return;
+    // Se espera al cambio de foco: cambiar de ventana no debe cerrarla.
+    setTimeout(() => {
+      if (panel.contains(document.activeElement)) return;
+      const campo = panel.querySelector("input");
+      if (!campo || campo.value.trim()) return;
+      setSearchOpen(false);
+      // Si se tocó otro campo, no se le quita el foco.
+      if (!destino?.matches("input, select, textarea")) searchButtonRef.current?.focus();
+    });
+  }
 
   function openMenu() {
     // showModal atrapa el foco, cierra con Escape y deja el resto inerte.
@@ -61,22 +88,54 @@ export function HeaderControls() {
   }
 
   return (
-    <div className="ml-auto flex items-center gap-1 lg:ml-0">
+    <div className="ml-auto flex items-center gap-1 lg:relative">
       <button
         ref={searchButtonRef}
         type="button"
         aria-label="Buscar"
+        title="Buscar"
         aria-expanded={searchOpen}
         aria-controls={searchPanelId}
-        onClick={() => setSearchOpen((value) => !value)}
-        className={`${iconButton} lg:hidden`}
+        // Sin esto, al pulsarla con la búsqueda abierta el campo perdería el foco
+        // (que la cierra) y el clic la volvería a abrir.
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={(event) => {
+          // Al cerrarla con la lupa, el foco queda en ella.
+          event.currentTarget.focus();
+          if (!searchOpen) setAperturas((n) => n + 1);
+          setSearchOpen(!searchOpen);
+        }}
+        className={iconButton}
       >
         <Search aria-hidden="true" className="size-6" />
       </button>
 
+      <div className="hidden lg:contents">
+        <Link
+          href="/consultar-pedido"
+          aria-label="Consultar pedido"
+          title="Consultar pedido"
+          className={`${iconButton} pulsable`}
+        >
+          <PackageSearch aria-hidden="true" className="size-6" />
+        </Link>
+        {/* No lee la sesión: así las páginas públicas siguen prerenderizadas. Sin
+            precarga, porque /cuenta depende de cada petición. */}
+        <Link
+          href="/cuenta"
+          prefetch={false}
+          aria-label="Mi cuenta"
+          title="Mi cuenta"
+          className={`${iconButton} pulsable`}
+        >
+          <UserRound aria-hidden="true" className="size-6" />
+        </Link>
+      </div>
+
       <Link
         href="/carrito"
         aria-label={`Carrito, ${unidades} ${unidades === 1 ? "unidad" : "unidades"}`}
+        title="Carrito"
         className={`${iconButton} pulsable relative`}
         // Sigue siendo un enlace a /carrito (sin JavaScript o en otra pestaña);
         // el clic normal abre el panel, salvo que ya se esté en esa página.
@@ -110,26 +169,49 @@ export function HeaderControls() {
         <Menu aria-hidden="true" className="size-6" />
       </button>
 
-      {/* Buscador de celular: se posiciona respecto al <header>. */}
-      <div
-        id={searchPanelId}
-        hidden={!searchOpen}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
-            setSearchOpen(false);
-            searchButtonRef.current?.focus();
-          }
-        }}
-        className="absolute inset-x-0 top-full z-30 border-b border-gray-line bg-white px-4 py-3 shadow-md lg:hidden"
-      >
-        {searchOpen && (
-          <SearchForm
-            id="buscar-movil"
-            autoFocus
-            // El encabezado no se recarga al navegar: hay que cerrar el panel.
-            onNavegar={() => setSearchOpen(false)}
-          />
-        )}
+      {/* Buscador: se despliega hacia la izquierda como una barra de carga. En
+          escritorio tapa las líneas; en celular, toda la fila. El recorte entra
+          desde la derecha y el contenido se desplaza al revés, así queda quieto
+          (solo se anima la posición con transform). */}
+      <div className="pointer-events-none absolute inset-x-0 top-1/2 z-30 -translate-y-1/2 overflow-x-clip lg:left-auto lg:right-full lg:w-[36rem] xl:w-[56rem]">
+        <div
+          id={searchPanelId}
+          ref={searchPanelRef}
+          inert={!searchOpen}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") cerrarBusqueda();
+          }}
+          onBlur={alSalirDeBusqueda}
+          className={`overflow-x-clip ease-out ${
+            searchOpen
+              ? "pointer-events-auto translate-x-0 transition-[translate] duration-300"
+              : "invisible translate-x-full transition-[translate,visibility] duration-200"
+          }`}
+        >
+          <div
+            className={`flex items-center gap-1 bg-white px-4 py-2 transition-[translate] ease-out lg:px-2 ${
+              searchOpen ? "translate-x-0 duration-300" : "-translate-x-full duration-200"
+            }`}
+          >
+            <div className="min-w-0 flex-1">
+              <SearchForm
+                key={aperturas}
+                id="buscar"
+                // El encabezado no se recarga al navegar: hay que cerrar el panel.
+                onNavegar={() => setSearchOpen(false)}
+              />
+            </div>
+            {/* En celular la barra tapa la lupa: se cierra con este botón. */}
+            <button
+              type="button"
+              aria-label="Cerrar búsqueda"
+              onClick={cerrarBusqueda}
+              className={`${iconButton} shrink-0 lg:hidden`}
+            >
+              <X aria-hidden="true" className="size-6" />
+            </button>
+          </div>
+        </div>
       </div>
 
       <dialog
