@@ -8,7 +8,7 @@ import { formatHorario } from "@/lib/format";
 
 const helpLinks = [
   { label: "Consultar pedido", href: "/consultar-pedido" },
-  { label: "Devoluciones", href: "/legal/terminos#cambios-voluntarios" },
+  { label: "Cambios y devoluciones", href: "/legal/terminos#cambios-voluntarios" },
   { label: "Peticiones, quejas y reclamos", href: "/pqr" },
   { label: "Términos y condiciones", href: "/legal/terminos" },
   { label: "Política de tratamiento de datos", href: "/legal/datos" },

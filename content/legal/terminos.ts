@@ -5,7 +5,7 @@ import type { LegalDoc } from "./types";
 export const terminos: LegalDoc = {
   slug: "terminos",
   version: "1.0.0",
-  effectiveDate: "2026-12-04",
+  effectiveDate: "2026-12-05",
   title: "Políticas de venta, envíos, cambios, devoluciones y garantías",
   intro: [
     {
@@ -145,19 +145,24 @@ export const terminos: LegalDoc = {
       bloques: [
         {
           tipo: "parrafo",
-          texto: "Las solicitudes de cambio por motivos diferentes a defectos del producto o incumplimientos de la compra serán evaluadas de acuerdo con las condiciones comerciales informadas al momento de la adquisición.",
+          texto: "Los cambios por motivos diferentes a defectos del producto o incumplimientos de la compra son voluntarios. Industrias Aqua los ofrece en estas condiciones:",
         },
         {
-          tipo: "parrafo",
-          texto: "Cuando proceda un cambio voluntario, se podrá solicitar que el producto conserve su empaque original, accesorios, sellos de seguridad y condiciones de conservación, según la naturaleza del artículo.",
-        },
-        {
-          tipo: "parrafo",
-          texto: "Los productos abiertos, usados, mezclados, contaminados o manipulados podrán no ser elegibles para cambios voluntarios cuando su condición impida garantizar su calidad, seguridad o comercialización.",
+          tipo: "lista",
+          elementos: [
+            "Se solicitan dentro de los diez (10) días calendario siguientes a la entrega del producto.",
+            "El producto está en su empaque original, con sus sellos y accesorios, y sin manipular.",
+            "Se presenta la factura o el número de pedido.",
+            "El cambio se hace por otro producto o por un bono por el valor pagado por el producto. El cambio voluntario no da lugar a devolución de dinero.",
+          ],
         },
         {
           tipo: "parrafo",
           texto: "Estas condiciones no limitarán los derechos legales del cliente por garantía, retracto, entrega incorrecta u otras situaciones protegidas por la ley.",
+        },
+        {
+          tipo: "parrafo",
+          texto: "La devolución del dinero sí procede en los casos previstos por la ley, como el derecho de retracto (sección 6), la garantía legal (sección 7) y la reversión del pago (sección 10).",
         },
       ],
     },
@@ -207,7 +212,7 @@ export const terminos: LegalDoc = {
         },
         {
           tipo: "parrafo",
-          texto: "En productos eléctricos o electrónicos, se recomienda verificar el funcionamiento al momento de la entrega o instalación. No se responde por sobrecargas o descargas de energía.",
+          texto: "Los productos eléctricos o electrónicos se entregan probados. Se recomienda verificar su funcionamiento al momento de la entrega o instalación. No se responde por sobrecargas o descargas de energía.",
         },
       ],
     },

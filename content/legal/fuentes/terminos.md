@@ -58,13 +58,16 @@ Los envíos fuera de Villavicencio se realizan por la transportadora que elija e
 
 ## 5. Cambios voluntarios
 
-Las solicitudes de cambio por motivos diferentes a defectos del producto o incumplimientos de la compra serán evaluadas de acuerdo con las condiciones comerciales informadas al momento de la adquisición.
+Los cambios por motivos diferentes a defectos del producto o incumplimientos de la compra son voluntarios. Industrias Aqua los ofrece en estas condiciones:
 
-Cuando proceda un cambio voluntario, se podrá solicitar que el producto conserve su empaque original, accesorios, sellos de seguridad y condiciones de conservación, según la naturaleza del artículo.
-
-Los productos abiertos, usados, mezclados, contaminados o manipulados podrán no ser elegibles para cambios voluntarios cuando su condición impida garantizar su calidad, seguridad o comercialización.
+- Se solicitan dentro de los diez (10) días calendario siguientes a la entrega del producto.
+- El producto está en su empaque original, con sus sellos y accesorios, y sin manipular.
+- Se presenta la factura o el número de pedido.
+- El cambio se hace por otro producto o por un bono por el valor pagado por el producto. El cambio voluntario no da lugar a devolución de dinero.
 
 Estas condiciones no limitarán los derechos legales del cliente por garantía, retracto, entrega incorrecta u otras situaciones protegidas por la ley.
+
+La devolución del dinero sí procede en los casos previstos por la ley, como el derecho de retracto (sección 6), la garantía legal (sección 7) y la reversión del pago (sección 10).
 
 ## 6. Derecho de retracto
 
@@ -86,7 +89,7 @@ De acuerdo con las circunstancias y la legislación aplicable, podrá proceder l
 
 La garantía no cubrirá daños atribuibles a manipulación inadecuada, uso contrario a las instrucciones, almacenamiento incorrecto, modificaciones no autorizadas o causas externas imputables al cliente, cuando estas circunstancias estén debidamente acreditadas y legalmente permitan excluir la responsabilidad del proveedor.
 
-En productos eléctricos o electrónicos, se recomienda verificar el funcionamiento al momento de la entrega o instalación. No se responde por sobrecargas o descargas de energía.
+Los productos eléctricos o electrónicos se entregan probados. Se recomienda verificar su funcionamiento al momento de la entrega o instalación. No se responde por sobrecargas o descargas de energía.
 
 ## 8. Productos químicos y de aseo
 
