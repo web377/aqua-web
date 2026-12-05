@@ -1,6 +1,8 @@
 // Mapa del sitio y reglas para los buscadores.
 
 import type { MetadataRoute } from "next";
+import { cookies } from "../../../content/legal/cookies";
+import { datos } from "../../../content/legal/datos";
 import { terminos } from "../../../content/legal/terminos";
 import type { Linea, Producto } from "../catalogo/tipos";
 import { urlDelSitio } from "./sitio";
@@ -28,7 +30,10 @@ export function mapaDelSitio(lineas: Linea[], productos: Producto[]): MetadataRo
   const publicados = productos.filter((p) => p.variantes.length > 0);
   const entradas: { ruta: string; fecha?: Date }[] = [
     ...PAGINAS_FIJAS.map((ruta) => ({ ruta })),
-    { ruta: "/legal/terminos", fecha: ultima([terminos.effectiveDate]) },
+    ...[terminos, datos, cookies].map((doc) => ({
+      ruta: `/legal/${doc.slug}`,
+      fecha: ultima([doc.effectiveDate]),
+    })),
     ...lineas.flatMap((linea) => {
       const suyos = publicados.filter((p) => p.linea.slug === linea.slug);
       if (suyos.length === 0) return [];

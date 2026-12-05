@@ -2,6 +2,8 @@
 // términos; aquí no se escriben datos del negocio.
 
 import { business, whatsappUrl } from "../../../content/business";
+import { cookies } from "../../../content/legal/cookies";
+import { datos } from "../../../content/legal/datos";
 import { terminos } from "../../../content/legal/terminos";
 import type { BloqueLegal } from "../../../content/legal/types";
 import { productLines } from "../../../content/lines";
@@ -71,6 +73,10 @@ ${domicilios.map((d) => `- ${d}`).join("\n")}
 ${bloquesDe("envios-a-otras-ciudades").flatMap(lineasDe).join("\n")}
 
 Condiciones completas: ${enlace(terminos.title, "/legal/terminos")}
+
+## Políticas
+
+${[terminos, datos, cookies].map((d) => `- ${enlace(d.title, `/legal/${d.slug}`)}`).join("\n")}
 
 ## Horario
 

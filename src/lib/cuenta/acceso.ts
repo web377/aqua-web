@@ -1,7 +1,7 @@
 import "server-only";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { cache } from "react";
-import { esSesionDeAdmin } from "@/lib/admin/acceso";
+import { esAdmin } from "@/lib/admin/acceso";
 import { crearClienteSesion } from "@/lib/supabase/sesion";
 
 export const usuarioDeSesion = cache(async () => {
@@ -24,12 +24,12 @@ export async function requerirCliente() {
 }
 
 /**
- * El usuario de la sesión cuando es un cliente. Una sesión de administrador no se
- * trata como cliente en la tienda.
+ * El usuario de la sesión cuando es un cliente. Un administrador no se trata como
+ * cliente en la tienda, haya entrado con contraseña o con código.
  */
 export async function clienteDeSesion() {
   const usuario = await usuarioDeSesion();
-  if (!usuario || (await esSesionDeAdmin(usuario))) return null;
+  if (!usuario || esAdmin(usuario)) return null;
   return usuario;
 }
 

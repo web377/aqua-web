@@ -1,6 +1,7 @@
 "use client";
 
 // Ingreso sin contraseña: primero el correo y luego el código de 6 dígitos.
+import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { pedirCodigo, verificarCodigo } from "@/app/(tienda)/ingresar/acciones";
@@ -18,6 +19,7 @@ import {
 
 const MENSAJES = {
   correo_invalido: "Escribe un correo válido, por ejemplo nombre@correo.com.",
+  falta_autorizacion: "Debes autorizar el tratamiento de tus datos para continuar.",
   verificacion: "No pudimos verificar el envío. Intenta de nuevo.",
   espera: "Espera un momento antes de pedir otro código.",
   fallo: "No pudimos enviar el código. Intenta de nuevo.",
@@ -49,6 +51,8 @@ function PasoCorreo({
   const [enviando, iniciar] = useTransition();
   const [error, setError] = useState<string>();
   const [aviso, setAviso] = useState("");
+  const [autoriza, setAutoriza] = useState(false);
+  const [errorAutoriza, setErrorAutoriza] = useState<string>();
 
   function enviar(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -59,6 +63,11 @@ function PasoCorreo({
       enfocarCampo("email");
       return;
     }
+    if (!autoriza) {
+      setErrorAutoriza(MENSAJES.falta_autorizacion);
+      enfocarCampo("autorizaDatos");
+      return;
+    }
     // Sin token no se envía: Supabase lo rechazaría igual.
     if (!token) {
       setAviso("Completa la verificación para continuar.");
@@ -67,6 +76,7 @@ function PasoCorreo({
     const datos = new FormData();
     datos.set("email", email);
     datos.set("turnstileToken", token);
+    datos.set("autorizaDatos", "si");
     iniciar(async () => {
       try {
         const resultado = await pedirCodigo(datos);
@@ -106,6 +116,40 @@ function PasoCorreo({
           />
         )}
       </Campo>
+      <div>
+        <div className="flex items-start gap-3">
+          <input
+            id="campo-autorizaDatos"
+            type="checkbox"
+            name="autorizaDatos"
+            checked={autoriza}
+            onChange={(e) => {
+              setAutoriza(e.target.checked);
+              setErrorAutoriza(undefined);
+            }}
+            aria-invalid={Boolean(errorAutoriza)}
+            aria-describedby={errorAutoriza ? "campo-autorizaDatos-error" : undefined}
+            className="mt-1 size-5 shrink-0 accent-primary"
+          />
+          <label htmlFor="campo-autorizaDatos" className="py-1">
+            Autorizo el tratamiento de mis datos personales según la{" "}
+            <Link
+              href="/legal/datos"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-primary underline underline-offset-2 hover:no-underline"
+            >
+              Política de tratamiento de datos
+            </Link>
+            .
+          </label>
+        </div>
+        {errorAutoriza && (
+          <p id="campo-autorizaDatos-error" className={claseError}>
+            {errorAutoriza}
+          </p>
+        )}
+      </div>
       <div className="min-h-[65px]">
         <div ref={contenedor} />
       </div>

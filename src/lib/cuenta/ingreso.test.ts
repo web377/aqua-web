@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resultadoDeEnvio } from "./ingreso";
+import { fechaAutorizacion, resultadoDeEnvio } from "./ingreso";
 import { precargar } from "./precarga";
 
 describe("resultadoDeEnvio", () => {
@@ -15,6 +15,16 @@ describe("resultadoDeEnvio", () => {
     expect(resultadoDeEnvio({ code: "over_email_send_rate_limit", status: 429 })).toBe("espera");
     expect(resultadoDeEnvio({ code: "unexpected_failure", status: 500 })).toBe("fallo");
     expect(resultadoDeEnvio({})).toBe("fallo");
+  });
+});
+
+describe("fechaAutorizacion", () => {
+  it("solo acepta una fecha válida", () => {
+    const fecha = "2026-12-05T15:00:00.000Z";
+    expect(fechaAutorizacion({ autorizacion_datos_en: fecha })).toBe(fecha);
+    for (const malo of [undefined, {}, { autorizacion_datos_en: "ayer" }, { autorizacion_datos_en: 1 }]) {
+      expect(fechaAutorizacion(malo)).toBeNull();
+    }
   });
 });
 

@@ -52,7 +52,8 @@ export async function leerDatosCliente(userId: string): Promise<DatosCliente | n
     .eq("user_id", userId)
     .maybeSingle();
   if (error) fallo();
-  if (!data) return null;
+  // Una cuenta nueva tiene fila (con la autorización) pero todavía sin datos.
+  if (!data?.nombre) return null;
   return {
     nombre: data.nombre as string,
     tipoDocumento: data.tipo_documento as TipoDocumento,

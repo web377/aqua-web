@@ -33,13 +33,6 @@ export async function sesionConContrasena(
   return ingresoConContrasena(data?.claims.amr);
 }
 
-/** La misma comprobación que protege el panel, sin redirigir. */
-export async function esSesionDeAdmin(
-  usuario: Parameters<typeof esAdmin>[0],
-): Promise<boolean> {
-  return esAdmin(usuario) && sesionConContrasena(await crearClienteSesion());
-}
-
 /**
  * Exige una sesión de administradora. Toda página y Server Action del panel la
  * llama antes de usar el cliente de servidor. cache() evita repetir la consulta

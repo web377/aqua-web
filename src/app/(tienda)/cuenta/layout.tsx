@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { AvisoAdmin } from "@/components/cuenta/AvisoAdmin";
 import { EsqueletoCuenta, EsqueletoNav } from "@/components/cuenta/EsqueletoCuenta";
 import { NavCuenta } from "@/components/cuenta/NavCuenta";
-import { esSesionDeAdmin } from "@/lib/admin/acceso";
+import { esAdmin } from "@/lib/admin/acceso";
 import { requerirCliente } from "@/lib/cuenta/acceso";
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export default function LayoutCuenta({ children }: { children: React.ReactNode }
 // requerirCliente().
 async function ContenidoCuenta({ children }: { children: React.ReactNode }) {
   const usuario = await requerirCliente();
-  if (await esSesionDeAdmin(usuario)) return <AvisoAdmin />;
+  if (esAdmin(usuario)) return <AvisoAdmin />;
 
   return (
     <>

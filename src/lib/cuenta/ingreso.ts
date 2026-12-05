@@ -3,6 +3,17 @@
 
 export type ResultadoEnvio = "enviado" | "verificacion" | "espera" | "fallo";
 
+/** Dato del usuario de Auth donde viaja la fecha hasta verificar el código. */
+export const CLAVE_AUTORIZACION = "autorizacion_datos_en";
+
+/** La fecha anotada al crear la cuenta, o null si no hay una válida. */
+export function fechaAutorizacion(
+  metadatos: Record<string, unknown> | undefined,
+): string | null {
+  const fecha = metadatos?.[CLAVE_AUTORIZACION];
+  return typeof fecha === "string" && !Number.isNaN(Date.parse(fecha)) ? fecha : null;
+}
+
 // Estos errores sí dependen de la cuenta (no existe y no se puede crear, o está
 // bloqueada): se responde igual que a un envío correcto.
 const SEGUN_LA_CUENTA = ["signup_disabled", "otp_disabled", "user_banned"];
