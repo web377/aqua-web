@@ -2,6 +2,7 @@
 // filtros y textos. Sin acceso a datos, para poder probarla. Import relativo
 // porque vitest no resuelve los alias.
 
+import { business } from "../../../content/business";
 import { formatCOP } from "../format";
 
 export type EstadoPedido =
@@ -120,11 +121,30 @@ export function tiempoRestante(
   return `Vence en ${Math.max(1, minutos)} min`;
 }
 
+/**
+ * Domicilio fuera de las zonas y bajo el umbral: se guarda en 0 pero no es gratis,
+ * su costo se acuerda por WhatsApp.
+ */
+export function domicilioPorCoordinar(pedido: {
+  metodo_entrega: MetodoEntrega;
+  zona?: string | null;
+  subtotal_cop?: number;
+}): boolean {
+  return (
+    pedido.metodo_entrega === "domicilio" &&
+    pedido.zona === null &&
+    pedido.subtotal_cop !== undefined &&
+    pedido.subtotal_cop < business.domicilioGratisDesde
+  );
+}
+
 /** Texto de la línea de domicilio en los totales. */
 export function textoDomicilio(
   metodo: MetodoEntrega,
   domicilioCop: number,
+  porCoordinar = false,
 ): string {
+  if (porCoordinar) return "Domicilio por coordinar";
   if (metodo === "recoger_en_tienda") return "Recoge en tienda";
   if (metodo === "envio_otra_ciudad") return "Flete por coordinar";
   return domicilioCop === 0 ? "Gratis" : formatCOP(domicilioCop);

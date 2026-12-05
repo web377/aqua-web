@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Mail, MessageCircle } from "lucide-react";
+import { ArrowLeft, Mail, MapPin, MessageCircle } from "lucide-react";
 import { AccionesPedido } from "@/components/admin/AccionesPedido";
 import { BloqueRibi } from "@/components/admin/BloqueRibi";
 import { ChipEstado } from "@/components/admin/ChipEstado";
@@ -10,11 +10,13 @@ import {
   CHIPS,
   ETIQUETAS_METODO,
   accionesPermitidas,
+  domicilioPorCoordinar,
   estadoVisible,
   textoDomicilio,
   tiempoRestante,
 } from "@/lib/admin/estado-pedido";
 import { obtenerPedido } from "@/lib/admin/pedidos";
+import { nombreDeZona } from "@/lib/domicilio/zonas";
 import { formatCOP, formatFechaHora } from "@/lib/format";
 import { envioActivo } from "@/lib/ribi/config";
 import { leerRibiDePedido, revisarInterrumpidos } from "@/lib/ribi/envio-pedido";
@@ -67,52 +69,84 @@ export default async function PaginaDetallePedido({
       </header>
 
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_22rem]">
-        <section aria-labelledby="titulo-productos" data-revelar className={`${tarjeta} min-w-0`}>
-          <h2 id="titulo-productos" className={tituloTarjeta}>
-            Productos
-          </h2>
-          <ul className="divide-y divide-gray-line border-y border-gray-line">
-            {pedido.pedido_items.map((item) => (
-              <li
-                key={item.id}
-                className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-3"
-              >
-                <div className="min-w-0">
-                  <p className="font-semibold">{item.nombre_producto}</p>
-                  <p className="text-sm text-gray-text">
-                    {[item.presentacion, item.aroma].filter(Boolean).join(" · ")}
-                  </p>
-                  <p className="text-sm text-gray-text">Código Ribisoft: {item.codigo_ribi}</p>
-                </div>
-                <div className="text-right tabular-nums">
-                  <p className="text-sm text-gray-text">
-                    {item.cantidad} × {formatCOP(item.precio_unitario_cop)}
-                  </p>
-                  <p className="font-bold">
-                    <span className="sr-only">Subtotal: </span>
-                    {formatCOP(item.subtotal_cop)}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <dl className="ml-auto mt-4 max-w-xs space-y-2 tabular-nums">
-            <div className="flex justify-between gap-4">
-              <dt>Subtotal</dt>
-              <dd className="font-semibold">{formatCOP(pedido.subtotal_cop)}</dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt>Domicilio</dt>
-              <dd className="font-semibold">
-                {textoDomicilio(pedido.metodo_entrega, pedido.domicilio_cop)}
-              </dd>
-            </div>
-            <div className="flex justify-between gap-4 border-t border-gray-line pt-2">
-              <dt className="font-bold">Total</dt>
-              <dd className="text-xl font-bold text-primary">{formatCOP(pedido.total_cop)}</dd>
-            </div>
-          </dl>
-        </section>
+        <div className="min-w-0 space-y-6">
+          <section aria-labelledby="titulo-productos" data-revelar className={tarjeta}>
+            <h2 id="titulo-productos" className={tituloTarjeta}>
+              Productos
+            </h2>
+            <ul className="divide-y divide-gray-line border-y border-gray-line">
+              {pedido.pedido_items.map((item) => (
+                <li
+                  key={item.id}
+                  className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 py-3"
+                >
+                  <div className="min-w-0">
+                    <p className="font-semibold">{item.nombre_producto}</p>
+                    <p className="text-sm text-gray-text">
+                      {[item.presentacion, item.aroma].filter(Boolean).join(" · ")}
+                    </p>
+                    <p className="text-sm text-gray-text">Código Ribisoft: {item.codigo_ribi}</p>
+                  </div>
+                  <div className="text-right tabular-nums">
+                    <p className="text-sm text-gray-text">
+                      {item.cantidad} × {formatCOP(item.precio_unitario_cop)}
+                    </p>
+                    <p className="font-bold">
+                      <span className="sr-only">Subtotal: </span>
+                      {formatCOP(item.subtotal_cop)}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <dl className="ml-auto mt-4 max-w-xs space-y-2 tabular-nums">
+              <div className="flex justify-between gap-4">
+                <dt>Subtotal</dt>
+                <dd className="font-semibold">{formatCOP(pedido.subtotal_cop)}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt>Domicilio</dt>
+                <dd className="font-semibold">
+                  {textoDomicilio(
+                    pedido.metodo_entrega,
+                    pedido.domicilio_cop,
+                    domicilioPorCoordinar(pedido),
+                  )}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-4 border-t border-gray-line pt-2">
+                <dt className="font-bold">Total</dt>
+                <dd className="text-xl font-bold text-primary">{formatCOP(pedido.total_cop)}</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="titulo-historial" data-revelar className={tarjeta}>
+            <h2 id="titulo-historial" className={tituloTarjeta}>
+              Historial
+            </h2>
+            {pedido.pedido_eventos.length === 0 ? (
+              <p className="text-gray-text">Este pedido no tiene eventos registrados.</p>
+            ) : (
+              <ol className="space-y-3">
+                {pedido.pedido_eventos.map((evento) => (
+                  <li key={evento.id} className="border-l-4 border-primary/30 pl-3">
+                    <p className="font-semibold">
+                      {evento.estado_anterior
+                        ? `${CHIPS[evento.estado_anterior].texto} → `
+                        : "Creado → "}
+                      {CHIPS[evento.estado_nuevo].texto}
+                    </p>
+                    <p className="break-words text-sm text-gray-text">
+                      {evento.actor} · {formatFechaHora(evento.creado_en)}
+                    </p>
+                    {evento.nota && <p className="text-sm">{evento.nota}</p>}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        </div>
 
         <div className="space-y-6">
           <section aria-labelledby="titulo-comprador" data-revelar className={tarjeta}>
@@ -154,6 +188,23 @@ export default async function PaginaDetallePedido({
                 Indicaciones: {pedido.indicaciones}
               </p>
             )}
+            {pedido.metodo_entrega === "domicilio" && (
+              <p className="mt-2">
+                Zona: {pedido.zona ? nombreDeZona(pedido.zona) : "fuera de las zonas"}
+              </p>
+            )}
+            {pedido.latitud !== null && pedido.longitud !== null && (
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${pedido.latitud},${pedido.longitud}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={enlace}
+              >
+                <MapPin aria-hidden="true" className="size-4 shrink-0" />
+                Abrir en Google Maps
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            )}
           </section>
 
           {/* La key evita que un aviso pase de un pedido a otro. */}
@@ -171,32 +222,6 @@ export default async function PaginaDetallePedido({
           />
         </div>
       </div>
-
-      <section aria-labelledby="titulo-historial" data-revelar className={`${tarjeta} mt-6`}>
-        <h2 id="titulo-historial" className={tituloTarjeta}>
-          Historial
-        </h2>
-        {pedido.pedido_eventos.length === 0 ? (
-          <p className="text-gray-text">Este pedido no tiene eventos registrados.</p>
-        ) : (
-          <ol className="space-y-3">
-            {pedido.pedido_eventos.map((evento) => (
-              <li key={evento.id} className="border-l-4 border-primary/30 pl-3">
-                <p className="font-semibold">
-                  {evento.estado_anterior
-                    ? `${CHIPS[evento.estado_anterior].texto} → `
-                    : "Creado → "}
-                  {CHIPS[evento.estado_nuevo].texto}
-                </p>
-                <p className="break-words text-sm text-gray-text">
-                  {evento.actor} · {formatFechaHora(evento.creado_en)}
-                </p>
-                {evento.nota && <p className="text-sm">{evento.nota}</p>}
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
     </>
   );
 }

@@ -75,8 +75,10 @@ describe("validarEntradaPedido: casos válidos", () => {
 });
 
 describe("validarEntradaPedido: rechazos", () => {
-  it('rechaza el método "domicilio"', () => {
-    expect(campoDeError({ ...base, metodoEntrega: "domicilio" })).toBe("metodoEntrega");
+  it('rechaza "domicilio" sin un punto en el mapa', () => {
+    expect(
+      campoDeError({ ...base, metodoEntrega: "domicilio", direccion: "Calle 10 # 5-20" }),
+    ).toBe("ubicacion");
   });
 
   it("rechaza Villavicencio como otra ciudad", () => {

@@ -10,6 +10,7 @@ import {
 } from "react";
 import { business, whatsappUrl } from "@content/business";
 import ciudades from "../../../data/ciudades-ribi.json";
+import { EntregaDomicilio, useCotizacion, type Cotizacion } from "@/components/checkout/EntregaDomicilio";
 import { RegistrarAlMostrar } from "@/components/analitica/RegistrarAlMostrar";
 import { registrarEvento, type ProductoDeEvento } from "@/lib/analitica/eventos";
 import { useTurnstile } from "@/components/turnstile/useTurnstile";
@@ -19,12 +20,13 @@ import { useCarrito } from "@/lib/carrito/useCarrito";
 import type { DireccionGuardada } from "@/lib/cuenta/datos";
 import { precargar } from "@/lib/cuenta/precarga";
 import type { DatosCliente } from "@/lib/cuenta/validar";
+import type { Punto } from "@/lib/domicilio/google-maps";
 import type { EstadoLinea, RespuestaValidacion } from "@/lib/carrito/validar";
 import { formatCOP } from "@/lib/format";
 import { mensajeWhatsappPedido } from "@/lib/pedidos/mensaje-whatsapp";
 import { validarCamposPedido, type DatosPedido } from "@/lib/pedidos/validar-entrada";
 
-type Metodo = "recoger_en_tienda" | "envio_otra_ciudad";
+type Metodo = "recoger_en_tienda" | "domicilio" | "envio_otra_ciudad";
 
 type Valores = {
   tipoDocumento: string;
@@ -37,6 +39,10 @@ type Valores = {
   ciudadId: string;
   direccion: string;
   indicaciones: string;
+  /** Punto del domicilio; null hasta ubicarlo en el mapa. */
+  punto: Punto | null;
+  /** El pin se puso a mano: sobrevive a los cambios del texto de la dirección. */
+  puntoManual: boolean;
   autorizaDatos: boolean;
 };
 
@@ -46,6 +52,8 @@ type Confirmacion = {
   metodo: Metodo;
   ciudad?: string;
   departamento?: string;
+  /** Domicilio fuera de las zonas: su costo no está en el total. */
+  domicilioPorCoordinar?: boolean;
 };
 
 type Errores = Partial<Record<string, string>>;
@@ -61,6 +69,8 @@ const VALORES_INICIALES: Valores = {
   ciudadId: "",
   direccion: "",
   indicaciones: "",
+  punto: null,
+  puntoManual: false,
   autorizaDatos: false,
 };
 
@@ -78,6 +88,7 @@ const CAMPOS_EN_ORDEN = [
   "departamentoId",
   "ciudadId",
   "direccion",
+  "ubicacion",
   "indicaciones",
   "autorizaDatos",
   "turnstileToken",
@@ -103,6 +114,8 @@ function mensajeDeError(campo: string, tipoDocumento: string): string {
       return "Selecciona la ciudad.";
     case "direccion":
       return "Escribe la dirección completa, entre 5 y 200 caracteres.";
+    case "ubicacion":
+      return "Marca tu ubicación en el mapa.";
     case "indicaciones":
       return "Las indicaciones pueden tener hasta 300 caracteres.";
     case "autorizaDatos":
@@ -134,6 +147,16 @@ function armarCuerpo(
           ciudadId: v.ciudadId,
           direccion: v.direccion,
           indicaciones: v.indicaciones,
+        }
+      : {}),
+    // En domicilio solo van la dirección y el punto: la zona y la tarifa las
+    // calcula el servidor.
+    ...(v.metodoEntrega === "domicilio"
+      ? {
+          direccion: v.direccion,
+          indicaciones: v.indicaciones,
+          lat: v.punto?.lat,
+          lng: v.punto?.lng,
         }
       : {}),
     lineas,
@@ -419,6 +442,8 @@ function Formulario({
     const d = direcciones.find((x) => x.id === id);
     setValores((v) => ({
       ...v,
+      punto: null,
+      puntoManual: false,
       departamentoId: d?.departamentoId ?? "",
       ciudadId: d?.ciudadId ?? "",
       direccion: d?.direccion ?? "",
@@ -434,14 +459,38 @@ function Formulario({
   }
 
   const envio = valores.metodoEntrega === "envio_otra_ciudad";
+  const domicilio = valores.metodoEntrega === "domicilio";
+  const { cotizacion, reintentar } = useCotizacion(domicilio ? valores.punto : null);
   const departamento = ciudades.departamentos.find((d) => d.id === valores.departamentoId);
   const opcionesCiudad = (departamento?.ciudades ?? []).filter(
     (c) => !(departamento?.id === DEPARTAMENTO_META && c.id === CIUDAD_VILLAVICENCIO),
   );
 
   function cambiar<K extends keyof Valores>(campo: K, valor: Valores[K]) {
-    setValores((v) => ({ ...v, [campo]: valor }));
+    // Con otra dirección, el punto que salió de la anterior deja de valer; el que
+    // el comprador marcó en el mapa se conserva.
+    setValores((v) => ({
+      ...v,
+      [campo]: valor,
+      ...(campo === "direccion" && !v.puntoManual ? { punto: null } : {}),
+    }));
     setErrores((e) => ({ ...e, [campo]: undefined }));
+  }
+
+  function ubicarEn(punto: Punto, origen: { manual: boolean; direccion?: string }) {
+    const { manual, direccion } = origen;
+    setValores((v) => ({
+      ...v,
+      punto,
+      puntoManual: manual,
+      ...(direccion === undefined ? {} : { direccion }),
+    }));
+    setErrores((e) => ({
+      ...e,
+      ubicacion: undefined,
+      // Marcar el mapa no corrige un error del texto.
+      ...(direccion === undefined ? {} : { direccion: undefined }),
+    }));
   }
 
   function enfocar(campo: string) {
@@ -476,6 +525,21 @@ function Formulario({
           : { texto: "Revisa los datos e intenta de nuevo." },
       );
       if (primero) enfocar(primero);
+      return;
+    }
+
+    // Sin cobertura o sin cotización no se continúa con domicilio. El servidor lo
+    // vuelve a comprobar.
+    if (domicilio && cotizacion.estado !== "con_tarifa" && cotizacion.estado !== "fuera_de_zonas") {
+      const texto =
+        cotizacion.estado === "calculando"
+          ? "Estamos calculando el domicilio. Espera un momento."
+          : cotizacion.estado === "sin_cobertura"
+            ? "En esta zona no tenemos domicilio. Puedes recoger tu pedido en la tienda."
+            : "Revisa el punto de entrega en el mapa.";
+      setErrores({});
+      setAviso({ texto });
+      enfocar("ubicacion");
       return;
     }
 
@@ -519,6 +583,8 @@ function Formulario({
           ...(entrega.metodo === "envio_otra_ciudad"
             ? { ciudad: entrega.ciudad, departamento: entrega.departamento }
             : {}),
+          domicilioPorCoordinar:
+            cotizacionPorCoordinar(entrega.metodo, cotizacion, subtotalCop),
         });
         return;
       }
@@ -539,6 +605,10 @@ function Formulario({
       setAviso({ texto: "Revisa los datos e intenta de nuevo." });
     } else if (respuesta.status === 403) {
       setAviso({ texto: "No pudimos verificar el envío. Intenta de nuevo." });
+    } else if (respuesta.status === 422) {
+      setAviso({
+        texto: "En esta zona no tenemos domicilio. Puedes recoger tu pedido en la tienda.",
+      });
     } else if (respuesta.status === 409) {
       setAviso({ texto: "Algunos productos cambiaron de disponibilidad.", carrito: true });
       onRevalidar();
@@ -546,6 +616,8 @@ function Formulario({
       setAviso({ texto: "No pudimos crear tu pedido. Intenta de nuevo." });
     }
   }
+
+  const resumenDomicilio = resumirDomicilio(cotizacion, subtotalCop);
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
@@ -652,9 +724,10 @@ function Formulario({
             />
             <OpcionEntrega
               valor="domicilio"
-              deshabilitada
+              seleccionada={domicilio}
+              onSeleccionar={() => cambiar("metodoEntrega", "domicilio")}
               titulo="Domicilio en Villavicencio"
-              detalle="Disponible muy pronto"
+              detalle="Te lo llevamos a tu dirección."
             />
             <OpcionEntrega
               valor="envio_otra_ciudad"
@@ -664,6 +737,43 @@ function Formulario({
               detalle="Despachamos a otras ciudades del país."
             />
           </div>
+
+          {domicilio && (
+            <div className="mt-4 space-y-4">
+              <EntregaDomicilio
+                direccion={valores.direccion}
+                punto={valores.punto}
+                puntoManual={valores.puntoManual}
+                cotizacion={cotizacion}
+                subtotalCop={subtotalCop}
+                errorDireccion={errores.direccion}
+                errorUbicacion={errores.ubicacion}
+                claseCampo={claseControl(errores.direccion)}
+                turnstileToken={tokenTurnstile}
+                reiniciarTurnstile={reiniciarTurnstile}
+                onEscribir={(direccion) => cambiar("direccion", direccion)}
+                onPunto={ubicarEn}
+                onReintentar={reintentar}
+              />
+              <Campo
+                campo="indicaciones"
+                etiqueta="Indicaciones (opcional)"
+                error={errores.indicaciones}
+              >
+                {(p) => (
+                  <textarea
+                    {...p}
+                    name="indicaciones"
+                    rows={3}
+                    maxLength={300}
+                    value={valores.indicaciones}
+                    onChange={(e) => cambiar("indicaciones", e.target.value)}
+                    className={`${claseControl(errores.indicaciones)} py-2`}
+                  />
+                )}
+              </Campo>
+            </div>
+          )}
 
           {envio && (
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -934,15 +1044,15 @@ function Formulario({
             <dd className="font-semibold tabular-nums">{formatCOP(subtotalCop)}</dd>
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <dt>{envio ? "Flete" : "Recoges en tienda"}</dt>
+            <dt>{envio ? "Flete" : domicilio ? "Domicilio" : "Recoges en tienda"}</dt>
             <dd className="font-semibold tabular-nums">
-              {envio ? "por coordinar" : formatCOP(0)}
+              {envio ? "por coordinar" : domicilio ? resumenDomicilio.texto : formatCOP(0)}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-2 border-t border-gray-line pt-2">
             <dt className="font-semibold">Total</dt>
             <dd className="text-2xl font-bold tabular-nums text-primary">
-              {formatCOP(subtotalCop)}
+              {formatCOP(subtotalCop + (domicilio ? resumenDomicilio.valor : 0))}
             </dd>
           </div>
         </dl>
@@ -954,29 +1064,50 @@ function Formulario({
   );
 }
 
+/** Línea y valor del domicilio en el resumen. Lo que se cobra lo calcula el servidor. */
+function resumirDomicilio(c: Cotizacion, subtotalCop: number): { texto: string; valor: number } {
+  const gratis = subtotalCop >= business.domicilioGratisDesde;
+  switch (c.estado) {
+    case "con_tarifa":
+      return gratis
+        ? { texto: "Gratis", valor: 0 }
+        : { texto: formatCOP(c.tarifa), valor: c.tarifa };
+    case "fuera_de_zonas":
+      return { texto: gratis ? "Gratis" : "por coordinar", valor: 0 };
+    case "sin_cobertura":
+      return { texto: "sin cobertura", valor: 0 };
+    case "calculando":
+      return { texto: "calculando…", valor: 0 };
+    default:
+      return { texto: "ubica tu dirección", valor: 0 };
+  }
+}
+
+function cotizacionPorCoordinar(metodo: Metodo, c: Cotizacion, subtotalCop: number): boolean {
+  return (
+    metodo === "domicilio" &&
+    c.estado === "fuera_de_zonas" &&
+    subtotalCop < business.domicilioGratisDesde
+  );
+}
+
 function OpcionEntrega({
   valor,
   seleccionada = false,
-  deshabilitada = false,
   onSeleccionar,
   titulo,
   detalle,
 }: {
   valor: string;
   seleccionada?: boolean;
-  deshabilitada?: boolean;
   onSeleccionar?: () => void;
   titulo: string;
   detalle: string;
 }) {
   return (
     <label
-      className={`flex min-h-11 items-start gap-3 rounded-lg border p-4 ${
-        deshabilitada
-          ? "cursor-not-allowed border-gray-line bg-neutral text-gray-text"
-          : seleccionada
-            ? "cursor-pointer border-primary bg-neutral ring-1 ring-primary"
-            : "cursor-pointer border-gray-line"
+      className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border p-4 ${
+        seleccionada ? "border-primary bg-neutral ring-1 ring-primary" : "border-gray-line"
       }`}
     >
       <input
@@ -984,7 +1115,6 @@ function OpcionEntrega({
         name="metodoEntrega"
         value={valor}
         checked={seleccionada}
-        disabled={deshabilitada}
         onChange={onSeleccionar}
         className="mt-1 size-5 shrink-0 accent-primary"
       />
@@ -1010,7 +1140,13 @@ function ConfirmacionPedido({ confirmacion }: { confirmacion: Confirmacion }) {
   const entrega =
     confirmacion.metodo === "recoger_en_tienda"
       ? `Recoger en tienda (${business.address.street}, ${business.address.city})`
-      : `Envío a ${[confirmacion.ciudad, confirmacion.departamento].filter(Boolean).join(", ")}`;
+      : confirmacion.metodo === "domicilio"
+        ? confirmacion.domicilioPorCoordinar
+          ? "Domicilio en Villavicencio (costo por coordinar)"
+          : "Domicilio en Villavicencio"
+        : `Envío a ${[confirmacion.ciudad, confirmacion.departamento].filter(Boolean).join(", ")}`;
+  // Con domicilio cobrado el total ya lo incluye.
+  const soloProductos = confirmacion.metodo !== "domicilio" || confirmacion.domicilioPorCoordinar;
 
   return (
     <section aria-labelledby="titulo-confirmacion" className={`${tarjeta} max-w-2xl`}>
@@ -1024,7 +1160,7 @@ function ConfirmacionPedido({ confirmacion }: { confirmacion: Confirmacion }) {
       </h2>
       <dl className="mb-4 space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <dt>Total en productos</dt>
+          <dt>{soloProductos ? "Total en productos" : "Total"}</dt>
           <dd className="text-xl font-bold tabular-nums text-primary">
             {formatCOP(confirmacion.totalCop)}
           </dd>

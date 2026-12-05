@@ -1,15 +1,30 @@
 // Parámetros de crear_pedido. Se arman campo por campo: nada de lo que llegue de
 // más en el cuerpo (por ejemplo un user_id) pasa a la base.
 
+import type { ResultadoZona } from "../domicilio/buscar-zona";
 import type { DatosPedido } from "./validar-entrada";
+
+/** El punto de entrega cae en una zona donde no se hace domicilio. */
+export class ErrorSinCobertura extends Error {
+  constructor() {
+    super("sin_cobertura");
+    this.name = "ErrorSinCobertura";
+  }
+}
 
 export function parametrosCrearPedido(
   d: DatosPedido,
   /** El usuario de la sesión comprobada en el servidor; null si es invitado. */
   userId: string | null,
   domicilioGratisDesde: number,
+  /** cotizarZona. Llega como parámetro para probarlo sin código de servidor. */
+  cotizar: (lat: number, lng: number) => ResultadoZona,
 ) {
-  const envio = d.entrega.metodo === "envio_otra_ciudad" ? d.entrega : null;
+  const envio = d.entrega.metodo === "recoger_en_tienda" ? null : d.entrega;
+  // La zona y la tarifa salen solo de las coordenadas, nunca del navegador.
+  const punto = d.entrega.metodo === "domicilio" ? d.entrega : null;
+  const zona = punto ? cotizar(punto.lat, punto.lng) : null;
+  if (zona?.estado === "sin_cobertura") throw new ErrorSinCobertura();
   return {
     user_id: userId,
     clave_idempotencia: d.claveIdempotencia,
@@ -25,10 +40,12 @@ export function parametrosCrearPedido(
     id_ciudad_ribi: envio?.ciudadId ?? null,
     direccion: envio?.direccion ?? null,
     indicaciones: envio?.indicaciones ?? null,
-    zona: null,
+    // Fuera de las zonas no hay zona ni tarifa: se coordina por WhatsApp.
+    zona: zona?.estado === "con_tarifa" ? zona.zonaId : null,
+    latitud: punto?.lat ?? null,
+    longitud: punto?.lng ?? null,
     lineas: d.lineas,
-    // El domicilio por zona se conecta con el mapa; por ahora no aplica.
-    tarifa_domicilio: null,
+    tarifa_domicilio: zona?.estado === "con_tarifa" ? zona.tarifa : null,
     domicilio_gratis_desde: domicilioGratisDesde,
   };
 }

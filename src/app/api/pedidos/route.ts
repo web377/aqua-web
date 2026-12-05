@@ -3,7 +3,8 @@ import { business } from "@content/business";
 import { correosPedidoCreado } from "@/lib/correo/eventos";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { idDeSesion } from "@/lib/cuenta/acceso";
-import { parametrosCrearPedido } from "@/lib/pedidos/parametros";
+import { cotizarZona } from "@/lib/domicilio/zonas";
+import { ErrorSinCobertura, parametrosCrearPedido } from "@/lib/pedidos/parametros";
 import { validarEntradaPedido } from "@/lib/pedidos/validar-entrada";
 import { verificarTurnstile } from "@/lib/pedidos/turnstile";
 
@@ -42,12 +43,20 @@ export async function POST(request: Request) {
   // El usuario sale de la sesión; lo que diga el cuerpo no se mira.
   const userId = await idDeSesion();
 
+  let parametros;
+  try {
+    parametros = parametrosCrearPedido(d, userId, business.domicilioGratisDesde, cotizarZona);
+  } catch (e) {
+    if (e instanceof ErrorSinCobertura) return responder({ error: "sin_cobertura" }, 422);
+    // Sin detalle: el error podría traer las coordenadas.
+    console.error("pedidos: fallo al calcular el domicilio");
+    return responder({ error: "no_se_pudo_crear" }, 500);
+  }
+
   let data: unknown;
   let error: { code?: string; message: string } | null;
   try {
-    ({ data, error } = await crearClienteServidor().rpc("crear_pedido", {
-      p: parametrosCrearPedido(d, userId, business.domicilioGratisDesde),
-    }));
+    ({ data, error } = await crearClienteServidor().rpc("crear_pedido", { p: parametros }));
   } catch {
     console.error("pedidos: fallo al llamar crear_pedido");
     return responder({ error: "no_se_pudo_crear" }, 500);

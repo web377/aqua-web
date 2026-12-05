@@ -3,7 +3,7 @@ import "server-only";
 // estas funciones lanza.
 
 import { crearClienteServidor } from "@/lib/supabase/servidor";
-import type { MetodoEntrega } from "@/lib/admin/estado-pedido";
+import { domicilioPorCoordinar, type MetodoEntrega } from "@/lib/admin/estado-pedido";
 import { enviarCorreo, registrarFalloCorreo } from "./enviar";
 import {
   correoPagoConfirmado,
@@ -20,6 +20,8 @@ type PedidoLeido = {
   email: string;
   metodo_entrega: MetodoEntrega;
   domicilio_cop: number;
+  zona: string | null;
+  subtotal_cop: number;
   total_cop: number;
   pedido_items: {
     nombre_producto: string;
@@ -34,7 +36,7 @@ async function leerPedido(numero: string): Promise<PedidoLeido | null> {
   const { data, error } = await crearClienteServidor()
     .from("pedidos")
     .select(
-      `email, metodo_entrega, domicilio_cop, total_cop,
+      `email, metodo_entrega, domicilio_cop, zona, subtotal_cop, total_cop,
        pedido_items (nombre_producto, presentacion, aroma, cantidad, subtotal_cop)`,
     )
     .eq("numero", numero)
@@ -66,6 +68,7 @@ export async function correosPedidoCreado(numero: string): Promise<void> {
             subtotalCop: i.subtotal_cop,
           })),
           domicilioCop: pedido.domicilio_cop,
+          domicilioPorCoordinar: domicilioPorCoordinar(pedido),
           totalCop: pedido.total_cop,
           enlaceConsulta: enlacePanel(process.env.SITE_URL, "/consultar-pedido"),
         }),

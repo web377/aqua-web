@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { parametrosCrearPedido } from "./parametros";
+import zonasReales from "../../../data/zonas-domicilio.json";
+import { buscarZona, validarZonas } from "../domicilio/buscar-zona";
+import { ErrorSinCobertura, parametrosCrearPedido } from "./parametros";
 import { validarEntradaPedido } from "./validar-entrada";
 
 // Lo que enviaría un navegador intentando atribuir el pedido a otra cuenta.
@@ -18,11 +20,50 @@ const cuerpo = {
   userId: "00000000-0000-4000-8000-000000000bad",
 };
 
-function parametros(userId: string | null) {
-  const r = validarEntradaPedido(cuerpo);
+const zonas = validarZonas(zonasReales);
+const cotizar = (lat: number, lng: number) => buscarZona(lat, lng, zonas);
+
+function parametros(userId: string | null, extra: object = {}) {
+  const r = validarEntradaPedido({ ...cuerpo, ...extra });
   if (!r.ok) throw new Error(r.campo);
-  return parametrosCrearPedido(r.datos, userId, 150000);
+  return parametrosCrearPedido(r.datos, userId, 150000, cotizar);
 }
+
+// Un domicilio en la tienda (zona base) que además intenta imponer zona y tarifa.
+const domicilio = {
+  metodoEntrega: "domicilio",
+  direccion: "Calle 37C # 24-12",
+  lat: 4.15284,
+  lng: -73.629379,
+  zona: "kirpas",
+  tarifa_domicilio: 1,
+  tarifa: 1,
+};
+
+describe("domicilio: la zona se recalcula en el servidor", () => {
+  it("usa la zona y la tarifa de las coordenadas, no las del navegador", () => {
+    expect(parametros(null, domicilio)).toMatchObject({
+      zona: "base",
+      tarifa_domicilio: 8000,
+      latitud: 4.15284,
+      longitud: -73.629379,
+      ciudad: "Villavicencio",
+    });
+  });
+
+  it("fuera de las zonas envía zona y tarifa en null", () => {
+    expect(parametros(null, { ...domicilio, lat: 3.95, lng: -73.35 })).toMatchObject({
+      zona: null,
+      tarifa_domicilio: null,
+    });
+  });
+
+  it("rechaza un punto sin cobertura", () => {
+    expect(() => parametros(null, { ...domicilio, lat: 4.156, lng: -73.6305 })).toThrow(
+      ErrorSinCobertura,
+    );
+  });
+});
 
 describe("user_id enviado desde el navegador", () => {
   it("la validación no lo conserva", () => {

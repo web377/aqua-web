@@ -5,6 +5,7 @@
 import { booleanPointInPolygon } from "@turf/boolean-point-in-polygon";
 import { point } from "@turf/helpers";
 import { pointToPolygonDistance } from "@turf/point-to-polygon-distance";
+import { dentroDeVillavicencio } from "./limites";
 
 /** Distancia máxima a un polígono para tratar un punto como si estuviera dentro. */
 export const TOLERANCIA_METROS = 60;
@@ -184,9 +185,6 @@ export function esCoordenadaValida(lat: unknown, lng: unknown): boolean {
     typeof lng === "number" &&
     Number.isFinite(lat) &&
     Number.isFinite(lng) &&
-    lat >= 3.9 &&
-    lat <= 4.4 &&
-    lng >= -73.9 &&
-    lng <= -73.3
+    dentroDeVillavicencio(lat, lng)
   );
 }

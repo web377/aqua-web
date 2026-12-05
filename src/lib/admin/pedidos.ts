@@ -211,6 +211,9 @@ export type DetallePedido = {
   ciudad: string | null;
   direccion: string | null;
   indicaciones: string | null;
+  zona: string | null;
+  latitud: number | null;
+  longitud: number | null;
   subtotal_cop: number;
   domicilio_cop: number;
   total_cop: number;
@@ -245,7 +248,7 @@ export async function obtenerPedido(
     .select(
       `numero, estado, creado_en, vence_en, tipo_documento, numero_documento,
        nombre, email, telefono, metodo_entrega, departamento, ciudad, direccion,
-       indicaciones, subtotal_cop, domicilio_cop, total_cop,
+       indicaciones, zona, latitud, longitud, subtotal_cop, domicilio_cop, total_cop,
        pedido_items (id, codigo_ribi, nombre_producto, presentacion, aroma,
          cantidad, precio_unitario_cop, subtotal_cop),
        pedido_eventos (id, estado_anterior, estado_nuevo, actor, nota, creado_en)`,

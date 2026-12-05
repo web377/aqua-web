@@ -4,11 +4,24 @@
 
 import ciudades from "../../../data/ciudades-ribi.json";
 import { sanear, type LineaCarrito } from "../carrito/carrito";
+import { esCoordenadaValida } from "../domicilio/buscar-zona";
 
 export type TipoDocumento = "CC" | "CE" | "NIT";
 
 export type Entrega =
   | { metodo: "recoger_en_tienda" }
+  | {
+      metodo: "domicilio";
+      departamentoId: string;
+      departamento: string;
+      ciudadId: string;
+      ciudad: string;
+      direccion: string;
+      indicaciones: string | null;
+      /** Punto de entrega. La zona y la tarifa las calcula el servidor. */
+      lat: number;
+      lng: number;
+    }
   | {
       metodo: "envio_otra_ciudad";
       departamentoId: string;
@@ -56,6 +69,7 @@ export type Campo =
   | "departamentoId"
   | "ciudadId"
   | "direccion"
+  | "ubicacion"
   | "indicaciones"
   | "lineas"
   | "autorizaDatos"
@@ -75,6 +89,7 @@ export const ORDEN_CAMPOS: readonly Campo[] = [
   "departamentoId",
   "ciudadId",
   "direccion",
+  "ubicacion",
   "indicaciones",
   "lineas",
   "autorizaDatos",
@@ -109,6 +124,25 @@ export function ciudadesDeEnvio(departamentoId: string) {
   );
 }
 
+/** Dirección e indicaciones: mismas reglas en domicilio y en envío. */
+function leerTextosDireccion(
+  c: Record<string, unknown>,
+  errores: { direccion?: true; indicaciones?: true },
+) {
+  const direccion = texto(c.direccion);
+  if (direccion === null || direccion.length < 5 || direccion.length > 200) {
+    errores.direccion = true;
+  }
+
+  let indicaciones: string | null = null;
+  if (c.indicaciones !== undefined && c.indicaciones !== null) {
+    const t = texto(c.indicaciones);
+    if (t === null || t.length > 300) errores.indicaciones = true;
+    else indicaciones = t === "" ? null : t;
+  }
+  return { direccion, indicaciones };
+}
+
 // La dirección de envío del checkout, que es la misma que se guarda en la cuenta.
 export function validarCamposDireccion(c: Record<string, unknown>): {
   direccion: Direccion | null;
@@ -123,17 +157,7 @@ export function validarCamposDireccion(c: Record<string, unknown>): {
   if (!departamento) errores.departamentoId = true;
   else if (!ciudad) errores.ciudadId = true;
 
-  const direccion = texto(c.direccion);
-  if (direccion === null || direccion.length < 5 || direccion.length > 200) {
-    errores.direccion = true;
-  }
-
-  let indicaciones: string | null = null;
-  if (c.indicaciones !== undefined && c.indicaciones !== null) {
-    const t = texto(c.indicaciones);
-    if (t === null || t.length > 300) errores.indicaciones = true;
-    else indicaciones = t === "" ? null : t;
-  }
+  const { direccion, indicaciones } = leerTextosDireccion(c, errores);
 
   if (Object.keys(errores).length > 0 || !departamento || !ciudad || direccion === null) {
     return { direccion: null, errores };
@@ -192,8 +216,28 @@ export function validarCamposPedido(cuerpo: unknown): ResultadoCampos {
     const r = validarCamposDireccion(c);
     Object.assign(errores, r.errores);
     if (r.direccion) entrega = { metodo: "envio_otra_ciudad", ...r.direccion };
+  } else if (c.metodoEntrega === "domicilio") {
+    // Solo Villavicencio: la ciudad no se lee del cuerpo, como tampoco la zona
+    // ni la tarifa.
+    const { direccion, indicaciones } = leerTextosDireccion(c, errores);
+    const ubicado = esCoordenadaValida(c.lat, c.lng);
+    if (!ubicado) errores.ubicacion = true;
+    if (ubicado && direccion !== null) {
+      const departamento = ciudades.departamentos.find((d) => d.id === DEPARTAMENTO_VILLAVICENCIO);
+      const ciudad = departamento?.ciudades.find((x) => x.id === CIUDAD_VILLAVICENCIO);
+      entrega = {
+        metodo: "domicilio",
+        departamentoId: DEPARTAMENTO_VILLAVICENCIO,
+        departamento: departamento?.nombre ?? "Meta",
+        ciudadId: CIUDAD_VILLAVICENCIO,
+        ciudad: ciudad?.nombre ?? "Villavicencio",
+        direccion,
+        indicaciones,
+        lat: c.lat as number,
+        lng: c.lng as number,
+      };
+    }
   } else {
-    // Incluye "domicilio": se conecta cuando esté el mapa.
     errores.metodoEntrega = true;
   }
 

@@ -9,9 +9,10 @@ import { formatCOP } from "../format";
 export type DatosMensajeWhatsapp = {
   numero: string;
   totalCop: number;
-  metodo: "recoger_en_tienda" | "envio_otra_ciudad";
+  metodo: "recoger_en_tienda" | "domicilio" | "envio_otra_ciudad";
   ciudad?: string;
   departamento?: string;
+  domicilioPorCoordinar?: boolean;
 };
 
 export function mensajeWhatsappPedido(datos: DatosMensajeWhatsapp): string {
@@ -21,6 +22,12 @@ export function mensajeWhatsappPedido(datos: DatosMensajeWhatsapp): string {
 
   if (metodo === "recoger_en_tienda") {
     return `Hola, hice el pedido ${numero} en la tienda en línea por ${total}. Lo recojo en la tienda. Quedo atento al link de pago.`;
+  }
+
+  if (metodo === "domicilio") {
+    return datos.domicilioPorCoordinar
+      ? `Hola, hice el pedido ${numero} en la tienda en línea por ${total} en productos, con domicilio en Villavicencio. Quedo atento para coordinar el domicilio y el link de pago.`
+      : `Hola, hice el pedido ${numero} en la tienda en línea por ${total}, con domicilio en Villavicencio. Quedo atento al link de pago.`;
   }
 
   const destino = [ciudad, departamento].filter(Boolean).join(", ");

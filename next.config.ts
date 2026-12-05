@@ -18,19 +18,29 @@ const analitica = process.env.NEXT_PUBLIC_GA_ID
     }
   : { script: "", img: "", connect: "" };
 
-// Google Maps se agrega a la CSP en su tarea.
+// Google Maps (mapa y sugerencias del domicilio): los orígenes de la lista de
+// permitidos de su documentación.
+// https://developers.google.com/maps/documentation/javascript/content-security-policy
+const mapas = {
+  script:
+    " https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.ggpht.com https://*.googleusercontent.com blob:",
+  img: " https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com",
+  connect: " https://*.googleapis.com https://*.google.com https://*.gstatic.com data: blob:",
+};
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `img-src 'self' data: blob:${supabase ? ` ${supabase.origin}` : ""}${analitica.img}`,
-  "font-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob:${supabase ? ` ${supabase.origin}` : ""}${analitica.img}${mapas.img}`,
+  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   // En desarrollo React usa eval para reconstruir en el navegador las pilas de
   // errores del servidor; en producción no se necesita.
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.instagram.com${analitica.script}${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.instagram.com${analitica.script}${mapas.script}${isDev ? " 'unsafe-eval'" : ""}`,
   // Iframes: el widget de Turnstile y los embeds de Instagram (embed.js, que
   // solo se carga con consentimiento, los crea en www.instagram.com).
-  "frame-src 'self' https://challenges.cloudflare.com https://www.instagram.com",
-  `connect-src 'self'${analitica.connect}`,
+  "frame-src 'self' https://challenges.cloudflare.com https://www.instagram.com https://*.google.com",
+  `connect-src 'self'${analitica.connect}${mapas.connect}`,
+  "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
