@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { validarCamposPedido, validarEntradaPedido } from "./validar-entrada";
+import {
+  ciudadesDe,
+  ciudadesDeEnvio,
+  validarCamposPedido,
+  validarEntradaPedido,
+} from "./validar-entrada";
 
 const UUID = "3f2b8c1e-5a4d-4e6f-9b7a-1c2d3e4f5a6b";
 
@@ -128,6 +133,17 @@ describe("validarEntradaPedido: rechazos", () => {
   it("rechaza lo que no es un objeto", () => {
     expect(campoDeError(null)).toBe("cuerpo");
     expect(campoDeError([])).toBe("cuerpo");
+  });
+});
+
+describe("ciudades", () => {
+  const ids = (lista: { id: string }[]) => lista.map((c) => c.id);
+
+  it("el envío ofrece las del departamento menos Villavicencio", () => {
+    expect(ids(ciudadesDe("50"))).toContain("001");
+    expect(ids(ciudadesDeEnvio("50"))).toEqual(ids(ciudadesDe("50")).filter((id) => id !== "001"));
+    // El mismo código de ciudad en otro departamento no es Villavicencio.
+    expect(ids(ciudadesDeEnvio("11"))).toContain("001");
   });
 });
 

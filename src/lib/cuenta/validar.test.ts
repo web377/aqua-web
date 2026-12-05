@@ -23,6 +23,7 @@ describe("validarDireccion", () => {
         ciudad: "Medellín",
         direccion: "Calle 10 # 20-30",
         indicaciones: null,
+        punto: null,
       },
     });
   });
@@ -44,9 +45,25 @@ describe("validarDireccion", () => {
     });
   });
 
-  it("no acepta Villavicencio, igual que el envío del checkout", () => {
-    expect(validarDireccion({ ...direccion, departamentoId: "50", ciudadId: "001" })).toEqual({
-      errores: { ciudadId: true },
+  const local = { ...direccion, departamentoId: "50", ciudadId: "001" };
+
+  it("acepta Villavicencio con su punto, que llega como texto", () => {
+    expect(validarDireccion({ ...local, lat: "4.142", lng: "-73.6266" })).toMatchObject({
+      datos: { ciudad: "Villavicencio", punto: { lat: 4.142, lng: -73.6266 } },
+    });
+  });
+
+  it("en Villavicencio exige un punto dentro de la ciudad", () => {
+    for (const punto of [{}, { lat: "", lng: "" }, { lat: "x", lng: "y" }, { lat: 4.711, lng: -74.072 }]) {
+      expect(validarDireccion({ ...local, ...punto })).toEqual({
+        errores: { ubicacion: true },
+      });
+    }
+  });
+
+  it("en otra ciudad no guarda punto", () => {
+    expect(validarDireccion({ ...direccion, lat: 4.142, lng: -73.6266 })).toMatchObject({
+      datos: { punto: null },
     });
   });
 

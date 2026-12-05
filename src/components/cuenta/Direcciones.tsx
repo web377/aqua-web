@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { MapPin } from "lucide-react";
 import ciudades from "../../../data/ciudades-ribi.json";
 import { borrarDireccion, guardarDireccion } from "@/app/(tienda)/cuenta/acciones";
+import { EntregaDomicilio } from "@/components/checkout/EntregaDomicilio";
 import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import type { DireccionGuardada } from "@/lib/cuenta/datos";
 import {
@@ -12,8 +13,14 @@ import {
   ORDEN_CAMPOS_DIRECCION,
   puedeAgregarDireccion,
   validarDireccion,
+  type CampoDireccionCuenta,
 } from "@/lib/cuenta/validar";
-import { ciudadesDeEnvio, type CampoDireccion } from "@/lib/pedidos/validar-entrada";
+import type { Punto } from "@/lib/domicilio/google-maps";
+import {
+  ciudadesDe,
+  esVillavicencio,
+  type CampoDireccion,
+} from "@/lib/pedidos/validar-entrada";
 import {
   Campo,
   botonPrimario,
@@ -24,7 +31,8 @@ import {
 } from "./campos";
 import { DialogoConfirmacion } from "./DialogoConfirmacion";
 
-const MENSAJES: Record<CampoDireccion, string> = {
+const MENSAJES: Record<CampoDireccionCuenta, string> = {
+  ubicacion: "Marca tu casa en el mapa.",
   departamentoId: "Selecciona el departamento.",
   ciudadId: "Selecciona la ciudad.",
   direccion: "Escribe la dirección completa, entre 5 y 200 caracteres.",
@@ -148,7 +156,10 @@ function FormularioDireccion({
         }
       : VACIA,
   );
-  const [errores, setErrores] = useState<Partial<Record<CampoDireccion, string>>>({});
+  const [errores, setErrores] = useState<Partial<Record<CampoDireccionCuenta, string>>>({});
+  const [punto, setPunto] = useState<Punto | null>(direccion?.punto ?? null);
+  // El pin que se marca a mano sobrevive a los cambios del texto.
+  const [puntoManual, setPuntoManual] = useState(false);
   const [aviso, setAviso] = useState("");
   const [enviando, iniciar] = useTransition();
   useEffect(() => enfocarCampo("departamentoId"), []);
@@ -160,12 +171,31 @@ function FormularioDireccion({
       // Al cambiar de departamento, la ciudad anterior ya no aplica.
       ...(campo === "departamentoId" ? { ciudadId: "" } : {}),
     }));
+    // El punto es de esa ciudad y, si no se puso a mano, de ese texto.
+    if (campo === "departamentoId" || campo === "ciudadId") {
+      setPunto(null);
+      setPuntoManual(false);
+    } else if (campo === "direccion" && !puntoManual) {
+      setPunto(null);
+    }
     setErrores((e) => ({ ...e, [campo]: undefined }));
+  }
+
+  function ubicarEn(nuevo: Punto, origen: { manual: boolean; direccion?: string }) {
+    const { manual, direccion: texto } = origen;
+    setPunto(nuevo);
+    setPuntoManual(manual);
+    if (texto !== undefined) setValores((v) => ({ ...v, direccion: texto }));
+    setErrores((e) => ({
+      ...e,
+      ubicacion: undefined,
+      ...(texto === undefined ? {} : { direccion: undefined }),
+    }));
   }
 
   function marcar(campos: string[]) {
     const conError = ORDEN_CAMPOS_DIRECCION.filter((c) => campos.includes(c));
-    const nuevos: Partial<Record<CampoDireccion, string>> = {};
+    const nuevos: Partial<Record<CampoDireccionCuenta, string>> = {};
     for (const campo of conError) nuevos[campo] = MENSAJES[campo];
     setErrores(nuevos);
     setAviso("Revisa los campos marcados.");
@@ -175,12 +205,17 @@ function FormularioDireccion({
   function enviar(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
     if (enviando) return;
-    const r = validarDireccion(valores);
+    const r = validarDireccion({ ...valores, lat: punto?.lat, lng: punto?.lng });
     if ("errores" in r) return marcar(Object.keys(r.errores));
     setErrores({});
     setAviso("");
     const datos = new FormData();
     for (const [clave, valor] of Object.entries(valores)) datos.set(clave, valor);
+    if (r.datos.punto) {
+      // Va en el cuerpo de la petición, nunca en la URL.
+      datos.set("lat", String(r.datos.punto.lat));
+      datos.set("lng", String(r.datos.punto.lng));
+    }
     if (direccion) datos.set("id", direccion.id);
     iniciar(async () => {
       try {
@@ -195,7 +230,8 @@ function FormularioDireccion({
     });
   }
 
-  const opcionesCiudad = ciudadesDeEnvio(valores.departamentoId);
+  const opcionesCiudad = ciudadesDe(valores.departamentoId);
+  const conMapa = esVillavicencio(valores.departamentoId, valores.ciudadId);
 
   return (
     <form method="post" onSubmit={enviar} noValidate className={claseTarjeta}>
@@ -243,19 +279,37 @@ function FormularioDireccion({
           </select>
         )}
       </Campo>
-      <Campo campo="direccion" etiqueta="Dirección" error={errores.direccion}>
-        {(p) => (
-          <input
-            {...p}
-            name="direccion"
-            type="text"
-            autoComplete="street-address"
-            value={valores.direccion}
-            onChange={(e) => cambiar("direccion", e.target.value)}
-            className={claseControl(errores.direccion)}
-          />
-        )}
-      </Campo>
+      {conMapa ? (
+        // El mismo campo con mapa del checkout, sin cotización.
+        <EntregaDomicilio
+          sinCiudad
+          direccion={valores.direccion}
+          punto={punto}
+          puntoManual={puntoManual}
+          cotizacion={{ estado: "sin_punto" }}
+          subtotalCop={0}
+          errorDireccion={errores.direccion}
+          errorUbicacion={errores.ubicacion}
+          claseCampo={claseControl(errores.direccion)}
+          onEscribir={(texto) => cambiar("direccion", texto)}
+          onPunto={ubicarEn}
+          onReintentar={() => {}}
+        />
+      ) : (
+        <Campo campo="direccion" etiqueta="Dirección" error={errores.direccion}>
+          {(p) => (
+            <input
+              {...p}
+              name="direccion"
+              type="text"
+              autoComplete="street-address"
+              value={valores.direccion}
+              onChange={(e) => cambiar("direccion", e.target.value)}
+              className={claseControl(errores.direccion)}
+            />
+          )}
+        </Campo>
+      )}
       <Campo campo="indicaciones" etiqueta="Indicaciones (opcional)" error={errores.indicaciones}>
         {(p) => (
           <textarea

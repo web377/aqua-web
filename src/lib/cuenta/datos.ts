@@ -70,13 +70,16 @@ export type DireccionGuardada = {
   ciudad: string;
   direccion: string;
   indicaciones: string | null;
+  /** Punto del mapa; solo en Villavicencio, y no en las guardadas antes. */
+  punto: { lat: number; lng: number } | null;
 };
 
 export async function leerDirecciones(userId: string): Promise<DireccionGuardada[]> {
   const { data, error } = await crearClienteServidor()
     .from("clientes_direcciones")
     .select(
-      "id, departamento, ciudad, id_departamento_ribi, id_ciudad_ribi, direccion, indicaciones",
+      `id, departamento, ciudad, id_departamento_ribi, id_ciudad_ribi, direccion, indicaciones,
+       latitud, longitud`,
     )
     .eq("user_id", userId)
     .order("creado_en", { ascending: true });
@@ -89,5 +92,9 @@ export async function leerDirecciones(userId: string): Promise<DireccionGuardada
     ciudad: d.ciudad as string,
     direccion: d.direccion as string,
     indicaciones: d.indicaciones as string | null,
+    punto:
+      d.latitud === null || d.longitud === null
+        ? null
+        : { lat: Number(d.latitud), lng: Number(d.longitud) },
   }));
 }

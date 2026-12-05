@@ -26,7 +26,12 @@ import type { Punto } from "@/lib/domicilio/google-maps";
 import type { EstadoLinea, RespuestaValidacion } from "@/lib/carrito/validar";
 import { formatCOP } from "@/lib/format";
 import { mensajeWhatsappPedido } from "@/lib/pedidos/mensaje-whatsapp";
-import { validarCamposPedido, type DatosPedido } from "@/lib/pedidos/validar-entrada";
+import {
+  ciudadesDeEnvio,
+  esVillavicencio,
+  validarCamposPedido,
+  type DatosPedido,
+} from "@/lib/pedidos/validar-entrada";
 
 type Metodo = "recoger_en_tienda" | "domicilio" | "envio_otra_ciudad";
 
@@ -75,10 +80,6 @@ const VALORES_INICIALES: Valores = {
   puntoManual: false,
   autorizaDatos: false,
 };
-
-// Villavicencio (Meta) tiene domicilio propio; no entra en "otra ciudad".
-const DEPARTAMENTO_META = "50";
-const CIUDAD_VILLAVICENCIO = "001";
 
 // Orden en que aparecen los campos: el foco va al primero con error.
 const CAMPOS_EN_ORDEN = [
@@ -509,12 +510,16 @@ function Formulario({
   function elegirDireccion(id: string) {
     setDireccionElegida(id);
     const d = direcciones.find((x) => x.id === id);
+    // Villavicencio va por Domicilio, que no usa departamento ni ciudad. Trae el
+    // pin guardado; si no tiene, hay que marcarlo.
+    const local = d !== undefined && esVillavicencio(d.departamentoId, d.ciudadId);
     setValores((v) => ({
       ...v,
-      punto: null,
+      ...(d ? { metodoEntrega: local ? "domicilio" : "envio_otra_ciudad" } : {}),
+      punto: local ? d.punto : null,
       puntoManual: false,
-      departamentoId: d?.departamentoId ?? "",
-      ciudadId: d?.ciudadId ?? "",
+      departamentoId: local ? "" : (d?.departamentoId ?? ""),
+      ciudadId: local ? "" : (d?.ciudadId ?? ""),
       direccion: d?.direccion ?? "",
       indicaciones: d?.indicaciones ?? "",
     }));
@@ -523,6 +528,7 @@ function Formulario({
       departamentoId: undefined,
       ciudadId: undefined,
       direccion: undefined,
+      ubicacion: undefined,
       indicaciones: undefined,
     }));
   }
@@ -535,8 +541,33 @@ function Formulario({
   // baja y vuelve a subir.
   const [ultimoResumen, setUltimoResumen] = useState<{ texto: string; valor: number } | null>(null);
   const departamento = ciudades.departamentos.find((d) => d.id === valores.departamentoId);
-  const opcionesCiudad = (departamento?.ciudades ?? []).filter(
-    (c) => !(departamento?.id === DEPARTAMENTO_META && c.id === CIUDAD_VILLAVICENCIO),
+  const opcionesCiudad = ciudadesDeEnvio(valores.departamentoId);
+
+  // La elegida solo se muestra en el método que le corresponde: si la persona
+  // cambia de método a mano, el selector vuelve a "Escribir otra dirección".
+  const elegida = direcciones.find((x) => x.id === direccionElegida);
+  const valorSelector =
+    elegida && esVillavicencio(elegida.departamentoId, elegida.ciudadId) === domicilio
+      ? elegida.id
+      : "";
+  const selectorDirecciones = direcciones.length > 0 && (
+    <Campo campo="direccionGuardada" etiqueta="Dirección guardada">
+      {(p) => (
+        <select
+          {...p}
+          value={valorSelector}
+          onChange={(e) => elegirDireccion(e.target.value)}
+          className={claseControl(undefined)}
+        >
+          <option value="">Escribir otra dirección</option>
+          {direcciones.map((d) => (
+            <option key={d.id} value={d.id}>
+              {d.direccion}, {d.ciudad}
+            </option>
+          ))}
+        </select>
+      )}
+    </Campo>
   );
 
   function cambiar<K extends keyof Valores>(campo: K, valor: Valores[K]) {
@@ -829,6 +860,7 @@ function Formulario({
           <div key={visible} ref={panel}>
             {visible === "domicilio" && (
               <div className="mt-4 space-y-4">
+                {selectorDirecciones}
                 <EntregaDomicilio
                   direccion={valores.direccion}
                   punto={valores.punto}
@@ -864,27 +896,7 @@ function Formulario({
 
             {visible === "envio_otra_ciudad" && (
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {direcciones.length > 0 && (
-                  <div className="sm:col-span-2">
-                    <Campo campo="direccionGuardada" etiqueta="Dirección guardada">
-                      {(p) => (
-                        <select
-                          {...p}
-                          value={direccionElegida}
-                          onChange={(e) => elegirDireccion(e.target.value)}
-                          className={claseControl(undefined)}
-                        >
-                          <option value="">Escribir otra dirección</option>
-                          {direcciones.map((d) => (
-                            <option key={d.id} value={d.id}>
-                              {d.direccion}, {d.ciudad}
-                            </option>
-                          ))}
-                        </select>
-                      )}
-                    </Campo>
-                  </div>
-                )}
+                {selectorDirecciones && <div className="sm:col-span-2">{selectorDirecciones}</div>}
                 <Campo campo="departamentoId" etiqueta="Departamento" error={errores.departamentoId}>
                   {(p) => (
                     <select

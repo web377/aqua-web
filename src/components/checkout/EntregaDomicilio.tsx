@@ -118,7 +118,10 @@ export function EntregaDomicilio({
   onEscribir,
   onPunto,
   onReintentar,
+  sinCiudad = false,
 }: {
+  /** Oculta el renglón de la ciudad donde ya hay un selector de ciudad. */
+  sinCiudad?: boolean;
   direccion: string;
   punto: Punto | null;
   /** El comprador puso el pin a mano en el mapa. */
@@ -332,9 +335,11 @@ export function EntregaDomicilio({
 
   return (
     <div className="space-y-4">
-      <p>
-        <span className="font-semibold text-ink">Ciudad:</span> Villavicencio
-      </p>
+      {!sinCiudad && (
+        <p>
+          <span className="font-semibold text-ink">Ciudad:</span> Villavicencio
+        </p>
+      )}
 
       <div>
         <label htmlFor="campo-direccion" className="mb-1 block font-semibold text-ink">

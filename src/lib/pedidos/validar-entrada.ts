@@ -116,12 +116,18 @@ export type Direccion = {
 
 export type CampoDireccion = "departamentoId" | "ciudadId" | "direccion" | "indicaciones";
 
-/** Ciudades a las que se envía: todas las del departamento menos Villavicencio. */
+export function esVillavicencio(departamentoId: string, ciudadId: string): boolean {
+  return departamentoId === DEPARTAMENTO_VILLAVICENCIO && ciudadId === CIUDAD_VILLAVICENCIO;
+}
+
+/** Todas las ciudades del departamento: las que se pueden guardar en la cuenta. */
+export function ciudadesDe(departamentoId: string) {
+  return ciudades.departamentos.find((d) => d.id === departamentoId)?.ciudades ?? [];
+}
+
+/** Ciudades de "Envío a otra ciudad": Villavicencio va por Domicilio. */
 export function ciudadesDeEnvio(departamentoId: string) {
-  const departamento = ciudades.departamentos.find((d) => d.id === departamentoId);
-  return (departamento?.ciudades ?? []).filter(
-    (c) => !(departamentoId === DEPARTAMENTO_VILLAVICENCIO && c.id === CIUDAD_VILLAVICENCIO),
-  );
+  return ciudadesDe(departamentoId).filter((c) => !esVillavicencio(departamentoId, c.id));
 }
 
 /** Dirección e indicaciones: mismas reglas en domicilio y en envío. */
@@ -143,8 +149,12 @@ function leerTextosDireccion(
   return { direccion, indicaciones };
 }
 
-// La dirección de envío del checkout, que es la misma que se guarda en la cuenta.
-export function validarCamposDireccion(c: Record<string, unknown>): {
+// La usan el envío del checkout y las direcciones de la cuenta; solo cambian las
+// ciudades permitidas. Sin indicarlas rige la regla del envío, la más estricta.
+export function validarCamposDireccion(
+  c: Record<string, unknown>,
+  ciudadesPermitidas: typeof ciudadesDe = ciudadesDeEnvio,
+): {
   direccion: Direccion | null;
   errores: Partial<Record<CampoDireccion, true>>;
 } {
@@ -153,7 +163,7 @@ export function validarCamposDireccion(c: Record<string, unknown>): {
   const departamento = ciudades.departamentos.find((d) => d.id === departamentoId);
   // Sin departamento válido no se puede revisar la ciudad: solo se marca el departamento.
   const ciudadId = texto(c.ciudadId);
-  const ciudad = departamento && ciudadesDeEnvio(departamento.id).find((x) => x.id === ciudadId);
+  const ciudad = departamento && ciudadesPermitidas(departamento.id).find((x) => x.id === ciudadId);
   if (!departamento) errores.departamentoId = true;
   else if (!ciudad) errores.ciudadId = true;
 

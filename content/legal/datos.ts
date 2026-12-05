@@ -77,7 +77,7 @@ export const datos: LegalDoc = {
         {
           tipo: "parrafo",
           destacado: "Cuenta de cliente.",
-          texto: " Correo electrónico, los datos personales y las direcciones que decidas guardar en tu cuenta, y tus pedidos asociados.",
+          texto: " Correo electrónico, los datos personales y las direcciones que decidas guardar en tu cuenta, con su punto en el mapa cuando son de Villavicencio, y tus pedidos asociados.",
         },
         {
           tipo: "parrafo",

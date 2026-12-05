@@ -62,6 +62,8 @@ export async function guardarDireccion(datos: FormData): Promise<ResultadoCuenta
     id_ciudad_ribi: r.datos.ciudadId,
     direccion: r.datos.direccion,
     indicaciones: r.datos.indicaciones,
+    latitud: r.datos.punto?.lat ?? null,
+    longitud: r.datos.punto?.lng ?? null,
   };
   const supabase = crearClienteServidor();
 

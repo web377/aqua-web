@@ -1,8 +1,11 @@
 // Validación pura de "Mis datos" y de las direcciones guardadas. La usan los
 // formularios y las acciones del servidor, con las mismas reglas del checkout.
 
+import { esCoordenadaValida } from "../domicilio/buscar-zona";
 import {
   TIPOS_DOCUMENTO,
+  ciudadesDe,
+  esVillavicencio,
   validarCamposDireccion,
   type CampoDireccion,
   type Direccion,
@@ -28,12 +31,22 @@ export const ORDEN_CAMPOS_CLIENTE = [
 
 export type CampoCliente = (typeof ORDEN_CAMPOS_CLIENTE)[number];
 
-export const ORDEN_CAMPOS_DIRECCION: readonly CampoDireccion[] = [
+export type CampoDireccionCuenta = CampoDireccion | "ubicacion";
+
+/** La dirección guardada; el punto solo existe en Villavicencio. */
+export type DireccionCuenta = Direccion & { punto: { lat: number; lng: number } | null };
+
+export const ORDEN_CAMPOS_DIRECCION: readonly CampoDireccionCuenta[] = [
   "departamentoId",
   "ciudadId",
   "direccion",
+  "ubicacion",
   "indicaciones",
 ];
+
+// En FormData las coordenadas llegan como texto.
+const coordenada = (valor: unknown) =>
+  typeof valor === "string" && valor.trim() !== "" ? Number(valor) : valor;
 
 const recortar = (valor: unknown) => (typeof valor === "string" ? valor.trim() : "");
 
@@ -67,9 +80,22 @@ export function validarDatosCliente(
 
 export function validarDireccion(
   c: Record<string, unknown>,
-): { datos: Direccion } | { errores: Partial<Record<CampoDireccion, true>> } {
-  const { direccion, errores } = validarCamposDireccion(c);
-  return direccion ? { datos: direccion } : { errores };
+): { datos: DireccionCuenta } | { errores: Partial<Record<CampoDireccionCuenta, true>> } {
+  // En la cuenta se guarda cualquier ciudad, también Villavicencio.
+  const { direccion, errores: delTexto } = validarCamposDireccion(c, ciudadesDe);
+  const errores: Partial<Record<CampoDireccionCuenta, true>> = delTexto;
+
+  // Villavicencio exige el pin; en otra ciudad se ignora lo que llegue.
+  let punto: DireccionCuenta["punto"] = null;
+  if (esVillavicencio(String(c.departamentoId), String(c.ciudadId))) {
+    const lat = coordenada(c.lat);
+    const lng = coordenada(c.lng);
+    if (esCoordenadaValida(lat, lng)) punto = { lat: lat as number, lng: lng as number };
+    else errores.ubicacion = true;
+  }
+
+  if (!direccion || errores.ubicacion) return { errores };
+  return { datos: { ...direccion, punto } };
 }
 
 /** El servidor la revisa antes de agregar; editar no cuenta contra el máximo. */

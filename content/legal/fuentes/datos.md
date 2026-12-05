@@ -28,7 +28,7 @@ Esta política se adopta en cumplimiento de la Ley 1581 de 2012, el Decreto 1074
 
 **Domicilio en Villavicencio.** El punto de entrega que marcas en el mapa, usado para calcular la zona y el costo del domicilio y para que el domiciliario llegue a tu dirección.
 
-**Cuenta de cliente.** Correo electrónico, los datos personales y las direcciones que decidas guardar en tu cuenta, y tus pedidos asociados.
+**Cuenta de cliente.** Correo electrónico, los datos personales y las direcciones que decidas guardar en tu cuenta, con su punto en el mapa cuando son de Villavicencio, y tus pedidos asociados.
 
 **Peticiones, quejas y reclamos.** Nombre, documento, datos de contacto y el contenido de la solicitud.
 
