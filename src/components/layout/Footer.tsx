@@ -32,11 +32,12 @@ export async function Footer() {
         <section aria-labelledby="pie-negocio">
           {/* Decorativo: el nombre está justo debajo. */}
           <Image
-            src="/brand/logo-aqua-header.png"
+            src="/brand/logo-aqua-footer.png"
             alt=""
-            width={216}
-            height={120}
-            className="mb-4 h-20 w-auto"
+            width={218}
+            height={100}
+            // Placa blanca: el logo es transparente y de letras oscuras, como el fondo del pie.
+            className="mb-4 h-24 w-auto rounded-xl bg-white p-2"
           />
           <h2 id="pie-negocio" className="mb-3 text-lg font-bold">
             {business.tradeName}
