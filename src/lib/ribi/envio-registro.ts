@@ -70,7 +70,7 @@ export async function enviarConRegistro({
   const { data, error } = await supabase
     .from("pedidos")
     .select(
-      `numero, tipo_documento, numero_documento, nombre, email, telefono,
+      `numero, tipo_documento, numero_documento, regimen, nombre, email, telefono,
        metodo_entrega, id_departamento_ribi, id_ciudad_ribi, direccion,
        domicilio_cop, total_cop, ribi_intentos, ribi_ultimo_error,
        pedido_items (codigo_ribi, cantidad, precio_unitario_cop, iva_porcentaje)`,

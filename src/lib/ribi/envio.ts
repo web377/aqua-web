@@ -56,8 +56,10 @@ export async function enviarPedidoARibi({
 }): Promise<{ numero: string }> {
   if (!activo) throw new ErrorArmado("ENVIO_INACTIVO");
   const ribi = api();
-  // El pedido se arma antes de tocar nada: si falta un dato, no se crea cliente.
-  const cuerpo = armarPedido(pedido, parametros, await ribi.idUsuario());
+  // El pedido se arma antes de llamar a Ribi (pedir el usuario ya es una llamada):
+  // si falta un dato, no se inicia sesión ni se crea el cliente.
+  const sinUsuario = armarPedido(pedido, parametros, "");
+  const cuerpo = { ...sinUsuario, idUsuario: await ribi.idUsuario() };
 
   if (!(await existeCliente(ribi, pedido.numero_documento))) {
     try {

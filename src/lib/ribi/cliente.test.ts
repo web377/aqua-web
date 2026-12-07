@@ -137,11 +137,26 @@ describe("configuración de Ribi", () => {
   it("trae los valores acordados y deja en null lo pendiente", () => {
     expect(leerParametros({})).toEqual({
       listaPrecio: 1,
-      bodega: "2",
-      vendedor: "7",
+      bodega: null,
+      vendedor: null,
       refDomicilio: "VR018",
       centroCosto: null,
       valorIncluyeIva: null,
     });
+  });
+
+  it("bodega, vendedor y centro de costo solo valen con su formato", () => {
+    expect(
+      leerParametros({ RIBI_BODEGA: "002", RIBI_VENDEDOR: "07", RIBI_CENTRO_COSTO: "22" }),
+    ).toMatchObject({ bodega: "002", vendedor: "07", centroCosto: "22" });
+    for (const mal of ["", "2", "0002", "00a", " 002"]) {
+      expect(leerParametros({ RIBI_BODEGA: mal }).bodega).toBeNull();
+    }
+    for (const mal of ["", "7", "007", "a7"]) {
+      expect(leerParametros({ RIBI_VENDEDOR: mal }).vendedor).toBeNull();
+    }
+    for (const mal of ["", "1", "00", "23", "001"]) {
+      expect(leerParametros({ RIBI_CENTRO_COSTO: mal }).centroCosto).toBeNull();
+    }
   });
 });

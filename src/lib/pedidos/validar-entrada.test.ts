@@ -37,6 +37,32 @@ function campoDeError(cuerpo: unknown) {
   return r.ok ? null : r.campo;
 }
 
+describe("régimen tributario", () => {
+  const nit = { ...recoger, tipoDocumento: "NIT", numeroDocumento: "900123456" };
+
+  it("con NIT acepta los cinco códigos", () => {
+    for (const regimen of ["RS", "RSTN", "RSTS", "RC", "GC"]) {
+      const r = validarEntradaPedido({ ...nit, regimen });
+      expect(r.ok && r.datos.regimen).toBe(regimen);
+    }
+  });
+
+  it("con NIT es obligatorio y no acepta otros valores", () => {
+    for (const regimen of [undefined, null, "", "rs", "XX", 1]) {
+      expect(campoDeError({ ...nit, regimen })).toBe("regimen");
+    }
+  });
+
+  it("con CC o CE se guarda RS e ignora lo que llegue", () => {
+    for (const tipoDocumento of ["CC", "CE"]) {
+      for (const regimen of [undefined, "GC", "XX"]) {
+        const r = validarEntradaPedido({ ...recoger, tipoDocumento, regimen });
+        expect(r.ok && r.datos.regimen).toBe("RS");
+      }
+    }
+  });
+});
+
 describe("validarEntradaPedido: casos válidos", () => {
   it("recoger en tienda, normalizando y sin dirección", () => {
     const r = validarEntradaPedido({ ...recoger, direccion: "no se guarda" });
@@ -74,7 +100,12 @@ describe("validarEntradaPedido: casos válidos", () => {
   it("acepta CE y NIT sin dígito de verificación", () => {
     expect(validarEntradaPedido({ ...recoger, tipoDocumento: "CE" }).ok).toBe(true);
     expect(
-      validarEntradaPedido({ ...recoger, tipoDocumento: "NIT", numeroDocumento: "900123456" }).ok,
+      validarEntradaPedido({
+        ...recoger,
+        tipoDocumento: "NIT",
+        numeroDocumento: "900123456",
+        regimen: "RC",
+      }).ok,
     ).toBe(true);
   });
 });

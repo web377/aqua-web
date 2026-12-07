@@ -35,6 +35,8 @@ export type Entrega =
 export type DatosPedido = {
   tipoDocumento: TipoDocumento;
   numeroDocumento: string;
+  /** Con CC o CE siempre "RS". */
+  regimen: Regimen;
   nombre: string;
   email: string;
   telefono: string;
@@ -54,6 +56,20 @@ const DEPARTAMENTO_VILLAVICENCIO = "50";
 const CIUDAD_VILLAVICENCIO = "001";
 
 export const TIPOS_DOCUMENTO: readonly string[] = ["CC", "CE", "NIT"];
+
+// Régimen tributario de las empresas, con los códigos de Ribisoft.
+export const REGIMENES = [
+  { codigo: "RS", nombre: "No responsable de IVA" },
+  { codigo: "RSTN", nombre: "RST no responsable de IVA" },
+  { codigo: "RSTS", nombre: "RST responsable de IVA" },
+  { codigo: "RC", nombre: "Responsable de IVA" },
+  { codigo: "GC", nombre: "Gran contribuyente" },
+] as const;
+
+export type Regimen = (typeof REGIMENES)[number]["codigo"];
+
+const esRegimen = (valor: unknown): valor is Regimen =>
+  REGIMENES.some((r) => r.codigo === valor);
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_V4 =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -62,6 +78,7 @@ export type Campo =
   | "cuerpo"
   | "tipoDocumento"
   | "numeroDocumento"
+  | "regimen"
   | "nombre"
   | "email"
   | "telefono"
@@ -82,6 +99,7 @@ export const ORDEN_CAMPOS: readonly Campo[] = [
   "cuerpo",
   "tipoDocumento",
   "numeroDocumento",
+  "regimen",
   "nombre",
   "email",
   "telefono",
@@ -203,6 +221,13 @@ export function validarCamposPedido(cuerpo: unknown): ResultadoCampos {
     errores.numeroDocumento = true;
   }
 
+  // Solo las empresas declaran régimen; con CC o CE se ignora lo que llegue.
+  let regimen: Regimen = "RS";
+  if (c.tipoDocumento === "NIT") {
+    if (esRegimen(c.regimen)) regimen = c.regimen;
+    else errores.regimen = true;
+  }
+
   const nombre = texto(c.nombre);
   if (nombre === null || nombre.length < 3 || nombre.length > 120) {
     errores.nombre = true;
@@ -274,6 +299,7 @@ export function validarCamposPedido(cuerpo: unknown): ResultadoCampos {
     datos: {
       tipoDocumento: c.tipoDocumento as TipoDocumento,
       numeroDocumento: numeroDocumento as string,
+      regimen,
       nombre: nombre as string,
       email: (emailTexto as string).toLowerCase(),
       telefono: telefono as string,

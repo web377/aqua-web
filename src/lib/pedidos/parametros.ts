@@ -30,6 +30,7 @@ export function parametrosCrearPedido(
     clave_idempotencia: d.claveIdempotencia,
     tipo_documento: d.tipoDocumento,
     numero_documento: d.numeroDocumento,
+    regimen: d.regimen,
     nombre: d.nombre,
     email: d.email,
     telefono: d.telefono,

@@ -1,15 +1,22 @@
 import { describe, expect, it, vi } from "vitest";
+import { business } from "../../../content/business.ts";
 import { armarCliente, armarPedido, type PedidoParaRibi } from "./armar.ts";
 import type { ClienteRibi } from "./cliente.ts";
 import { leerParametros } from "./config.ts";
 import { enviarPedidoARibi } from "./envio.ts";
 import { ErrorRibi } from "./envoltura.ts";
 
-const parametros = { ...leerParametros({}), valorIncluyeIva: true, centroCosto: "CC1" };
+const parametros = leerParametros({
+  RIBI_BODEGA: "002",
+  RIBI_VENDEDOR: "07",
+  RIBI_CENTRO_COSTO: "01",
+  RIBI_VALOR_INCLUYE_IVA: "true",
+});
 const pedido: PedidoParaRibi = {
   numero: "AQ-2026-000001",
   tipo_documento: "CC",
   numero_documento: "1000",
+  regimen: "RS",
   nombre: "Cliente de Prueba",
   email: "cliente@example.com",
   telefono: "3000000000",
@@ -45,10 +52,35 @@ describe("armarCliente", () => {
     ).toMatchObject({ idCiudad: "999", idDepartamento: "05" });
   });
 
-  it("no inventa el régimen de un NIT ni la dirección", () => {
-    expect(() => armarCliente({ ...pedido, tipo_documento: "NIT" }, parametros)).toThrow(
-      "REGIMEN_NIT_PENDIENTE",
-    );
+  it("un NIT va con el régimen del pedido", () => {
+    for (const regimen of ["RS", "RSTN", "RSTS", "RC", "GC"] as const) {
+      expect(
+        armarCliente({ ...pedido, tipo_documento: "NIT", regimen }, parametros),
+      ).toMatchObject({ idTipoTercero: "31", tipo: regimen });
+    }
+  });
+
+  it("un pedido anterior sin régimen: RS con CC, error con NIT", () => {
+    expect(armarCliente({ ...pedido, regimen: null }, parametros).tipo).toBe("RS");
+    expect(() =>
+      armarCliente({ ...pedido, tipo_documento: "NIT", regimen: null }, parametros),
+    ).toThrow("REGIMEN_NIT_PENDIENTE");
+  });
+
+  it("para recoger va la dirección de la tienda, en Villavicencio", () => {
+    expect(
+      armarCliente(
+        { ...pedido, metodo_entrega: "recoger_en_tienda", direccion: null },
+        parametros,
+      ),
+    ).toMatchObject({
+      direccion: business.address.street,
+      idCiudad: "001",
+      idDepartamento: "50",
+    });
+  });
+
+  it("no inventa la dirección de un domicilio o un envío", () => {
     expect(() => armarCliente({ ...pedido, direccion: null }, parametros)).toThrow(
       "DIRECCION_PENDIENTE",
     );
@@ -60,9 +92,9 @@ describe("armarPedido", () => {
     expect(armarPedido(pedido, parametros, "WEB1")).toEqual({
       nit: "1000",
       idUsuario: "WEB1",
-      idBodega: "2",
-      vendedor: "7",
-      idCentroCosto: "CC1",
+      idBodega: "002",
+      vendedor: "07",
+      idCentroCosto: "01",
       observaciones: "WEB AQ-2026-000001",
       detalle: [
         { idReferencia: "AUT035", cantidad: 2, valor: 11900, iva: 19 },
@@ -74,13 +106,22 @@ describe("armarPedido", () => {
   it("sin IVA descuenta el porcentaje; sin domicilio no agrega línea", () => {
     const armado = armarPedido(
       { ...pedido, domicilio_cop: 0 },
-      { ...parametros, valorIncluyeIva: false, centroCosto: null },
+      { ...parametros, valorIncluyeIva: false },
       "WEB1",
     );
     expect(armado.detalle).toEqual([
       { idReferencia: "AUT035", cantidad: 2, valor: 10000, iva: 19 },
     ]);
-    expect(armado).not.toHaveProperty("idCentroCosto");
+  });
+
+  it("falla con un código propio si falta bodega, vendedor o centro de costo", () => {
+    for (const [campo, codigo] of [
+      ["bodega", "BODEGA_PENDIENTE"],
+      ["vendedor", "VENDEDOR_PENDIENTE"],
+      ["centroCosto", "CENTRO_COSTO_PENDIENTE"],
+    ] as const) {
+      expect(() => armarPedido(pedido, { ...parametros, [campo]: null }, "u")).toThrow(codigo);
+    }
   });
 
   it("falla si falta definir el IVA", () => {
@@ -107,6 +148,21 @@ describe("enviarPedidoARibi", () => {
       enviarPedidoARibi({ activo: false, api: crear, pedido, parametros }),
     ).rejects.toThrow("ENVIO_INACTIVO");
     expect(crear).not.toHaveBeenCalled();
+  });
+
+  it("sin un parámetro obligatorio no llama a Ribi", async () => {
+    const cliente = { get: vi.fn(), post: vi.fn(), idUsuario: vi.fn() };
+    await expect(
+      enviarPedidoARibi({
+        activo: true,
+        api: () => cliente,
+        pedido,
+        parametros: { ...parametros, bodega: null },
+      }),
+    ).rejects.toThrow("BODEGA_PENDIENTE");
+    expect(cliente.idUsuario).not.toHaveBeenCalled();
+    expect(cliente.get).not.toHaveBeenCalled();
+    expect(cliente.post).not.toHaveBeenCalled();
   });
 
   it("con el cliente creado solo envía el pedido", async () => {

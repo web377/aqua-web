@@ -29,6 +29,7 @@ import { mensajeWhatsappPedido } from "@/lib/pedidos/mensaje-whatsapp";
 import {
   ciudadesDeEnvio,
   esVillavicencio,
+  REGIMENES,
   validarCamposPedido,
   type DatosPedido,
 } from "@/lib/pedidos/validar-entrada";
@@ -38,6 +39,8 @@ type Metodo = "recoger_en_tienda" | "domicilio" | "envio_otra_ciudad";
 type Valores = {
   tipoDocumento: string;
   numeroDocumento: string;
+  /** Solo se pide con NIT. */
+  regimen: string;
   nombre: string;
   email: string;
   telefono: string;
@@ -68,6 +71,7 @@ type Errores = Partial<Record<string, string>>;
 const VALORES_INICIALES: Valores = {
   tipoDocumento: "CC",
   numeroDocumento: "",
+  regimen: "",
   nombre: "",
   email: "",
   telefono: "",
@@ -85,6 +89,7 @@ const VALORES_INICIALES: Valores = {
 const CAMPOS_EN_ORDEN = [
   "tipoDocumento",
   "numeroDocumento",
+  "regimen",
   "nombre",
   "email",
   "telefono",
@@ -105,6 +110,8 @@ function mensajeDeError(campo: string, tipoDocumento: string): string {
       return tipoDocumento === "NIT"
         ? "Escribe el NIT solo con números, sin guion ni dígito de verificación."
         : "Escribe solo números, entre 5 y 15 dígitos.";
+    case "regimen":
+      return "Selecciona el régimen tributario.";
     case "nombre":
       return "Escribe tu nombre completo, entre 3 y 120 caracteres.";
     case "email":
@@ -139,6 +146,7 @@ function armarCuerpo(
   return {
     tipoDocumento: v.tipoDocumento,
     numeroDocumento: v.numeroDocumento,
+    ...(v.tipoDocumento === "NIT" ? { regimen: v.regimen } : {}),
     nombre: v.nombre,
     email: v.email,
     telefono: v.telefono,
@@ -783,6 +791,29 @@ function Formulario({
                 />
               )}
             </Campo>
+            {valores.tipoDocumento === "NIT" && (
+              <div className="sm:col-span-2">
+                <Campo campo="regimen" etiqueta="Régimen tributario" error={errores.regimen}>
+                  {(p) => (
+                    <select
+                      {...p}
+                      name="regimen"
+                      required
+                      value={valores.regimen}
+                      onChange={(e) => cambiar("regimen", e.target.value)}
+                      className={claseControl(errores.regimen)}
+                    >
+                      <option value="">Selecciona el régimen</option>
+                      {REGIMENES.map((r) => (
+                        <option key={r.codigo} value={r.codigo}>
+                          {r.nombre}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </Campo>
+              </div>
+            )}
             <div className="sm:col-span-2">
               <Campo campo="nombre" etiqueta="Nombre completo" error={errores.nombre}>
                 {(p) => (

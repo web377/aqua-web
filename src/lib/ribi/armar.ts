@@ -2,12 +2,16 @@
 // pedido de la web. Funciones puras: lo que no está definido es un error, nunca
 // un valor inventado.
 
+import { business } from "../../../content/business.ts";
+import type { Regimen } from "../pedidos/validar-entrada.ts";
 import type { ParametrosRibi } from "./config.ts";
 
 export type PedidoParaRibi = {
   numero: string;
   tipo_documento: "CC" | "CE" | "NIT";
   numero_documento: string;
+  /** null en los pedidos anteriores a que se guardara. */
+  regimen: Regimen | null;
   nombre: string;
   email: string;
   telefono: string;
@@ -44,7 +48,7 @@ export type PedidoNuevoRibi = {
   idUsuario: string;
   idBodega: string;
   vendedor: string;
-  idCentroCosto?: string;
+  idCentroCosto: string;
   observaciones: string;
   detalle: { idReferencia: string; cantidad: number; valor: number; iva: number }[];
 };
@@ -69,10 +73,14 @@ export function armarCliente(
   pedido: PedidoParaRibi,
   parametros: ParametrosRibi,
 ): ClienteNuevoRibi {
-  // Falta definir con Ribi el régimen de las empresas.
-  if (pedido.tipo_documento === "NIT") throw new ErrorArmado("REGIMEN_NIT_PENDIENTE");
-  // Ribi exige dirección y un pedido para recoger no la tiene.
-  if (!pedido.direccion) throw new ErrorArmado("DIRECCION_PENDIENTE");
+  // Los pedidos sin régimen guardado: una persona natural es RS; el de una
+  // empresa no se puede suponer.
+  const regimen = pedido.regimen ?? (pedido.tipo_documento === "NIT" ? null : "RS");
+  if (!regimen) throw new ErrorArmado("REGIMEN_NIT_PENDIENTE");
+  // Ribi exige dirección y un pedido para recoger no la tiene: va la de la tienda.
+  const direccion =
+    pedido.metodo_entrega === "recoger_en_tienda" ? business.address.street : pedido.direccion;
+  if (!direccion) throw new ErrorArmado("DIRECCION_PENDIENTE");
 
   const local = pedido.metodo_entrega !== "envio_otra_ciudad";
   const idCiudad = local ? CIUDAD_LOCAL : pedido.id_ciudad_ribi;
@@ -83,11 +91,11 @@ export function armarCliente(
     idCliente: pedido.numero_documento,
     nombres: pedido.nombre,
     idTipoTercero: TIPOS_DE_TERCERO[pedido.tipo_documento],
-    tipo: "RS",
+    tipo: regimen,
     idPais: COLOMBIA,
     idCiudad,
     idDepartamento,
-    direccion: pedido.direccion,
+    direccion,
     telefono: pedido.telefono,
     email: pedido.email,
     listaPrecio: parametros.listaPrecio,
@@ -99,6 +107,10 @@ export function armarPedido(
   parametros: ParametrosRibi,
   idUsuario: string,
 ): PedidoNuevoRibi {
+  const { bodega, vendedor, centroCosto } = parametros;
+  if (!bodega) throw new ErrorArmado("BODEGA_PENDIENTE");
+  if (!vendedor) throw new ErrorArmado("VENDEDOR_PENDIENTE");
+  if (!centroCosto) throw new ErrorArmado("CENTRO_COSTO_PENDIENTE");
   const incluyeIva = parametros.valorIncluyeIva;
   if (incluyeIva === null) throw new ErrorArmado("VALOR_IVA_PENDIENTE");
 
@@ -126,9 +138,9 @@ export function armarPedido(
   return {
     nit: pedido.numero_documento,
     idUsuario,
-    idBodega: parametros.bodega,
-    vendedor: parametros.vendedor,
-    ...(parametros.centroCosto ? { idCentroCosto: parametros.centroCosto } : {}),
+    idBodega: bodega,
+    vendedor,
+    idCentroCosto: centroCosto,
     observaciones: `WEB ${pedido.numero}`,
     detalle,
   };

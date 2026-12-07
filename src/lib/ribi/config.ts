@@ -11,10 +11,12 @@ const errorDeConfiguracion = (code: string, mensaje: string) =>
 
 export type ParametrosRibi = {
   listaPrecio: number;
-  bodega: string;
-  vendedor: string;
+  /** null si falta o no tiene el formato: sin él no se envían pedidos. */
+  bodega: string | null;
+  /** null si falta o no tiene el formato: sin él no se envían pedidos. */
+  vendedor: string | null;
   refDomicilio: string;
-  /** Pendiente con Ribi: null mientras no se defina. */
+  /** null si falta o no tiene el formato: sin él no se envían pedidos. */
   centroCosto: string | null;
   /** Pendiente con Ribi: null mientras no se defina. */
   valorIncluyeIva: boolean | null;
@@ -44,6 +46,16 @@ export function leerConexion(env: Entorno): ConfigRibi {
   };
 }
 
+// Ribisoft identifica por el código exacto, con sus ceros: "002", no "2".
+const BODEGA = /^\d{3}$/;
+const VENDEDOR = /^\d{2}$/;
+const CENTRO_COSTO = /^(0[1-9]|1\d|2[0-2])$/;
+
+// No lanza: la sincronización de precios usa estos parámetros sin necesitar los
+// de los pedidos. Quien arma un pedido rechaza los que vengan en null.
+const conFormato = (valor: string | undefined, formato: RegExp) =>
+  valor && formato.test(valor) ? valor : null;
+
 export function leerParametros(env: Entorno): ParametrosRibi {
   const lista = env.RIBI_LISTA_PRECIO || "1";
   if (!/^[1-5]$/.test(lista)) {
@@ -52,10 +64,10 @@ export function leerParametros(env: Entorno): ParametrosRibi {
   const incluye = env.RIBI_VALOR_INCLUYE_IVA;
   return {
     listaPrecio: Number(lista),
-    bodega: env.RIBI_BODEGA || "2",
-    vendedor: env.RIBI_VENDEDOR || "7",
+    bodega: conFormato(env.RIBI_BODEGA, BODEGA),
+    vendedor: conFormato(env.RIBI_VENDEDOR, VENDEDOR),
     refDomicilio: env.RIBI_REF_DOMICILIO || "VR018",
-    centroCosto: env.RIBI_CENTRO_COSTO || null,
+    centroCosto: conFormato(env.RIBI_CENTRO_COSTO, CENTRO_COSTO),
     valorIncluyeIva: incluye === "true" ? true : incluye === "false" ? false : null,
   };
 }

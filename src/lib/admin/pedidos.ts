@@ -5,6 +5,7 @@ import "server-only";
 
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { formatCOP, formatFechaHora } from "@/lib/format";
+import type { Regimen } from "@/lib/pedidos/validar-entrada";
 import {
   ETIQUETAS_METODO,
   estadoVisible,
@@ -203,6 +204,7 @@ export type DetallePedido = {
   vence_en: string;
   tipo_documento: string;
   numero_documento: string;
+  regimen: Regimen | null;
   nombre: string;
   email: string;
   telefono: string;
@@ -246,7 +248,7 @@ export async function obtenerPedido(
   const { data, error } = await crearClienteServidor()
     .from("pedidos")
     .select(
-      `numero, estado, creado_en, vence_en, tipo_documento, numero_documento,
+      `numero, estado, creado_en, vence_en, tipo_documento, numero_documento, regimen,
        nombre, email, telefono, metodo_entrega, departamento, ciudad, direccion,
        indicaciones, zona, latitud, longitud, subtotal_cop, domicilio_cop, total_cop,
        pedido_items (id, codigo_ribi, nombre_producto, presentacion, aroma,

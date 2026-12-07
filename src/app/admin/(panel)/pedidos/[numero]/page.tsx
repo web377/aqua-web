@@ -18,6 +18,7 @@ import {
 import { obtenerPedido } from "@/lib/admin/pedidos";
 import { nombreDeZona } from "@/lib/domicilio/zonas";
 import { formatCOP, formatFechaHora } from "@/lib/format";
+import { REGIMENES } from "@/lib/pedidos/validar-entrada";
 import { envioActivo } from "@/lib/ribi/config";
 import { leerRibiDePedido, revisarInterrumpidos } from "@/lib/ribi/envio-pedido";
 
@@ -157,6 +158,12 @@ export default async function PaginaDetallePedido({
             <p className="tabular-nums text-gray-text">
               {pedido.tipo_documento} {pedido.numero_documento}
             </p>
+            {pedido.tipo_documento === "NIT" && pedido.regimen && (
+              <p className="text-gray-text">
+                Régimen tributario:{" "}
+                {REGIMENES.find((r) => r.codigo === pedido.regimen)?.nombre} ({pedido.regimen})
+              </p>
+            )}
             <a href={`mailto:${pedido.email}`} className={`${enlace} break-all`}>
               <Mail aria-hidden="true" className="size-4 shrink-0" />
               {pedido.email}

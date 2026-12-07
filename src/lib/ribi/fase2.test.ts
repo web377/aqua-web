@@ -180,7 +180,13 @@ describe("enviarConRegistro", () => {
     if (total instanceof Error) throw total;
     return { total };
   };
-  const parametros = () => leerParametros({ RIBI_VALOR_INCLUYE_IVA: "true" });
+  const parametros = () =>
+    leerParametros({
+      RIBI_BODEGA: "002",
+      RIBI_VENDEDOR: "07",
+      RIBI_CENTRO_COSTO: "01",
+      RIBI_VALOR_INCLUYE_IVA: "true",
+    });
   const correr = (db: ReturnType<typeof base>, total: unknown, desde: "pendiente" | "error") => {
     const ribi = api(conTotal(total));
     return {
