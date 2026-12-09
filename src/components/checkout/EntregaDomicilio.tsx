@@ -326,7 +326,10 @@ export function EntregaDomicilio({
     }
   }
 
-  const describir = errorDireccion ? "campo-direccion-error" : undefined;
+  // Igual que en Campo (FormularioCheckout): primero la ayuda, luego el error.
+  const describir = errorDireccion
+    ? "campo-direccion-ayuda campo-direccion-error"
+    : "campo-direccion-ayuda";
   const mensaje = textoCotizacion(cotizacion, subtotalCop);
   const alerta =
     cotizacion.estado === "sin_cobertura" ||
@@ -394,6 +397,9 @@ export function EntregaDomicilio({
             </p>
           </div>
         </div>
+        <p id="campo-direccion-ayuda" className="mt-1 text-sm text-gray-text">
+          ¿No aparece tu dirección? Escríbela completa y toca el mapa para marcar tu casa.
+        </p>
         {errorDireccion && (
           <p id="campo-direccion-error" className="mt-1 text-sm font-semibold text-brand-red">
             {errorDireccion}
