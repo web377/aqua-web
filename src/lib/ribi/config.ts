@@ -1,3 +1,4 @@
+import "server-only";
 // Variables de entorno de la integración con Ribi. Funciones puras: reciben el
 // entorno para poder probarlas.
 

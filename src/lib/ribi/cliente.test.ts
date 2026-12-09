@@ -1,4 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+
+// "server-only" lanza un error fuera de un componente de servidor.
+vi.mock("server-only", () => ({}));
 import { crearClienteRibi } from "./cliente.ts";
 import { leerConexion, leerParametros } from "./config.ts";
 

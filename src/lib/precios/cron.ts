@@ -1,3 +1,4 @@
+import "server-only";
 import { timingSafeEqual } from "node:crypto";
 
 /** "Authorization: Bearer CRON_SECRET". Sin secreto configurado no entra nadie. */

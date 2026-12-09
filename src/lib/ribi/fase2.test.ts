@@ -1,5 +1,8 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { describe, expect, it, vi } from "vitest";
+
+// "server-only" lanza un error fuera de un componente de servidor.
+vi.mock("server-only", () => ({}));
 import { slugificar, slugLibre, validarAlta } from "../admin/agregar-ribi.ts";
 import {
   correoAlertaPedidoRibi,

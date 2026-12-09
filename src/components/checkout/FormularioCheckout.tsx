@@ -748,6 +748,10 @@ function Formulario({
     } else if (respuesta.status === 409) {
       setAviso({ texto: "Algunos productos cambiaron de disponibilidad.", carrito: true });
       onRevalidar();
+    } else if (respuesta.status === 429) {
+      setAviso({
+        texto: "Hiciste varios pedidos seguidos. Escríbenos por WhatsApp si necesitas otro.",
+      });
     } else {
       setAviso({ texto: "No pudimos crear tu pedido. Intenta de nuevo." });
     }

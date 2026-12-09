@@ -1,4 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+
+// "server-only" lanza un error fuera de un componente de servidor.
+vi.mock("server-only", () => ({}));
 import { descargarIvas, descargarPrecios } from "../ribi/precios.ts";
 import { autorizadoCron } from "./cron.ts";
 import {

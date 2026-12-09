@@ -30,6 +30,15 @@ export function metadatosDePagina({
   imagen?: string | null;
 }): Metadata {
   const url = urlDelSitio(ruta);
+  // Next reemplaza el openGraph completo del padre cuando una página define el
+  // suyo, y con él se perdería src/app/opengraph-image.tsx. Sin imagen propia
+  // se declara la del sitio.
+  const delSitio = urlDelSitio("/opengraph-image");
+  const imagenes = imagen
+    ? [{ url: imagen, alt: titulo }]
+    : delSitio
+      ? [{ url: delSitio, width: 1200, height: 630, alt: business.tradeName }]
+      : null;
   return {
     title: titulo,
     description: descripcion,
@@ -41,7 +50,7 @@ export function metadatosDePagina({
       title: `${titulo} | ${business.tradeName}`,
       description: descripcion,
       ...(url ? { url } : {}),
-      ...(imagen ? { images: [{ url: imagen, alt: titulo }] } : {}),
+      ...(imagenes ? { images: imagenes } : {}),
     },
   };
 }

@@ -12,6 +12,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  // Base de las direcciones absolutas (imagen para compartir, íconos). Sin
+  // SITE_URL no se define: Next usa el dominio que detecta.
+  ...(process.env.SITE_URL ? { metadataBase: new URL(process.env.SITE_URL) } : {}),
   title: {
     template: `%s | ${business.tradeName}`,
     default: business.tradeName,

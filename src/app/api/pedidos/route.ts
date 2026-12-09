@@ -12,6 +12,7 @@ import { verificarTurnstile } from "@/lib/pedidos/turnstile";
 const SIN_CACHE = { "Cache-Control": "no-store" };
 
 const PREFIJO_CARRITO_INVALIDO = "CARRITO_INVALIDO:";
+const MAXIMO_PEDIDOS_POR_HORA = 5;
 
 function responder(cuerpo: object, status: number) {
   return Response.json(cuerpo, { status, headers: SIN_CACHE });
@@ -38,6 +39,25 @@ export async function POST(request: Request) {
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
   if (!(await verificarTurnstile(d.turnstileToken, ip))) {
     return responder({ error: "verificacion_fallida" }, 403);
+  }
+
+  // Límite por correo: que nadie use la tienda para llenarle de correos el
+  // buzón a otra persona. El correo no va a los logs.
+  try {
+    const desde = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { count, error } = await crearClienteServidor()
+      .from("pedidos")
+      .select("numero", { count: "exact", head: true })
+      // ilike sin comodines: igual al correo, sin distinguir mayúsculas.
+      .ilike("email", d.email.replace(/[\\%_]/g, "\\$&"))
+      .gte("creado_en", desde);
+    if (error) throw error;
+    if ((count ?? 0) >= MAXIMO_PEDIDOS_POR_HORA) {
+      return responder({ error: "demasiados_pedidos" }, 429);
+    }
+  } catch {
+    console.error("pedidos: fallo al contar los pedidos recientes");
+    return responder({ error: "no_se_pudo_crear" }, 500);
   }
 
   // El usuario sale de la sesión; lo que diga el cuerpo no se mira.

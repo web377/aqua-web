@@ -178,6 +178,8 @@ function Formulario({
       enfocar(campo);
     } else if (status === 403) {
       setAviso("No pudimos verificar el envío. Intenta de nuevo.");
+    } else if (status === 429) {
+      setAviso("Enviaste varias solicitudes seguidas. Escríbenos por WhatsApp si necesitas otra.");
     } else {
       setAviso(ERROR_ENVIO);
     }

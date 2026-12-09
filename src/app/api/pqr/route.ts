@@ -10,6 +10,7 @@ import { crearClienteServidor } from "@/lib/supabase/servidor";
 
 // Nunca se cachea: guarda lo que llega en el cuerpo.
 const SIN_CACHE = { "Cache-Control": "no-store" };
+const MAXIMO_PQR_POR_HORA = 3;
 
 function responder(cuerpo: object, status: number) {
   return Response.json(cuerpo, { status, headers: SIN_CACHE });
@@ -36,6 +37,25 @@ export async function POST(request: Request) {
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
   if (!(await verificarTurnstile(d.turnstileToken, ip))) {
     return responder({ error: "verificacion_fallida" }, 403);
+  }
+
+  // Límite por correo: que nadie use el formulario para llenarle de correos el
+  // buzón a otra persona. El correo no va a los logs.
+  try {
+    const desde = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { count, error } = await crearClienteServidor()
+      .from("pqr")
+      .select("radicado", { count: "exact", head: true })
+      // ilike sin comodines: igual al correo, sin distinguir mayúsculas.
+      .ilike("email", d.email.replace(/[\\%_]/g, "\\$&"))
+      .gte("creado_en", desde);
+    if (error) throw error;
+    if ((count ?? 0) >= MAXIMO_PQR_POR_HORA) {
+      return responder({ error: "demasiadas_pqr" }, 429);
+    }
+  } catch {
+    console.error("pqr: fallo al contar las PQR recientes");
+    return responder({ error: "no_se_pudo_crear" }, 500);
   }
 
   let radicado: string;

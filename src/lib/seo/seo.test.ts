@@ -74,7 +74,10 @@ describe("metadatos y migas", () => {
     const m = metadatosDePagina({ titulo: "Cloro", descripcion: "d", ruta: "/producto/cloro" });
     expect(m.alternates).toEqual({ canonical: `${SITIO}/producto/cloro` });
     expect(m.openGraph).toMatchObject({ url: `${SITIO}/producto/cloro`, description: "d" });
-    expect(m.openGraph).not.toHaveProperty("images");
+    // Sin imagen propia va la del sitio (src/app/opengraph-image.tsx).
+    expect(m.openGraph).toMatchObject({
+      images: [{ url: `${SITIO}/opengraph-image`, width: 1200, height: 630 }],
+    });
   });
 
   it("numera las migas desde el inicio", () => {
