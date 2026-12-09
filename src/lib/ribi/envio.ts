@@ -25,12 +25,15 @@ async function existeCliente(api: ClienteRibi, idCliente: string): Promise<boole
 
 /**
  * Consulta el pedido recién creado y compara el total con el de la web. Ribi
- * maneja decimales: se compara al peso.
+ * maneja decimales y redondea a 2 decimales el precio sin IVA de cada unidad
+ * antes de multiplicar, así que la diferencia crece con las unidades. Se acepta
+ * hasta 1 peso (redondeo del total) más 1 centavo por unidad del pedido.
  */
 export async function verificarPedido(
   api: Pick<ClienteRibi, "get">,
   numero: string,
   totalCop: number,
+  unidades: number,
 ): Promise<void> {
   const pedido = (await api.get(
     `/api/Pedidos/${encodeURIComponent(numero)}`,
@@ -40,7 +43,9 @@ export async function verificarPedido(
   if (typeof pedido?.total !== "number") {
     throw new ErrorRibi("RESPUESTA_INVALIDA", "El pedido consultado no trae total.");
   }
-  if (Math.round(pedido.total) !== totalCop) throw new ErrorArmado("TOTAL_DIFERENTE");
+  const tolerancia = 1 + 0.01 * unidades;
+  // Pequeño margen para el error de coma flotante al comparar centavos.
+  if (Math.abs(pedido.total - totalCop) > tolerancia + 1e-6) throw new ErrorArmado("TOTAL_DIFERENTE");
 }
 
 export async function enviarPedidoARibi({

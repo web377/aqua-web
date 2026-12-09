@@ -41,6 +41,8 @@ export type ClienteNuevoRibi = {
   telefono: string;
   email: string;
   listaPrecio: number;
+  /** Solo con NIT: Ribi pide que lo enviemos nosotros. */
+  dv?: string;
 };
 
 export type PedidoNuevoRibi = {
@@ -68,6 +70,23 @@ const TIPOS_DE_TERCERO = { CC: "13", CE: "22", NIT: "31" } as const;
 const CIUDAD_LOCAL = "001";
 const DEPARTAMENTO_LOCAL = "50";
 const COLOMBIA = "169";
+
+const PESOS_DV = [3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71];
+
+/**
+ * Dígito de verificación de un NIT (algoritmo de la DIAN). Recibe el NIT solo
+ * con dígitos, sin el de verificación.
+ */
+export function digitoVerificacion(nit: string): string {
+  if (!/^\d{1,15}$/.test(nit)) throw new ErrorArmado("NIT_INVALIDO");
+  let suma = 0;
+  // De derecha a izquierda: el último dígito lleva el primer peso.
+  for (let i = 0; i < nit.length; i++) {
+    suma += Number(nit[nit.length - 1 - i]) * PESOS_DV[i];
+  }
+  const r = suma % 11;
+  return String(r > 1 ? 11 - r : r);
+}
 
 export function armarCliente(
   pedido: PedidoParaRibi,
@@ -99,6 +118,7 @@ export function armarCliente(
     telefono: pedido.telefono,
     email: pedido.email,
     listaPrecio: parametros.listaPrecio,
+    ...(pedido.tipo_documento === "NIT" ? { dv: digitoVerificacion(pedido.numero_documento) } : {}),
   };
 }
 

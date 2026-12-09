@@ -345,12 +345,23 @@ export function FormularioCheckout() {
   const [resultado, setResultado] = useState<Resultado | null>(null);
   // Sube para volver a validar (reintentar o tras un 409) aunque las líneas sean las mismas.
   const [intento, setIntento] = useState(0);
-  const [confirmacion, setConfirmacion] = useState<Confirmacion | null>(null);
+  // Guarda con la confirmación las líneas que tenía el carrito al crear el pedido:
+  // sirve para saber cuándo el cliente ya empezó otra compra.
+  const [confirmacion, setConfirmacion] = useState<{
+    datos: Confirmacion;
+    lineas: LineaCarrito[];
+  } | null>(null);
   // Tras un 409 el formulario se conserva (con lo escrito) aunque haya líneas
   // que ya no están disponibles; solo se bloquea el envío.
   const [conservarFormulario, setConservarFormulario] = useState(false);
 
   const clave = JSON.stringify(lineas);
+
+  // Esta página no se vuelve a montar al salir y volver (Cache Components la
+  // conserva) ni al pulsar "Ir a pagar" estando en ella: el estado sobrevive.
+  // Al salir se olvida la confirmación, para no mostrarla de nuevo con el
+  // carrito vacío.
+  useEffect(() => () => setConfirmacion(null), []);
 
   useEffect(() => {
     if (!hidratado || lineas.length === 0) return;
@@ -375,8 +386,16 @@ export function FormularioCheckout() {
   }, [hidratado, lineas, intento]);
 
   // La confirmación va primero: al crear el pedido el carrito se vacía y, sin
-  // esto, se vería "Tu carrito está vacío".
-  if (confirmacion) return <ConfirmacionPedido confirmacion={confirmacion} />;
+  // esto, se vería "Tu carrito está vacío". Se mantiene mientras el carrito siga
+  // vacío (o sea el mismo de antes de vaciarse); si el cliente agrega productos
+  // empieza otra compra y se descarta, con lo que el formulario se monta de
+  // nuevo y con él una clave de idempotencia nueva.
+  const confirmacionVigente =
+    confirmacion !== null && (lineas.length === 0 || lineas === confirmacion.lineas);
+  if (confirmacion && !confirmacionVigente) setConfirmacion(null);
+  if (confirmacion && confirmacionVigente) {
+    return <ConfirmacionPedido confirmacion={confirmacion.datos} />;
+  }
 
   if (!hidratado) return <Esqueleto />;
 
@@ -443,7 +462,7 @@ export function FormularioCheckout() {
         setIntento((n) => n + 1);
       }}
       onCreado={(c) => {
-        setConfirmacion(c);
+        setConfirmacion({ datos: c, lineas });
         vaciar();
       }}
     />
@@ -484,7 +503,8 @@ function Formulario({
   const [enviando, setEnviando] = useState(false);
   const { contenedor: contenedorTurnstile, token: tokenTurnstile, fallo: falloTurnstile, reiniciar: reiniciarTurnstile } = useTurnstile();
   // Una clave por intento de compra: se reutiliza en los reintentos y solo se
-  // cambia si cambia el carrito.
+  // cambia si cambia el carrito. Al crear el pedido se descarta: aunque el
+  // cliente vuelva a comprar lo mismo, el servidor devolvería el pedido viejo.
   const claveRef = useRef<{ carrito: string; id: string } | null>(null);
   const [direcciones, setDirecciones] = useState<DireccionGuardada[]>([]);
   const [direccionElegida, setDireccionElegida] = useState("");
@@ -691,6 +711,7 @@ function Formulario({
         const entrega = datos.entrega;
         // El valor es el total que calculó el servidor; el número no se envía.
         registrarEvento("pedido_creado", productosDeEvento(filas), r.totalCop);
+        claveRef.current = null;
         onCreado({
           numero: r.numero,
           totalCop: r.totalCop,
@@ -1306,6 +1327,13 @@ function ConfirmacionPedido({ confirmacion }: { confirmacion: Confirmacion }) {
       <a href={whatsappUrl(mensaje)} className={`${botonPrincipal} pulsable`}>
         Continuar en WhatsApp
       </a>
+      {/* Al salir de /checkout se descarta la confirmación (ver FormularioCheckout). */}
+      <Link
+        href="/"
+        className="pulsable mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-md border border-primary bg-white px-5 font-semibold text-primary focus-visible:outline-primary"
+      >
+        Volver a la tienda
+      </Link>
     </section>
   );
 }

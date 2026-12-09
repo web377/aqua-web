@@ -107,17 +107,40 @@ describe("agregar desde Ribi", () => {
 describe("verificarPedido", () => {
   it("compara el total al peso y no pone el número en los logs", async () => {
     const get = vi.fn().mockResolvedValue({ total: 1000.4 });
-    await verificarPedido({ get }, "P-1", 1000);
+    await verificarPedido({ get }, "P-1", 1000, 1);
     expect(get).toHaveBeenCalledWith("/api/Pedidos/P-1", undefined, "/api/Pedidos/{numero}");
   });
 
   it("falla si el total no coincide o no viene", async () => {
     await expect(
-      verificarPedido({ get: async () => ({ total: 999 }) }, "P", 1000),
+      verificarPedido({ get: async () => ({ total: 997 }) }, "P", 1000, 1),
     ).rejects.toMatchObject({ code: "TOTAL_DIFERENTE" });
-    await expect(verificarPedido({ get: async () => ({}) }, "P", 1000)).rejects.toMatchObject({
+    await expect(verificarPedido({ get: async () => ({}) }, "P", 1000, 1)).rejects.toMatchObject({
       code: "RESPUESTA_INVALIDA",
     });
+  });
+
+  it("acepta los casos reales de redondeo de Ribi", async () => {
+    await expect(
+      verificarPedido({ get: async () => ({ total: 9199.99 }) }, "P", 9200, 4),
+    ).resolves.toBeUndefined();
+    await expect(
+      verificarPedido({ get: async () => ({ total: 46300.04 }) }, "P", 46300, 12),
+    ).resolves.toBeUndefined();
+  });
+
+  it("la tolerancia crece con las unidades del pedido", async () => {
+    // 300 unidades: hasta 1 + 3 = 4 pesos.
+    await expect(
+      verificarPedido({ get: async () => ({ total: 100002 }) }, "P", 100000, 300),
+    ).resolves.toBeUndefined();
+    await expect(
+      verificarPedido({ get: async () => ({ total: 100500 }) }, "P", 100000, 300),
+    ).rejects.toMatchObject({ code: "TOTAL_DIFERENTE" });
+    // La misma diferencia de 2 pesos con 1 unidad (tolerancia 1,01) falla.
+    await expect(
+      verificarPedido({ get: async () => ({ total: 1002 }) }, "P", 1000, 1),
+    ).rejects.toMatchObject({ code: "TOTAL_DIFERENTE" });
   });
 });
 

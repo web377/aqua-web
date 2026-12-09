@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { business } from "../../../content/business.ts";
-import { armarCliente, armarPedido, type PedidoParaRibi } from "./armar.ts";
+import { armarCliente, armarPedido, digitoVerificacion, type PedidoParaRibi } from "./armar.ts";
 import type { ClienteRibi } from "./cliente.ts";
 import { leerParametros } from "./config.ts";
 import { enviarPedidoARibi } from "./envio.ts";
@@ -28,7 +28,30 @@ const pedido: PedidoParaRibi = {
   items: [{ codigo_ribi: "AUT035", cantidad: 2, precio_unitario_cop: 11900, iva_porcentaje: 19 }],
 };
 
+describe("digitoVerificacion", () => {
+  it("calcula el dígito de NIT reales", () => {
+    expect(digitoVerificacion("800197268")).toBe("4"); // DIAN
+    expect(digitoVerificacion("899999068")).toBe("1"); // Ecopetrol
+    expect(digitoVerificacion("860001942")).toBe("8");
+  });
+
+  it("rechaza lo que no son solo dígitos", () => {
+    expect(() => digitoVerificacion("860001942-8")).toThrow();
+    expect(() => digitoVerificacion("")).toThrow();
+  });
+});
+
 describe("armarCliente", () => {
+  it("con NIT envía dv; con CC o CE no", () => {
+    const nit = armarCliente(
+      { ...pedido, tipo_documento: "NIT", numero_documento: "860001942", regimen: "RC" },
+      parametros,
+    );
+    expect(nit.dv).toBe("8");
+    expect(armarCliente(pedido, parametros)).not.toHaveProperty("dv");
+    expect(armarCliente({ ...pedido, tipo_documento: "CE" }, parametros)).not.toHaveProperty("dv");
+  });
+
   it("CC y CE van como RS, con su tipo de tercero", () => {
     expect(armarCliente(pedido, parametros)).toMatchObject({
       idCliente: "1000",

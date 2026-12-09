@@ -124,7 +124,8 @@ export async function enviarConRegistro({
     creado = enviado.numero;
     // Se guarda antes de verificar: si algo se corta, el número no se pierde.
     await guardar({ ribi_numero: creado });
-    await verificarPedido(ribi, creado, total_cop);
+    const unidades = pedido_items.reduce((suma, item) => suma + item.cantidad, 0);
+    await verificarPedido(ribi, creado, total_cop, unidades);
   } catch (fallo) {
     codigo = codigoDe(fallo);
     // Creado pero sin verificar: se distingue de un fallo al crearlo.
