@@ -84,8 +84,11 @@ async function cambiarEstado(
     after(() => correoDeEstadoPedido(numero, nuevo, nota));
   }
 
-  // Envío a Ribi (si está activo) sin hacer esperar a quien confirma el pago.
-  if (nuevo === "pagado") after(() => enviarPagadoARibi(numero));
+  // Desde el panel se espera el envío a Ribi para que el bloque Ribi muestre el
+  // resultado sin recargar. El pago ya quedó guardado: enviarPagadoARibi nunca
+  // lanza, y si Ribi falla o tarda (con el tiempo límite del cliente de Ribi),
+  // el error solo queda registrado en el bloque.
+  if (nuevo === "pagado") await enviarPagadoARibi(numero);
 
   // Todo el layout de /admin: así se actualiza también el contador del menú.
   revalidatePath("/admin", "layout");

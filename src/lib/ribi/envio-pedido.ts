@@ -65,7 +65,10 @@ export async function revisarInterrumpidos(): Promise<void> {
   }
 }
 
-/** Envío al confirmar el pago, dentro de after(): nunca lanza ni reintenta. */
+/**
+ * Envío al confirmar el pago: nunca lanza ni reintenta. El panel lo espera; un
+ * camino sin nadie mirando (el webhook) lo llama dentro de after().
+ */
 export async function enviarPagadoARibi(numero: string): Promise<void> {
   try {
     await enviarYRegistrar(numero, "pendiente");

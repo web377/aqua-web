@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { Eye, Layers, ShoppingCart } from "lucide-react";
+import { AgregarDesdeTarjeta } from "@/components/carrito/AgregarAlCarrito";
 import { precioDesde } from "@/lib/catalogo/filtrar";
 import type { Producto } from "@/lib/catalogo/tipos";
 import { formatCOP } from "@/lib/format";
-import { bloqueEnlazado } from "@/components/inicio/estilos";
 import { Etiquetas } from "@/components/ui/Etiquetas";
 import { ImagenProducto } from "./ImagenProducto";
 
@@ -28,6 +29,16 @@ function textoDeOpciones(producto: Producto): string | null {
   return partes.length > 0 ? partes.join(" · ") : null;
 }
 
+// Botones sobre la foto. Táctil: círculos de 44 px, solo ícono. Con mouse:
+// píldoras de 40 px con texto pequeño en una sola línea; si el par no cabe en
+// una fila, pasa a dos filas centradas, siempre dentro de la imagen.
+const accion =
+  "pulsable pointer-events-auto inline-flex size-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-xs font-semibold shadow-suave con-mouse:h-10 con-mouse:w-auto con-mouse:px-3";
+const icono = "size-5 shrink-0 con-mouse:size-4";
+const etiqueta = "hidden con-mouse:inline";
+const accionPrimaria = `${accion} bg-primary text-white focus-visible:outline-primary`;
+const accionSecundaria = `${accion} border border-primary bg-white text-primary`;
+
 type Props = {
   producto: Producto;
   /** Nivel del título según el contexto: h2 en el catálogo, h3 bajo un h2. */
@@ -51,6 +62,12 @@ export function TarjetaProducto({
 }: Props) {
   const precio = precioDesde(producto);
   const opciones = textoDeOpciones(producto);
+  const href = `/producto/${producto.slug}`;
+  const vendibles = producto.variantes.filter((v) => v.precioCop !== null && v.disponible);
+  // Con una sola variante se agrega desde aquí; con varias hay que elegir en la
+  // ficha. Sin ninguna variante con precio y disponible no hay acción de compra.
+  const unica = producto.variantes.length === 1 ? vendibles[0] : undefined;
+  const elegir = producto.variantes.length > 1 && vendibles.length > 0;
   const agotado =
     producto.variantes.length > 0 && producto.variantes.every((v) => !v.disponible);
 
@@ -60,11 +77,14 @@ export function TarjetaProducto({
       style={style}
       data-revelar={revelar ? "" : undefined}
     >
-      {/* Un solo enlace por tarjeta: sin enlaces anidados. Elevación y sombra
-          teñida al pasar el mouse; al presionar se encoge un poco. */}
+      {/* La elevación va en este contenedor para que la tarjeta y sus botones
+          suban juntos. Los botones son hermanos del enlace, nunca hijos: un
+          botón dentro de un enlace no es válido. */}
+      <div className="tarjeta-producto group relative h-full transition-[translate] duration-200 motion-safe:hover:-translate-y-0.5">
+      {/* Sombra teñida al pasar el mouse; al presionar se encoge un poco. */}
       <Link
-        href={`/producto/${producto.slug}`}
-        className={`relative flex h-full flex-col overflow-hidden border border-gray-line bg-white hover:border-primary motion-safe:active:scale-[0.98] ${bloqueEnlazado} ${
+        href={href}
+        className={`relative flex h-full flex-col overflow-hidden border border-gray-line bg-white shadow-suave transition-[scale] duration-200 group-hover:border-primary group-hover:shadow-[0_16px_36px_-16px_rgb(10_56_113/0.35)] motion-safe:active:scale-[0.98] ${
           destacada ? "rounded-2xl" : "rounded-lg"
         }`}
       >
@@ -93,6 +113,48 @@ export function TarjetaProducto({
           )}
         </div>
       </Link>
+      {/* Capa con la misma proporción de la foto (1:1), anclada arriba del
+          envoltorio relative: los botones nunca salen de la imagen. La capa no
+          recibe clics; solo los botones. @container: el texto de los botones se
+          ajusta al ancho de esta tarjeta, no al de la pantalla. */}
+      <div className="@container pointer-events-none absolute inset-x-0 top-0 z-10 flex aspect-square items-end justify-center p-3">
+        <div className="acciones-rapidas flex flex-wrap justify-center gap-2">
+          {unica && (
+            <AgregarDesdeTarjeta
+              codigo={unica.codigo}
+              nombre={producto.nombre}
+              precioCop={unica.precioCop as number}
+              className={accionPrimaria}
+            >
+              <ShoppingCart aria-hidden="true" className={icono} />
+              <span className={etiqueta}>
+                Agregar<span className="hidden @min-[22rem]:inline"> al carrito</span>
+              </span>
+            </AgregarDesdeTarjeta>
+          )}
+          {elegir && (
+            <Link
+              href={href}
+              aria-label={`Elegir presentación de ${producto.nombre}`}
+              className={accionPrimaria}
+            >
+              <Layers aria-hidden="true" className={icono} />
+              <span className={etiqueta}>
+                Elegir<span className="hidden @min-[22rem]:inline"> presentación</span>
+              </span>
+            </Link>
+          )}
+          <Link
+            href={href}
+            aria-label={`Ver detalle de ${producto.nombre}`}
+            className={accionSecundaria}
+          >
+            <Eye aria-hidden="true" className={icono} />
+            <span className={etiqueta}>Ver detalle</span>
+          </Link>
+        </div>
+      </div>
+      </div>
     </li>
   );
 }

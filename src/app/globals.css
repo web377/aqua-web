@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Dispositivos con mouse (pasar por encima y puntero preciso). En táctil no
+   aplica: ahí los controles van siempre visibles y con área de 44 px. */
+@custom-variant con-mouse (@media (hover: hover) and (pointer: fine));
+
 /*
  * Contraste WCAG AA verificado (texto normal ≥ 4,5:1):
  *  - primary sobre blanco 11,56 · blanco sobre primary 11,56
@@ -147,6 +151,15 @@ html:has(dialog:modal) {
   }
 }
 
+/* Acciones rápidas de la tarjeta de producto: con mouse aparecen al pasar por la
+   tarjeta o al enfocarla con el teclado; en pantallas táctiles no hay "pasar",
+   así que quedan siempre visibles. */
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-producto:not(:hover, :focus-within) .acciones-rapidas {
+    opacity: 0;
+  }
+}
+
 /* Todo el movimiento de aquí en adelante solo existe si no se pidió reducirlo.
    Solo se animan transform (translate y scale incluidos) y opacity; display y
    overlay cambian de golpe al final para que se vea la salida del diálogo. */
@@ -167,6 +180,18 @@ html:has(dialog:modal) {
 
   .rebote {
     animation: rebote 450ms ease-out;
+  }
+
+  .acciones-rapidas {
+    transition:
+      opacity 200ms ease-out,
+      translate 200ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tarjeta-producto:not(:hover, :focus-within) .acciones-rapidas {
+      translate: 0 0.5rem;
+    }
   }
 
   /* Botones y tarjetas: suben al pasar el mouse y se encogen al presionar. */

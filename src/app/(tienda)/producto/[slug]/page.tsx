@@ -155,8 +155,12 @@ function textoWhatsapp(producto: Producto, variante: Variante): string {
   return `Hola, quiero información sobre ${producto.nombre} - ${variante.presentacion}${aroma} (código ${variante.codigo}).`;
 }
 
+// Chips de aroma y presentación: 40 px con mouse, 44 px en táctil.
 const opcionBase =
-  "inline-flex min-h-11 items-center gap-1.5 rounded-2xl border px-4 py-2 text-base";
+  "inline-flex min-h-11 items-center gap-1 rounded-lg border px-3 text-sm con-mouse:min-h-10";
+const opcionActiva = "border-primary bg-primary/10 font-semibold text-primary";
+const opcionInactiva = "border-gray-muted hover:border-primary";
+const tituloGrupo = "text-sm font-semibold text-ink";
 
 async function DetalleProducto({
   producto,
@@ -181,11 +185,11 @@ async function DetalleProducto({
       href={whatsappUrl(textoWhatsapp(producto, variante))}
       target="_blank"
       rel="noopener noreferrer"
-      className={
+      className={`pulsable inline-flex min-h-11 w-full items-center justify-center rounded-lg px-5 text-center font-semibold ${
         sinPrecio
-          ? "pulsable inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-primary px-5 py-2 text-center font-semibold text-white focus-visible:outline-primary sm:w-auto"
-          : "pulsable inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-primary px-5 py-2 text-center font-semibold text-primary sm:w-auto"
-      }
+          ? "bg-primary text-white focus-visible:outline-primary"
+          : "border border-primary bg-white text-primary"
+      }`}
     >
       {sinPrecio ? "Consultar precio por WhatsApp" : "Preguntar por WhatsApp"}
       <span className="sr-only"> (se abre en una pestaña nueva)</span>
@@ -213,27 +217,61 @@ async function DetalleProducto({
           ]}
         />
       )}
-      <div className="grid gap-8 lg:grid-cols-2">
-        <ImagenProducto
-          lineaSlug={producto.linea.slug}
-          foto={producto.imagenPath}
-          alt={producto.nombre}
-          tamanos="(min-width: 1280px) 608px, (min-width: 1024px) 50vw, 100vw"
-          principal
-          // self-start: la columna de texto no debe estirar el recuadro.
-          className="self-start rounded-lg border border-gray-line"
-        />
+      {/* Escritorio: imagen de máximo 480 px a la izquierda, fija al bajar;
+          celular: imagen arriba. La información va en una sola columna
+          alineada a la izquierda. */}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:gap-12">
+        {/* top-24: deja libre el encabezado fijo. */}
+        <div className="w-full max-w-[480px] lg:sticky lg:top-24">
+          <ImagenProducto
+            lineaSlug={producto.linea.slug}
+            foto={producto.imagenPath}
+            alt={producto.nombre}
+            tamanos="(min-width: 528px) 480px, 100vw"
+            principal
+            className="rounded-2xl border border-gray-line"
+          />
+        </div>
 
-        <div className="flex flex-col gap-5">
-          <div>
-            <Etiquetas nuevo={producto.nuevo} destacado={producto.destacado} className="mb-2" />
-            <p className="text-sm text-gray-text">{producto.linea.nombre}</p>
-            <h1 className="text-3xl font-bold text-primary">{producto.nombre}</h1>
+        <div className="flex min-w-0 flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Etiquetas nuevo={producto.nuevo} destacado={producto.destacado} />
+              <p className="text-sm text-gray-text">{producto.linea.nombre}</p>
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-primary md:text-3xl">
+              {producto.nombre}
+            </h1>
           </div>
 
+          <div className="flex flex-col gap-1">
+            {sinPrecio ? (
+              <p className="text-2xl font-bold text-brand-red">Consultar precio</p>
+            ) : (
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span className="text-3xl font-bold tabular-nums text-brand-red">
+                  {formatCOP(variante.precioCop as number)}
+                </span>
+                <span className="text-sm text-gray-text">IVA incluido</span>
+              </p>
+            )}
+            <p className="text-sm text-gray-text">
+              Código {variante.codigo} ·{" "}
+              <span
+                className={`font-semibold ${
+                  variante.disponible ? "text-green-800" : "text-brand-red"
+                }`}
+              >
+                {variante.disponible ? "Disponible" : "Agotado"}
+              </span>
+            </p>
+          </div>
+
+          <hr className="border-gray-line" />
+
           {aromas.length > 0 && (
-            <div role="group" aria-labelledby="grupo-aroma">
-              <p id="grupo-aroma" className="mb-2 font-semibold">
+            <div role="group" aria-labelledby="grupo-aroma" className="flex flex-col gap-2">
+              <p id="grupo-aroma" className={tituloGrupo}>
                 Aroma
               </p>
               <ul className="flex flex-wrap gap-2">
@@ -247,12 +285,10 @@ async function DetalleProducto({
                         scroll={false}
                         aria-current={activo ? "true" : undefined}
                         className={`${opcionBase} ${
-                          activo
-                            ? "border-primary bg-neutral font-semibold text-primary"
-                            : "border-gray-muted text-ink hover:border-primary"
+                          activo ? opcionActiva : `${opcionInactiva} text-ink`
                         }`}
                       >
-                        {activo && <Check aria-hidden="true" className="size-4" />}
+                        {activo && <Check aria-hidden="true" className="size-3.5" />}
                         {aroma}
                       </Link>
                     </li>
@@ -262,8 +298,8 @@ async function DetalleProducto({
             </div>
           )}
 
-          <div role="group" aria-labelledby="grupo-presentacion">
-            <p id="grupo-presentacion" className="mb-2 font-semibold">
+          <div role="group" aria-labelledby="grupo-presentacion" className="flex flex-col gap-2">
+            <p id="grupo-presentacion" className={tituloGrupo}>
               Presentación
             </p>
             <ul className="flex flex-wrap gap-2">
@@ -275,13 +311,11 @@ async function DetalleProducto({
                       href={hrefVariante(opcion.codigo)}
                       scroll={false}
                       aria-current={activa ? "true" : undefined}
-                      className={`${opcionBase} ${
-                        activa
-                          ? "border-primary bg-neutral font-semibold text-primary"
-                          : "border-gray-muted hover:border-primary"
-                      } ${opcion.disponible ? "text-ink" : "text-gray-muted line-through"}`}
+                      className={`${opcionBase} ${activa ? opcionActiva : opcionInactiva} ${
+                        opcion.disponible ? (activa ? "" : "text-ink") : "text-gray-muted line-through"
+                      }`}
                     >
-                      {activa && <Check aria-hidden="true" className="size-4" />}
+                      {activa && <Check aria-hidden="true" className="size-3.5" />}
                       {opcion.presentacion}
                       {!opcion.disponible && (
                         <span className="sr-only"> (agotado)</span>
@@ -293,62 +327,36 @@ async function DetalleProducto({
             </ul>
           </div>
 
-          <div>
-            {sinPrecio ? (
-              <p className="text-2xl font-bold text-brand-red">Consultar precio</p>
-            ) : (
-              <p className="text-3xl font-bold tabular-nums text-brand-red">
-                {formatCOP(variante.precioCop as number)}{" "}
-                <span className="text-base font-normal text-gray-text">
-                  IVA incluido
-                </span>
-              </p>
-            )}
-            <p className="mt-1 text-sm text-gray-text">Código: {variante.codigo}</p>
-            <p
-              className={`mt-1 font-semibold ${
-                variante.disponible ? "text-ink" : "text-brand-red"
-              }`}
-            >
-              {variante.disponible ? "Disponible" : "Agotado"}
-            </p>
-          </div>
-
-          <div className="flex flex-col items-start gap-3">
-            {sinPrecio ? (
-              enlaceWhatsapp
-            ) : (
-              <>
-                {variante.disponible ? (
-                  // key: al cambiar de variante se reinicia la cantidad y el aviso.
-                  <AgregarAlCarrito
-                    key={variante.codigo}
-                    codigo={variante.codigo}
-                    nombre={producto.nombre}
-                    precioCop={variante.precioCop as number}
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    aria-disabled="true"
-                    className="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-2xl bg-gray-line px-5 py-2 font-semibold text-gray-text sm:w-auto"
-                  >
-                    Agotado
-                  </button>
-                )}
-                {enlaceWhatsapp}
-              </>
-            )}
+          <div className="flex flex-col gap-2">
+            {!sinPrecio &&
+              (variante.disponible ? (
+                // key: al cambiar de variante se reinicia la cantidad y el aviso.
+                <AgregarAlCarrito
+                  key={variante.codigo}
+                  codigo={variante.codigo}
+                  nombre={producto.nombre}
+                  precioCop={variante.precioCop as number}
+                />
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-lg bg-gray-line px-5 font-semibold text-gray-text"
+                >
+                  Agotado
+                </button>
+              ))}
+            {enlaceWhatsapp}
           </div>
 
           {producto.descripcion && (
-            <section aria-labelledby="descripcion">
-              <h2 id="descripcion" className="acento mb-3 text-xl font-bold text-primary">
+            <section aria-labelledby="descripcion" className="flex flex-col gap-2">
+              <h2 id="descripcion" className="text-base font-semibold text-ink">
                 Descripción
               </h2>
               {/* Texto plano: se respetan sus saltos de línea. */}
-              <p className="whitespace-pre-line text-ink">{producto.descripcion}</p>
+              <p className="max-w-prose whitespace-pre-line text-ink">{producto.descripcion}</p>
             </section>
           )}
         </div>
@@ -359,28 +367,32 @@ async function DetalleProducto({
 
 function EsqueletoFicha() {
   return (
-    <Cargando texto="Cargando producto" className="grid gap-8 lg:grid-cols-2">
-      <Hueso className="aspect-square self-start rounded-lg" />
-      <div className="flex flex-col gap-5">
+    <Cargando
+      texto="Cargando producto"
+      className="grid items-start gap-6 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:gap-12"
+    >
+      <Hueso className="aspect-square w-full max-w-[480px] rounded-2xl" />
+      <div className="flex flex-col gap-6">
         <div className="space-y-2">
           <Hueso className="h-4 w-32" />
           <Hueso className="h-9 w-3/4" />
         </div>
         <div className="space-y-2">
-          <Hueso className="h-5 w-28" />
+          <Hueso className="h-9 w-44" />
+          <Hueso className="h-4 w-40" />
+        </div>
+        <div className="space-y-2">
+          <Hueso className="h-4 w-24" />
           <div className="flex flex-wrap gap-2">
-            <Hueso className="h-11 w-24 rounded-2xl" />
-            <Hueso className="h-11 w-24 rounded-2xl" />
-            <Hueso className="h-11 w-24 rounded-2xl" />
+            <Hueso className="h-10 w-20 rounded-lg" />
+            <Hueso className="h-10 w-20 rounded-lg" />
+            <Hueso className="h-10 w-20 rounded-lg" />
           </div>
         </div>
         <div className="space-y-2">
-          <Hueso className="h-9 w-44" />
-          <Hueso className="h-4 w-28" />
+          <Hueso className="h-11 w-full rounded-lg" />
+          <Hueso className="h-11 w-full rounded-lg" />
         </div>
-        <Hueso className="h-11 w-40 rounded-2xl" />
-        <Hueso className="h-11 w-full rounded-2xl sm:w-48" />
-        <Hueso className="h-11 w-full rounded-2xl sm:w-52" />
       </div>
     </Cargando>
   );

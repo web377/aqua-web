@@ -23,7 +23,7 @@ const TEXTOS = {
     titulo: "¿Confirmar el pago?",
     detalle: "El pedido pasará a pagado. Esta acción no se puede deshacer.",
     enviar: "Sí, confirmar pago",
-    enviando: "Confirmando…",
+    enviando: "Confirmando pago y enviando a Ribi…",
     hecho: "Pago confirmado.",
     campo: null,
   },
