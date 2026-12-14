@@ -4,7 +4,7 @@
 import type { ResultadoZona } from "../domicilio/buscar-zona";
 import type { DatosPedido } from "./validar-entrada";
 
-/** El punto de entrega cae en una zona donde no se hace domicilio. */
+/** El punto de entrega cae en una zona sin domicilio o fuera de todas las zonas. */
 export class ErrorSinCobertura extends Error {
   constructor() {
     super("sin_cobertura");
@@ -24,7 +24,8 @@ export function parametrosCrearPedido(
   // La zona y la tarifa salen solo de las coordenadas, nunca del navegador.
   const punto = d.entrega.metodo === "domicilio" ? d.entrega : null;
   const zona = punto ? cotizar(punto.lat, punto.lng) : null;
-  if (zona?.estado === "sin_cobertura") throw new ErrorSinCobertura();
+  // Solo las zonas con tarifa son domicilio.
+  if (zona && zona.estado !== "con_tarifa") throw new ErrorSinCobertura();
   return {
     user_id: userId,
     clave_idempotencia: d.claveIdempotencia,
@@ -41,12 +42,12 @@ export function parametrosCrearPedido(
     id_ciudad_ribi: envio?.ciudadId ?? null,
     direccion: envio?.direccion ?? null,
     indicaciones: envio?.indicaciones ?? null,
-    // Fuera de las zonas no hay zona ni tarifa: se coordina por WhatsApp.
-    zona: zona?.estado === "con_tarifa" ? zona.zonaId : null,
+    // Sin domicilio (recoger o envío) no hay zona ni tarifa.
+    zona: zona?.zonaId ?? null,
     latitud: punto?.lat ?? null,
     longitud: punto?.lng ?? null,
     lineas: d.lineas,
-    tarifa_domicilio: zona?.estado === "con_tarifa" ? zona.tarifa : null,
+    tarifa_domicilio: zona?.tarifa ?? null,
     domicilio_gratis_desde: domicilioGratisDesde,
   };
 }

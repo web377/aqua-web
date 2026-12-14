@@ -6,8 +6,7 @@ import type { ResultadoZona } from "./buscar-zona";
 
 export type Domicilio =
   | { modalidad: "domicilio"; valor: number; gratis: boolean }
-  | { modalidad: "solo_recoger" }
-  | { modalidad: "por_coordinar" };
+  | { modalidad: "solo_recoger" };
 
 export function calcularDomicilio(
   subtotal: number,
@@ -23,12 +22,10 @@ export function calcularDomicilio(
         gratis,
       };
     }
-    // Sin cobertura no hay domicilio: solo se puede recoger en tienda.
+    // Solo las zonas dibujadas son domicilio: sin cobertura o fuera de todas,
+    // no lo hay.
     case "sin_cobertura":
-      return { modalidad: "solo_recoger" };
-    // Fuera de las zonas el pedido es solo de productos y el domicilio se
-    // coordina por WhatsApp.
     case "fuera_de_zonas":
-      return { modalidad: "por_coordinar" };
+      return { modalidad: "solo_recoger" };
   }
 }

@@ -10,7 +10,6 @@ import {
   CHIPS,
   ETIQUETAS_METODO,
   accionesPermitidas,
-  domicilioPorCoordinar,
   estadoVisible,
   textoDomicilio,
   tiempoRestante,
@@ -108,11 +107,7 @@ export default async function PaginaDetallePedido({
               <div className="flex justify-between gap-4">
                 <dt>Domicilio</dt>
                 <dd className="font-semibold">
-                  {textoDomicilio(
-                    pedido.metodo_entrega,
-                    pedido.domicilio_cop,
-                    domicilioPorCoordinar(pedido),
-                  )}
+                  {textoDomicilio(pedido.metodo_entrega, pedido.domicilio_cop)}
                 </dd>
               </div>
               <div className="flex justify-between gap-4 border-t border-gray-line pt-2">

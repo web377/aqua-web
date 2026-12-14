@@ -105,7 +105,6 @@ export type PedidoParaCorreo = {
     subtotalCop: number;
   }[];
   domicilioCop: number;
-  domicilioPorCoordinar?: boolean;
   totalCop: number;
   /** Página para consultar el pedido; null si no hay SITE_URL. */
   enlaceConsulta: string | null;
@@ -117,10 +116,7 @@ export function correoPedidoCreado(pedido: PedidoParaCorreo): Correo {
     formatCOP(item.subtotalCop),
   ]);
   filas.push(
-    [
-      "Domicilio",
-      textoDomicilio(pedido.metodoEntrega, pedido.domicilioCop, pedido.domicilioPorCoordinar),
-    ],
+    ["Domicilio", textoDomicilio(pedido.metodoEntrega, pedido.domicilioCop)],
     ["Total", formatCOP(pedido.totalCop)],
   );
   return armar(

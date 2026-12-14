@@ -48,6 +48,15 @@ describe("buscarZona con las zonas reales", () => {
       estado: "fuera_de_zonas",
     });
   });
+
+  // Municipios vecinos: caen dentro de la caja de Villavicencio pero en ninguna zona.
+  it.each([
+    ["Acacías", 3.987, -73.764],
+    ["Restrepo", 4.259, -73.565],
+  ])("%s no es domicilio", (_nombre, lat, lng) => {
+    expect(esCoordenadaValida(lat, lng)).toBe(true);
+    expect(buscarZona(lat, lng, zonasReales)).toEqual({ estado: "fuera_de_zonas" });
+  });
 });
 
 // Dos cuadrados pequeños cerca del centro de la ciudad. A 4,15° de latitud,

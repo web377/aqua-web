@@ -12,7 +12,12 @@ import {
 } from "react";
 import { business, whatsappUrl } from "@content/business";
 import ciudades from "../../../data/ciudades-ribi.json";
-import { EntregaDomicilio, useCotizacion, type Cotizacion } from "@/components/checkout/EntregaDomicilio";
+import {
+  AVISO_FUERA_DE_ZONAS,
+  EntregaDomicilio,
+  useCotizacion,
+  type Cotizacion,
+} from "@/components/checkout/EntregaDomicilio";
 import { RegistrarAlMostrar } from "@/components/analitica/RegistrarAlMostrar";
 import { registrarEvento, type ProductoDeEvento } from "@/lib/analitica/eventos";
 import { useTurnstile } from "@/components/turnstile/useTurnstile";
@@ -62,8 +67,6 @@ type Confirmacion = {
   metodo: Metodo;
   ciudad?: string;
   departamento?: string;
-  /** Domicilio fuera de las zonas: su costo no está en el total. */
-  domicilioPorCoordinar?: boolean;
 };
 
 type Errores = Partial<Record<string, string>>;
@@ -663,15 +666,17 @@ function Formulario({
       return;
     }
 
-    // Sin cobertura o sin cotización no se continúa con domicilio. El servidor lo
+    // Solo una zona con tarifa permite continuar con domicilio. El servidor lo
     // vuelve a comprobar.
-    if (domicilio && cotizacion.estado !== "con_tarifa" && cotizacion.estado !== "fuera_de_zonas") {
+    if (domicilio && cotizacion.estado !== "con_tarifa") {
       const texto =
         cotizacion.estado === "calculando"
           ? "Estamos calculando el domicilio. Espera un momento."
           : cotizacion.estado === "sin_cobertura"
             ? "En esta zona no tenemos domicilio. Puedes recoger tu pedido en la tienda."
-            : "Revisa el punto de entrega en el mapa.";
+            : cotizacion.estado === "fuera_de_zonas"
+              ? AVISO_FUERA_DE_ZONAS
+              : "Revisa el punto de entrega en el mapa.";
       setErrores({});
       setAviso({ texto });
       enfocar("ubicacion");
@@ -719,8 +724,6 @@ function Formulario({
           ...(entrega.metodo === "envio_otra_ciudad"
             ? { ciudad: entrega.ciudad, departamento: entrega.departamento }
             : {}),
-          domicilioPorCoordinar:
-            cotizacionPorCoordinar(entrega.metodo, cotizacion, subtotalCop),
         });
         return;
       }
@@ -760,9 +763,7 @@ function Formulario({
   const calculando = domicilio && cotizacion.estado === "calculando";
   const resumenActual = resumirDomicilio(cotizacion, subtotalCop);
   if (!calculando) {
-    const conValor =
-      cotizacion.estado === "con_tarifa" || cotizacion.estado === "fuera_de_zonas";
-    const nuevo = conValor ? resumenActual : null;
+    const nuevo = cotizacion.estado === "con_tarifa" ? resumenActual : null;
     if (nuevo?.texto !== ultimoResumen?.texto || nuevo?.valor !== ultimoResumen?.valor) {
       setUltimoResumen(nuevo);
     }
@@ -1190,12 +1191,15 @@ function Formulario({
             <dt>Subtotal</dt>
             <dd className="font-semibold tabular-nums">{formatCOP(subtotalCop)}</dd>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
-            <dt>{envio ? "Flete" : domicilio ? "Domicilio" : "Recoges en tienda"}</dt>
-            <dd className={`font-semibold ${claseCifra}`}>
-              {envio ? "por coordinar" : domicilio ? resumenDomicilio.texto : formatCOP(0)}
-            </dd>
-          </div>
+          {/* Fuera de las zonas no hay domicilio que mostrar. */}
+          {!(domicilio && cotizacion.estado === "fuera_de_zonas") && (
+            <div className="flex items-baseline justify-between gap-2">
+              <dt>{envio ? "Flete" : domicilio ? "Domicilio" : "Recoges en tienda"}</dt>
+              <dd className={`font-semibold ${claseCifra}`}>
+                {envio ? "por coordinar" : domicilio ? resumenDomicilio.texto : formatCOP(0)}
+              </dd>
+            </div>
+          )}
           <div className="flex items-baseline justify-between gap-2 border-t border-gray-line pt-2">
             <dt className="font-semibold">Total</dt>
             <dd className={`text-2xl font-bold text-primary ${claseCifra}`}>
@@ -1219,8 +1223,6 @@ function resumirDomicilio(c: Cotizacion, subtotalCop: number): { texto: string; 
       return gratis
         ? { texto: "Gratis", valor: 0 }
         : { texto: formatCOP(c.tarifa), valor: c.tarifa };
-    case "fuera_de_zonas":
-      return { texto: gratis ? "Gratis" : "por coordinar", valor: 0 };
     case "sin_cobertura":
       return { texto: "sin cobertura", valor: 0 };
     case "calculando":
@@ -1228,14 +1230,6 @@ function resumirDomicilio(c: Cotizacion, subtotalCop: number): { texto: string; 
     default:
       return { texto: "ubica tu dirección", valor: 0 };
   }
-}
-
-function cotizacionPorCoordinar(metodo: Metodo, c: Cotizacion, subtotalCop: number): boolean {
-  return (
-    metodo === "domicilio" &&
-    c.estado === "fuera_de_zonas" &&
-    subtotalCop < business.domicilioGratisDesde
-  );
 }
 
 function OpcionEntrega({
@@ -1290,12 +1284,10 @@ function ConfirmacionPedido({ confirmacion }: { confirmacion: Confirmacion }) {
     confirmacion.metodo === "recoger_en_tienda"
       ? `Recoger en tienda (${business.address.street}, ${business.address.city})`
       : confirmacion.metodo === "domicilio"
-        ? confirmacion.domicilioPorCoordinar
-          ? "Domicilio en Villavicencio (costo por coordinar)"
-          : "Domicilio en Villavicencio"
+        ? "Domicilio en Villavicencio"
         : `Envío a ${[confirmacion.ciudad, confirmacion.departamento].filter(Boolean).join(", ")}`;
   // Con domicilio cobrado el total ya lo incluye.
-  const soloProductos = confirmacion.metodo !== "domicilio" || confirmacion.domicilioPorCoordinar;
+  const soloProductos = confirmacion.metodo !== "domicilio";
 
   return (
     <section

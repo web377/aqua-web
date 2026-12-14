@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Search, SearchX } from "lucide-react";
 import {
   ICONOS_LINEA,
@@ -79,7 +80,11 @@ export function SearchForm({ id, onNavegar }: SearchFormProps) {
   useEffect(() => {
     if (!visible) return;
     function alPulsarFuera(event: PointerEvent) {
-      if (!contenedorRef.current?.contains(event.target as Node)) {
+      const destino = event.target as Element;
+      // El velo cierra en su propio clic: si se quitara al presionar, el clic
+      // (sobre todo con toque) caería en lo que está debajo.
+      if (destino.closest("[data-velo-busqueda]")) return;
+      if (!contenedorRef.current?.contains(destino)) {
         setAbierto(false);
         setActiva(-1);
       }
@@ -153,7 +158,13 @@ export function SearchForm({ id, onNavegar }: SearchFormProps) {
       <label htmlFor={id} className="sr-only">
         Buscar productos
       </label>
-      <div ref={contenedorRef} className="relative">
+      {/* data-sugerencias: el encabezado sube sobre el velo y el aviso de
+          cookies mientras la lista está abierta (ver Header). */}
+      <div
+        ref={contenedorRef}
+        data-sugerencias={visible ? "abiertas" : undefined}
+        className="relative"
+      >
         <div className="flex">
           <input
             id={id}
@@ -297,6 +308,21 @@ export function SearchForm({ id, onNavegar }: SearchFormProps) {
           </ul>
         </div>
       </div>
+
+      {/* Velo invisible sobre la página: nada de lo que está debajo reacciona
+          al mouse, y un clic fuera solo cierra la lista. Va en el body porque
+          el backdrop-filter del encabezado encierra los elementos fixed.
+          "visible" solo es cierto en el navegador. */}
+      {visible &&
+        createPortal(
+          <div
+            data-velo-busqueda
+            aria-hidden="true"
+            onClick={cerrar}
+            className="fixed inset-0 z-[45]"
+          />,
+          document.body,
+        )}
 
       <p aria-live="polite" className="sr-only">
         {expandido

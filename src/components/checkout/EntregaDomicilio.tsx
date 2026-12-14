@@ -80,8 +80,20 @@ export function useCotizacion(punto: Punto | null) {
   return { cotizacion, reintentar: useCallback(() => setIntento((n) => n + 1), []) };
 }
 
+export const AVISO_FUERA_DE_ZONAS =
+  "No tenemos domicilio en esa ubicación. Puedes recogerlo en la tienda o, si estás en otro municipio, elegir Envío a otra ciudad.";
+
+// La caja de LIMITES_VILLAVICENCIO también abarca municipios vecinos: solo se
+// muestran las direcciones que Places nombra en Villavicencio.
+function esDeVillavicencio(texto: string): boolean {
+  return texto
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .includes("villavicencio");
+}
+
 function textoCotizacion(c: Cotizacion, subtotalCop: number): string {
-  const umbral = formatCOP(business.domicilioGratisDesde);
   switch (c.estado) {
     case "calculando":
       return "Calculando el domicilio…";
@@ -90,7 +102,7 @@ function textoCotizacion(c: Cotizacion, subtotalCop: number): string {
         ? "Domicilio gratis"
         : `Valor del domicilio: ${formatCOP(c.tarifa)}`;
     case "fuera_de_zonas":
-      return `El costo del domicilio se coordina por WhatsApp. Es gratis en compras desde ${umbral}.`;
+      return AVISO_FUERA_DE_ZONAS;
     case "sin_cobertura":
       return "En esta zona no tenemos domicilio. Puedes recoger tu pedido en la tienda.";
     case "fuera_de_villavicencio":
@@ -274,7 +286,11 @@ export function EntregaDomicilio({
       }).then(
         ({ suggestions }) => {
           if (mio !== turno.current) return;
-          setSugerencias(suggestions.flatMap((s) => s.placePrediction ?? []));
+          setSugerencias(
+            suggestions
+              .flatMap((s) => s.placePrediction ?? [])
+              .filter((p) => esDeVillavicencio(p.text.toString())),
+          );
         },
         // Sin sugerencias queda marcar el punto en el mapa.
         () => mio === turno.current && setSugerencias([]),
@@ -333,6 +349,7 @@ export function EntregaDomicilio({
   const mensaje = textoCotizacion(cotizacion, subtotalCop);
   const alerta =
     cotizacion.estado === "sin_cobertura" ||
+    cotizacion.estado === "fuera_de_zonas" ||
     cotizacion.estado === "fuera_de_villavicencio" ||
     cotizacion.estado === "error";
 
@@ -372,7 +389,8 @@ export function EntregaDomicilio({
             hidden={!expandido}
             // Evita que el campo pierda el foco al pulsar sobre las sugerencias.
             onMouseDown={(e) => e.preventDefault()}
-            className="absolute inset-x-0 top-full z-30 mt-1 overflow-hidden rounded-md border border-gray-line bg-white shadow-lg"
+            // z-[41]: por encima del aviso de cookies (z-40).
+            className="absolute inset-x-0 top-full z-[41] mt-1 overflow-hidden rounded-md border border-gray-line bg-white shadow-lg"
           >
             <ul id="direccion-sugerencias" role="listbox" aria-label="Direcciones sugeridas">
               {sugerencias.map((s, i) => (

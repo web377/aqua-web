@@ -4,7 +4,6 @@
 
 import {
   ETIQUETAS_METODO,
-  domicilioPorCoordinar,
   esNumeroDePedido,
   estadoVisible,
   textoDomicilio,
@@ -68,7 +67,7 @@ const ESTADOS: Record<EstadoPedido, string> = {
 };
 
 /** Columnas que se leen para la consulta: nada de dirección, documento ni teléfono. */
-export const COLUMNAS_CONSULTA = `email, estado, creado_en, vence_en, metodo_entrega, total_cop, zona, subtotal_cop,
+export const COLUMNAS_CONSULTA = `email, estado, creado_en, vence_en, metodo_entrega, total_cop,
   pedido_items (nombre_producto, presentacion, aroma, cantidad),
   pedido_eventos (estado_nuevo, nota)`;
 
@@ -79,8 +78,6 @@ export type PedidoConsultado = {
   vence_en: string;
   metodo_entrega: MetodoEntrega;
   total_cop: number;
-  zona?: string | null;
-  subtotal_cop?: number;
   pedido_items: {
     nombre_producto: string;
     presentacion: string;
@@ -98,7 +95,7 @@ export type ResumenPedido = {
   productos: { descripcion: string; cantidad: number }[];
   total: string;
   metodo: string;
-  /** Aviso de lo que no está en el total: flete, o domicilio por coordinar. */
+  /** Aviso de lo que no está en el total: el flete a otra ciudad. */
   flete: string | null;
   /** Guía o nota del envío; solo mientras el pedido está enviado. */
   nota: string | null;
@@ -147,9 +144,7 @@ export function armarResumen(
     flete:
       pedido.metodo_entrega === "envio_otra_ciudad"
         ? textoDomicilio(pedido.metodo_entrega, 0)
-        : domicilioPorCoordinar(pedido)
-          ? textoDomicilio(pedido.metodo_entrega, 0, true)
-          : null,
+        : null,
     nota: envio?.nota ?? null,
   };
 }

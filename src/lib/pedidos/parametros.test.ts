@@ -51,11 +51,10 @@ describe("domicilio: la zona se recalcula en el servidor", () => {
     });
   });
 
-  it("fuera de las zonas envía zona y tarifa en null", () => {
-    expect(parametros(null, { ...domicilio, lat: 3.95, lng: -73.35 })).toMatchObject({
-      zona: null,
-      tarifa_domicilio: null,
-    });
+  it("rechaza un punto fuera de todas las zonas", () => {
+    expect(() => parametros(null, { ...domicilio, lat: 3.95, lng: -73.35 })).toThrow(
+      ErrorSinCobertura,
+    );
   });
 
   it("rechaza un punto sin cobertura", () => {

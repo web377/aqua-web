@@ -10,7 +10,7 @@ export function Header() {
   return (
     // Pegado arriba con vidrio permanente: arriba se ve blanco porque la
     // página es blanca, así que no hace falta detectar el scroll.
-    <header className="sticky top-0 z-40 border-b border-gray-line bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-[42] border-b border-gray-line bg-white/95 backdrop-blur-md has-[[data-sugerencias=abiertas]]:z-50">
       <div className="relative mx-auto flex max-w-7xl items-center gap-3 px-4 py-1 lg:gap-6">
         <Link href="/" className="shrink-0 rounded-md">
           <Image

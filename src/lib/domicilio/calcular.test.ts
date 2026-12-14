@@ -56,9 +56,9 @@ describe("calcularDomicilio", () => {
     expect(calcularDomicilio(900000, sin)).toEqual({ modalidad: "solo_recoger" });
   });
 
-  it("fuera_de_zonas → por_coordinar", () => {
-    expect(calcularDomicilio(10000, { estado: "fuera_de_zonas" })).toEqual({
-      modalidad: "por_coordinar",
-    });
+  it("fuera_de_zonas → solo_recoger, aunque el subtotal supere el umbral", () => {
+    const fuera: ResultadoZona = { estado: "fuera_de_zonas" };
+    expect(calcularDomicilio(10000, fuera)).toEqual({ modalidad: "solo_recoger" });
+    expect(calcularDomicilio(900000, fuera)).toEqual({ modalidad: "solo_recoger" });
   });
 });

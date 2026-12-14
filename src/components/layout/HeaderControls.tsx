@@ -172,8 +172,12 @@ export function HeaderControls() {
       {/* Buscador: se despliega hacia la izquierda como una barra de carga. En
           escritorio tapa las líneas; en celular, toda la fila. El recorte entra
           desde la derecha y el contenido se desplaza al revés, así queda quieto
-          (solo se anima la posición con transform). */}
-      <div className="pointer-events-none absolute inset-x-0 top-1/2 z-30 -translate-y-1/2 overflow-x-clip lg:left-auto lg:right-full lg:w-[36rem] xl:w-[56rem]">
+          (solo se anima la posición con transform).
+          Las dos cajas que recortan son altas (80dvh) para que la lista de
+          sugerencias quede dentro: con overflow-x-clip en una caja de la altura
+          de la barra, la lista se veía pero los clics caían en lo de abajo. No
+          reciben clics; solo la barra. -1.875rem: media barra (60 px). */}
+      <div className="pointer-events-none absolute inset-x-0 top-1/2 z-30 h-[80dvh] -translate-y-[1.875rem] overflow-x-clip lg:left-auto lg:right-full lg:w-[36rem] xl:w-[56rem]">
         <div
           id={searchPanelId}
           ref={searchPanelRef}
@@ -182,15 +186,17 @@ export function HeaderControls() {
             if (event.key === "Escape") cerrarBusqueda();
           }}
           onBlur={alSalirDeBusqueda}
-          className={`overflow-x-clip ease-out ${
+          className={`h-full overflow-x-clip ease-out ${
             searchOpen
-              ? "pointer-events-auto translate-x-0 transition-[translate] duration-300"
+              ? "translate-x-0 transition-[translate] duration-300"
               : "invisible translate-x-full transition-[translate,visibility] duration-200"
           }`}
         >
           <div
             className={`flex items-center gap-1 bg-white px-4 py-2 transition-[translate] ease-out lg:px-2 ${
-              searchOpen ? "translate-x-0 duration-300" : "-translate-x-full duration-200"
+              searchOpen
+                ? "pointer-events-auto translate-x-0 duration-300"
+                : "-translate-x-full duration-200"
             }`}
           >
             <div className="min-w-0 flex-1">
