@@ -18,7 +18,12 @@ import {
   type NumeroReciente,
 } from "@/lib/admin/pedidos";
 import { correoDeEstadoPedido } from "@/lib/correo/eventos";
-import { enviarPagadoARibi, enviarYRegistrar } from "@/lib/ribi/envio-pedido";
+import {
+  enviarPagadoARibi,
+  enviarYRegistrar,
+  leerRibiDePedido,
+  type EstadoRibi,
+} from "@/lib/ribi/envio-pedido";
 
 // Ninguna acción registra nada: el documento y el motivo pueden ser datos
 // personales. Reciben FormData porque en desarrollo Next imprime los argumentos
@@ -42,7 +47,12 @@ export async function numerosRecientes(): Promise<NumeroReciente[]> {
   return listarNumerosRecientes();
 }
 
-export type EstadoAccion = { error?: string; hecho?: boolean };
+export type EstadoAccion = {
+  error?: string;
+  hecho?: boolean;
+  /** Cómo quedó el envío a Ribi al confirmar el pago, para el aviso. */
+  ribi?: { estado: EstadoRibi | null; numero: string | null };
+};
 
 const ERROR_GENERICO = mensajeDeErrorDeCambio({});
 
@@ -90,9 +100,16 @@ async function cambiarEstado(
   // el error solo queda registrado en el bloque.
   if (nuevo === "pagado") await enviarPagadoARibi(numero);
 
+  // Solo para el aviso: si no se puede leer, se avisa el pago sin hablar de Ribi.
+  const ribi =
+    nuevo === "pagado" ? await leerRibiDePedido(numero).catch(() => null) : null;
+
   // Todo el layout de /admin: así se actualiza también el contador del menú.
   revalidatePath("/admin", "layout");
-  return { hecho: true };
+  return {
+    hecho: true,
+    ...(ribi ? { ribi: { estado: ribi.ribi_estado, numero: ribi.ribi_numero } } : {}),
+  };
 }
 
 async function enviarAMano(datos: FormData, desde: "pendiente" | "error"): Promise<EstadoAccion> {

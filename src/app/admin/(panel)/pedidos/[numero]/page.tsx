@@ -27,7 +27,7 @@ export const instant = false;
 
 const tarjeta =
   "rounded-2xl border border-gray-line bg-white p-5 shadow-suave";
-const tituloTarjeta = "mb-4 text-lg font-bold text-primary";
+const tituloTarjeta = "acento mb-4 text-lg font-bold text-primary";
 const enlace =
   "inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-2 hover:no-underline";
 
@@ -122,16 +122,16 @@ export default async function PaginaDetallePedido({
               Historial
             </h2>
             {pedido.pedido_eventos.length === 0 ? (
-              <p className="text-gray-text">Este pedido no tiene eventos registrados.</p>
+              <p className="text-gray-text">Este pedido todavía no tiene movimientos.</p>
             ) : (
               <ol className="space-y-3">
                 {pedido.pedido_eventos.map((evento) => (
                   <li key={evento.id} className="border-l-4 border-primary/30 pl-3">
-                    <p className="font-semibold">
+                    <p className="flex flex-wrap items-center gap-2 font-semibold">
                       {evento.estado_anterior
                         ? `${CHIPS[evento.estado_anterior].texto} → `
                         : "Creado → "}
-                      {CHIPS[evento.estado_nuevo].texto}
+                      <ChipEstado estado={evento.estado_nuevo} />
                     </p>
                     <p className="break-words text-sm text-gray-text">
                       {evento.actor} · {formatFechaHora(evento.creado_en)}

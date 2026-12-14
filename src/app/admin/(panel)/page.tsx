@@ -2,16 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CircleCheck, Inbox, TriangleAlert } from "lucide-react";
+import { nombreAdministradora } from "@content/business";
 import {
   EsqueletoEstadisticas,
   SeccionEstadisticas,
 } from "@/components/admin/Estadisticas";
+import { ResumenHoy } from "@/components/admin/ResumenHoy";
 import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { requerirAdmin } from "@/lib/admin/acceso";
-import { listarPorConfirmar } from "@/lib/admin/pedidos";
-import { listarPqrRecibidas } from "@/lib/admin/pqr";
-import { formatFechaHora } from "@/lib/format";
+import { pqrPorVencer, resumenDelDia, saludo } from "@/lib/admin/inicio";
+import {
+  contarConErrorRibi,
+  contarPorDespachar,
+  listarPorConfirmar,
+} from "@/lib/admin/pedidos";
+import { listarFechasPqrAbiertas, listarPqrRecibidas } from "@/lib/admin/pqr";
+import { formatDiaLargo, formatFechaHora } from "@/lib/format";
 import { TIPOS_PQR } from "@/lib/pqr/validar-entrada";
+import { revisarInterrumpidos } from "@/lib/ribi/envio-pedido";
 
 export const metadata: Metadata = { title: "Inicio del panel" };
 
@@ -19,34 +27,54 @@ export const metadata: Metadata = { title: "Inicio del panel" };
 export const instant = false;
 
 const tarjeta = "rounded-2xl border border-gray-line bg-white p-5 shadow-suave";
-const tituloTarjeta = "mb-4 text-lg font-bold text-primary";
+const tituloTarjeta = "acento mb-4 text-lg font-bold text-primary";
 
 export default async function PaginaInicioPanel() {
   // Cada página comprueba la sesión: el layout no se vuelve a ejecutar al
   // navegar entre secciones.
   await requerirAdmin();
-  const [pedidos, pqr] = await Promise.all([
+  // Como en la lista de pedidos: los envíos cortados también cuentan como error.
+  await revisarInterrumpidos();
+  // Un fallo en una consulta no debe tumbar las demás.
+  const [pedidos, pqr, porDespachar, errorRibi, abiertas] = await Promise.all([
     listarPorConfirmar(),
-    // Un fallo en las PQR no debe tumbar los pedidos por confirmar.
     listarPqrRecibidas().catch(() => null),
+    contarPorDespachar().catch(() => null),
+    contarConErrorRibi().catch(() => null),
+    listarFechasPqrAbiertas().catch(() => null),
   ]);
+  const ahora = new Date();
+  const cifras = {
+    porConfirmar: pedidos.length,
+    porDespachar,
+    pqrAbiertas: abiertas?.length ?? null,
+    errorRibi,
+  };
 
   return (
     <>
-      <h1 className="acento mb-6 text-3xl font-bold tracking-tight text-primary">
-        Inicio
-      </h1>
+      <header className="aparecer mb-8">
+        <h1 className="text-3xl font-bold tracking-tight text-primary md:text-4xl">
+          {saludo(ahora)}, {nombreAdministradora}
+        </h1>
+        <p className="mt-1 text-gray-text">{formatDiaLargo(ahora)}</p>
+        <p className="mt-3 text-lg font-semibold text-ink">{resumenDelDia(cifras)}</p>
+      </header>
+      <ResumenHoy
+        cifras={cifras}
+        porVencer={abiertas?.filter((f) => pqrPorVencer(f, ahora)).length ?? 0}
+      />
       {/* Aparte: los pendientes no esperan a las estadísticas. */}
       <Suspense fallback={<EsqueletoEstadisticas />}>
         <SeccionEstadisticas />
       </Suspense>
       <div className="grid items-start gap-6 xl:grid-cols-[1fr_22rem]">
         <section aria-labelledby="titulo-por-confirmar" className={tarjeta} data-revelar>
-          <h2 id="titulo-por-confirmar" className={`acento ${tituloTarjeta}`}>
+          <h2 id="titulo-por-confirmar" className={tituloTarjeta}>
             Pedidos por confirmar
           </h2>
           {pedidos.length === 0 ? (
-            <EstadoVacio Icono={CircleCheck} mensaje="No hay pedidos esperando confirmación de pago.">
+            <EstadoVacio Icono={CircleCheck} mensaje="No hay pagos por confirmar. ¡Vas al día!">
               <Link href="/admin/pedidos?pestana=todos" className={botonVacio}>
                 Ver todos los pedidos
               </Link>
@@ -57,7 +85,7 @@ export default async function PaginaInicioPanel() {
                 <li key={p.numero}>
                   <Link
                     href={`/admin/pedidos/${p.numero}`}
-                    className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 hover:bg-neutral"
+                    className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 hover:bg-warm"
                   >
                     <span className="font-semibold text-primary underline underline-offset-2">
                       {p.numero}
@@ -74,7 +102,7 @@ export default async function PaginaInicioPanel() {
         </section>
 
         <section aria-labelledby="titulo-pqr" className={tarjeta} data-revelar>
-          <h2 id="titulo-pqr" className={`acento ${tituloTarjeta}`}>
+          <h2 id="titulo-pqr" className={tituloTarjeta}>
             PQR recibidas
           </h2>
           {pqr === null ? (
@@ -84,7 +112,7 @@ export default async function PaginaInicioPanel() {
               </Link>
             </EstadoVacio>
           ) : pqr.length === 0 ? (
-            <EstadoVacio Icono={Inbox} mensaje="No hay PQR por atender.">
+            <EstadoVacio Icono={Inbox} mensaje="No hay PQR nuevas. Los clientes están contentos.">
               <Link href="/admin/pqr" className={botonVacio}>
                 Ver PQR
               </Link>
@@ -95,7 +123,7 @@ export default async function PaginaInicioPanel() {
                 <li key={p.radicado}>
                   <Link
                     href={`/admin/pqr/${p.radicado}`}
-                    className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 hover:bg-neutral"
+                    className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 hover:bg-warm"
                   >
                     <span className="font-semibold tabular-nums text-primary underline underline-offset-2">
                       {p.radicado}

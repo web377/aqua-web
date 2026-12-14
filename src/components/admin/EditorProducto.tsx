@@ -23,7 +23,7 @@ type Variante = {
 };
 
 const tarjeta = "rounded-2xl border border-gray-line bg-white p-5 shadow-suave";
-const tituloTarjeta = "mb-4 text-lg font-bold text-primary";
+const tituloTarjeta = "acento mb-4 text-lg font-bold text-primary";
 const boton =
   "inline-flex min-h-11 items-center justify-center rounded-md px-5 font-semibold disabled:opacity-70";
 
@@ -211,7 +211,7 @@ export function EditorProducto({
           </section>
 
           <section aria-labelledby="titulo-presentaciones" data-revelar className={tarjeta}>
-            <h2 id="titulo-presentaciones" className="mb-1 text-lg font-bold text-primary">
+            <h2 id="titulo-presentaciones" className="acento mb-1 text-lg font-bold text-primary">
               Presentaciones
             </h2>
             <p className="mb-3 text-sm text-gray-text">

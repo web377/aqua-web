@@ -69,7 +69,7 @@ export function SeccionDestacados({
       data-revelar
       className="rounded-2xl border border-gray-line bg-white p-5 shadow-suave"
     >
-      <h2 id={`titulo-${id}`} className="mb-1 text-lg font-bold text-primary">
+      <h2 id={`titulo-${id}`} className="acento mb-1 text-lg font-bold text-primary">
         {titulo}
       </h2>
       <p className="mb-4 text-sm text-gray-text">
@@ -77,7 +77,7 @@ export function SeccionDestacados({
       </p>
 
       {productos.length === 0 ? (
-        <EstadoVacio Icono={Star} mensaje="No hay productos en esta sección.">
+        <EstadoVacio Icono={Star} mensaje="Esta sección está vacía. Elige qué productos mostrar.">
           <button
             type="button"
             onClick={() => document.getElementById(idSelect)?.focus()}

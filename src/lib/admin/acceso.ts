@@ -1,8 +1,16 @@
 import "server-only";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 // Import relativo para poder probar esAdmin con vitest (no resuelve alias).
 import { crearClienteSesion } from "../supabase/sesion";
+import {
+  COOKIE_ACTIVIDAD,
+  OPCIONES_COOKIE_ACTIVIDAD,
+  leerActividad,
+  momentoDeIngreso,
+  sesionVencida,
+} from "./vencimiento";
 
 /**
  * El rol solo se toma de app_metadata, que únicamente escribe el servidor.
@@ -25,12 +33,35 @@ export function ingresoConContrasena(amr: unknown): boolean {
   );
 }
 
-// getClaims verifica la firma del token antes de entregar sus datos.
-export async function sesionConContrasena(
+/** Estado de la sesión de una administradora para entrar al panel. */
+export async function estadoSesionPanel(
   supabase: Awaited<ReturnType<typeof crearClienteSesion>>,
-): Promise<boolean> {
+): Promise<"sin_contrasena" | "vencida" | "vigente"> {
+  // getClaims verifica la firma del token antes de entregar sus datos.
   const { data } = await supabase.auth.getClaims();
-  return ingresoConContrasena(data?.claims.amr);
+  const amr = data?.claims.amr;
+  if (!ingresoConContrasena(amr)) return "sin_contrasena";
+  const vencida = sesionVencida({
+    ahora: Date.now(),
+    ultimaActividad: leerActividad((await cookies()).get(COOKIE_ACTIVIDAD)?.value),
+    ingreso: momentoDeIngreso(amr),
+  });
+  return vencida ? "vencida" : "vigente";
+}
+
+async function cerrarSesionVencida(
+  supabase: Awaited<ReturnType<typeof crearClienteSesion>>,
+): Promise<never> {
+  const almacen = await cookies();
+  try {
+    almacen.set(COOKIE_ACTIVIDAD, "", { ...OPCIONES_COOKIE_ACTIVIDAD, maxAge: 0 });
+  } catch {
+    // Renderizando una página no se pueden escribir cookies: se cierra en la ruta.
+    redirect("/admin/sesion-vencida");
+  }
+  // "local": cierra esta sesión, no la de otros equipos.
+  await supabase.auth.signOut({ scope: "local" });
+  redirect("/admin/ingresar?motivo=sesion_vencida");
 }
 
 /**
@@ -49,6 +80,8 @@ export const requerirAdmin = cache(async () => {
   // No se cierra la sesión: puede ser un cliente con su cuenta abierta.
   if (!esAdmin(user)) redirect("/admin/ingresar?error=sin_acceso");
   // El código por correo de /ingresar sirve para /cuenta, no para el panel.
-  if (!(await sesionConContrasena(supabase))) redirect("/admin/ingresar");
+  const estado = await estadoSesionPanel(supabase);
+  if (estado === "sin_contrasena") redirect("/admin/ingresar");
+  if (estado === "vencida") await cerrarSesionVencida(supabase);
   return user;
 });

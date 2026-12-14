@@ -64,6 +64,9 @@ export type Business = {
   domicilioGratisDesde: number;
 };
 
+/** Nombre con el que saluda el panel de administración. */
+export const nombreAdministradora = "Angélica";
+
 export const business: Business = {
   tradeName: "Aqua Suministros",
   legalName: "Angélica María Gordillo",

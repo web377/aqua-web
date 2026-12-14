@@ -22,7 +22,7 @@ const TEXTOS = {
     detalle: "La respuesta se guarda y se envía por correo. No se puede cambiar.",
     enviar: "Enviar respuesta",
     enviando: "Enviando…",
-    hecho: "Respuesta guardada.",
+    hecho: "¡Listo! Respuesta guardada. Sale por correo al cliente.",
   },
   tramitar: {
     abrir: "Marcar en trámite",
@@ -30,7 +30,7 @@ const TEXTOS = {
     detalle: "La solicitud pasará a en trámite.",
     enviar: "Sí, marcar en trámite",
     enviando: "Guardando…",
-    hecho: "PQR en trámite.",
+    hecho: "Listo, la PQR quedó en trámite.",
   },
   cerrar: {
     abrir: "Cerrar PQR",
@@ -38,7 +38,7 @@ const TEXTOS = {
     detalle: "La solicitud quedará cerrada. Esta acción no se puede deshacer.",
     enviar: "Sí, cerrar",
     enviando: "Cerrando…",
-    hecho: "PQR cerrada.",
+    hecho: "¡Listo! PQR cerrada.",
   },
 } as const;
 
@@ -75,7 +75,7 @@ export function AccionesPqr({
           aria-labelledby="titulo-acciones"
           className="rounded-2xl border border-gray-line bg-white p-5 shadow-suave"
         >
-          <h2 id="titulo-acciones" className="mb-4 text-lg font-bold text-primary">
+          <h2 id="titulo-acciones" className="acento mb-4 text-lg font-bold text-primary">
             Acciones
           </h2>
           <div className="flex flex-col gap-3">

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { business } from "@content/business";
 import { FormularioIngreso } from "@/components/admin/FormularioIngreso";
-import { esAdmin, sesionConContrasena } from "@/lib/admin/acceso";
+import { esAdmin, estadoSesionPanel } from "@/lib/admin/acceso";
 import { crearClienteSesion } from "@/lib/supabase/sesion";
 
 export const metadata: Metadata = { title: "Ingresar al panel" };
@@ -20,9 +20,9 @@ export default async function PaginaIngreso({
   } = await supabase.auth.getUser();
   // Misma condición que requerirAdmin: si no, las dos páginas se redirigirían
   // entre sí sin parar.
-  if (esAdmin(user) && (await sesionConContrasena(supabase))) redirect("/admin");
+  if (esAdmin(user) && (await estadoSesionPanel(supabase)) === "vigente") redirect("/admin");
 
-  const { error } = await searchParams;
+  const { error, motivo } = await searchParams;
 
   return (
     <main
@@ -41,6 +41,11 @@ export default async function PaginaIngreso({
         <h1 className="mb-6 mt-4 text-center text-2xl font-bold text-primary">
           Panel de Aqua
         </h1>
+        {motivo === "sesion_vencida" && (
+          <p role="status" className="mb-4 rounded-md bg-amber-100 p-3 font-semibold text-amber-900">
+            Por seguridad cerramos tu sesión. Vuelve a ingresar.
+          </p>
+        )}
         <FormularioIngreso
           errorInicial={
             error === "sin_acceso"

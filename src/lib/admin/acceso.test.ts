@@ -5,6 +5,8 @@ vi.mock("server-only", () => ({}));
 
 const auth = { getUser: vi.fn(), getClaims: vi.fn(), signOut: vi.fn() };
 vi.mock("../supabase/sesion", () => ({ crearClienteSesion: async () => ({ auth }) }));
+const galletas = { get: vi.fn(), set: vi.fn() };
+vi.mock("next/headers", () => ({ cookies: async () => galletas }));
 // redirect() corta la ejecución lanzando una excepción.
 vi.mock("next/navigation", () => ({
   redirect: (ruta: string) => {
@@ -54,16 +56,39 @@ describe("ingresoConContrasena", () => {
 
 describe("requerirAdmin", () => {
   const admin = { id: "a1", app_metadata: { rol: "admin" } };
-  function sesion(usuario: object | null, amr?: unknown) {
+  const conContrasena = () => [{ method: "password", timestamp: Math.floor(Date.now() / 1000) }];
+
+  function sesion(usuario: object | null, amr?: unknown, actividad = Date.now()) {
     auth.getUser.mockResolvedValue({ data: { user: usuario } });
     auth.getClaims.mockResolvedValue({ data: amr ? { claims: { amr } } : null });
+    galletas.get.mockReturnValue({ value: String(actividad) });
   }
 
   beforeEach(() => vi.resetAllMocks());
 
   it("deja pasar a un admin que entró con contraseña", async () => {
-    sesion(admin, [{ method: "password" }]);
+    sesion(admin, conContrasena());
     await expect(requerirAdmin()).resolves.toBe(admin);
+  });
+
+  it("con la sesión vencida la cierra solo en este equipo y borra la cookie", async () => {
+    sesion(admin, conContrasena(), Date.now() - 121 * 60 * 1000);
+    await expect(requerirAdmin()).rejects.toThrow("redirige /admin/ingresar?motivo=sesion_vencida");
+    expect(auth.signOut).toHaveBeenCalledWith({ scope: "local" });
+    expect(galletas.set).toHaveBeenCalledWith(
+      "aqua_panel_actividad",
+      "",
+      expect.objectContaining({ maxAge: 0, path: "/admin" }),
+    );
+  });
+
+  it("si no puede escribir cookies (al renderizar), cierra en la ruta", async () => {
+    sesion(admin, conContrasena(), Date.now() - 121 * 60 * 1000);
+    galletas.set.mockImplementation(() => {
+      throw new Error("solo lectura");
+    });
+    await expect(requerirAdmin()).rejects.toThrow("redirige /admin/sesion-vencida");
+    expect(auth.signOut).not.toHaveBeenCalled();
   });
 
   it("rechaza a un admin que entró por código o sin claims, sin cerrar su sesión", async () => {
@@ -75,7 +100,7 @@ describe("requerirAdmin", () => {
   });
 
   it("redirige a quien no es admin sin cerrar su sesión", async () => {
-    sesion({ id: "c1", app_metadata: {} }, [{ method: "password" }]);
+    sesion({ id: "c1", app_metadata: {} }, conContrasena());
     await expect(requerirAdmin()).rejects.toThrow("redirige /admin/ingresar?error=sin_acceso");
     expect(auth.signOut).not.toHaveBeenCalled();
   });

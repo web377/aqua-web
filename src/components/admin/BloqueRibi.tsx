@@ -63,11 +63,11 @@ export function BloqueRibi({
       aria-labelledby="titulo-ribi"
       className="rounded-2xl border border-gray-line bg-white p-5 shadow-suave"
     >
-      <h2 id="titulo-ribi" className="mb-4 text-lg font-bold text-primary">
+      <h2 id="titulo-ribi" className="acento mb-4 text-lg font-bold text-primary">
         Ribi
       </h2>
       {ribi === null ? (
-        <p className="text-gray-text">No pudimos leer el estado de Ribi.</p>
+        <p className="text-gray-text">No pudimos consultar Ribi. Recarga la página.</p>
       ) : (
         <>
           <p className="font-semibold">

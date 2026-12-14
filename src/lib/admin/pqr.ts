@@ -6,7 +6,7 @@ import "server-only";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import type { TipoDocumento } from "@/lib/pedidos/validar-entrada";
 import type { TipoPqr } from "@/lib/pqr/validar-entrada";
-import { PESTANAS_PQR, esRadicado, type EstadoPqr, type PestanaPqr } from "./estado-pqr";
+import { ESTADOS_ABIERTOS, PESTANAS_PQR, esRadicado, type EstadoPqr, type PestanaPqr } from "./estado-pqr";
 
 export const PQR_POR_PAGINA = 25;
 
@@ -38,6 +38,7 @@ export async function listarPqr({
   // Un radicado se busca en todos los estados, no solo en la pestaña abierta.
   const estado = PESTANAS_PQR.find((p) => p.id === pestana)?.estado;
   if (q) consulta = consulta.eq("radicado", q);
+  else if (pestana === "abiertas") consulta = consulta.in("estado", ESTADOS_ABIERTOS);
   else if (estado) consulta = consulta.eq("estado", estado);
 
   const desde = (pagina - 1) * PQR_POR_PAGINA;
@@ -49,6 +50,16 @@ export async function listarPqr({
   if (error?.code === "PGRST103") return { filas: [], total: 0 };
   if (error || !data) fallo();
   return { filas: data as FilaPqr[], total: count ?? data.length };
+}
+
+/** Cuándo llegó cada PQR sin responder, para contarlas y avisar del plazo. */
+export async function listarFechasPqrAbiertas(): Promise<string[]> {
+  const { data, error } = await crearClienteServidor()
+    .from("pqr")
+    .select("creado_en")
+    .in("estado", ESTADOS_ABIERTOS);
+  if (error || !data) fallo();
+  return data.map((p) => p.creado_en as string);
 }
 
 /** Las que nadie ha tomado, de la más antigua a la más reciente. */

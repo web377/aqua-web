@@ -355,7 +355,7 @@ export function ListaProductos({ filas }: { filas: FilaProducto[] }) {
               onClick={() =>
                 masiva(accion, seleccion, () => {
                   setElegidos([]);
-                  setAviso({ texto: "Cambios aplicados a la selección.", error: false });
+                  setAviso({ texto: "¡Listo! Cambios aplicados a la selección.", error: false });
                 })
               }
               className="inline-flex min-h-11 items-center rounded-md bg-white px-3 text-sm font-semibold text-primary focus-visible:outline-white"

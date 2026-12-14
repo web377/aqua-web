@@ -67,10 +67,10 @@ export async function cambiarDestacados(
 
   updateTag("catalogo");
   const mensajes = {
-    agregar: "Producto agregado.",
-    quitar: "Producto quitado.",
-    subir: "Orden actualizado.",
-    bajar: "Orden actualizado.",
+    agregar: "¡Listo! Producto agregado.",
+    quitar: "Listo, quitamos el producto.",
+    subir: "Listo, orden actualizado.",
+    bajar: "Listo, orden actualizado.",
   };
   return { mensaje: mensajes[operacion] };
 }

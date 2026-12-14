@@ -20,6 +20,8 @@
   --color-secondary: #0284c7;
   --color-brand-red: #d62828;
   --color-neutral: #f8fafc;
+  /* Blanco cálido del panel: gray-muted sobre él da 4,5:1. */
+  --color-warm: #fcf9f5;
   --color-ink: #0f172a;
   --color-white: #ffffff;
   /* Grises: texto secundario, texto atenuado y bordes. */
@@ -97,11 +99,6 @@ html:has(dialog:modal) {
     margin-top: 0.5rem;
     border-radius: 999px;
     background: var(--color-brand-red);
-  }
-
-  /* En el panel el rojo queda solo para estados de problema. */
-  [data-panel] .acento::after {
-    background: var(--color-primary);
   }
 
   /* Marcador de carga: bloque gris con un brillo que lo recorre. */

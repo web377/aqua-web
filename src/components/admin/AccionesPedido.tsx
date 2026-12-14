@@ -24,7 +24,7 @@ const TEXTOS = {
     detalle: "El pedido pasará a pagado. Esta acción no se puede deshacer.",
     enviar: "Sí, confirmar pago",
     enviando: "Confirmando pago y enviando a Ribi…",
-    hecho: "Pago confirmado.",
+    hecho: "¡Listo! Pago confirmado.",
     campo: null,
   },
   cancelar: {
@@ -33,7 +33,7 @@ const TEXTOS = {
     detalle: "El pedido pasará a cancelado. Esta acción no se puede deshacer.",
     enviar: "Sí, cancelar pedido",
     enviando: "Cancelando…",
-    hecho: "Pedido cancelado.",
+    hecho: "Listo, el pedido quedó cancelado.",
     campo: "Motivo (opcional)",
   },
   enviar: {
@@ -42,7 +42,7 @@ const TEXTOS = {
     detalle: "El pedido pasará a enviado. Esta acción no se puede deshacer.",
     enviar: "Sí, marcar enviado",
     enviando: "Guardando…",
-    hecho: "Pedido marcado como enviado.",
+    hecho: "¡Listo! El pedido va en camino.",
     campo: "Número de guía o nota (opcional)",
   },
   entregar: {
@@ -51,10 +51,20 @@ const TEXTOS = {
     detalle: "El pedido pasará a entregado. Esta acción no se puede deshacer.",
     enviar: "Sí, marcar entregado",
     enviando: "Guardando…",
-    hecho: "Pedido marcado como entregado.",
+    hecho: "¡Listo! Pedido entregado. Buen trabajo.",
     campo: null,
   },
 } as const;
+
+function avisoDe(accion: AccionPedido, { ribi }: EstadoAccion): string {
+  if (ribi?.estado === "error") {
+    return "Pago confirmado, pero Ribi no recibió bien el pedido. Revisa el bloque Ribi.";
+  }
+  if (ribi?.estado === "enviado" && ribi.numero) {
+    return `¡Listo! Pago confirmado y pedido enviado a Ribi (${ribi.numero}).`;
+  }
+  return TEXTOS[accion].hecho;
+}
 
 /**
  * Se renderiza siempre, aunque el pedido ya no admita acciones: así el aviso de
@@ -80,12 +90,15 @@ export function AccionesPedido({
   // Un pedido pasa por varias acciones seguidas (pagar, enviar, entregar): el
   // aviso es el de la última que se envió.
   const [ultima, setUltima] = useState<AccionPedido | null>(null);
-  const aviso =
-    ultima && porAccion[ultima].estado.hecho ? TEXTOS[ultima].hecho : "";
+  const resultado: EstadoAccion | null = ultima ? porAccion[ultima].estado : null;
+  const aviso = ultima && resultado?.hecho ? avisoDe(ultima, resultado) : "";
 
   return (
     <div>
-      <p aria-live="polite" className="font-semibold text-green-800">
+      <p
+        aria-live="polite"
+        className={`font-semibold ${resultado?.ribi?.estado === "error" ? "text-amber-800" : "text-green-800"}`}
+      >
         {aviso}
       </p>
       {acciones.length > 0 && (
@@ -93,7 +106,7 @@ export function AccionesPedido({
           aria-labelledby="titulo-acciones"
           className="rounded-2xl border border-gray-line bg-white p-5 shadow-suave"
         >
-          <h2 id="titulo-acciones" className="mb-4 text-lg font-bold text-primary">
+          <h2 id="titulo-acciones" className="acento mb-4 text-lg font-bold text-primary">
             Acciones
           </h2>
           <div className="flex flex-col gap-3">

@@ -197,6 +197,26 @@ export async function contarPorConfirmar(): Promise<number> {
   return count ?? 0;
 }
 
+/** Pagados que faltan por enviar o entregar (la pestaña "Por despachar"). */
+export async function contarPorDespachar(): Promise<number> {
+  const { count, error } = await crearClienteServidor()
+    .from("pedidos")
+    .select("id", { count: "exact", head: true })
+    .eq("estado", "pagado");
+  if (error) fallo();
+  return count ?? 0;
+}
+
+/** La pestaña "Con error": no se envió bien a Ribi. */
+export async function contarConErrorRibi(): Promise<number> {
+  const { count, error } = await crearClienteServidor()
+    .from("pedidos")
+    .select("id", { count: "exact", head: true })
+    .eq("ribi_estado", "error");
+  if (error) fallo();
+  return count ?? 0;
+}
+
 export type DetallePedido = {
   numero: string;
   estado: EstadoPedido;

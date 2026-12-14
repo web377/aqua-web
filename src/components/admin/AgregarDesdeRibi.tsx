@@ -26,7 +26,7 @@ type Producto = { id: string; nombre: string; linea: string };
 
 const MAXIMO_RESULTADOS = 20;
 const tarjeta = "rounded-2xl border border-gray-line bg-white p-5 shadow-suave";
-const titulo = "mb-4 text-lg font-bold text-primary";
+const titulo = "acento mb-4 text-lg font-bold text-primary";
 const campo = "min-h-11 w-full rounded-md border border-gray-muted bg-white px-3 text-base text-ink";
 const boton =
   "inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 font-semibold text-white focus-visible:outline-primary disabled:opacity-70";

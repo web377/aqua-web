@@ -128,7 +128,10 @@ function Marca() {
           className="h-8 w-auto"
         />
       </span>
-      <span className="font-bold">Panel</span>
+      <span className="font-bold">
+        Panel
+        <span aria-hidden="true" className="mt-1 block h-[3px] w-6 rounded-full bg-brand-red" />
+      </span>
     </div>
   );
 }

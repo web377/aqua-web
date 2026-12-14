@@ -61,7 +61,7 @@ async function correr(modo: Modo): Promise<EstadoSincronizacion> {
         ? "Simulación terminada. No se cambió ningún precio."
         : calculo.desactivacionesRetenidas.length > 0
           ? "Precios aplicados. Las desactivaciones quedaron retenidas: revísalas abajo."
-          : "Precios aplicados.",
+          : "¡Listo! Precios aplicados.",
     detalle: {
       ...detalleDeSincronizacion(calculo, fichas),
       faltantes: calculo.faltantes,
@@ -131,7 +131,10 @@ export async function resolverDesactivaciones(
   if (decision === "aplicar") updateTag("catalogo");
   revalidatePath("/admin/precios");
   return {
-    mensaje: decision === "aplicar" ? "Desactivaciones aplicadas." : "Desactivaciones descartadas.",
+    mensaje:
+      decision === "aplicar"
+        ? "¡Listo! Desactivaciones aplicadas."
+        : "Listo, descartamos las desactivaciones.",
   };
 }
 
@@ -178,5 +181,7 @@ export async function resolverRetenido(
 
   if (decision === "aprobar") updateTag("catalogo");
   revalidatePath("/admin/precios");
-  return { mensaje: decision === "aprobar" ? "Precio aprobado." : "Precio rechazado." };
+  return {
+    mensaje: decision === "aprobar" ? "¡Listo! Precio aprobado." : "Listo, rechazamos el precio.",
+  };
 }

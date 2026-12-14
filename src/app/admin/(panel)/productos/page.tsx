@@ -186,7 +186,7 @@ export default async function PaginaProductos({
 
       {filas.length === 0 ? (
         <div className="rounded-2xl border border-gray-line bg-white">
-          <EstadoVacio Icono={SearchX} mensaje="No hay productos con esos filtros.">
+          <EstadoVacio Icono={SearchX} mensaje="No encontramos productos con esos filtros.">
             <Link href="/admin/productos" className={botonVacio}>
               Ver todos los productos
             </Link>

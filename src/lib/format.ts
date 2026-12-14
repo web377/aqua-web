@@ -94,6 +94,19 @@ export function formatFechaHora(fecha: Date | string): string {
   return `${formatDate(date)}, ${horaBogota.format(date)}`;
 }
 
+const diaLargo = new Intl.DateTimeFormat("es-CO", {
+  timeZone: "America/Bogota",
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+});
+
+/** "Lunes 14 de diciembre", en hora de Bogotá. */
+export function formatDiaLargo(fecha: Date): string {
+  const texto = diaLargo.format(fecha).replace(",", "");
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 const diaMes = new Intl.DateTimeFormat("es-CO", {
   timeZone: "America/Bogota",
   day: "numeric",

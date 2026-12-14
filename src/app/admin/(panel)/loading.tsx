@@ -3,7 +3,15 @@ import { Cargando, Hueso } from "@/components/ui/Esqueleto";
 export default function CargandoPanel() {
   return (
     <Cargando texto="Cargando el inicio del panel">
-      <Hueso className="mb-6 h-9 w-48" />
+      {/* Saludo, fecha y resumen del día; luego las tarjetas de "Hoy". */}
+      <Hueso className="mb-2 h-10 w-80 max-w-full" />
+      <Hueso className="mb-3 h-5 w-48" />
+      <Hueso className="mb-8 h-6 w-96 max-w-full" />
+      <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <Hueso key={i} className="h-44 rounded-2xl" />
+        ))}
+      </div>
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         {[0, 1, 2].map((i) => (
           <Hueso key={i} className="h-28 rounded-2xl" />

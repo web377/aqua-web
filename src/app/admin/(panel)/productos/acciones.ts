@@ -86,7 +86,7 @@ export async function guardarProducto(
   }
 
   updateTag("catalogo");
-  return { mensaje: "Cambios guardados." };
+  return { mensaje: "¡Listo! Cambios guardados." };
 }
 
 // Ruta de la foto actual; undefined si el producto no existe.
@@ -138,7 +138,7 @@ export async function subirFoto(
   }
 
   updateTag("catalogo");
-  return { mensaje: "Foto guardada." };
+  return { mensaje: "¡Listo! Foto guardada." };
 }
 
 export async function eliminarFoto(
@@ -160,7 +160,7 @@ export async function eliminarFoto(
   }
 
   updateTag("catalogo");
-  return { mensaje: "Foto quitada." };
+  return { mensaje: "Listo, quitamos la foto." };
 }
 
 // Acciones rápidas de la lista. La pantalla ya muestra el cambio; si devuelven

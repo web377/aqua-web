@@ -1,3 +1,4 @@
+import { ActividadPanel } from "@/components/admin/ActividadPanel";
 import { BarraAdmin } from "@/components/admin/BarraAdmin";
 import { ActivarRevelado } from "@/components/inicio/ActivarRevelado";
 import { requerirAdmin } from "@/lib/admin/acceso";
@@ -24,10 +25,11 @@ export default async function LayoutPanel({
       <main
         id="contenido"
         data-panel
-        className="min-w-0 flex-1 bg-neutral px-4 py-8 md:px-8 lg:ml-64"
+        className="min-w-0 flex-1 bg-warm px-4 py-8 md:px-8 lg:ml-64"
       >
         {children}
         <ActivarRevelado />
+        <ActividadPanel />
       </main>
     </div>
   );

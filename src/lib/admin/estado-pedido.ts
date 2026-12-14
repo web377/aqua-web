@@ -40,13 +40,13 @@ export const CHIPS: Record<EstadoPedido, { texto: string; clases: string }> = {
     texto: "Pendiente de pago",
     clases: "bg-amber-100 text-amber-900",
   },
-  vencido: { texto: "Vencido", clases: "bg-gray-line text-ink" },
+  vencido: { texto: "Vencido", clases: "bg-red-100 text-red-900" },
   pagado: { texto: "Pagado", clases: "bg-green-100 text-green-900" },
-  enviado: { texto: "Enviado", clases: "bg-indigo-100 text-indigo-900" },
-  entregado: { texto: "Entregado", clases: "bg-teal-100 text-teal-900" },
+  enviado: { texto: "Enviado", clases: "bg-blue-100 text-blue-900" },
+  entregado: { texto: "Entregado", clases: "bg-gray-line text-ink" },
   cancelado: {
     texto: "Cancelado",
-    clases: "border border-gray-muted bg-white text-gray-text",
+    clases: "border border-red-300 bg-white text-red-800",
   },
 };
 
@@ -131,22 +131,22 @@ export const PESTANAS = [
   {
     id: "por_confirmar",
     etiqueta: "Por confirmar pago",
-    vacio: "No hay pedidos esperando confirmación de pago.",
+    vacio: "No hay pagos por confirmar. ¡Vas al día!",
   },
-  { id: "vencidos", etiqueta: "Vencidos", vacio: "No hay pedidos vencidos." },
+  { id: "vencidos", etiqueta: "Vencidos", vacio: "No hay pedidos vencidos. Muy bien." },
   {
     id: "por_despachar",
     etiqueta: "Por despachar",
-    vacio: "No hay pedidos pagados por despachar.",
+    vacio: "Nada por despachar por ahora.",
   },
-  { id: "enviados", etiqueta: "Enviados", vacio: "No hay pedidos enviados." },
-  { id: "entregados", etiqueta: "Entregados", vacio: "No hay pedidos entregados." },
+  { id: "enviados", etiqueta: "Enviados", vacio: "No hay pedidos en camino." },
+  { id: "entregados", etiqueta: "Entregados", vacio: "Aquí verás los pedidos que vayas entregando." },
   {
     id: "con_error",
     etiqueta: "Con error",
-    vacio: "No hay pedidos con error de envío a Ribi.",
+    vacio: "Todo llegó bien a Ribi. No hay errores.",
   },
-  { id: "todos", etiqueta: "Todos", vacio: "Todavía no hay pedidos." },
+  { id: "todos", etiqueta: "Todos", vacio: "Todavía no ha llegado ningún pedido." },
 ] as const;
 
 export type Pestana = (typeof PESTANAS)[number]["id"];

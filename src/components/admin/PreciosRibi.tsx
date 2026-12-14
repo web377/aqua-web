@@ -17,7 +17,7 @@ import { formatCOP, formatFechaHora, formatVariacion } from "@/lib/format";
 import { filtrarFilas, type FilaPrecio, type FilaVariante } from "@/lib/precios/detalle";
 
 const tarjeta = "rounded-2xl border border-gray-line bg-white p-5 shadow-suave";
-const titulo = "mb-4 text-lg font-bold text-primary";
+const titulo = "acento mb-4 text-lg font-bold text-primary";
 const boton =
   "inline-flex min-h-11 items-center justify-center rounded-md px-5 font-semibold disabled:cursor-not-allowed disabled:opacity-70";
 const primario = `${boton} bg-primary text-white focus-visible:outline-primary`;
@@ -71,7 +71,7 @@ export function PreciosRibi({
             {ultima.codigo_error && <Dato nombre="Error" valor={ultima.codigo_error} />}
           </dl>
         ) : (
-          <p className="text-gray-text">Todavía no se ha sincronizado.</p>
+          <p className="text-gray-text">Todavía no has sincronizado los precios.</p>
         )}
 
         <div className="mt-5 flex flex-wrap gap-3">
@@ -117,7 +117,7 @@ export function PreciosRibi({
             {usado === "simular" ? "Cambios simulados" : "Cambios aplicados"}
           </h2>
           {detalle.cambios.length === 0 ? (
-            <p className="text-gray-text">No hay precios por cambiar.</p>
+            <p className="text-gray-text">Los precios ya están iguales a los de Ribi.</p>
           ) : (
             <Lista titulo="Precios que cambian" filas={detalle.cambios} busqueda={busqueda} />
           )}
@@ -214,7 +214,7 @@ export function PreciosRibi({
         {visibles.length === 0 ? (
           <p className="text-gray-text">
             {retenidos.length === 0
-              ? "No hay precios retenidos."
+              ? "No hay precios por revisar."
               : "Ningún precio retenido coincide con la búsqueda."}
           </p>
         ) : (

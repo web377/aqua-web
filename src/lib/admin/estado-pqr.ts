@@ -7,7 +7,7 @@ export type AccionPqr = "tramitar" | "responder" | "cerrar";
 // El chip siempre lleva texto; el color solo refuerza. Pares con contraste AA.
 export const CHIPS_PQR: Record<EstadoPqr, { texto: string; clases: string }> = {
   recibida: { texto: "Recibida", clases: "bg-amber-100 text-amber-900" },
-  en_tramite: { texto: "En trámite", clases: "bg-indigo-100 text-indigo-900" },
+  en_tramite: { texto: "En trámite", clases: "bg-blue-100 text-blue-900" },
   respondida: { texto: "Respondida", clases: "bg-green-100 text-green-900" },
   cerrada: { texto: "Cerrada", clases: "bg-gray-line text-ink" },
 };
@@ -44,12 +44,21 @@ export function leerRespuesta(valor: string): string | null | false {
   return respuesta === "" ? null : respuesta;
 }
 
+/** Las que todavía no tienen respuesta. */
+export const ESTADOS_ABIERTOS: EstadoPqr[] = ["recibida", "en_tramite"];
+
 export const PESTANAS_PQR = [
-  { id: "recibidas", etiqueta: "Recibidas", estado: "recibida", vacio: "No hay PQR por atender." },
-  { id: "en_tramite", etiqueta: "En trámite", estado: "en_tramite", vacio: "No hay PQR en trámite." },
-  { id: "respondidas", etiqueta: "Respondidas", estado: "respondida", vacio: "No hay PQR respondidas." },
-  { id: "cerradas", etiqueta: "Cerradas", estado: "cerrada", vacio: "No hay PQR cerradas." },
-  { id: "todas", etiqueta: "Todas", estado: null, vacio: "Todavía no hay PQR." },
+  {
+    id: "abiertas",
+    etiqueta: "Abiertas",
+    estado: null,
+    vacio: "No hay PQR abiertas. Los clientes están contentos.",
+  },
+  { id: "recibidas", etiqueta: "Recibidas", estado: "recibida", vacio: "No hay PQR nuevas por atender." },
+  { id: "en_tramite", etiqueta: "En trámite", estado: "en_tramite", vacio: "No tienes PQR en trámite." },
+  { id: "respondidas", etiqueta: "Respondidas", estado: "respondida", vacio: "Aquí verás las PQR que vayas respondiendo." },
+  { id: "cerradas", etiqueta: "Cerradas", estado: "cerrada", vacio: "Aquí quedarán las PQR cerradas." },
+  { id: "todas", etiqueta: "Todas", estado: null, vacio: "Todavía no ha llegado ninguna PQR." },
 ] as const;
 
 export type PestanaPqr = (typeof PESTANAS_PQR)[number]["id"];

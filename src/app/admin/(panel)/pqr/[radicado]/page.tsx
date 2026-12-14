@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Detalle de la PQR · Panel" };
 export const instant = false;
 
 const tarjeta = "rounded-2xl border border-gray-line bg-white p-5 shadow-suave";
-const tituloTarjeta = "mb-4 text-lg font-bold text-primary";
+const tituloTarjeta = "acento mb-4 text-lg font-bold text-primary";
 const enlace =
   "inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-2 hover:no-underline";
 

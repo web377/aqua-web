@@ -4,8 +4,8 @@ import Link from "next/link";
 import type { FilaPedido } from "@/lib/admin/pedidos";
 import { ChipEstado } from "./ChipEstado";
 
-const columna = "px-4 py-3 font-semibold text-gray-text";
-const celda = "px-4 py-3 align-top";
+const columna = "px-5 py-3 font-semibold text-gray-text";
+const celda = "px-5 py-4 align-top";
 
 // Tabla desde 768 px y tarjetas en celular. Toda la fila lleva al detalle: el
 // enlace del número se estira sobre ella (after:inset-0).
@@ -14,39 +14,42 @@ export function ListaPedidos({ filas }: { filas: FilaPedido[] }) {
     <>
       <div className="hidden overflow-x-auto rounded-2xl border border-gray-line bg-white shadow-suave md:block">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-gray-line">
+          <thead className="border-b-2 border-gray-line">
             <tr>
               <th scope="col" className={columna}>Número</th>
-              <th scope="col" className={columna}>Fecha y hora</th>
               <th scope="col" className={columna}>Cliente</th>
-              <th scope="col" className={columna}>Entrega</th>
               <th scope="col" className={`${columna} text-right`}>Total</th>
               <th scope="col" className={columna}>Estado</th>
+              <th scope="col" className={columna}>Entrega</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-line">
             {filas.map((p) => (
-              <tr key={p.numero} className="relative hover:bg-neutral">
+              <tr
+                key={p.numero}
+                // La franja marca la fila señalada con el mouse o con el teclado.
+                className="relative hover:bg-warm hover:shadow-[inset_4px_0_0_var(--color-primary)] focus-within:bg-warm focus-within:shadow-[inset_4px_0_0_var(--color-primary)]"
+              >
                 <td className={celda}>
                   <Link
                     href={`/admin/pedidos/${p.numero}`}
-                    className="inline-flex min-h-11 items-center whitespace-nowrap font-semibold text-primary underline underline-offset-2 after:absolute after:inset-0"
+                    className="inline-flex min-h-11 items-center whitespace-nowrap text-base font-bold text-primary underline underline-offset-2 after:absolute after:inset-0"
                   >
                     {p.numero}
                   </Link>
+                  <span className="block tabular-nums text-gray-text">{p.fecha}</span>
                 </td>
-                <td className={`${celda} tabular-nums`}>{p.fecha}</td>
                 <td className={celda}>
-                  <span className="block font-semibold">{p.nombre}</span>
+                  <span className="block text-base font-semibold text-ink">{p.nombre}</span>
                   <span className="block tabular-nums text-gray-text">{p.documento}</span>
                 </td>
-                <td className={celda}>{p.metodo}</td>
-                <td className={`${celda} whitespace-nowrap text-right font-semibold tabular-nums`}>
+                <td className={`${celda} whitespace-nowrap text-right text-lg font-bold tabular-nums`}>
                   {p.total}
                 </td>
                 <td className={celda}>
                   <ChipEstado estado={p.estado} />
                 </td>
+                <td className={`${celda} text-gray-text`}>{p.metodo}</td>
               </tr>
             ))}
           </tbody>
@@ -71,7 +74,7 @@ export function ListaPedidos({ filas }: { filas: FilaPedido[] }) {
                   {p.metodo}
                   <span className="block tabular-nums">{p.fecha}</span>
                 </span>
-                <span className="font-bold tabular-nums">{p.total}</span>
+                <span className="text-lg font-bold tabular-nums">{p.total}</span>
               </span>
             </Link>
           </li>

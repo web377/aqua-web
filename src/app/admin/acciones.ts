@@ -1,8 +1,10 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { esAdmin } from "@/lib/admin/acceso";
+import { esAdmin, requerirAdmin } from "@/lib/admin/acceso";
 import { resultadoDeIngreso, type ResultadoIngreso } from "@/lib/admin/ingreso";
+import { COOKIE_ACTIVIDAD, OPCIONES_COOKIE_ACTIVIDAD } from "@/lib/admin/vencimiento";
 import { crearClienteSesion } from "@/lib/supabase/sesion";
 
 // El estado no lleva el correo: vuelve como argumento en el siguiente intento y
@@ -60,13 +62,23 @@ export async function ingresar(
   } catch {
     return { error: CREDENCIALES, fallo: true };
   }
+  // La actividad del panel empieza a contar desde el ingreso.
+  (await cookies()).set(COOKIE_ACTIVIDAD, String(Date.now()), OPCIONES_COOKIE_ACTIVIDAD);
   // Fuera del try: redirect() funciona lanzando una excepción.
   redirect("/admin");
+}
+
+/** La llama el panel mientras alguien escribe (ver ActividadPanel). */
+export async function renovarActividad() {
+  // Primero la sesión: si ya venció, la cierra y no se renueva nada.
+  await requerirAdmin();
+  (await cookies()).set(COOKIE_ACTIVIDAD, String(Date.now()), OPCIONES_COOKIE_ACTIVIDAD);
 }
 
 // Cierra solo la sesión de quien la pide; no necesita comprobar el rol.
 export async function cerrarSesion() {
   const supabase = await crearClienteSesion();
   await supabase.auth.signOut();
+  (await cookies()).set(COOKIE_ACTIVIDAD, "", { ...OPCIONES_COOKIE_ACTIVIDAD, maxAge: 0 });
   redirect("/admin/ingresar");
 }
