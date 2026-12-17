@@ -66,8 +66,39 @@ const ESTADOS: Record<EstadoPedido, string> = {
   cancelado: "El pedido fue cancelado.",
 };
 
+/** Motivos de cancelación por pago, en lenguaje del cliente. */
+const MOTIVOS_PAGO: Record<string, string> = {
+  pago_no_completado: "El pago no se completó.",
+  pago_sin_confirmar: "El pago no se completó.",
+  pago_rechazado: "El pago fue rechazado.",
+};
+
+/**
+ * Texto del estado para el cliente. Un pendiente con order de Mercado Pago
+ * nunca es "vencido" (el plazo lo decide Mercado Pago) y una cancelación por
+ * pago explica el motivo.
+ */
+export function textoDeEstado(
+  pedido: Pick<
+    PedidoConsultado,
+    "estado" | "vence_en" | "mp_order_id" | "mp_estado" | "cancelado_motivo"
+  >,
+  ahora: Date,
+): string {
+  if (pedido.estado === "pendiente_pago" && pedido.mp_order_id) {
+    return pedido.mp_estado === "en_proceso" ? "Pago en verificación." : ESTADOS.pendiente_pago;
+  }
+  const estado = estadoVisible(pedido, ahora);
+  const motivo =
+    estado === "cancelado" && pedido.cancelado_motivo
+      ? MOTIVOS_PAGO[pedido.cancelado_motivo]
+      : undefined;
+  return motivo ? `${ESTADOS[estado]} ${motivo}` : ESTADOS[estado];
+}
+
 /** Columnas que se leen para la consulta: nada de dirección, documento ni teléfono. */
 export const COLUMNAS_CONSULTA = `email, estado, creado_en, vence_en, metodo_entrega, total_cop,
+  mp_order_id, mp_estado, cancelado_motivo,
   pedido_items (nombre_producto, presentacion, aroma, cantidad),
   pedido_eventos (estado_nuevo, nota)`;
 
@@ -78,6 +109,10 @@ export type PedidoConsultado = {
   vence_en: string;
   metodo_entrega: MetodoEntrega;
   total_cop: number;
+  /** Solo se leen en el servidor para decidir el texto: nunca pasan al resumen. */
+  mp_order_id?: string | null;
+  mp_estado?: string | null;
+  cancelado_motivo?: string | null;
   pedido_items: {
     nombre_producto: string;
     presentacion: string;
@@ -122,15 +157,14 @@ export function armarResumen(
   pedido: Omit<PedidoConsultado, "email">,
   ahora: Date,
 ): ResumenPedido {
-  const estado = estadoVisible(pedido, ahora);
   const envio =
-    estado === "enviado"
+    pedido.estado === "enviado"
       ? pedido.pedido_eventos.find((e) => e.estado_nuevo === "enviado")
       : undefined;
 
   return {
     numero,
-    estado: ESTADOS[estado],
+    estado: textoDeEstado(pedido, ahora),
     fecha: formatFechaHora(pedido.creado_en),
     productos: pedido.pedido_items.map((i) => ({
       descripcion: [i.nombre_producto, i.presentacion, i.aroma]

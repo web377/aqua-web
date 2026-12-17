@@ -127,3 +127,40 @@ describe("resumirPedido", () => {
     ).toBe("Pendiente de pago.");
   });
 });
+
+describe("pedidos con Mercado Pago", () => {
+  const pendiente = { estado: "pendiente_pago" as const, mp_order_id: "ORD1" };
+
+  it("nunca se ven vencidos, aunque haya pasado vence_en", () => {
+    expect(resumir({ ...pendiente, mp_estado: "creada" })?.estado).toBe("Pendiente de pago.");
+    expect(resumir({ ...pendiente, mp_estado: "en_proceso" })?.estado).toBe("Pago en verificación.");
+  });
+
+  it("no exponen los datos de Mercado Pago", () => {
+    const resumen = resumir({
+      ...pendiente,
+      mp_estado: "en_proceso",
+      cancelado_motivo: "pago_rechazado",
+    });
+    expect(Object.keys(resumen!).sort()).toEqual(
+      ["estado", "fecha", "flete", "metodo", "nota", "numero", "productos", "total"],
+    );
+    expect(JSON.stringify(resumen)).not.toMatch(/ORD1|en_proceso|mp_|pago_rechazado/);
+  });
+
+  it("un cancelado por pago explica el motivo en lenguaje del cliente", () => {
+    const motivo = (m: string | null) =>
+      resumir({ estado: "cancelado", mp_order_id: "ORD1", cancelado_motivo: m })?.estado;
+    expect(motivo("pago_no_completado")).toBe("El pedido fue cancelado. El pago no se completó.");
+    expect(motivo("pago_sin_confirmar")).toBe("El pedido fue cancelado. El pago no se completó.");
+    expect(motivo("pago_rechazado")).toBe("El pedido fue cancelado. El pago fue rechazado.");
+    expect(motivo("pago_monto_invalido")).toBe("El pedido fue cancelado.");
+    expect(motivo(null)).toBe("El pedido fue cancelado.");
+  });
+
+  it("sin Mercado Pago todo sigue igual", () => {
+    expect(resumir({ estado: "pendiente_pago", mp_order_id: null })?.estado).toBe(
+      "El plazo para pagar venció.",
+    );
+  });
+});

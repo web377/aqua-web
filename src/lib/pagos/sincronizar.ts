@@ -4,7 +4,11 @@ import "server-only";
 // Mercado Pago, nunca se toma de lo que llegue en la petición.
 
 import { after } from "next/server";
-import { correoAvisoPedidoAqua, correoDeEstadoPedido } from "@/lib/correo/eventos";
+import {
+  correoAvisoPedidoAqua,
+  correoAvisoReembolso,
+  correoDeEstadoPedido,
+} from "@/lib/correo/eventos";
 import { enviarPagadoARibi } from "@/lib/ribi/envio-pedido";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import {
@@ -112,7 +116,7 @@ export function programarEfectosPago(numero: string, resultado: ResultadoPagoMp 
       ]);
     });
   } else if (resultado === "reembolsado") {
-    // Todavía no hay un aviso por correo para reembolsos: queda en el registro.
-    console.warn("pagos: pedido reembolsado automáticamente", numero);
+    // Aviso a Aqua: el dinero ya volvió al cliente y no hay nada que despachar.
+    after(() => correoAvisoReembolso(numero));
   }
 }

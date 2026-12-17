@@ -31,6 +31,7 @@ export async function pedidosDeCliente(
     })
     .select(
       `numero, user_id, email, estado, creado_en, vence_en, metodo_entrega, total_cop,
+       mp_order_id, mp_estado, cancelado_motivo,
        pedido_items (nombre_producto, presentacion, aroma, cantidad),
        pedido_eventos (estado_nuevo, nota)`,
     )

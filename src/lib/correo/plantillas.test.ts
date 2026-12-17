@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   correoPedidoAviso,
+  correoReembolsoAviso,
   correoPedidoCreado,
   correoPedidoEnviado,
   correoPqrAviso,
@@ -10,6 +11,29 @@ import {
 } from "./plantillas";
 
 const MALICIOSO = `<img src=x onerror="a('b')"> & fin`;
+
+describe("correoReembolsoAviso", () => {
+  it("lleva el número, el motivo y el aviso de no despachar, sin datos del cliente", () => {
+    const correo = correoReembolsoAviso({
+      numero: "AQ-2026-000001",
+      motivo: "Pago rechazado",
+      enlace: "https://tienda.test/admin/pedidos/AQ-2026-000001",
+    });
+    expect(correo.asunto).toBe("Reembolso automático del pedido AQ-2026-000001");
+    for (const texto of [correo.texto, correo.html]) {
+      expect(texto).toContain("Pago rechazado");
+      expect(texto).toContain(
+        "Mercado Pago devolvió el dinero al cliente. No hay que despachar este pedido.",
+      );
+    }
+  });
+
+  it("sin SITE_URL pide revisarlo en el panel y escapa el motivo", () => {
+    const correo = correoReembolsoAviso({ numero: "AQ-2026-000001", motivo: MALICIOSO, enlace: null });
+    expect(correo.texto).toContain("Revísalo en el panel.");
+    expect(correo.html).not.toContain("<img");
+  });
+});
 
 describe("escaparHtml", () => {
   it("escapa los cinco caracteres especiales", () => {

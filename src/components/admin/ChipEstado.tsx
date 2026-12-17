@@ -1,6 +1,6 @@
-import { CHIPS, type EstadoPedido } from "@/lib/admin/estado-pedido";
+import { CHIPS, type EstadoVisible } from "@/lib/admin/estado-pedido";
 
-export function ChipEstado({ estado }: { estado: EstadoPedido }) {
+export function ChipEstado({ estado }: { estado: EstadoVisible }) {
   const { texto, clases } = CHIPS[estado];
   return (
     <span

@@ -34,8 +34,39 @@ export function estadoVisible(
   return pedido.estado;
 }
 
+/** Estados que solo existen en pantalla: pedidos con pago de Mercado Pago pendiente. */
+export type EstadoVisible = EstadoPedido | "esperando_pago_mp" | "pago_en_verificacion_mp";
+
+/**
+ * Como estadoVisible, para el panel. Un pendiente con order de Mercado Pago
+ * nunca es "vencido": el plazo lo decide Mercado Pago (el cron cerrar-pagos
+ * consulta y cierra), así que se muestra en qué va el pago.
+ */
+export function estadoVisibleEnPanel(
+  pedido: {
+    estado: EstadoPedido;
+    vence_en: string | Date;
+    mp_order_id?: string | null;
+    mp_estado?: string | null;
+  },
+  ahora: Date,
+): EstadoVisible {
+  if (pedido.estado === "pendiente_pago" && pedido.mp_order_id) {
+    return pedido.mp_estado === "en_proceso" ? "pago_en_verificacion_mp" : "esperando_pago_mp";
+  }
+  return estadoVisible(pedido, ahora);
+}
+
 // El chip siempre lleva texto; el color solo refuerza. Pares con contraste AA.
-export const CHIPS: Record<EstadoPedido, { texto: string; clases: string }> = {
+export const CHIPS: Record<EstadoVisible, { texto: string; clases: string }> = {
+  esperando_pago_mp: {
+    texto: "Esperando pago (Mercado Pago)",
+    clases: "bg-amber-100 text-amber-900",
+  },
+  pago_en_verificacion_mp: {
+    texto: "Pago en verificación (Mercado Pago)",
+    clases: "bg-amber-100 text-amber-900",
+  },
   pendiente_pago: {
     texto: "Pendiente de pago",
     clases: "bg-amber-100 text-amber-900",
@@ -57,13 +88,18 @@ export type AccionPedido = "confirmar" | "cancelar" | "enviar" | "entregar";
  * interfaz: la que manda es cambiar_estado_pedido en la base.
  */
 export function accionesPermitidas(
-  estado: EstadoPedido,
+  estado: EstadoVisible,
   metodo: MetodoEntrega,
+  conMercadoPago = false,
 ): AccionPedido[] {
   switch (estado) {
+    case "esperando_pago_mp":
+    case "pago_en_verificacion_mp":
+      // El pago lo confirma Mercado Pago, nunca el panel.
+      return ["cancelar"];
     case "pendiente_pago":
     case "vencido":
-      return ["confirmar", "cancelar"];
+      return conMercadoPago ? ["cancelar"] : ["confirmar", "cancelar"];
     case "pagado":
       // Lo que se recoge en la tienda no pasa por "enviado".
       return metodo === "recoger_en_tienda" ? ["entregar"] : ["enviar"];
@@ -79,9 +115,51 @@ export function accionesPermitidas(
  * texto original: podría traer datos del comprador.
  */
 export function mensajeDeErrorDeCambio(error: { message?: string }): string {
-  return error.message?.includes("TRANSICION_INVALIDA")
-    ? "Este pedido ya cambió de estado. Recarga la página."
-    : "No pudimos guardar el cambio. Intenta de nuevo.";
+  if (error.message?.includes("TRANSICION_INVALIDA")) {
+    return "Este pedido ya cambió de estado. Recarga la página.";
+  }
+  if (error.message?.includes("PAGO_SOLO_POR_MERCADOPAGO")) {
+    return "Este pedido se paga con Mercado Pago; su pago se confirma solo.";
+  }
+  return "No pudimos guardar el cambio. Intenta de nuevo.";
+}
+
+const ESTADOS_MP: Record<string, string> = {
+  creada: "Esperando pago",
+  en_proceso: "En verificación",
+  aprobada: "Aprobado",
+  rechazada: "Rechazado",
+  vencida: "Venció sin pago",
+  cancelada: "Cancelado en Mercado Pago",
+  reembolsada: "Reembolsado",
+};
+
+const MOTIVOS_CANCELACION: Record<string, string> = {
+  pago_no_completado: "El cliente no completó el pago",
+  pago_rechazado: "Pago rechazado",
+  pago_sin_confirmar: "Mercado Pago no confirmó el pago",
+  pago_monto_invalido: "Monto distinto al total (reembolsado)",
+};
+
+/** Estado de Mercado Pago en español; null si no hay o no se reconoce. */
+export function textoEstadoMp(mpEstado: string | null | undefined): string | null {
+  return (mpEstado && ESTADOS_MP[mpEstado]) || null;
+}
+
+/** Motivo de cancelación del pago en español; null si no hay o no se reconoce. */
+export function textoMotivoCancelacion(motivo: string | null | undefined): string | null {
+  return (motivo && MOTIVOS_CANCELACION[motivo]) || null;
+}
+
+/** Medio de pago del bloque "Pago" del detalle. */
+export function medioDePago(pedido: {
+  mp_order_id?: string | null;
+  estado: EstadoPedido;
+}): string {
+  if (pedido.mp_order_id) return "Mercado Pago";
+  const confirmado =
+    pedido.estado === "pagado" || pedido.estado === "enviado" || pedido.estado === "entregado";
+  return confirmado ? "Confirmado en el panel" : "Pendiente";
 }
 
 export function esNumeroDePedido(numero: string): boolean {

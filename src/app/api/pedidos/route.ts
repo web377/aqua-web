@@ -43,11 +43,16 @@ async function iniciarPagoMp(p: {
     try {
       const { data, error } = await crearClienteServidor()
         .from("pedidos")
-        .select("estado, vence_en")
+        .select("estado, vence_en, mp_estado")
         .eq("numero", p.numero)
         .maybeSingle();
       if (error) throw error;
-      const fila = data as { estado: string; vence_en: string } | null;
+      const fila = data as { estado: string; vence_en: string; mp_estado: string | null } | null;
+      // Ya está pagando (efectivo, transferencia): se espera el veredicto de
+      // Mercado Pago, sin importar vence_en. El navegador va a la pantalla de espera.
+      if (fila?.estado === "pendiente_pago" && fila.mp_estado === "en_proceso") {
+        return responder({ error: "pago_en_verificacion", numero: p.numero }, 409);
+      }
       if (!fila || fila.estado !== "pendiente_pago" || Date.parse(fila.vence_en) <= Date.now()) {
         return responder({ error: "pedido_cerrado" }, 409);
       }

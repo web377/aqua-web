@@ -8,10 +8,11 @@ import { formatCOP, formatFechaHora } from "@/lib/format";
 import type { Regimen } from "@/lib/pedidos/validar-entrada";
 import {
   ETIQUETAS_METODO,
-  estadoVisible,
+  estadoVisibleEnPanel,
   filtroDePestana,
   tiempoRestante,
   type EstadoPedido,
+  type EstadoVisible,
   type Filtros,
   type MetodoEntrega,
 } from "./estado-pedido";
@@ -26,7 +27,7 @@ export type FilaPedido = {
   documento: string;
   metodo: string;
   total: string;
-  estado: EstadoPedido;
+  estado: EstadoVisible;
 };
 
 export type ListaDePedidos = {
@@ -39,7 +40,7 @@ function fallo(): never {
 }
 
 const COLUMNAS_LISTA =
-  "numero, estado, creado_en, vence_en, nombre, tipo_documento, numero_documento, metodo_entrega, total_cop";
+  "numero, estado, creado_en, vence_en, nombre, tipo_documento, numero_documento, metodo_entrega, total_cop, mp_order_id, mp_estado";
 
 type FilaCruda = {
   numero: string;
@@ -51,6 +52,8 @@ type FilaCruda = {
   numero_documento: string;
   metodo_entrega: MetodoEntrega;
   total_cop: number;
+  mp_order_id?: string | null;
+  mp_estado?: string | null;
 };
 
 function aFila(p: FilaCruda, ahora: Date): FilaPedido {
@@ -61,7 +64,7 @@ function aFila(p: FilaCruda, ahora: Date): FilaPedido {
     documento: `${p.tipo_documento} ${p.numero_documento}`,
     metodo: ETIQUETAS_METODO[p.metodo_entrega],
     total: formatCOP(p.total_cop),
-    estado: estadoVisible(p, ahora),
+    estado: estadoVisibleEnPanel(p, ahora),
   };
 }
 
@@ -79,10 +82,14 @@ export async function listarPedidos({
   // La fecha la genera el servidor: no hay texto del usuario en este or().
   const iso = ahora.toISOString();
   if (filtro.tipo === "pendientes_vigentes") {
-    consulta = consulta.eq("estado", "pendiente_pago").gte("vence_en", iso);
+    // Sin los de Mercado Pago: su pago se confirma solo (siguen en "Todos").
+    consulta = consulta
+      .eq("estado", "pendiente_pago")
+      .gte("vence_en", iso)
+      .is("mp_order_id", null);
   } else if (filtro.tipo === "vencidos") {
     consulta = consulta.or(
-      `estado.eq.vencido,and(estado.eq.pendiente_pago,vence_en.lt."${iso}")`,
+      `estado.eq.vencido,and(estado.eq.pendiente_pago,vence_en.lt."${iso}",mp_order_id.is.null)`,
     );
   } else if (filtro.tipo === "estados") {
     consulta = consulta.in("estado", filtro.estados);
@@ -121,7 +128,23 @@ export async function buscarPorDocumento(
   if (error || !data) fallo();
 
   const ahora = new Date();
-  const filas = (data as FilaCruda[]).map((p) => aFila(p, ahora));
+  const crudas = data as FilaCruda[];
+  // La función SQL no devuelve los datos de Mercado Pago: se leen aparte, solo
+  // por número de pedido (nunca por documento).
+  const mp = new Map<string, { mp_order_id: string | null; mp_estado: string | null }>();
+  if (crudas.length > 0) {
+    const { data: extra } = await crearClienteServidor()
+      .from("pedidos")
+      .select("numero, mp_order_id, mp_estado")
+      .in(
+        "numero",
+        crudas.map((p) => p.numero),
+      );
+    for (const e of (extra ?? []) as { numero: string; mp_order_id: string | null; mp_estado: string | null }[]) {
+      mp.set(e.numero, e);
+    }
+  }
+  const filas = crudas.map((p) => aFila({ ...p, ...mp.get(p.numero) }, ahora));
   return { filas, total: filas.length };
 }
 
@@ -148,7 +171,7 @@ export type PedidoPorConfirmar = {
   restante: string;
 };
 
-/** Pendientes con plazo vigente, del más antiguo al más reciente. */
+/** Pendientes con plazo vigente y sin Mercado Pago (esos se confirman solos). */
 export async function listarPorConfirmar(): Promise<PedidoPorConfirmar[]> {
   const ahora = new Date();
   const { data, error } = await crearClienteServidor()
@@ -156,6 +179,7 @@ export async function listarPorConfirmar(): Promise<PedidoPorConfirmar[]> {
     .select("numero, total_cop, vence_en")
     .eq("estado", "pendiente_pago")
     .gte("vence_en", ahora.toISOString())
+    .is("mp_order_id", null)
     .order("creado_en", { ascending: true });
   if (error || !data) fallo();
 
@@ -192,7 +216,8 @@ export async function contarPorConfirmar(): Promise<number> {
     .from("pedidos")
     .select("id", { count: "exact", head: true })
     .eq("estado", "pendiente_pago")
-    .gte("vence_en", new Date().toISOString());
+    .gte("vence_en", new Date().toISOString())
+    .is("mp_order_id", null);
   if (error) fallo();
   return count ?? 0;
 }
@@ -222,6 +247,9 @@ export type DetallePedido = {
   estado: EstadoPedido;
   creado_en: string;
   vence_en: string;
+  mp_order_id: string | null;
+  mp_estado: string | null;
+  cancelado_motivo: string | null;
   tipo_documento: string;
   numero_documento: string;
   regimen: Regimen | null;
@@ -268,7 +296,8 @@ export async function obtenerPedido(
   const { data, error } = await crearClienteServidor()
     .from("pedidos")
     .select(
-      `numero, estado, creado_en, vence_en, tipo_documento, numero_documento, regimen,
+      `numero, estado, creado_en, vence_en, mp_order_id, mp_estado, cancelado_motivo,
+       tipo_documento, numero_documento, regimen,
        nombre, email, telefono, metodo_entrega, departamento, ciudad, direccion,
        indicaciones, zona, latitud, longitud, subtotal_cop, domicilio_cop, total_cop,
        pedido_items (id, codigo_ribi, nombre_producto, presentacion, aroma,

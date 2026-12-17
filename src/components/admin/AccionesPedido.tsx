@@ -73,9 +73,12 @@ function avisoDe(accion: AccionPedido, { ribi }: EstadoAccion): string {
 export function AccionesPedido({
   numero,
   acciones,
+  avisoReembolso = false,
 }: {
   numero: string;
   acciones: AccionPedido[];
+  /** Pedido de Mercado Pago aún pendiente: al cancelar, un pago aprobado se reembolsa. */
+  avisoReembolso?: boolean;
 }) {
   const [pago, confirmar, confirmando] = useActionState(confirmarPago, {});
   const [cancelacion, cancelar, cancelando] = useActionState(cancelarPedido, {});
@@ -117,6 +120,7 @@ export function AccionesPedido({
                 numero={numero}
                 // Una acción en curso bloquea también las demás.
                 ocupado={Object.values(porAccion).some((a) => a.enviando)}
+                avisoReembolso={accion === "cancelar" && avisoReembolso}
                 alEnviar={() => setUltima(accion)}
                 {...porAccion[accion]}
               />
@@ -133,6 +137,7 @@ function Accion({
   accion,
   numero,
   ocupado,
+  avisoReembolso,
   alEnviar,
   estado,
   enviar,
@@ -141,6 +146,7 @@ function Accion({
   accion: AccionPedido;
   numero: string;
   ocupado: boolean;
+  avisoReembolso: boolean;
   alEnviar: () => void;
   estado: EstadoAccion;
   enviar: (datos: FormData) => void;
@@ -192,6 +198,12 @@ function Accion({
           <p id={idDetalle} className="mt-2">
             Pedido {numero}. {texto.detalle}
           </p>
+          {avisoReembolso && (
+            <p className="mt-2">
+              Si el cliente está pagando en este momento y el pago se aprueba, se le reembolsará
+              automáticamente.
+            </p>
+          )}
 
           {texto.campo && (
             <div className="mt-4">

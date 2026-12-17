@@ -9,6 +9,7 @@ import { business } from "@content/business";
 export type TipoCorreo =
   | "pedido_creado_cliente"
   | "pedido_creado_aviso"
+  | "reembolso_aviso"
   | "pago_confirmado"
   | "pedido_enviado"
   | "pqr_acuse"

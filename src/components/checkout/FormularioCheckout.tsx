@@ -2,6 +2,7 @@
 
 import { CircleCheck } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useEffect,
   useLayoutEffect,
@@ -509,6 +510,7 @@ function Formulario({
   const [errores, setErrores] = useState<Errores>({});
   const [aviso, setAviso] = useState<{ texto: string; carrito?: boolean } | null>(null);
   const [enviando, setEnviando] = useState(false);
+  const router = useRouter();
   // Ya se mandó al comprador a Mercado Pago: el botón queda deshabilitado.
   const [redirigiendo, setRedirigiendo] = useState(false);
   const { contenedor: contenedorTurnstile, token: tokenTurnstile, fallo: falloTurnstile, reiniciar: reiniciarTurnstile } = useTurnstile();
@@ -779,6 +781,25 @@ function Formulario({
         });
         return;
       }
+    }
+
+    // Ya hay un pago en proceso para este pedido (efectivo, transferencia): no se
+    // crea otro; se va a la pantalla de espera con la misma clave.
+    if (
+      respuesta.status === 409 &&
+      (json as { error?: unknown } | null)?.error === "pago_en_verificacion"
+    ) {
+      const numeroEnProceso = (json as { numero?: unknown }).numero;
+      if (typeof numeroEnProceso === "string" && /^AQ-\d{4}-\d{6}$/.test(numeroEnProceso)) {
+        setRedirigiendo(true);
+        router.push(
+          `/pago/resultado?pedido=${encodeURIComponent(numeroEnProceso)}&c=${encodeURIComponent(claveIdempotencia)}`,
+        );
+        return;
+      }
+      setEnviando(false);
+      setAviso({ texto: "No pudimos crear tu pedido. Intenta de nuevo." });
+      return;
     }
 
     // El pedido de una clave repetida ya se cerró (pagó, venció o se canceló): se

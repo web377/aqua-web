@@ -31,7 +31,9 @@ Reglas para cualquier agente que trabaje en este repositorio. Aplican a todas la
 - Toda entrada se valida en el servidor. Los formularios públicos llevan Cloudflare Turnstile.
 - Los datos personales nunca se escriben en logs ni viajan en la URL.
 - La sesión vive en cookies httpOnly con @supabase/ssr, nunca en localStorage.
-- Un pedido solo pasa a "pagado" desde el panel, por una persona autorizada; nunca desde una acción del comprador.
+- Un pedido pasa a "pagado" solo de dos formas: desde el panel, por una persona autorizada, en pedidos sin Mercado Pago; o por actualizar_pago_mp, después de que el servidor consulta la order a Mercado Pago (webhook firmado, pantalla de espera o cron). Nada que venga del navegador ni de la URL de regreso decide un pago.
+- Solo src/lib/pagos/mercadopago importa el SDK de Mercado Pago.
+- El cron /api/cron/cerrar-pagos se programa en vercel.json solo con el plan Pro de Vercel.
 
 ## Contenido
 - Nada de texto de relleno ni datos inventados (testimonios, cifras, reseñas, teléfonos). Si un dato no existe, la sección no se muestra.

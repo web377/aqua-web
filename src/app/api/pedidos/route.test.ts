@@ -12,9 +12,10 @@ const m = vi.hoisted(() => ({
   metodo: "domicilio" as string,
   nuevo: true,
   /** Fila que devuelve la lectura del pedido repetido. */
-  pedido: { estado: "pendiente_pago", vence_en: "2999-01-01T00:00:00Z" } as {
+  pedido: { estado: "pendiente_pago", vence_en: "2999-01-01T00:00:00Z", mp_estado: "creada" } as {
     estado: string;
     vence_en: string;
+    mp_estado: string | null;
   } | null,
 }));
 vi.mock("next/server", () => ({ after: (fn: () => unknown) => m.despues.push(fn) }));
@@ -90,7 +91,7 @@ beforeEach(() => {
   m.despues.length = 0;
   m.metodo = "domicilio";
   m.nuevo = true;
-  m.pedido = { estado: "pendiente_pago", vence_en: "2999-01-01T00:00:00Z" };
+  m.pedido = { estado: "pendiente_pago", vence_en: "2999-01-01T00:00:00Z", mp_estado: "creada" };
   vi.spyOn(console, "error").mockImplementation(() => {});
   m.crearOrder.mockResolvedValue({ orderId: "ORD1", checkoutUrl: "https://mp.test/pagar" });
 });
@@ -157,9 +158,12 @@ describe("POST /api/pedidos con Mercado Pago", () => {
 
 describe("POST /api/pedidos repetido sobre un pedido cerrado", () => {
   it.each([
-    ["ya pagado", { estado: "pagado", vence_en: "2999-01-01T00:00:00Z" }],
-    ["cancelado", { estado: "cancelado", vence_en: "2999-01-01T00:00:00Z" }],
-    ["con el plazo cumplido", { estado: "pendiente_pago", vence_en: "2020-01-01T00:00:00Z" }],
+    ["ya pagado", { estado: "pagado", vence_en: "2999-01-01T00:00:00Z", mp_estado: "aprobada" }],
+    ["cancelado", { estado: "cancelado", vence_en: "2999-01-01T00:00:00Z", mp_estado: "vencida" }],
+    [
+      "con el plazo cumplido",
+      { estado: "pendiente_pago", vence_en: "2020-01-01T00:00:00Z", mp_estado: "creada" },
+    ],
     ["que ya no existe", null],
   ])("pedido %s: 409 pedido_cerrado sin llamar a Mercado Pago ni cancelar", async (_, fila) => {
     vi.stubEnv("MP_PAGOS_ACTIVO", "true");
@@ -174,9 +178,24 @@ describe("POST /api/pedidos repetido sobre un pedido cerrado", () => {
     expect(llamadas("cambiar_estado_pedido")).toHaveLength(0);
   });
 
+  it.each([
+    ["con el plazo vigente", "2999-01-01T00:00:00Z"],
+    ["aunque el plazo ya pasó", "2020-01-01T00:00:00Z"],
+  ])("pago en proceso %s: 409 pago_en_verificacion con el número", async (_, venceEn) => {
+    vi.stubEnv("MP_PAGOS_ACTIVO", "true");
+    m.nuevo = false;
+    m.pedido = { estado: "pendiente_pago", vence_en: venceEn, mp_estado: "en_proceso" };
+    rpcs();
+    const r = await pedir();
+    expect(r.status).toBe(409);
+    expect(await r.json()).toEqual({ error: "pago_en_verificacion", numero: "AQ-2026-000001" });
+    expect(m.crearOrder).not.toHaveBeenCalled();
+    expect(llamadas("cambiar_estado_pedido")).toHaveLength(0);
+  });
+
   it("un pedido nuevo no pasa por esa revisión", async () => {
     vi.stubEnv("MP_PAGOS_ACTIVO", "true");
-    m.pedido = { estado: "pagado", vence_en: "2020-01-01T00:00:00Z" };
+    m.pedido = { estado: "pagado", vence_en: "2020-01-01T00:00:00Z", mp_estado: "aprobada" };
     rpcs();
     expect((await pedir()).status).toBe(201);
   });

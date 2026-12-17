@@ -152,6 +152,25 @@ export function correoPedidoAviso(aviso: {
   );
 }
 
+/** Aviso a Aqua: Mercado Pago devolvió el dinero y el pedido no se despacha. */
+export function correoReembolsoAviso(aviso: {
+  numero: string;
+  motivo: string;
+  enlace: string | null;
+}): Correo {
+  return armar(
+    `Reembolso automático del pedido ${aviso.numero}`,
+    `Reembolso automático del pedido ${aviso.numero}`,
+    [
+      parrafo(`Motivo: ${aviso.motivo}`),
+      parrafo("Mercado Pago devolvió el dinero al cliente. No hay que despachar este pedido."),
+      aviso.enlace
+        ? { tipo: "enlace", texto: "Ver en el panel", url: aviso.enlace }
+        : parrafo("Revísalo en el panel."),
+    ],
+  );
+}
+
 export function correoPagoConfirmado(numero: string): Correo {
   return armar(
     `Pago confirmado: pedido ${numero}`,

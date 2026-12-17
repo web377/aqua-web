@@ -4,6 +4,10 @@ import {
   esBusquedaPorDigitos,
   esNumeroDePedido,
   estadoVisible,
+  estadoVisibleEnPanel,
+  medioDePago,
+  textoEstadoMp,
+  textoMotivoCancelacion,
   interpretarBusqueda,
   leerFiltros,
   leerMotivo,
@@ -253,5 +257,97 @@ describe("sugerirNumeros", () => {
   it("pide al menos 2 caracteres y muestra máximo 6", () => {
     expect(sugerirNumeros(pedidos, "A")).toEqual([]);
     expect(sugerirNumeros(pedidos, "aq")).toHaveLength(6);
+  });
+});
+
+describe("pedidos de Mercado Pago en el panel", () => {
+  const vencido = { estado: "pendiente_pago" as const, vence_en: en(-600) };
+
+  it("nunca se ven vencidos: muestran en qué va el pago", () => {
+    expect(
+      estadoVisibleEnPanel({ ...vencido, mp_order_id: "O1", mp_estado: "creada" }, AHORA),
+    ).toBe("esperando_pago_mp");
+    expect(
+      estadoVisibleEnPanel({ ...vencido, mp_order_id: "O1", mp_estado: "en_proceso" }, AHORA),
+    ).toBe("pago_en_verificacion_mp");
+  });
+
+  it("los pedidos sin Mercado Pago siguen igual", () => {
+    expect(estadoVisibleEnPanel({ ...vencido, mp_order_id: null, mp_estado: null }, AHORA)).toBe(
+      "vencido",
+    );
+    expect(estadoVisibleEnPanel(vencido, AHORA)).toBe("vencido");
+    expect(
+      estadoVisibleEnPanel(
+        { estado: "pendiente_pago", vence_en: en(5), mp_order_id: null },
+        AHORA,
+      ),
+    ).toBe("pendiente_pago");
+  });
+
+  it("uno ya resuelto conserva su estado real", () => {
+    expect(
+      estadoVisibleEnPanel(
+        { estado: "cancelado", vence_en: en(-600), mp_order_id: "O1", mp_estado: "vencida" },
+        AHORA,
+      ),
+    ).toBe("cancelado");
+  });
+
+  it("no ofrece confirmar el pago, solo cancelar", () => {
+    expect(accionesPermitidas("esperando_pago_mp", "domicilio")).toEqual(["cancelar"]);
+    expect(accionesPermitidas("pago_en_verificacion_mp", "domicilio")).toEqual(["cancelar"]);
+    expect(accionesPermitidas("pendiente_pago", "domicilio", true)).toEqual(["cancelar"]);
+    expect(accionesPermitidas("pendiente_pago", "domicilio", false)).toEqual([
+      "confirmar",
+      "cancelar",
+    ]);
+  });
+
+  it("traduce los estados de Mercado Pago", () => {
+    expect(
+      ["creada", "en_proceso", "aprobada", "rechazada", "vencida", "cancelada", "reembolsada"].map(
+        textoEstadoMp,
+      ),
+    ).toEqual([
+      "Esperando pago",
+      "En verificación",
+      "Aprobado",
+      "Rechazado",
+      "Venció sin pago",
+      "Cancelado en Mercado Pago",
+      "Reembolsado",
+    ]);
+    expect(textoEstadoMp(null)).toBeNull();
+    expect(textoEstadoMp("otro")).toBeNull();
+  });
+
+  it("traduce los motivos de cancelación", () => {
+    expect(
+      ["pago_no_completado", "pago_rechazado", "pago_sin_confirmar", "pago_monto_invalido"].map(
+        textoMotivoCancelacion,
+      ),
+    ).toEqual([
+      "El cliente no completó el pago",
+      "Pago rechazado",
+      "Mercado Pago no confirmó el pago",
+      "Monto distinto al total (reembolsado)",
+    ]);
+    expect(textoMotivoCancelacion(null)).toBeNull();
+    expect(textoMotivoCancelacion("texto libre")).toBeNull();
+  });
+
+  it("el medio de pago", () => {
+    expect(medioDePago({ mp_order_id: "O1", estado: "pendiente_pago" })).toBe("Mercado Pago");
+    expect(medioDePago({ mp_order_id: null, estado: "pagado" })).toBe("Confirmado en el panel");
+    expect(medioDePago({ mp_order_id: null, estado: "entregado" })).toBe("Confirmado en el panel");
+    expect(medioDePago({ mp_order_id: null, estado: "pendiente_pago" })).toBe("Pendiente");
+    expect(medioDePago({ estado: "cancelado" })).toBe("Pendiente");
+  });
+
+  it("traduce el error de pago solo por Mercado Pago", () => {
+    expect(mensajeDeErrorDeCambio({ message: "PAGO_SOLO_POR_MERCADOPAGO" })).toBe(
+      "Este pedido se paga con Mercado Pago; su pago se confirma solo.",
+    );
   });
 });

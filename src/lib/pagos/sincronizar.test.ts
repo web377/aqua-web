@@ -6,6 +6,7 @@ const m = vi.hoisted(() => ({
   despues: [] as (() => unknown)[],
   correoDeEstadoPedido: vi.fn(async () => {}),
   correoAvisoPedidoAqua: vi.fn(async () => {}),
+  correoAvisoReembolso: vi.fn(async () => {}),
   enviarPagadoARibi: vi.fn(async () => {}),
   rpc: vi.fn(),
   consultarOrder: vi.fn(),
@@ -17,6 +18,7 @@ vi.mock("next/server", () => ({ after: (fn: () => unknown) => m.despues.push(fn)
 vi.mock("@/lib/correo/eventos", () => ({
   correoDeEstadoPedido: m.correoDeEstadoPedido,
   correoAvisoPedidoAqua: m.correoAvisoPedidoAqua,
+  correoAvisoReembolso: m.correoAvisoReembolso,
 }));
 vi.mock("@/lib/ribi/envio-pedido", () => ({ enviarPagadoARibi: m.enviarPagadoARibi }));
 
@@ -142,6 +144,14 @@ describe("programarEfectosPago", () => {
     expect(correoDeEstadoPedido).toHaveBeenCalledWith("AQ-2026-000001", "pagado", null);
     expect(correoAvisoPedidoAqua).toHaveBeenCalledWith("AQ-2026-000001");
     expect(enviarPagadoARibi).toHaveBeenCalledWith("AQ-2026-000001");
+  });
+
+  it("reembolsado: avisa a Aqua por correo, después de responder", async () => {
+    programarEfectosPago("AQ-2026-000001", "reembolsado");
+    expect(m.correoAvisoReembolso).not.toHaveBeenCalled();
+    await despues[0]();
+    expect(m.correoAvisoReembolso).toHaveBeenCalledWith("AQ-2026-000001");
+    expect(correoDeEstadoPedido).not.toHaveBeenCalled();
   });
 
   it("los demás resultados no programan nada", () => {

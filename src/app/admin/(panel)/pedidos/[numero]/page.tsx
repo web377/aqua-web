@@ -4,14 +4,18 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Mail, MapPin, MessageCircle } from "lucide-react";
 import { AccionesPedido } from "@/components/admin/AccionesPedido";
 import { BloqueRibi } from "@/components/admin/BloqueRibi";
+import { BotonCopiar } from "@/components/admin/BotonCopiar";
 import { ChipEstado } from "@/components/admin/ChipEstado";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import {
   CHIPS,
   ETIQUETAS_METODO,
   accionesPermitidas,
-  estadoVisible,
+  estadoVisibleEnPanel,
+  medioDePago,
   textoDomicilio,
+  textoEstadoMp,
+  textoMotivoCancelacion,
   tiempoRestante,
 } from "@/lib/admin/estado-pedido";
 import { obtenerPedido } from "@/lib/admin/pedidos";
@@ -42,7 +46,10 @@ export default async function PaginaDetallePedido({
   const ribi = await leerRibiDePedido(pedido.numero);
 
   const ahora = new Date();
-  const estado = estadoVisible(pedido, ahora);
+  const estado = estadoVisibleEnPanel(pedido, ahora);
+  const conMercadoPago = pedido.mp_order_id !== null;
+  const estadoMp = textoEstadoMp(pedido.mp_estado);
+  const motivoCancelacion = textoMotivoCancelacion(pedido.cancelado_motivo);
   const restante =
     estado === "pendiente_pago" ? tiempoRestante(pedido.vence_en, ahora) : null;
   // El mensaje no lleva nombre ni otros datos: solo el número del pedido.
@@ -114,6 +121,44 @@ export default async function PaginaDetallePedido({
                 <dt className="font-bold">Total</dt>
                 <dd className="text-xl font-bold text-primary">{formatCOP(pedido.total_cop)}</dd>
               </div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="titulo-pago" data-revelar className={tarjeta}>
+            <h2 id="titulo-pago" className={tituloTarjeta}>
+              Pago
+            </h2>
+            <dl className="space-y-2">
+              <div className="flex flex-wrap justify-between gap-x-4">
+                <dt className="text-gray-text">Medio</dt>
+                <dd className="font-semibold">{medioDePago(pedido)}</dd>
+              </div>
+              {pedido.mp_order_id && (
+                <div>
+                  <dt className="text-gray-text">Id de la order de Mercado Pago</dt>
+                  <dd className="mt-1 flex flex-wrap items-center gap-3">
+                    <span className="break-all font-mono text-sm font-semibold">
+                      {pedido.mp_order_id}
+                    </span>
+                    <BotonCopiar
+                      texto={pedido.mp_order_id}
+                      etiqueta="Copiar el id de la order de Mercado Pago"
+                    />
+                  </dd>
+                </div>
+              )}
+              {estadoMp && (
+                <div className="flex flex-wrap justify-between gap-x-4">
+                  <dt className="text-gray-text">Estado en Mercado Pago</dt>
+                  <dd className="font-semibold">{estadoMp}</dd>
+                </div>
+              )}
+              {motivoCancelacion && (
+                <div className="flex flex-wrap justify-between gap-x-4">
+                  <dt className="text-gray-text">Motivo de la cancelación</dt>
+                  <dd className="font-semibold">{motivoCancelacion}</dd>
+                </div>
+              )}
             </dl>
           </section>
 
@@ -213,7 +258,8 @@ export default async function PaginaDetallePedido({
           <AccionesPedido
             key={pedido.numero}
             numero={pedido.numero}
-            acciones={accionesPermitidas(estado, pedido.metodo_entrega)}
+            acciones={accionesPermitidas(estado, pedido.metodo_entrega, conMercadoPago)}
+            avisoReembolso={conMercadoPago && pedido.estado === "pendiente_pago"}
           />
 
           <BloqueRibi

@@ -3,7 +3,7 @@ import "server-only";
 // estas funciones lanza.
 
 import { crearClienteServidor } from "@/lib/supabase/servidor";
-import type { MetodoEntrega } from "@/lib/admin/estado-pedido";
+import { textoMotivoCancelacion, type MetodoEntrega } from "@/lib/admin/estado-pedido";
 import { enviarCorreo, registrarFalloCorreo } from "./enviar";
 import {
   correoPagoConfirmado,
@@ -13,6 +13,7 @@ import {
   correoPqrAcuse,
   correoPqrAviso,
   correoPqrRespuesta,
+  correoReembolsoAviso,
   enlacePanel,
 } from "./plantillas";
 
@@ -109,6 +110,40 @@ export async function correoAvisoPedidoAqua(numero: string): Promise<void> {
     );
   } catch {
     registrarFalloCorreo("pedido_creado_aviso", numero);
+  }
+}
+
+/**
+ * Aviso a Aqua cuando Mercado Pago devolvió el dinero solo. El motivo sale del
+ * pedido (cancelado_motivo); sin él, el pedido ya estaba cancelado cuando se
+ * aprobó el pago. Nunca lleva datos del cliente.
+ */
+export async function correoAvisoReembolso(numero: string): Promise<void> {
+  try {
+    const { data, error } = await crearClienteServidor()
+      .from("pedidos")
+      .select("cancelado_motivo")
+      .eq("numero", numero)
+      .maybeSingle();
+    if (error || !data) {
+      registrarFalloCorreo("reembolso_aviso", numero);
+      return;
+    }
+    const motivo =
+      textoMotivoCancelacion((data as { cancelado_motivo: string | null }).cancelado_motivo) ??
+      "El pedido ya estaba cancelado cuando se aprobó el pago";
+    await enviarCorreo(
+      "reembolso_aviso",
+      numero,
+      process.env.CORREO_AVISOS,
+      correoReembolsoAviso({
+        numero,
+        motivo,
+        enlace: enlacePanel(process.env.SITE_URL, `/admin/pedidos/${numero}`),
+      }),
+    );
+  } catch {
+    registrarFalloCorreo("reembolso_aviso", numero);
   }
 }
 
