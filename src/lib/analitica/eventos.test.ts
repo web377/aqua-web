@@ -66,6 +66,23 @@ describe("eventos sin datos personales", () => {
     for (const llave of Object.keys(PERSONALES)) expect(enviado).not.toContain(`"${llave}"`);
   });
 
+  it("pago_aprobado sale sin productos y sin ningún dato del pedido", () => {
+    const gtag = navegador("aceptado", "/pago/resultado");
+    registrarEvento("pago_aprobado", []);
+    expect(gtag).toHaveBeenCalledWith("event", "pago_aprobado", {});
+    // Los demás eventos siguen exigiendo productos.
+    registrarEvento("pedido_creado", []);
+    expect(gtag).toHaveBeenCalledTimes(1);
+  });
+
+  it("pago_aprobado respeta el consentimiento", () => {
+    for (const decision of [null, "rechazado"] as const) {
+      const gtag = navegador(decision, "/pago/resultado");
+      registrarEvento("pago_aprobado", []);
+      expect(gtag).not.toHaveBeenCalled();
+    }
+  });
+
   it("no envía sin aceptación ni en zonas privadas", () => {
     for (const decision of [null, "rechazado"] as const) {
       const gtag = navegador(decision);

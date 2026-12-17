@@ -4,6 +4,8 @@ import { correosPedidoCreado } from "@/lib/correo/eventos";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { idDeSesion } from "@/lib/cuenta/acceso";
 import { cotizarZona } from "@/lib/domicilio/zonas";
+import { pagosActivos } from "@/lib/pagos/mercadopago/config";
+import { cancelarOrder, crearOrder } from "@/lib/pagos/mercadopago/cliente";
 import { ErrorSinCobertura, parametrosCrearPedido } from "@/lib/pedidos/parametros";
 import { validarEntradaPedido } from "@/lib/pedidos/validar-entrada";
 import { verificarTurnstile } from "@/lib/pedidos/turnstile";
@@ -13,9 +15,100 @@ const SIN_CACHE = { "Cache-Control": "no-store" };
 
 const PREFIJO_CARRITO_INVALIDO = "CARRITO_INVALIDO:";
 const MAXIMO_PEDIDOS_POR_HORA = 5;
+/** Plazo para pagar en Mercado Pago; la order vence a los 15 minutos. */
+const MINUTOS_PARA_PAGAR = 15;
 
 function responder(cuerpo: object, status: number) {
   return Response.json(cuerpo, { status, headers: SIN_CACHE });
+}
+
+// Crea la order de Mercado Pago del pedido y la registra. Una repetición con la
+// misma clave devuelve la misma order: crearOrder y registrar_order_mp son
+// idempotentes. Si algo falla, el pedido se cancela para no dejarlo pendiente
+// sin forma de pagarse.
+async function iniciarPagoMp(p: {
+  numero: string;
+  totalCop: number;
+  subtotalCop: number;
+  domicilioCop: number;
+  email: string;
+  clave: string;
+  /** false en una repetición con la misma clave: ahí un fallo no cancela nada. */
+  nuevo: boolean;
+}) {
+  // Una repetición sobre un pedido que ya se cerró (pagado, cancelado, vencido o
+  // con el plazo cumplido) no puede volver a cobrarse: el cliente debe empezar
+  // un pedido nuevo con otra clave. No se llama a Mercado Pago.
+  if (!p.nuevo) {
+    try {
+      const { data, error } = await crearClienteServidor()
+        .from("pedidos")
+        .select("estado, vence_en")
+        .eq("numero", p.numero)
+        .maybeSingle();
+      if (error) throw error;
+      const fila = data as { estado: string; vence_en: string } | null;
+      if (!fila || fila.estado !== "pendiente_pago" || Date.parse(fila.vence_en) <= Date.now()) {
+        return responder({ error: "pedido_cerrado" }, 409);
+      }
+    } catch {
+      console.error("pedidos: no se pudo leer el pedido repetido", p.numero);
+      return responder({ error: "pago_no_disponible" }, 502);
+    }
+  }
+
+  let orderId: string | null = null;
+  try {
+    const venceEn = new Date(Date.now() + MINUTOS_PARA_PAGAR * 60_000);
+    const order = await crearOrder({
+      pedidoId: p.clave,
+      numero: p.numero,
+      totalCop: p.totalCop,
+      email: p.email,
+      venceEn,
+      tokenRetorno: p.clave,
+    });
+    orderId = order.orderId;
+    const { error } = await crearClienteServidor().rpc("registrar_order_mp", {
+      p_numero: p.numero,
+      p_mp_order_id: order.orderId,
+      p_vence_en: venceEn.toISOString(),
+    });
+    if (error) throw error;
+    return responder(
+      {
+        numero: p.numero,
+        subtotalCop: p.subtotalCop,
+        domicilioCop: p.domicilioCop,
+        totalCop: p.totalCop,
+        checkoutUrl: order.checkoutUrl,
+      },
+      201,
+    );
+  } catch (e) {
+    // Solo el número y un código: el error podría traer datos del comprador.
+    const code = (e as { code?: unknown } | null)?.code;
+    console.error("pedidos: no se pudo iniciar el pago", p.numero, typeof code === "string" ? code : "sin_codigo");
+    // En una repetición el pedido ya existía (y quizá ya tiene su order): un fallo
+    // aquí no debe cancelarlo ni anular nada.
+    if (!p.nuevo) return responder({ error: "pago_no_disponible" }, 502);
+    // Si la order llegó a crearse pero no a registrarse, se anula para que nadie
+    // pueda pagarla sin que el pedido lo sepa.
+    if (orderId) await cancelarOrder(orderId).catch(() => undefined);
+    try {
+      const { error } = await crearClienteServidor().rpc("cambiar_estado_pedido", {
+        p_numero: p.numero,
+        p_nuevo: "cancelado",
+        p_admin: null,
+        p_actor: "sistema",
+        p_nota: "No se pudo iniciar el pago en Mercado Pago",
+      });
+      if (error) throw error;
+    } catch {
+      console.error("pedidos: no se pudo cancelar el pedido sin pago", p.numero);
+    }
+    return responder({ error: "pago_no_disponible" }, 502);
+  }
 }
 
 // Crea un pedido pendiente_pago. Los precios y el total salen de la base de
@@ -115,8 +208,23 @@ export async function POST(request: Request) {
     return responder({ error: "no_se_pudo_crear" }, 500);
   }
 
-  // Después de responder: el comprador no espera al servidor de correo.
   const { numero } = r;
+  const totalCop = r.total_cop;
+
+  // Con Mercado Pago los correos salen al confirmarse el pago, no al crear el pedido.
+  if (pagosActivos(process.env) && d.entrega.metodo !== "envio_otra_ciudad") {
+    return await iniciarPagoMp({
+      numero,
+      totalCop,
+      subtotalCop: r.subtotal_cop,
+      domicilioCop: r.domicilio_cop,
+      email: d.email,
+      clave: d.claveIdempotencia,
+      nuevo: r.nuevo === true,
+    });
+  }
+
+  // Después de responder: el comprador no espera al servidor de correo.
   // Si la clave se repitió, el pedido ya existía y sus correos ya salieron.
   if (r.nuevo === true) after(() => correosPedidoCreado(numero));
 

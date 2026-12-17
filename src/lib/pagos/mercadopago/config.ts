@@ -19,6 +19,14 @@ export function pagosActivos(env: Entorno): boolean {
   return env.MP_PAGOS_ACTIVO === "true";
 }
 
+/**
+ * Solo lee MP_PAGOS_ACTIVO, sin exigir token ni secreto: sirve a la página del
+ * checkout para decidir qué mostrar. No es una variable NEXT_PUBLIC.
+ */
+export function pagosEnLineaActivos(): boolean {
+  return pagosActivos(process.env);
+}
+
 export function leerConfigMercadoPago(env: Entorno): ConfigMercadoPago {
   if (!pagosActivos(env)) {
     throw errorDeConfiguracion(

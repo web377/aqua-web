@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FormularioCheckout } from "@/components/checkout/FormularioCheckout";
+import { pagosEnLineaActivos } from "@/lib/pagos/mercadopago/config";
 
 export const metadata: Metadata = {
   title: "Finalizar pedido",
@@ -13,7 +14,7 @@ export default function PaginaCheckout() {
       <h1 className="acento mb-6 text-3xl font-bold text-primary group-has-[[data-confirmacion]]/pedido:sr-only">
         Finalizar pedido
       </h1>
-      <FormularioCheckout />
+      <FormularioCheckout pagoEnLinea={pagosEnLineaActivos()} />
     </main>
   );
 }

@@ -19,11 +19,27 @@ export function verificarFirmaWebhook(datos: {
     // Sin toleranceSeconds a propósito: la protección contra reenvíos no depende
     // del timestamp, porque cada aviso solo dispara una consulta de la order a
     // Mercado Pago y actualizar_pago_mp es idempotente.
-    WebhookSignatureValidator.validate({
-      ...datos,
-      secret: webhookSecret,
-      supportedVersions: ["v1"],
-    });
+    const validar = (dataId: string | null | undefined) =>
+      WebhookSignatureValidator.validate({
+        ...datos,
+        dataId,
+        secret: webhookSecret,
+        supportedVersions: ["v1"],
+      });
+    try {
+      validar(datos.dataId);
+    } catch (error) {
+      // El SDK usa el data.id tal cual llega. Mercado Pago documenta que un id
+      // alfanumérico va en minúsculas en el texto que firma, así que si no
+      // coincide se prueba también así. Aceptar cualquiera de las dos formas no
+      // debilita nada: ambas exigen el HMAC con el secreto.
+      const conMinusculas = datos.dataId?.toLowerCase();
+      const esDesajuste =
+        error instanceof InvalidWebhookSignatureError &&
+        error.reason === SignatureFailureReason.SignatureMismatch;
+      if (!esDesajuste || !conMinusculas || conMinusculas === datos.dataId) throw error;
+      validar(conMinusculas);
+    }
     return { valida: true };
   } catch (error) {
     if (error instanceof InvalidWebhookSignatureError) {

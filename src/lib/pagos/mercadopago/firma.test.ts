@@ -57,6 +57,25 @@ describe("verificarFirmaWebhook", () => {
     expect(verificarFirmaWebhook({ xSignature: "", xRequestId: REQUEST_ID, dataId: DATA_ID }).valida).toBe(false);
   });
 
+  it("acepta la firma hecha con el id en minúsculas (id alfanumérico en mayúsculas)", () => {
+    const idMayusculas = "ORD01ABC";
+    expect(
+      verificarFirmaWebhook({
+        xSignature: firmar(ahoraSeg(), SECRETO, "ord01abc"),
+        xRequestId: REQUEST_ID,
+        dataId: idMayusculas,
+      }),
+    ).toEqual({ valida: true });
+    // Y sigue rechazando una firma que no es de ninguna de las dos formas.
+    expect(
+      verificarFirmaWebhook({
+        xSignature: firmar(ahoraSeg(), SECRETO, "otro"),
+        xRequestId: REQUEST_ID,
+        dataId: idMayusculas,
+      }).valida,
+    ).toBe(false);
+  });
+
   it("no depende de la hora: una firma válida y antigua también pasa", () => {
     expect(
       verificarFirmaWebhook({

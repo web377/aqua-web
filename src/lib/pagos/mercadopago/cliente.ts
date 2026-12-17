@@ -14,6 +14,8 @@ import { leerConfigMercadoPago } from "./config.ts";
 import { estadoDeOrder, type EstadoMp } from "./estados.ts";
 
 const TIMEOUT_MS = 10_000;
+/** Tipos de medio de pago excluidos de la order (config.payment_method.not_allowed_types). */
+const TIPOS_DE_PAGO_LENTOS = ["ticket", "atm"];
 
 export type CodigoErrorMp = "MP_RED" | "MP_AUTENTICACION" | "MP_RECHAZO" | "MP_DESCONOCIDO";
 
@@ -77,11 +79,13 @@ export async function crearOrder(datos: {
   totalCop: number;
   email: string;
   venceEn: Date;
+  /** Clave que acompaña el retorno del comprador para poder consultar el pedido. */
+  tokenRetorno: string;
   /** Solo para pruebas. */
   ahora?: Date;
 }): Promise<{ orderId: string; checkoutUrl: string }> {
   const { orders, siteUrl } = clienteOrders();
-  const retorno = `${siteUrl}/pago/resultado?pedido=${encodeURIComponent(datos.numero)}`;
+  const retorno = `${siteUrl}/pago/resultado?pedido=${encodeURIComponent(datos.numero)}&c=${encodeURIComponent(datos.tokenRetorno)}`;
   // La referencia pide los montos como texto y sin decimales.
   const total = String(datos.totalCop);
 
@@ -102,6 +106,9 @@ export async function crearOrder(datos: {
             pending_url: retorno,
             auto_return: "all",
           },
+          // Efectivo (ticket) y cajero (atm) se acreditan en horas o días: no caben
+          // en la ventana de 15 minutos de la order.
+          payment_method: { not_allowed_types: TIPOS_DE_PAGO_LENTOS },
         },
       },
       requestOptions: opciones(datos.pedidoId),

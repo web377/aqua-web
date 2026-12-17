@@ -86,6 +86,32 @@ export async function correosPedidoCreado(numero: string): Promise<void> {
   }
 }
 
+/**
+ * Solo el aviso a Aqua de un pedido nuevo (la misma plantilla de
+ * correosPedidoCreado). Con pago en línea sale al confirmarse el pago.
+ */
+export async function correoAvisoPedidoAqua(numero: string): Promise<void> {
+  try {
+    const pedido = await leerPedido(numero);
+    if (!pedido) {
+      registrarFalloCorreo("pedido_creado_aviso", numero);
+      return;
+    }
+    await enviarCorreo(
+      "pedido_creado_aviso",
+      numero,
+      process.env.CORREO_AVISOS,
+      correoPedidoAviso({
+        numero,
+        totalCop: pedido.total_cop,
+        enlace: enlacePanel(process.env.SITE_URL, `/admin/pedidos/${numero}`),
+      }),
+    );
+  } catch {
+    registrarFalloCorreo("pedido_creado_aviso", numero);
+  }
+}
+
 export async function correoDeEstadoPedido(
   numero: string,
   nuevo: "pagado" | "enviado",

@@ -30,6 +30,7 @@ import type { DatosCliente } from "@/lib/cuenta/validar";
 import type { Punto } from "@/lib/domicilio/google-maps";
 import type { EstadoLinea, RespuestaValidacion } from "@/lib/carrito/validar";
 import { formatCOP } from "@/lib/format";
+import { urlDePagoValida } from "@/lib/pagos/checkout-url";
 import { mensajeWhatsappPedido } from "@/lib/pedidos/mensaje-whatsapp";
 import {
   ciudadesDeEnvio,
@@ -337,7 +338,7 @@ function Campo({
 
 type Resultado = { clave: string; datos?: RespuestaValidacion; error?: true };
 
-export function FormularioCheckout() {
+export function FormularioCheckout({ pagoEnLinea = false }: { pagoEnLinea?: boolean }) {
   const { lineas, vaciar } = useCarrito();
   // false en el servidor y en la hidratación, para no parpadear "carrito vacío".
   const hidratado = useSyncExternalStore(
@@ -456,6 +457,7 @@ export function FormularioCheckout() {
 
   return (
     <Formulario
+      pagoEnLinea={pagoEnLinea}
       lineas={lineas}
       filas={filas}
       subtotalCop={datos.subtotalCop}
@@ -486,6 +488,7 @@ function productosDeEvento(filas: RespuestaValidacion["lineas"]): ProductoDeEven
 }
 
 function Formulario({
+  pagoEnLinea,
   lineas,
   filas,
   subtotalCop,
@@ -493,6 +496,8 @@ function Formulario({
   onRevalidar,
   onCreado,
 }: {
+  /** El pedido se paga en Mercado Pago (salvo el envío a otra ciudad). */
+  pagoEnLinea: boolean;
   lineas: LineaCarrito[];
   filas: RespuestaValidacion["lineas"];
   subtotalCop: number;
@@ -504,6 +509,8 @@ function Formulario({
   const [errores, setErrores] = useState<Errores>({});
   const [aviso, setAviso] = useState<{ texto: string; carrito?: boolean } | null>(null);
   const [enviando, setEnviando] = useState(false);
+  // Ya se mandó al comprador a Mercado Pago: el botón queda deshabilitado.
+  const [redirigiendo, setRedirigiendo] = useState(false);
   const { contenedor: contenedorTurnstile, token: tokenTurnstile, fallo: falloTurnstile, reiniciar: reiniciarTurnstile } = useTurnstile();
   // Una clave por intento de compra: se reutiliza en los reintentos y solo se
   // cambia si cambia el carrito. Al crear el pedido se descarta: aunque el
@@ -566,6 +573,7 @@ function Formulario({
 
   const envio = valores.metodoEntrega === "envio_otra_ciudad";
   const domicilio = valores.metodoEntrega === "domicilio";
+  const pagaEnLinea = pagoEnLinea && !envio;
   const { cotizacion, reintentar } = useCotizacion(domicilio ? valores.punto : null);
   const { visible, panel, debajo } = useTransicionDeEntrega(valores.metodoEntrega);
   // Mientras se recalcula el domicilio se deja el valor anterior: el total no
@@ -638,9 +646,40 @@ function Formulario({
   // Cuando Turnstile entrega el token, su error deja de tener sentido.
   const errorTurnstile = tokenTurnstile ? undefined : errores.turnstileToken;
 
-  async function enviar(evento: React.FormEvent<HTMLFormElement>) {
-    evento.preventDefault();
-    if (enviando) return;
+  // Si el comprador vuelve atrás desde Mercado Pago, el navegador restaura esta
+  // página tal como estaba: se rehabilita el botón y se pide otro token de
+  // verificación (el anterior ya se gastó). La clave se conserva: el servidor
+  // devuelve el mismo pedido y la misma order.
+  useEffect(() => {
+    function alVolver(evento: PageTransitionEvent) {
+      if (!evento.persisted) return;
+      setRedirigiendo(false);
+      reiniciarTurnstile();
+    }
+    window.addEventListener("pageshow", alVolver);
+    return () => window.removeEventListener("pageshow", alVolver);
+  }, [reiniciarTurnstile]);
+
+  // El token de verificación más reciente, para el reintento automático (que
+  // corre con valores de un render anterior).
+  const tokenRef = useRef(tokenTurnstile);
+  useEffect(() => {
+    tokenRef.current = tokenTurnstile;
+  }, [tokenTurnstile]);
+
+  async function esperarTokenNuevo(): Promise<boolean> {
+    const limite = Date.now() + 20_000;
+    while (Date.now() < limite) {
+      if (tokenRef.current) return true;
+      await new Promise((resolver) => setTimeout(resolver, 200));
+    }
+    return false;
+  }
+
+  async function enviar(evento?: React.FormEvent<HTMLFormElement>, esReintento = false) {
+    evento?.preventDefault();
+    if (!esReintento && (enviando || redirigiendo)) return;
+    const token = tokenRef.current;
 
     const carritoClave = JSON.stringify(lineas);
     if (claveRef.current?.carrito !== carritoClave) {
@@ -648,12 +687,7 @@ function Formulario({
     }
     const claveIdempotencia = claveRef.current.id;
 
-    const { errores: nuevos, datos } = erroresDe(
-      valores,
-      lineas,
-      tokenTurnstile,
-      claveIdempotencia,
-    );
+    const { errores: nuevos, datos } = erroresDe(valores, lineas, token, claveIdempotencia);
     const primero = CAMPOS_EN_ORDEN.find((c) => nuevos[c]);
     if (primero || !datos) {
       setErrores(nuevos);
@@ -686,7 +720,7 @@ function Formulario({
     setErrores({});
     setAviso(null);
     setEnviando(true);
-    const cuerpo = armarCuerpo(valores, lineas, tokenTurnstile, claveIdempotencia);
+    const cuerpo = armarCuerpo(valores, lineas, token, claveIdempotencia);
 
     let respuesta: Response;
     try {
@@ -711,7 +745,25 @@ function Formulario({
     }
 
     if (respuesta.status === 201) {
-      const r = json as { numero?: unknown; totalCop?: unknown } | null;
+      const r = json as { numero?: unknown; totalCop?: unknown; checkoutUrl?: unknown } | null;
+      // Pago en línea: se manda al comprador a Mercado Pago. El carrito no se
+      // vacía ni se muestra la confirmación: eso pasa cuando el pago se aprueba.
+      if (r?.checkoutUrl !== undefined) {
+        const destino = urlDePagoValida(r.checkoutUrl);
+        if (destino && typeof r.totalCop === "number") {
+          registrarEvento("pedido_creado", productosDeEvento(filas), r.totalCop);
+          setEnviando(false);
+          setRedirigiendo(true);
+          window.location.assign(destino);
+          return;
+        }
+        // Una dirección que no es de Mercado Pago nunca se abre.
+        reiniciarTurnstile();
+        setEnviando(false);
+        setAviso({ texto: "No pudimos iniciar el pago. Intenta de nuevo en unos minutos." });
+        claveRef.current = null;
+        return;
+      }
       if (typeof r?.numero === "string" && typeof r.totalCop === "number") {
         const entrega = datos.entrega;
         // El valor es el total que calculó el servidor; el número no se envía.
@@ -727,6 +779,25 @@ function Formulario({
         });
         return;
       }
+    }
+
+    // El pedido de una clave repetida ya se cerró (pagó, venció o se canceló): se
+    // empieza uno nuevo con otra clave y otro token, una sola vez. Si el
+    // reintento también falla, sale el mensaje genérico.
+    if (
+      respuesta.status === 409 &&
+      (json as { error?: unknown } | null)?.error === "pedido_cerrado"
+    ) {
+      claveRef.current = null;
+      reiniciarTurnstile();
+      tokenRef.current = "";
+      if (!esReintento && (await esperarTokenNuevo())) {
+        await enviar(undefined, true);
+        return;
+      }
+      setEnviando(false);
+      setAviso({ texto: "No pudimos crear tu pedido. Intenta de nuevo." });
+      return;
     }
 
     // Cualquier otra respuesta: el token ya se gastó.
@@ -751,6 +822,10 @@ function Formulario({
     } else if (respuesta.status === 409) {
       setAviso({ texto: "Algunos productos cambiaron de disponibilidad.", carrito: true });
       onRevalidar();
+    } else if (respuesta.status === 502 && (json as { error?: unknown } | null)?.error === "pago_no_disponible") {
+      setAviso({ texto: "No pudimos iniciar el pago. Intenta de nuevo en unos minutos." });
+      // El pedido quedó cancelado: el siguiente intento es un pedido nuevo.
+      claveRef.current = null;
     } else if (respuesta.status === 429) {
       setAviso({
         texto: "Hiciste varios pedidos seguidos. Escríbenos por WhatsApp si necesitas otro.",
@@ -1129,8 +1204,9 @@ function Formulario({
           )}
 
           <p className="mt-4 text-sm text-gray-text">
-            Al confirmar, te llevamos a WhatsApp para enviarte el link de pago. Tienes 24 horas para
-            pagar.
+            {pagaEnLinea
+              ? "Al confirmar, te llevamos a Mercado Pago para pagar con tarjeta, PSE u otros medios. Tienes 15 minutos para completar el pago."
+              : "Al confirmar, te llevamos a WhatsApp para enviarte el link de pago. Tienes 24 horas para pagar."}
           </p>
           {/* En pestaña nueva para no perder lo escrito en el formulario. */}
           <p className="mt-2 text-sm text-gray-text">
@@ -1144,12 +1220,23 @@ function Formulario({
               políticas de venta
             </Link>
           </p>
-          <button type="submit" disabled={enviando || hayProblemas} className={`${botonPrincipal} mt-3`}>
-            {enviando ? (
+          <button
+            type="submit"
+            disabled={enviando || redirigiendo || hayProblemas}
+            className={`${botonPrincipal} mt-3`}
+          >
+            {redirigiendo ? (
+              <>
+                <Girando className="size-5" />
+                Redirigiendo a Mercado Pago…
+              </>
+            ) : enviando ? (
               <>
                 <Girando className="size-5" />
                 Creando pedido…
               </>
+            ) : pagaEnLinea ? (
+              "Ir a pagar"
             ) : (
               "Confirmar pedido"
             )}

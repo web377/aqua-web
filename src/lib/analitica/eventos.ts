@@ -8,7 +8,12 @@ import {
   rutaSinAnalitica,
 } from "./consentimiento";
 
-export type NombreEvento = "view_item" | "add_to_cart" | "begin_checkout" | "pedido_creado";
+export type NombreEvento =
+  | "view_item"
+  | "add_to_cart"
+  | "begin_checkout"
+  | "pedido_creado"
+  | "pago_aprobado";
 
 export type ProductoDeEvento = {
   codigo: string;
@@ -49,7 +54,14 @@ export function registrarEvento(
   valorCop?: number,
 ): void {
   if (!idDeAnalitica(process.env.NEXT_PUBLIC_GA_ID) || typeof window === "undefined") return;
-  if (productos.length === 0 || rutaSinAnalitica(window.location.pathname)) return;
+  // pago_aprobado sale sin productos: al volver de Mercado Pago el carrito ya no
+  // se conoce, y el evento no lleva ningún dato del pedido ni del comprador.
+  if (
+    (productos.length === 0 && nombre !== "pago_aprobado") ||
+    rutaSinAnalitica(window.location.pathname)
+  ) {
+    return;
+  }
   let texto: string | null = null;
   try {
     texto = window.localStorage.getItem(CLAVE_CONSENTIMIENTO);
@@ -58,7 +70,7 @@ export function registrarEvento(
   }
   if (leerDecision(texto, Date.now()) !== "aceptado") return;
 
-  const parametros = parametrosEvento(productos, valorCop);
+  const parametros = productos.length > 0 ? parametrosEvento(productos, valorCop) : {};
   // El script de Google carga después de la página: se espera un momento.
   let intentos = 40;
   const enviar = () => {

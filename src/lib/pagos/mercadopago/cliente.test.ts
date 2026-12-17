@@ -43,12 +43,13 @@ describe("crearOrder", () => {
       totalCop: 125000,
       email: "cliente@correo.test",
       venceEn: new Date(ahora.getTime() + 15 * 60_000),
+      tokenRetorno: "clave retorno/1",
       ahora,
     });
 
     expect(resultado).toEqual({ orderId: "ORD1", checkoutUrl: "https://mp.test/pagar" });
     const { body, requestOptions } = create.mock.calls[0][0];
-    const retorno = "https://tienda.test/pago/resultado?pedido=AQ-0001";
+    const retorno = "https://tienda.test/pago/resultado?pedido=AQ-0001&c=clave%20retorno%2F1";
     expect(body).toMatchObject({
       type: "online",
       total_amount: "125000",
@@ -62,6 +63,7 @@ describe("crearOrder", () => {
           pending_url: retorno,
           auto_return: "all",
         },
+        payment_method: { not_allowed_types: ["ticket", "atm"] },
       },
     });
     // Las notificaciones se configuran en el panel de Mercado Pago, no en el body.
@@ -79,6 +81,7 @@ describe("crearOrder", () => {
       totalCop: 1000,
       email: "secreto@correo.test",
       venceEn: new Date(Date.now() + 600_000),
+      tokenRetorno: "t",
     };
     create.mockRejectedValueOnce(new MPConnectionError(new Error("socket cliente@correo.test")));
     await expect(crearOrder(datos)).rejects.toMatchObject({ code: "MP_RED" });
