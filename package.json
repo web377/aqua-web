@@ -11,7 +11,8 @@
     "test": "vitest run --passWithNoTests",
     "catalogo:cargar": "node --env-file=.env.local scripts/cargar-catalogo.ts",
     "fotos:cargar": "node --env-file=.env.local scripts/cargar-fotos.ts",
-    "precios:sincronizar": "node --env-file=.env.local scripts/sincronizar-precios.ts"
+    "precios:sincronizar": "node --env-file=.env.local scripts/sincronizar-precios.ts",
+    "mp:sandbox": "node --env-file=.env.local --conditions=react-server scripts/mp-sandbox.ts"
   },
   "dependencies": {
     "@next/third-parties": "16.5.2",
@@ -22,6 +23,7 @@
     "@turf/point-to-polygon-distance": "^7.4.0",
     "@vercel/analytics": "^2.0.1",
     "lucide-react": "^1.81.0",
+    "mercadopago": "3.7.0",
     "next": "16.5.2",
     "nodemailer": "^10.6.3",
     "react": "19.3.0",
