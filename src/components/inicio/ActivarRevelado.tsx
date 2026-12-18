@@ -49,7 +49,7 @@ export function ActivarRevelado() {
         observador.unobserve(target);
         espera.cancel();
         target.animate([ocultoDe(target), VISIBLE], {
-          duration: 800,
+          duration: 1200,
           easing: "cubic-bezier(0.16, 1, 0.3, 1)",
           delay: retrasoDe(target),
           // Oculto durante el retraso; al terminar queda con sus propios estilos.

@@ -32,6 +32,9 @@ const MOSAICO = [
   },
 ] as const;
 
+// Entrada de cada acceso al cargar: alternan lado y escala.
+const ENTRADA_ACCESO = ["aparecer-derecha", "aparecer-escala", "aparecer-derecha", "aparecer-escala"];
+
 // Manchas de fondo: radial-gradient (sin filter: blur, que pesa en celular) con
 // opacidad máxima 0.18. Cada una deriva con su propia duración y desfase.
 const MANCHAS = [
@@ -74,7 +77,7 @@ export function Portada({
       <div
         className={`${contenedor} relative grid gap-10 py-12 md:py-16 lg:grid-cols-2 lg:items-center lg:gap-12`}
       >
-        <div className="aparecer">
+        <div className="aparecer-izquierda">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/[0.08] px-3 py-1 text-sm font-semibold text-primary">
             <span
               aria-hidden="true"
@@ -115,7 +118,7 @@ export function Portada({
               return (
                 <li
                   key={acceso.linea.slug}
-                  className={`aparecer ${acceso.sitio}`}
+                  className={`${ENTRADA_ACCESO[i % ENTRADA_ACCESO.length]} ${acceso.sitio}`}
                   style={retraso(i + 1)}
                 >
                   {/* Vidrio: blanco translúcido, desenfoque, borde claro y
