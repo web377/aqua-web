@@ -4,12 +4,14 @@
 // pide nada a Instagram; con consentimiento, el embed oficial, que se carga
 // solo cuando la sección entra en pantalla.
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import * as m from "motion/react-m";
 import { instagram, type PostInstagram } from "@content/instagram";
 import {
   leerEstado,
   leerEstadoServidor,
   subscribir,
 } from "@/components/analitica/almacen-consentimiento";
+import { entradas, escalonado, resorte, verUnaVez } from "@/lib/motion/presets";
 import { botonPrimario, contenedor, seccion, tituloSeccion } from "./estilos";
 
 const SCRIPT = "https://www.instagram.com/embed.js";
@@ -126,28 +128,50 @@ export function SeccionInstagram() {
 
         <div ref={embeds} className="mt-6 grid items-start gap-4 md:grid-cols-3" hidden={!mostrarEmbeds} />
         {!mostrarEmbeds && (
-          <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          <m.ul
+            initial="oculto"
+            whileInView="visible"
+            viewport={verUnaVez}
+            variants={escalonado(0.1)}
+            className="mt-6 grid gap-4 sm:grid-cols-3"
+          >
             {posts.map((post, i) => (
-              <li
+              <m.li
                 key={post.url}
-                className="flex flex-col items-center gap-3 rounded-2xl border border-gray-line bg-white p-6 shadow-suave"
+                variants={entradas.escalar}
+                whileHover={{ y: -6 }}
+                transition={resorte}
               >
-                <IconoInstagram className="size-10 text-primary" />
-                <a
-                  href={post.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2 hover:no-underline"
-                >
-                  {textoEnlace(post)}
-                  <span className="sr-only">
-                    {" "}
-                    {i + 1} de {posts.length} (se abre en una pestaña nueva)
-                  </span>
-                </a>
-              </li>
+                {/* Tarjeta de color de la marca con una etiqueta de vidrio encima.
+                    El enlace cubre toda la tarjeta. */}
+                <div className="group relative isolate flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-3xl bg-primary p-5 shadow-suave ring-1 ring-primary/20 hover:shadow-[0_24px_40px_-20px_rgb(10_56_113/0.55)] sm:aspect-square lg:aspect-[4/5]">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-16 -top-16 -z-10 size-64 rounded-full bg-[radial-gradient(closest-side,rgb(2_132_199/0.8),transparent)]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -bottom-20 -left-16 -z-10 size-64 rounded-full bg-[radial-gradient(closest-side,rgb(214_40_40/0.35),transparent)]"
+                  />
+                  <IconoInstagram className="size-14 text-white transition-[scale] duration-300 group-hover:scale-110" />
+                  <div className="rounded-2xl border border-white/25 bg-white/10 px-4 py-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.3)] backdrop-blur-md">
+                    <a
+                      href={post.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-2 after:absolute after:inset-0 after:content-[''] hover:no-underline focus-visible:outline-white"
+                    >
+                      {textoEnlace(post)}
+                      <span className="sr-only">
+                        {" "}
+                        {i + 1} de {posts.length} (se abre en una pestaña nueva)
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </m.li>
             ))}
-          </ul>
+          </m.ul>
         )}
 
         <div className="mt-6">

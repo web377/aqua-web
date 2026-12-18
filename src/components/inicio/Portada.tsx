@@ -62,7 +62,7 @@ export function Portada({
   });
 
   return (
-    <section className="relative overflow-hidden bg-neutral">
+    <section className="relative overflow-hidden bg-linear-to-b from-secondary/15 to-primary/5">
       {MANCHAS.map((clases) => (
         <div
           key={clases}

@@ -22,3 +22,13 @@ export const bloqueEnlazado =
 export function retraso(indice: number): CSSProperties {
   return { "--retraso": `${Math.min(indice * 60, 350)}ms` } as CSSProperties;
 }
+
+// Vidrio compartido (nosotros, contacto, Instagram). El claro va sobre fondos
+// claros con manchas de color; el oscuro, sobre la franja azul de la marca.
+// La elevación al pasar el mouse mueve solo transform.
+export const vidrioClaro =
+  "rounded-3xl border border-white/70 bg-white/60 shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_20px_40px_-24px_rgb(10_56_113/0.35)] backdrop-blur-md";
+export const vidrioOscuro =
+  "rounded-3xl border border-white/25 bg-white/10 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_24px_40px_-24px_rgb(0_0_0/0.55)] backdrop-blur-xl";
+export const elevarAlPasar =
+  "transition-[translate] duration-200 motion-safe:hover:-translate-y-1";

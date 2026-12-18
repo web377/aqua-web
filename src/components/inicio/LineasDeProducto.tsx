@@ -53,7 +53,7 @@ export function LineasDeProducto({
   const faltan = celdas > 0 ? (4 - (celdas % 4)) % 4 : 0;
 
   return (
-    <section aria-labelledby="compra-por-linea" className={`${seccion} bg-neutral`}>
+    <section aria-labelledby="compra-por-linea" className={`${seccion} bg-linear-to-b from-secondary/15 to-primary/5`}>
       <div className={contenedor}>
         <h2 id="compra-por-linea" className={`mb-6 ${tituloSeccion}`} data-revelar>
           Compra por línea
@@ -69,7 +69,7 @@ export function LineasDeProducto({
               linea.slug,
               esPrincipal ? 5 : ancha ? 3 : 2,
             );
-            const tinte = i % 2 === 1 ? "bg-primary/[0.08]" : "bg-secondary/[0.12]";
+            const tinte = i % 2 === 1 ? "border border-white/70 bg-white/55" : "border border-white/70 bg-white/75";
             const extra =
               esUltima && !esPrincipal && faltan > 0
                 ? OCUPA_COLUMNAS_LG[1 + faltan]

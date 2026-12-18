@@ -15,7 +15,7 @@ export async function TrayectoriaYVisitanos() {
   const { address } = business;
 
   return (
-    <section aria-label="Trayectoria y ubicación" className={`${seccion} bg-neutral`}>
+    <section aria-label="Trayectoria y ubicación" className={`${seccion} bg-linear-to-b from-secondary/15 to-primary/5`}>
       <div className={`${contenedor} grid gap-10 lg:grid-cols-2 lg:items-center`}>
         <div data-revelar>
           <p className="text-5xl font-bold tracking-tight text-primary">
