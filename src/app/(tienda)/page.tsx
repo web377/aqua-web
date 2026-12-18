@@ -30,7 +30,7 @@ export default async function Inicio() {
   const { lineas, productos } = await obtenerCatalogo();
 
   return (
-    <main id="contenido" className="flex-1">
+    <main id="contenido" className="flex-1 overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(datosDelNegocio()) }}
@@ -48,6 +48,7 @@ export default async function Inicio() {
       <LineasDeProducto lineas={lineas} productos={productos} />
       <SeccionProductos
         id="recien-llegados"
+        entradas={["izquierda", "derecha"]}
         titulo="Recién llegados a la tienda en línea"
         productos={productosRecienLlegados(productos)}
       />

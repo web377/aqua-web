@@ -55,7 +55,7 @@ export function LineasDeProducto({
   return (
     <section aria-labelledby="compra-por-linea" className={`${seccion} bg-linear-to-b from-secondary/15 to-primary/5`}>
       <div className={contenedor}>
-        <h2 id="compra-por-linea" className={`mb-6 ${tituloSeccion}`} data-revelar>
+        <h2 id="compra-por-linea" className={`mb-6 ${tituloSeccion}`} data-revelar="izquierda">
           Compra por línea
         </h2>
         <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
@@ -77,7 +77,7 @@ export function LineasDeProducto({
             return (
               <li
                 key={linea.slug}
-                data-revelar
+                data-revelar={esPrincipal ? "izquierda" : (["derecha", "subir", "escala"] as const)[i % 3]}
                 style={retraso(i)}
                 className={
                   esPrincipal

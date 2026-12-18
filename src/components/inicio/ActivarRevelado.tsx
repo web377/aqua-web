@@ -8,8 +8,23 @@ import { useEffect } from "react";
 // Animations API cambia lo que se ve sin cambiar el HTML. Sin JavaScript o con
 // movimiento reducido no se anima nada y todo se ve completo.
 
-const OCULTO = { opacity: 0, transform: "translateY(16px)" };
+// Cómo entra cada elemento según el valor de data-revelar. Vacío = subida corta
+// (la de siempre). Solo transform y opacidad.
+export type EntradaRevelado = "izquierda" | "derecha" | "subir" | "escala" | "giro";
+const ENTRADAS: Record<string, string> = {
+  "": "translateY(16px)",
+  izquierda: "translateX(-72px)",
+  derecha: "translateX(72px)",
+  subir: "translateY(56px)",
+  escala: "translateY(28px) scale(0.9)",
+  giro: "translateY(40px) rotate(-3deg)",
+};
 const VISIBLE = { opacity: 1, transform: "none" };
+
+function ocultoDe(elemento: Element) {
+  const tipo = elemento.getAttribute("data-revelar") ?? "";
+  return { opacity: 0, transform: ENTRADAS[tipo] ?? ENTRADAS[""] };
+}
 
 function retrasoDe(elemento: Element): number {
   const valor = getComputedStyle(elemento).getPropertyValue("--retraso").trim();
@@ -33,8 +48,8 @@ export function ActivarRevelado() {
         esperas.delete(target);
         observador.unobserve(target);
         espera.cancel();
-        target.animate([OCULTO, VISIBLE], {
-          duration: 600,
+        target.animate([ocultoDe(target), VISIBLE], {
+          duration: 800,
           easing: "cubic-bezier(0.16, 1, 0.3, 1)",
           delay: retrasoDe(target),
           // Oculto durante el retraso; al terminar queda con sus propios estilos.
@@ -44,7 +59,8 @@ export function ActivarRevelado() {
     });
 
     const esperar = (elemento: Element) => {
-      esperas.set(elemento, elemento.animate([OCULTO, OCULTO], { fill: "forwards" }));
+      const oculto = ocultoDe(elemento);
+      esperas.set(elemento, elemento.animate([oculto, oculto], { fill: "forwards" }));
       observador.observe(elemento);
     };
 

@@ -65,7 +65,7 @@ export async function BeneficiosFranja() {
         {items.map(({ Icono, titulo, detalle }, i) => (
           <li
             key={titulo}
-            data-revelar
+            data-revelar={i % 2 === 0 ? "izquierda" : "derecha"}
             className="flex items-start gap-3 lg:px-6 lg:first:pl-0 lg:last:pr-0"
             style={retraso(i)}
           >

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TarjetaProducto } from "@/components/catalogo/TarjetaProducto";
 import type { Producto } from "@/lib/catalogo/tipos";
+import type { EntradaRevelado } from "./ActivarRevelado";
 import { contenedor, retraso, seccion, tituloSeccion } from "./estilos";
 
 type Props = {
@@ -10,6 +11,8 @@ type Props = {
   /** Si se indica, se muestra el enlace "Ver todos". */
   verTodosHref?: string;
   conFondo?: boolean;
+  /** Entradas que se alternan entre las tarjetas al hacer scroll. */
+  entradas?: EntradaRevelado[];
 };
 
 // Sin productos no se muestra nada. En celular es un carrusel horizontal con
@@ -20,6 +23,7 @@ export function SeccionProductos({
   productos,
   verTodosHref,
   conFondo,
+  entradas = ["subir", "escala"],
 }: Props) {
   if (productos.length === 0) return null;
   return (
@@ -29,7 +33,7 @@ export function SeccionProductos({
     >
       <div className={contenedor}>
         <div
-          data-revelar
+          data-revelar="izquierda"
           className="mb-6 flex flex-wrap items-end justify-between gap-x-4"
         >
           <h2 id={id} className={tituloSeccion}>
@@ -51,7 +55,7 @@ export function SeccionProductos({
               producto={producto}
               nivelTitulo="h3"
               destacada
-              revelar
+              revelar={entradas[i % entradas.length]}
               style={retraso(i)}
             />
           ))}

@@ -15,7 +15,7 @@ export function ServicioDePiscinas({ productos }: { productos: Producto[] }) {
     <section aria-labelledby="piscinas" className={`${seccion} bg-white`}>
       <div className={contenedor}>
         <div
-          data-revelar
+          data-revelar="giro"
           className="relative grid gap-8 overflow-hidden rounded-2xl bg-primary p-6 text-white shadow-suave md:p-10 lg:grid-cols-2 lg:items-center lg:p-12"
         >
           <div className="relative">

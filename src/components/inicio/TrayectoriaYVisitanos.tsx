@@ -17,7 +17,7 @@ export async function TrayectoriaYVisitanos() {
   return (
     <section aria-label="Trayectoria y ubicación" className={`${seccion} bg-linear-to-b from-secondary/15 to-primary/5`}>
       <div className={`${contenedor} grid gap-10 lg:grid-cols-2 lg:items-center`}>
-        <div data-revelar>
+        <div data-revelar="izquierda">
           <p className="text-5xl font-bold tracking-tight text-primary">
             Desde el año {business.foundedYear}
           </p>
@@ -28,7 +28,7 @@ export async function TrayectoriaYVisitanos() {
         </div>
 
         <div
-          data-revelar
+          data-revelar="derecha"
           className="rounded-2xl border border-gray-line bg-white p-6 shadow-suave md:p-8"
           style={{ "--retraso": "120ms" } as React.CSSProperties}
         >

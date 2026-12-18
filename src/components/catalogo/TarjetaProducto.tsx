@@ -5,6 +5,7 @@ import { AgregarDesdeTarjeta } from "@/components/carrito/AgregarAlCarrito";
 import { precioDesde } from "@/lib/catalogo/filtrar";
 import type { Producto } from "@/lib/catalogo/tipos";
 import { formatCOP } from "@/lib/format";
+import type { EntradaRevelado } from "@/components/inicio/ActivarRevelado";
 import { Etiquetas } from "@/components/ui/Etiquetas";
 import { ImagenProducto } from "./ImagenProducto";
 
@@ -49,7 +50,7 @@ type Props = {
   className?: string;
   style?: CSSProperties;
   /** Marca el <li> para que ActivarRevelado lo muestre al entrar en pantalla. */
-  revelar?: boolean;
+  revelar?: boolean | EntradaRevelado;
 };
 
 export function TarjetaProducto({
@@ -75,7 +76,7 @@ export function TarjetaProducto({
     <li
       className={className}
       style={style}
-      data-revelar={revelar ? "" : undefined}
+      data-revelar={revelar ? (revelar === true ? "" : revelar) : undefined}
     >
       {/* La elevación va en este contenedor para que la tarjeta y sus botones
           suban juntos. Los botones son hermanos del enlace, nunca hijos: un
