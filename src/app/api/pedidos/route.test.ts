@@ -117,7 +117,9 @@ describe("POST /api/pedidos con Mercado Pago", () => {
       tokenRetorno: CLAVE,
       numero: "AQ-2026-000001",
       totalCop: 95000,
-      email: "cliente@correo.test",
+      domicilioCop: 5000,
+      // Los datos del comprador viajan juntos para el antifraude de Mercado Pago.
+      comprador: { email: "cliente@correo.test" },
     });
     const minutos = (orden.venceEn.getTime() - antes) / 60_000;
     expect(minutos).toBeGreaterThan(14.9);

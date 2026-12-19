@@ -4,8 +4,8 @@ import type { LegalDoc } from "./types";
 
 export const datos: LegalDoc = {
   slug: "datos",
-  version: "1.0.0",
-  effectiveDate: "2026-12-05",
+  version: "1.1.0",
+  effectiveDate: "2026-12-19",
   title: "Política de tratamiento de datos personales",
   intro: [
     {
@@ -191,6 +191,7 @@ export const datos: LegalDoc = {
             "Cloudflare: verificación de que los formularios los envía una persona y no un programa automático.",
             "Meta: conversaciones por WhatsApp y publicaciones de Instagram que se muestran en el sitio, solo con cookies aceptadas.",
             "Ribisoft: facturación electrónica.",
+            "Mercado Pago: procesamiento de los pagos en línea. Recibe el nombre, el documento, el correo y el celular del comprador, y los datos de pago que el comprador ingresa directamente en su plataforma.",
           ],
         },
         {

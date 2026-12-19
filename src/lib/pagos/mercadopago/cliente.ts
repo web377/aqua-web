@@ -10,6 +10,8 @@ import {
   MPForbiddenError,
   Order,
 } from "mercadopago";
+import type { Item } from "mercadopago/dist/clients/order/commonTypes";
+import { armarItems, armarPayer, type ArticuloPedido, type DatosComprador } from "./comprador.ts";
 import { leerConfigMercadoPago } from "./config.ts";
 import { estadoDeOrder, type EstadoMp } from "./estados.ts";
 
@@ -77,7 +79,11 @@ export async function crearOrder(datos: {
   pedidoId: string;
   numero: string;
   totalCop: number;
-  email: string;
+  /** Datos del comprador ya validados por el pedido. */
+  comprador: DatosComprador;
+  /** Productos del pedido (de la base de datos). Sin ellos, va un ítem único. */
+  articulos?: ArticuloPedido[];
+  domicilioCop?: number;
   venceEn: Date;
   /** Clave que acompaña el retorno del comprador para poder consultar el pedido. */
   tokenRetorno: string;
@@ -96,8 +102,14 @@ export async function crearOrder(datos: {
         processing_mode: "manual",
         total_amount: total,
         external_reference: datos.numero,
-        payer: { email: datos.email },
-        items: [{ title: `Pedido ${datos.numero}`, quantity: 1, unit_price: total }],
+        payer: armarPayer(datos.comprador),
+        // La API exige currency_id en los ítems, pero el tipo del SDK no lo trae.
+        items: armarItems({
+          numero: datos.numero,
+          totalCop: datos.totalCop,
+          articulos: datos.articulos,
+          domicilioCop: datos.domicilioCop,
+        }) as unknown as Item[],
         expiration_time: duracionHasta(datos.venceEn, datos.ahora ?? new Date()),
         config: {
           online: {

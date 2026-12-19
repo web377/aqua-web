@@ -7,9 +7,12 @@ import { terminos } from "../../../content/legal/terminos";
 import type { Linea, Producto } from "../catalogo/tipos";
 import { urlDelSitio } from "./sitio";
 
-/** Zonas privadas o sin contenido para un buscador. */
+/**
+ * Zonas privadas o sin contenido para un buscador. /admin no va aquí a
+ * propósito: robots.txt es público y anunciaría dónde está el panel. El panel
+ * ya se protege con robots noindex en src/app/admin/layout.tsx.
+ */
 export const RUTAS_PRIVADAS = [
-  "/admin",
   "/cuenta",
   "/ingresar",
   "/checkout",

@@ -41,7 +41,17 @@ describe("crearOrder", () => {
       pedidoId: "pedido-uuid-1",
       numero: "AQ-0001",
       totalCop: 125000,
-      email: "cliente@correo.test",
+      comprador: {
+        email: "cliente@correo.test",
+        nombre: "Ana Gómez",
+        tipoDocumento: "CC",
+        numeroDocumento: "123456",
+        telefono: "3001234567",
+      },
+      articulos: [
+        { nombre: "Cloro", presentacion: "1 kg", aroma: null, cantidad: 2, precioUnitarioCop: 50000 },
+      ],
+      domicilioCop: 25000,
       venceEn: new Date(ahora.getTime() + 15 * 60_000),
       tokenRetorno: "clave retorno/1",
       ahora,
@@ -54,7 +64,14 @@ describe("crearOrder", () => {
       type: "online",
       total_amount: "125000",
       external_reference: "AQ-0001",
-      payer: { email: "cliente@correo.test" },
+      payer: {
+        email: "cliente@correo.test",
+        first_name: "Ana",
+        last_name: "Gómez",
+        entity_type: "individual",
+        identification: { type: "CC", number: "123456" },
+        phone: { area_code: "57", number: "3001234567" },
+      },
       expiration_time: "PT15M",
       config: {
         online: {
@@ -69,8 +86,11 @@ describe("crearOrder", () => {
     // Las notificaciones se configuran en el panel de Mercado Pago, no en el body.
     expect(JSON.stringify(body)).not.toContain("callback_url");
     expect(JSON.stringify(body)).not.toContain("notification");
-    // Un solo ítem y su precio es el total: la suma de ítems es igual al total.
-    expect(body.items).toEqual([{ title: "Pedido AQ-0001", quantity: 1, unit_price: "125000" }]);
+    // Productos reales más domicilio: la suma es igual al total.
+    expect(body.items).toEqual([
+      { title: "Cloro - 1 kg", quantity: 2, unit_price: "50000", currency_id: "COP" },
+      { title: "Domicilio", quantity: 1, unit_price: "25000", currency_id: "COP" },
+    ]);
     expect(requestOptions).toMatchObject({ idempotencyKey: "pedido-uuid-1", timeout: 10_000 });
   });
 
@@ -79,7 +99,13 @@ describe("crearOrder", () => {
       pedidoId: "p",
       numero: "AQ-1",
       totalCop: 1000,
-      email: "secreto@correo.test",
+      comprador: {
+        email: "secreto@correo.test",
+        nombre: "Secreto Prueba",
+        tipoDocumento: "CC",
+        numeroDocumento: "1",
+        telefono: "3000000000",
+      },
       venceEn: new Date(Date.now() + 600_000),
       tokenRetorno: "t",
     };

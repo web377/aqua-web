@@ -84,6 +84,7 @@ Para operar el sitio usamos proveedores que tratan datos por nuestra cuenta (enc
 - **Cloudflare:** verificación de que los formularios los envía una persona y no un programa automático.
 - **Meta:** conversaciones por WhatsApp y publicaciones de Instagram que se muestran en el sitio, solo con cookies aceptadas.
 - **Ribisoft:** facturación electrónica.
+- **Mercado Pago:** procesamiento de los pagos en línea. Recibe el nombre, el documento, el correo y el celular del comprador, y los datos de pago que el comprador ingresa directamente en su plataforma.
 
 Algunos de estos proveedores almacenan la información en servidores ubicados fuera de Colombia. En esos casos hay una transmisión internacional de datos a encargados, que solo pueden usarlos para prestarnos su servicio. Al autorizar esta política aceptas esa transmisión.
 

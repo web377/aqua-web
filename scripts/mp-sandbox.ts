@@ -64,7 +64,14 @@ async function crear(args: string[]) {
     pedidoId: numero,
     numero,
     totalCop: monto,
-    email: emailArg ?? EMAIL_PRUEBA,
+    // Datos ficticios de prueba: nunca el documento ni el celular de una persona real.
+    comprador: {
+      email: emailArg ?? EMAIL_PRUEBA,
+      nombre: "Comprador Prueba",
+      tipoDocumento: "CC",
+      numeroDocumento: "1000000000",
+      telefono: "3000000000",
+    },
     venceEn: new Date(marca + MINUTOS_VIGENCIA * 60_000),
     tokenRetorno: numero,
   });
