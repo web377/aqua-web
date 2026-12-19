@@ -62,6 +62,11 @@ export type Business = {
   tagline: string;
   /** Subtotal en COP desde el cual el domicilio es gratis (en zonas con tarifa). */
   domicilioGratisDesde: number;
+  /**
+   * Subtotal mínimo en COP (solo productos) para pagar en línea con Mercado Pago.
+   * Por debajo, la comisión fija se come la venta. No aplica a envío a otra ciudad.
+   */
+  pagoEnLineaMinimo: number;
 };
 
 /** Nombre con el que saluda el panel de administración. */
@@ -109,6 +114,7 @@ export const business: Business = {
   tagline:
     "Químicos, productos de aseo y artículos para piscinas en Villavicencio",
   domicilioGratisDesde: 150000,
+  pagoEnLineaMinimo: 15000,
 };
 
 // Se calcula en vez de escribir "26 años" a mano, para que no quede desactualizado.

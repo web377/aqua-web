@@ -17,11 +17,14 @@ import { formatCOP } from "@/lib/format";
 import { FilaCarrito, FilasCarritoEsqueleto } from "./CarritoContenido";
 import { CarritoVacio } from "./CarritoVacio";
 import { useCarritoValidado } from "./useCarritoValidado";
+import { MetaCarrito } from "./MetaCarrito";
+import { SugerenciasCarrito } from "./SugerenciasCarrito";
+import { business } from "@content/business";
 
 const boton =
   "inline-flex min-h-11 w-full items-center justify-center rounded-md px-5 font-semibold";
 
-export function CarritoLateral() {
+export function CarritoLateral({ pagoEnLinea = false }: { pagoEnLinea?: boolean }) {
   const { abierto, aviso } = useSyncExternalStore(subscribirPanel, leerPanel, leerPanelServidor);
   const dialogo = useRef<HTMLDialogElement>(null);
   // Quien abrió el panel: al cerrar, el foco vuelve ahí.
@@ -75,7 +78,7 @@ export function CarritoLateral() {
       <Suspense>
         <CerrarAlNavegar />
       </Suspense>
-      <Contenido abierto={abierto} />
+      <Contenido abierto={abierto} pagoEnLinea={pagoEnLinea} />
     </dialog>
   );
 }
@@ -87,7 +90,7 @@ function CerrarAlNavegar() {
   return null;
 }
 
-function Contenido({ abierto }: { abierto: boolean }) {
+function Contenido({ abierto, pagoEnLinea }: { abierto: boolean; pagoEnLinea: boolean }) {
   const {
     lineas,
     cambiarCantidad,
@@ -103,9 +106,16 @@ function Contenido({ abierto }: { abierto: boolean }) {
   } = useCarritoValidado(abierto);
   const [mensaje, setMensaje] = useState("");
   const lista = useRef<HTMLDivElement>(null);
+  const conDatos = lineas.length > 0 && Boolean(datos) && !fallo;
+  const subtotal = datos?.subtotalCop ?? 0;
+  const faltaParaMinimo = pagoEnLinea ? Math.max(0, business.pagoEnLineaMinimo - subtotal) : 0;
 
   return (
     <>
+      {/* Arriba y fija: la meta se ve sin importar cuánto se baje en la lista. */}
+      {conDatos && (
+        <MetaCarrito subtotalCop={subtotal} pagoEnLinea={pagoEnLinea} onNavegar={cerrarCarrito} />
+      )}
       <div ref={lista} tabIndex={-1} className="flex-1 overflow-y-auto overscroll-contain px-4">
         {lineas.length === 0 ? (
           // Se monta solo abierto: así no se descarga el índice sin necesidad.
@@ -148,6 +158,13 @@ function Contenido({ abierto }: { abierto: boolean }) {
               />
             ))}
           </ul>
+        )}
+        {conDatos && (
+          <SugerenciasCarrito
+            slugsEnCarrito={filas.flatMap((l) => (l.producto ? [l.producto.slug] : []))}
+            faltaParaMinimo={faltaParaMinimo}
+            onNavegar={cerrarCarrito}
+          />
         )}
       </div>
 

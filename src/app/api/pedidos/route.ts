@@ -10,6 +10,8 @@ import type { ArticuloPedido, DatosComprador } from "@/lib/pagos/mercadopago/com
 import { ErrorSinCobertura, parametrosCrearPedido } from "@/lib/pedidos/parametros";
 import { validarEntradaPedido } from "@/lib/pedidos/validar-entrada";
 import { verificarTurnstile } from "@/lib/pedidos/turnstile";
+import { obtenerCatalogo } from "@/lib/catalogo/obtener-catalogo";
+import { validarCarrito } from "@/lib/carrito/validar";
 
 // Nunca se cachea: crea un pedido a partir del cuerpo enviado.
 const SIN_CACHE = { "Cache-Control": "no-store" };
@@ -191,6 +193,22 @@ export async function POST(request: Request) {
   } catch {
     console.error("pedidos: fallo al contar los pedidos recientes");
     return responder({ error: "no_se_pudo_crear" }, 500);
+  }
+
+  // Mínimo para pagar en línea, con los precios del servidor (nunca los del
+  // navegador). Va antes de crear el pedido para no dejar pedidos ni huecos en la
+  // numeración. Si el catálogo no responde se sigue: crear_pedido valida igual
+  // los precios y el mínimo es una regla comercial, no de seguridad.
+  if (pagosActivos(process.env) && d.entrega.metodo !== "envio_otra_ciudad") {
+    try {
+      const { productos } = await obtenerCatalogo();
+      const { subtotalCop } = validarCarrito(productos, d.lineas);
+      if (subtotalCop < business.pagoEnLineaMinimo) {
+        return responder({ error: "monto_minimo" }, 422);
+      }
+    } catch {
+      console.error("pedidos: no se pudo revisar el mínimo de pago en línea");
+    }
   }
 
   // El usuario sale de la sesión; lo que diga el cuerpo no se mira.

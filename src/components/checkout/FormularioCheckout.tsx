@@ -576,6 +576,8 @@ function Formulario({
   const envio = valores.metodoEntrega === "envio_otra_ciudad";
   const domicilio = valores.metodoEntrega === "domicilio";
   const pagaEnLinea = pagoEnLinea && !envio;
+  // Mínimo para pagar en línea (el servidor lo vuelve a revisar con sus precios).
+  const faltaParaMinimo = pagaEnLinea ? business.pagoEnLineaMinimo - subtotalCop : 0;
   const { cotizacion, reintentar } = useCotizacion(domicilio ? valores.punto : null);
   const { visible, panel, debajo } = useTransicionDeEntrega(valores.metodoEntrega);
   // Mientras se recalcula el domicilio se deja el valor anterior: el total no
@@ -836,6 +838,13 @@ function Formulario({
       setAviso({ texto: "Revisa los datos e intenta de nuevo." });
     } else if (respuesta.status === 403) {
       setAviso({ texto: "No pudimos verificar el envío. Intenta de nuevo." });
+    } else if (
+      respuesta.status === 422 &&
+      (json as { error?: unknown } | null)?.error === "monto_minimo"
+    ) {
+      setAviso({
+        texto: `El pago en línea es para compras desde ${formatCOP(business.pagoEnLineaMinimo)} en productos.`,
+      });
     } else if (respuesta.status === 422) {
       setAviso({
         texto: "En esta zona no tenemos domicilio. Puedes recoger tu pedido en la tienda.",
@@ -1217,6 +1226,19 @@ function Formulario({
             )}
           </div>
 
+          {faltaParaMinimo > 0 && (
+            <p className="mt-4 font-semibold text-brand-red">
+              El pago en línea es para compras desde {formatCOP(business.pagoEnLineaMinimo)} en
+              productos. Te faltan {formatCOP(faltaParaMinimo)}.{" "}
+              <Link
+                href="/catalogo"
+                className="py-3 text-primary underline underline-offset-2 hover:no-underline"
+              >
+                Seguir comprando
+              </Link>
+            </p>
+          )}
+
           {hayProblemas && (
             <p className="mt-4 font-semibold text-brand-red">
               Hay productos que ya no están disponibles. Quítalos o ajústalos en el carrito para
@@ -1243,7 +1265,7 @@ function Formulario({
           </p>
           <button
             type="submit"
-            disabled={enviando || redirigiendo || hayProblemas}
+            disabled={enviando || redirigiendo || hayProblemas || faltaParaMinimo > 0}
             className={`${botonPrincipal} mt-3`}
           >
             {redirigiendo ? (

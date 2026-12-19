@@ -9,6 +9,8 @@ const m = vi.hoisted(() => ({
   correosPedidoCreado: vi.fn(async () => {}),
   crearOrder: vi.fn(),
   cancelarOrder: vi.fn(async () => {}),
+  /** Subtotal que calcula el servidor para revisar el mínimo de pago en línea. */
+  subtotalServidor: 90000,
   metodo: "domicilio" as string,
   nuevo: true,
   /** Fila que devuelve la lectura del pedido repetido. */
@@ -19,7 +21,15 @@ const m = vi.hoisted(() => ({
   } | null,
 }));
 vi.mock("next/server", () => ({ after: (fn: () => unknown) => m.despues.push(fn) }));
-vi.mock("@content/business", () => ({ business: { domicilioGratisDesde: 100000 } }));
+vi.mock("@content/business", () => ({
+  business: { domicilioGratisDesde: 100000, pagoEnLineaMinimo: 15000 },
+}));
+vi.mock("@/lib/catalogo/obtener-catalogo", () => ({
+  obtenerCatalogo: async () => ({ productos: [] }),
+}));
+vi.mock("@/lib/carrito/validar", () => ({
+  validarCarrito: () => ({ subtotalCop: m.subtotalServidor }),
+}));
 vi.mock("@/lib/correo/eventos", () => ({ correosPedidoCreado: m.correosPedidoCreado }));
 vi.mock("@/lib/cuenta/acceso", () => ({ idDeSesion: async () => null }));
 vi.mock("@/lib/domicilio/zonas", () => ({ cotizarZona: () => null }));
@@ -91,6 +101,7 @@ beforeEach(() => {
   m.despues.length = 0;
   m.metodo = "domicilio";
   m.nuevo = true;
+  m.subtotalServidor = 90000;
   m.pedido = { estado: "pendiente_pago", vence_en: "2999-01-01T00:00:00Z", mp_estado: "creada" };
   vi.spyOn(console, "error").mockImplementation(() => {});
   m.crearOrder.mockResolvedValue({ orderId: "ORD1", checkoutUrl: "https://mp.test/pagar" });
@@ -262,5 +273,44 @@ describe("POST /api/pedidos sin Mercado Pago", () => {
     expect(m.crearOrder).not.toHaveBeenCalled();
     await m.despues[0]();
     expect(m.correosPedidoCreado).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("POST /api/pedidos con el mínimo de pago en línea", () => {
+  it("con Mercado Pago y subtotal bajo el mínimo: 422 monto_minimo sin crear el pedido", async () => {
+    vi.stubEnv("MP_PAGOS_ACTIVO", "true");
+    rpcs();
+    m.subtotalServidor = 14999;
+    const r = await pedir();
+    expect(r.status).toBe(422);
+    expect(await r.json()).toEqual({ error: "monto_minimo" });
+    expect(llamadas("crear_pedido")).toHaveLength(0);
+    expect(m.crearOrder).not.toHaveBeenCalled();
+  });
+
+  it("justo en el mínimo sí crea el pedido", async () => {
+    vi.stubEnv("MP_PAGOS_ACTIVO", "true");
+    rpcs();
+    m.subtotalServidor = 15000;
+    const r = await pedir();
+    expect(r.status).toBe(201);
+  });
+
+  it("envío a otra ciudad no tiene mínimo", async () => {
+    vi.stubEnv("MP_PAGOS_ACTIVO", "true");
+    rpcs();
+    m.metodo = "envio_otra_ciudad";
+    m.subtotalServidor = 1000;
+    const r = await pedir();
+    expect(llamadas("crear_pedido")).toHaveLength(1);
+    expect(r.status).not.toBe(422);
+  });
+
+  it("con Mercado Pago apagado no hay mínimo", async () => {
+    rpcs();
+    m.subtotalServidor = 1000;
+    const r = await pedir();
+    expect(llamadas("crear_pedido")).toHaveLength(1);
+    expect(r.status).not.toBe(422);
   });
 });
