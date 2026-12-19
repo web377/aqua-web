@@ -132,6 +132,7 @@ const ESTADOS_MP: Record<string, string> = {
   vencida: "Venció sin pago",
   cancelada: "Cancelado en Mercado Pago",
   reembolsada: "Reembolsado",
+  reembolso_parcial: "Reembolso parcial",
 };
 
 const MOTIVOS_CANCELACION: Record<string, string> = {
@@ -139,7 +140,30 @@ const MOTIVOS_CANCELACION: Record<string, string> = {
   pago_rechazado: "Pago rechazado",
   pago_sin_confirmar: "Mercado Pago no confirmó el pago",
   pago_monto_invalido: "Monto distinto al total (reembolsado)",
+  reembolsado: "Reembolsado desde el panel",
 };
+
+// Etiqueta junto al estado cuando hay dinero devuelto. Lleva texto, no solo color.
+export type TipoReembolso = "parcial" | "total";
+export const ETIQUETAS_REEMBOLSO: Record<TipoReembolso, { texto: string; clases: string }> = {
+  parcial: { texto: "Reembolso parcial", clases: "border border-amber-400 bg-white text-amber-900" },
+  total: { texto: "Reembolsado", clases: "border border-gray-muted bg-white text-ink" },
+};
+
+/**
+ * Si el pedido tiene dinero devuelto: lo anotado en el panel (reembolsadoCop) o
+ * lo que dice Mercado Pago (mp_estado). Null si no hay ninguno.
+ */
+export function tipoDeReembolso(datos: {
+  totalCop: number;
+  reembolsadoCop: number;
+  mpEstado?: string | null;
+}): TipoReembolso | null {
+  if (datos.totalCop > 0 && datos.reembolsadoCop >= datos.totalCop) return "total";
+  if (datos.mpEstado === "reembolsada") return "total";
+  if (datos.reembolsadoCop > 0 || datos.mpEstado === "reembolso_parcial") return "parcial";
+  return null;
+}
 
 /** Estado de Mercado Pago en español; null si no hay o no se reconoce. */
 export function textoEstadoMp(mpEstado: string | null | undefined): string | null {

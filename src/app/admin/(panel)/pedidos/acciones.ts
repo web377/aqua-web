@@ -13,10 +13,13 @@ import {
 import {
   buscarPorDocumento,
   cambiarEstadoPedido,
+  leerSaldoReembolso,
   listarNumerosRecientes,
+  registrarReembolsoPedido,
   type ListaDePedidos,
   type NumeroReciente,
 } from "@/lib/admin/pedidos";
+import { mensajeDeErrorDeReembolso, validarReembolso, type CampoReembolso } from "@/lib/admin/reembolso";
 import { correoDeEstadoPedido } from "@/lib/correo/eventos";
 import {
   enviarPagadoARibi,
@@ -110,6 +113,58 @@ async function cambiarEstado(
     hecho: true,
     ...(ribi ? { ribi: { estado: ribi.ribi_estado, numero: ribi.ribi_numero } } : {}),
   };
+}
+
+export type EstadoReembolso = {
+  hecho?: boolean;
+  /** Errores por campo (y "general") para mostrarlos junto al campo. */
+  errores?: Partial<Record<CampoReembolso, string>>;
+};
+
+// Solo registra lo que el panel ya sabe: el dinero se devuelve fuera de aquí.
+// Estado y saldo salen de la base, nunca del formulario; la nota puede ser un
+// dato personal y no se registra.
+export async function registrarReembolso(
+  _anterior: EstadoReembolso,
+  datos: FormData,
+): Promise<EstadoReembolso> {
+  const admin = await requerirAdmin();
+
+  const numero = String(datos.get("numero") ?? "");
+  if (!esNumeroDePedido(numero)) return { errores: { general: ERROR_GENERICO } };
+
+  let pedido;
+  try {
+    pedido = await leerSaldoReembolso(numero);
+  } catch {
+    return { errores: { general: ERROR_GENERICO } };
+  }
+  if (!pedido) return { errores: { general: ERROR_GENERICO } };
+
+  const validado = validarReembolso({
+    estado: pedido.estado,
+    saldoCop: pedido.totalCop - pedido.reembolsadoCop,
+    tipo: String(datos.get("tipo") ?? ""),
+    monto: String(datos.get("monto") ?? ""),
+    medio: String(datos.get("medio") ?? ""),
+    nota: String(datos.get("nota") ?? ""),
+  });
+  if (!validado.ok) return { errores: validado.errores };
+
+  try {
+    const error = await registrarReembolsoPedido({
+      numero,
+      ...validado.datos,
+      adminId: admin.id,
+      actor: admin.email ?? admin.id,
+    });
+    if (error) return { errores: { general: mensajeDeErrorDeReembolso(error) } };
+  } catch {
+    return { errores: { general: mensajeDeErrorDeReembolso({}) } };
+  }
+
+  revalidatePath("/admin", "layout");
+  return { hecho: true };
 }
 
 async function enviarAMano(datos: FormData, desde: "pendiente" | "error"): Promise<EstadoAccion> {

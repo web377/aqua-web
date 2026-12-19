@@ -9,6 +9,7 @@ import {
   type EstadoAccion,
 } from "@/app/admin/(panel)/pedidos/acciones";
 import { DialogoPanel } from "@/components/admin/DialogoPanel";
+import { RegistrarReembolso } from "@/components/admin/RegistrarReembolso";
 import { MAXIMO_MOTIVO, type AccionPedido } from "@/lib/admin/estado-pedido";
 
 const boton =
@@ -74,9 +75,12 @@ export function AccionesPedido({
   numero,
   acciones,
   avisoReembolso = false,
+  reembolso,
 }: {
   numero: string;
   acciones: AccionPedido[];
+  /** Presente solo si el estado admite reembolsos y queda saldo. */
+  reembolso?: { estado: string; saldoCop: number };
   /** Pedido de Mercado Pago aún pendiente: al cancelar, un pago aprobado se reembolsa. */
   avisoReembolso?: boolean;
 }) {
@@ -104,7 +108,7 @@ export function AccionesPedido({
       >
         {aviso}
       </p>
-      {acciones.length > 0 && (
+      {(acciones.length > 0 || reembolso) && (
         <section
           aria-labelledby="titulo-acciones"
           className="rounded-2xl border border-gray-line bg-white p-5 shadow-suave"
@@ -125,6 +129,14 @@ export function AccionesPedido({
                 {...porAccion[accion]}
               />
             ))}
+            {reembolso && (
+              <RegistrarReembolso
+                numero={numero}
+                estado={reembolso.estado}
+                saldoCop={reembolso.saldoCop}
+                deshabilitado={Object.values(porAccion).some((a) => a.enviando)}
+              />
+            )}
           </div>
         </section>
       )}

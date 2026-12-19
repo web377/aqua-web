@@ -11,7 +11,9 @@ import {
   estadoVisibleEnPanel,
   filtroDePestana,
   tiempoRestante,
+  tipoDeReembolso,
   type EstadoPedido,
+  type TipoReembolso,
   type EstadoVisible,
   type Filtros,
   type MetodoEntrega,
@@ -28,6 +30,8 @@ export type FilaPedido = {
   metodo: string;
   total: string;
   estado: EstadoVisible;
+  /** Dinero devuelto: etiqueta junto al estado. */
+  reembolso: TipoReembolso | null;
 };
 
 export type ListaDePedidos = {
@@ -56,7 +60,7 @@ type FilaCruda = {
   mp_estado?: string | null;
 };
 
-function aFila(p: FilaCruda, ahora: Date): FilaPedido {
+function aFila(p: FilaCruda, ahora: Date, reembolsado: Map<string, number>): FilaPedido {
   return {
     numero: p.numero,
     fecha: formatFechaHora(p.creado_en),
@@ -65,7 +69,30 @@ function aFila(p: FilaCruda, ahora: Date): FilaPedido {
     metodo: ETIQUETAS_METODO[p.metodo_entrega],
     total: formatCOP(p.total_cop),
     estado: estadoVisibleEnPanel(p, ahora),
+    reembolso: tipoDeReembolso({
+      totalCop: p.total_cop,
+      reembolsadoCop: reembolsado.get(p.numero) ?? 0,
+      mpEstado: p.mp_estado,
+    }),
   };
+}
+
+/**
+ * Suma de reembolsos registrados por número de pedido. Si la consulta falla (por
+ * ejemplo, la migración 0022 aún no se aplicó), no hay etiquetas: nunca rompe la lista.
+ */
+async function reembolsadoPorNumero(numeros: string[]): Promise<Map<string, number>> {
+  const suma = new Map<string, number>();
+  if (numeros.length === 0) return suma;
+  const { data, error } = await crearClienteServidor()
+    .from("pedido_reembolsos")
+    .select("monto_cop, pedidos!inner(numero)")
+    .in("pedidos.numero", numeros);
+  if (error || !data) return suma;
+  for (const f of data as unknown as { monto_cop: number; pedidos: { numero: string } }[]) {
+    suma.set(f.pedidos.numero, (suma.get(f.pedidos.numero) ?? 0) + f.monto_cop);
+  }
+  return suma;
 }
 
 export async function listarPedidos({
@@ -110,7 +137,9 @@ export async function listarPedidos({
   if (error?.code === "PGRST103") return { filas: [], total: 0 };
   if (error || !data) fallo();
 
-  const filas = (data as unknown as FilaCruda[]).map((p) => aFila(p, ahora));
+  const crudas = data as unknown as FilaCruda[];
+  const reembolsado = await reembolsadoPorNumero(crudas.map((p) => p.numero));
+  const filas = crudas.map((p) => aFila(p, ahora, reembolsado));
   return { filas, total: count ?? filas.length };
 }
 
@@ -144,7 +173,8 @@ export async function buscarPorDocumento(
       mp.set(e.numero, e);
     }
   }
-  const filas = crudas.map((p) => aFila({ ...p, ...mp.get(p.numero) }, ahora));
+  const reembolsado = await reembolsadoPorNumero(crudas.map((p) => p.numero));
+  const filas = crudas.map((p) => aFila({ ...p, ...mp.get(p.numero) }, ahora, reembolsado));
   return { filas, total: filas.length };
 }
 
@@ -207,6 +237,68 @@ export async function cambiarEstadoPedido(cambio: {
     p_admin: cambio.adminId,
     p_actor: cambio.actor,
     p_nota: cambio.nota,
+  });
+  return error;
+}
+
+export type ReembolsoRegistrado = {
+  id: string;
+  monto_cop: number;
+  tipo: "parcial" | "total";
+  medio: string;
+  nota: string | null;
+  creado_en: string;
+};
+
+/** Reembolsos de un pedido, del más reciente al más antiguo. Vacío si no se pueden leer. */
+export async function leerReembolsos(numero: string): Promise<ReembolsoRegistrado[]> {
+  const { data, error } = await crearClienteServidor()
+    .from("pedido_reembolsos")
+    .select("id, monto_cop, tipo, medio, nota, creado_en, pedidos!inner(numero)")
+    .eq("pedidos.numero", numero)
+    .order("creado_en", { ascending: false });
+  if (error || !data) return [];
+  return (data as unknown as (ReembolsoRegistrado & { pedidos: unknown })[]).map(
+    (r) => ({ id: r.id, monto_cop: r.monto_cop, tipo: r.tipo, medio: r.medio, nota: r.nota, creado_en: r.creado_en }),
+  );
+}
+
+/** Lo que la acción necesita para validar: estado, total y lo ya devuelto. Null si no existe. */
+export async function leerSaldoReembolso(
+  numero: string,
+): Promise<{ estado: string; totalCop: number; reembolsadoCop: number } | null> {
+  const { data, error } = await crearClienteServidor()
+    .from("pedidos")
+    .select("estado, total_cop")
+    .eq("numero", numero)
+    .maybeSingle();
+  if (error || !data) return null;
+  const previos = await leerReembolsos(numero);
+  return {
+    estado: data.estado as string,
+    totalCop: data.total_cop as number,
+    reembolsadoCop: previos.reduce((suma, r) => suma + r.monto_cop, 0),
+  };
+}
+
+/** Llama a registrar_reembolso; devuelve el error (o null) sin registrarlo. */
+export async function registrarReembolsoPedido(r: {
+  numero: string;
+  tipo: "parcial" | "total";
+  montoCop: number | null;
+  medio: string;
+  nota: string | null;
+  adminId: string;
+  actor: string;
+}): Promise<{ message: string } | null> {
+  const { error } = await crearClienteServidor().rpc("registrar_reembolso", {
+    p_numero: r.numero,
+    p_tipo: r.tipo,
+    p_monto_cop: r.montoCop,
+    p_medio: r.medio,
+    p_nota: r.nota,
+    p_admin: r.adminId,
+    p_actor: r.actor,
   });
   return error;
 }

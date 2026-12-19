@@ -8,6 +8,8 @@ import {
   medioDePago,
   textoEstadoMp,
   textoMotivoCancelacion,
+  ETIQUETAS_REEMBOLSO,
+  tipoDeReembolso,
   interpretarBusqueda,
   leerFiltros,
   leerMotivo,
@@ -306,9 +308,16 @@ describe("pedidos de Mercado Pago en el panel", () => {
 
   it("traduce los estados de Mercado Pago", () => {
     expect(
-      ["creada", "en_proceso", "aprobada", "rechazada", "vencida", "cancelada", "reembolsada"].map(
-        textoEstadoMp,
-      ),
+      [
+        "creada",
+        "en_proceso",
+        "aprobada",
+        "rechazada",
+        "vencida",
+        "cancelada",
+        "reembolsada",
+        "reembolso_parcial",
+      ].map(textoEstadoMp),
     ).toEqual([
       "Esperando pago",
       "En verificación",
@@ -317,9 +326,21 @@ describe("pedidos de Mercado Pago en el panel", () => {
       "Venció sin pago",
       "Cancelado en Mercado Pago",
       "Reembolsado",
+      "Reembolso parcial",
     ]);
     expect(textoEstadoMp(null)).toBeNull();
     expect(textoEstadoMp("otro")).toBeNull();
+  });
+
+  it("etiquetas de reembolso: texto y tipo según lo devuelto", () => {
+    expect(ETIQUETAS_REEMBOLSO.parcial.texto).toBe("Reembolso parcial");
+    expect(ETIQUETAS_REEMBOLSO.total.texto).toBe("Reembolsado");
+    expect(tipoDeReembolso({ totalCop: 100000, reembolsadoCop: 0 })).toBeNull();
+    expect(tipoDeReembolso({ totalCop: 100000, reembolsadoCop: 30000 })).toBe("parcial");
+    expect(tipoDeReembolso({ totalCop: 100000, reembolsadoCop: 100000 })).toBe("total");
+    expect(tipoDeReembolso({ totalCop: 100000, reembolsadoCop: 0, mpEstado: "reembolso_parcial" })).toBe("parcial");
+    expect(tipoDeReembolso({ totalCop: 100000, reembolsadoCop: 0, mpEstado: "reembolsada" })).toBe("total");
+    expect(textoMotivoCancelacion("reembolsado")).toBe("Reembolsado desde el panel");
   });
 
   it("traduce los motivos de cancelación", () => {

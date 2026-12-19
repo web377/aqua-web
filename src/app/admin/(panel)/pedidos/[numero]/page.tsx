@@ -6,7 +6,7 @@ import { AccionesPedido } from "@/components/admin/AccionesPedido";
 import { BloqueRibi } from "@/components/admin/BloqueRibi";
 import { BotonCopiar } from "@/components/admin/BotonCopiar";
 import { BotonActualizar } from "@/components/admin/BotonActualizar";
-import { ChipEstado } from "@/components/admin/ChipEstado";
+import { ChipEstado, ChipReembolso } from "@/components/admin/ChipEstado";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import {
   CHIPS,
@@ -18,8 +18,10 @@ import {
   textoEstadoMp,
   textoMotivoCancelacion,
   tiempoRestante,
+  tipoDeReembolso,
 } from "@/lib/admin/estado-pedido";
-import { obtenerPedido } from "@/lib/admin/pedidos";
+import { nombreDeMedio, puedeRegistrarReembolso, saldoReembolsable } from "@/lib/admin/reembolso";
+import { leerReembolsos, obtenerPedido } from "@/lib/admin/pedidos";
 import { nombreDeZona } from "@/lib/domicilio/zonas";
 import { formatCOP, formatFechaHora } from "@/lib/format";
 import { REGIMENES } from "@/lib/pedidos/validar-entrada";
@@ -45,6 +47,14 @@ export default async function PaginaDetallePedido({
   if (!pedido) notFound();
   await revisarInterrumpidos();
   const ribi = await leerRibiDePedido(pedido.numero);
+  const reembolsos = await leerReembolsos(pedido.numero);
+  const reembolsadoCop = reembolsos.reduce((suma, r) => suma + r.monto_cop, 0);
+  const saldoCop = saldoReembolsable(pedido.total_cop, reembolsadoCop);
+  const tipoReembolso = tipoDeReembolso({
+    totalCop: pedido.total_cop,
+    reembolsadoCop,
+    mpEstado: pedido.mp_estado,
+  });
 
   const ahora = new Date();
   const estado = estadoVisibleEnPanel(pedido, ahora);
@@ -69,6 +79,7 @@ export default async function PaginaDetallePedido({
             Pedido {pedido.numero}
           </h1>
           <ChipEstado estado={estado} />
+          {tipoReembolso && <ChipReembolso tipo={tipoReembolso} />}
           {restante && <span className="font-semibold text-amber-800">{restante}</span>}
           <div className="sm:ml-auto">
             <BotonActualizar />
@@ -157,6 +168,14 @@ export default async function PaginaDetallePedido({
                   <dd className="font-semibold">{estadoMp}</dd>
                 </div>
               )}
+              {reembolsos.length > 0 && (
+                <div className="flex flex-wrap justify-between gap-x-4 border-t border-gray-line pt-2">
+                  <dt className="text-gray-text">Reembolsado</dt>
+                  <dd className="font-semibold tabular-nums">
+                    {formatCOP(reembolsadoCop)} de {formatCOP(pedido.total_cop)}
+                  </dd>
+                </div>
+              )}
               {motivoCancelacion && (
                 <div className="flex flex-wrap justify-between gap-x-4">
                   <dt className="text-gray-text">Motivo de la cancelación</dt>
@@ -164,6 +183,27 @@ export default async function PaginaDetallePedido({
                 </div>
               )}
             </dl>
+            {reembolsos.length > 0 && (
+              <>
+                <h3 className="mb-2 mt-4 font-semibold text-primary">Reembolsos registrados</h3>
+                <ul className="divide-y divide-gray-line border-y border-gray-line">
+                  {reembolsos.map((r) => (
+                    <li key={r.id} className="py-2">
+                      <p className="flex flex-wrap justify-between gap-x-4">
+                        <span className="font-bold tabular-nums">{formatCOP(r.monto_cop)}</span>
+                        <span className="text-gray-text">
+                          {r.tipo === "total" ? "Total" : "Parcial"} · {nombreDeMedio(r.medio)}
+                        </span>
+                      </p>
+                      <p className="text-sm tabular-nums text-gray-text">
+                        {formatFechaHora(r.creado_en)}
+                      </p>
+                      {r.nota && <p className="break-words text-sm">{r.nota}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
 
           <section aria-labelledby="titulo-historial" data-revelar className={tarjeta}>
@@ -264,6 +304,11 @@ export default async function PaginaDetallePedido({
             numero={pedido.numero}
             acciones={accionesPermitidas(estado, pedido.metodo_entrega, conMercadoPago)}
             avisoReembolso={conMercadoPago && pedido.estado === "pendiente_pago"}
+            reembolso={
+              puedeRegistrarReembolso(pedido.estado, saldoCop)
+                ? { estado: pedido.estado, saldoCop }
+                : undefined
+            }
           />
 
           <BloqueRibi

@@ -17,7 +17,8 @@ export type EstadoMp =
   | "rechazada"
   | "vencida"
   | "cancelada"
-  | "reembolsada";
+  | "reembolsada"
+  | "reembolso_parcial";
 
 /** Solo los campos de la respuesta que se usan; todos opcionales a propósito. */
 export type RespuestaOrder = {
@@ -79,6 +80,11 @@ export function estadoDeOrder(orden: RespuestaOrder): ResultadoOrder {
     return { estado: "creada", montoCop: null };
   }
 
+  // Devolución parcial de un pago ya acreditado: el pedido sigue siendo válido.
+  if (status === "processed" && detalle === "partially_refunded") {
+    return { estado: "reembolso_parcial", montoCop: null };
+  }
+
   if (status === "processing") return { estado: "en_proceso", montoCop: null };
   // Pago fuera de línea pendiente (efectivo, transferencia): tarda más en acreditarse.
   if (status === "action_required" && detalle === "waiting_payment") {
@@ -96,7 +102,7 @@ export function estadoDeOrder(orden: RespuestaOrder): ResultadoOrder {
   }
   if (status === "refunded") return { estado: "reembolsada", montoCop: null };
 
-  // created, action_required sin más datos, charged_back, partially_refunded y
+  // created, action_required sin más datos, charged_back, 
   // cualquier valor desconocido: en espera. Nunca aprobado ni error.
   return { estado: "creada", montoCop: null };
 }

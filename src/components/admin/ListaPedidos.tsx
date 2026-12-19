@@ -2,7 +2,7 @@ import Link from "next/link";
 // Solo el tipo: pedidos.ts es de servidor y esta lista también se usa en el
 // navegador (resultados de búsqueda).
 import type { FilaPedido } from "@/lib/admin/pedidos";
-import { ChipEstado } from "./ChipEstado";
+import { ChipEstado, ChipReembolso } from "./ChipEstado";
 
 const columna = "px-5 py-3 font-semibold text-gray-text";
 const celda = "px-5 py-4 align-top";
@@ -47,7 +47,10 @@ export function ListaPedidos({ filas }: { filas: FilaPedido[] }) {
                   {p.total}
                 </td>
                 <td className={celda}>
-                  <ChipEstado estado={p.estado} />
+                  <span className="flex flex-wrap items-center gap-1">
+                    <ChipEstado estado={p.estado} />
+                    {p.reembolso && <ChipReembolso tipo={p.reembolso} />}
+                  </span>
                 </td>
                 <td className={`${celda} text-gray-text`}>{p.metodo}</td>
               </tr>
@@ -65,7 +68,10 @@ export function ListaPedidos({ filas }: { filas: FilaPedido[] }) {
             >
               <span className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold text-primary">{p.numero}</span>
-                <ChipEstado estado={p.estado} />
+                <span className="flex flex-wrap items-center gap-1">
+                  <ChipEstado estado={p.estado} />
+                  {p.reembolso && <ChipReembolso tipo={p.reembolso} />}
+                </span>
               </span>
               <span className="mt-2 block font-semibold">{p.nombre}</span>
               <span className="block text-sm tabular-nums text-gray-text">{p.documento}</span>

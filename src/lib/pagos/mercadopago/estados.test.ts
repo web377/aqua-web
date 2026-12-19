@@ -41,10 +41,15 @@ describe("estadoDeOrder", () => {
     ).toBe("creada");
   });
 
-  it("procesada con otro detalle (reembolso parcial) queda en espera", () => {
-    expect(estadoDeOrder({ status: "processed", status_detail: "partially_refunded" }).estado).toBe(
-      "creada",
-    );
+  it("procesada con reembolso parcial: reembolso_parcial, sin monto", () => {
+    expect(estadoDeOrder({ status: "processed", status_detail: "partially_refunded" })).toEqual({
+      estado: "reembolso_parcial",
+      montoCop: null,
+    });
+  });
+
+  it("procesada con otro detalle desconocido queda en espera", () => {
+    expect(estadoDeOrder({ status: "processed", status_detail: "otro" }).estado).toBe("creada");
   });
 
   it("en proceso: revisión manual y pago fuera de línea pendiente", () => {
