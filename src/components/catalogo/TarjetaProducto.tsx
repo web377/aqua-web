@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Eye, Layers, ShoppingCart } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { AgregarDesdeTarjeta } from "@/components/carrito/AgregarAlCarrito";
 import { precioDesde } from "@/lib/catalogo/filtrar";
 import type { Producto } from "@/lib/catalogo/tipos";
@@ -30,15 +30,11 @@ function textoDeOpciones(producto: Producto): string | null {
   return partes.length > 0 ? partes.join(" · ") : null;
 }
 
-// Botones sobre la foto. Táctil: círculos de 44 px, solo ícono. Con mouse:
-// píldoras de 40 px con texto pequeño en una sola línea; si el par no cabe en
-// una fila, pasa a dos filas centradas, siempre dentro de la imagen.
-const accion =
-  "pulsable pointer-events-auto inline-flex size-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-xs font-semibold shadow-suave con-mouse:h-10 con-mouse:w-auto con-mouse:px-3";
-const icono = "size-5 shrink-0 con-mouse:size-4";
-const etiqueta = "hidden con-mouse:inline";
-const accionPrimaria = `${accion} bg-primary text-white focus-visible:outline-primary`;
-const accionSecundaria = `${accion} border border-primary bg-white text-primary`;
+// Botón de agregar: círculo de 44 px abajo a la derecha, a la altura del precio.
+// Va fuera de la foto para no taparla. Solo existe en productos de una sola
+// presentación; con varias, toda la tarjeta lleva a la ficha para elegir.
+const agregar =
+  "pulsable inline-flex size-11 items-center justify-center rounded-full bg-primary text-white shadow-suave focus-visible:outline-primary";
 
 type Props = {
   producto: Producto;
@@ -68,7 +64,6 @@ export function TarjetaProducto({
   // Con una sola variante se agrega desde aquí; con varias hay que elegir en la
   // ficha. Sin ninguna variante con precio y disponible no hay acción de compra.
   const unica = producto.variantes.length === 1 ? vendibles[0] : undefined;
-  const elegir = producto.variantes.length > 1 && vendibles.length > 0;
   const agotado =
     producto.variantes.length > 0 && producto.variantes.every((v) => !v.disponible);
 
@@ -106,7 +101,10 @@ export function TarjetaProducto({
           </Titulo>
           <p className="text-sm text-gray-text">{producto.linea.nombre}</p>
           {opciones && <p className="text-sm text-gray-text">{opciones}</p>}
-          <p className="mt-auto pt-2 text-base font-bold tabular-nums text-primary">
+          {/* Con botón de agregar, el precio deja libre la esquina derecha. */}
+          <p
+            className={`mt-auto pt-2 text-base font-bold tabular-nums text-primary ${unica ? "pr-12" : ""}`}
+          >
             {precio === null ? "Consultar precio" : `Desde ${formatCOP(precio)}`}
           </p>
           {agotado && (
@@ -114,47 +112,18 @@ export function TarjetaProducto({
           )}
         </div>
       </Link>
-      {/* Capa con la misma proporción de la foto (1:1), anclada arriba del
-          envoltorio relative: los botones nunca salen de la imagen. La capa no
-          recibe clics; solo los botones. @container: el texto de los botones se
-          ajusta al ancho de esta tarjeta, no al de la pantalla. */}
-      <div className="@container pointer-events-none absolute inset-x-0 top-0 z-10 flex aspect-square items-end justify-center p-3">
-        <div className="acciones-rapidas flex flex-wrap justify-center gap-2">
-          {unica && (
-            <AgregarDesdeTarjeta
-              codigo={unica.codigo}
-              nombre={producto.nombre}
-              precioCop={unica.precioCop as number}
-              className={accionPrimaria}
-            >
-              <ShoppingCart aria-hidden="true" className={icono} />
-              <span className={etiqueta}>
-                Agregar<span className="hidden @min-[22rem]:inline"> al carrito</span>
-              </span>
-            </AgregarDesdeTarjeta>
-          )}
-          {elegir && (
-            <Link
-              href={href}
-              aria-label={`Elegir presentación de ${producto.nombre}`}
-              className={accionPrimaria}
-            >
-              <Layers aria-hidden="true" className={icono} />
-              <span className={etiqueta}>
-                Elegir<span className="hidden @min-[22rem]:inline"> presentación</span>
-              </span>
-            </Link>
-          )}
-          <Link
-            href={href}
-            aria-label={`Ver detalle de ${producto.nombre}`}
-            className={accionSecundaria}
+      {unica && (
+        <div className="absolute bottom-3 right-3 z-10">
+          <AgregarDesdeTarjeta
+            codigo={unica.codigo}
+            nombre={producto.nombre}
+            precioCop={unica.precioCop as number}
+            className={agregar}
           >
-            <Eye aria-hidden="true" className={icono} />
-            <span className={etiqueta}>Ver detalle</span>
-          </Link>
+            <ShoppingCart aria-hidden="true" className="size-5" />
+          </AgregarDesdeTarjeta>
         </div>
-      </div>
+      )}
       </div>
     </li>
   );
