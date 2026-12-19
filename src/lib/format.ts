@@ -121,3 +121,8 @@ export function formatDiaMes(dia: string): string {
   }
   return diaMes.format(date);
 }
+
+/** Hora del día de un instante, en hora de Bogotá ("3:05 p. m."). */
+export function formatHoraBogota(fecha: Date): string {
+  return horaBogota.format(fecha);
+}

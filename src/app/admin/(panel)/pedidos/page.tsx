@@ -5,6 +5,7 @@ import { EstadoVacio, botonVacio } from "@/components/ui/EstadoVacio";
 import { BuscadorPedidos } from "@/components/admin/BuscadorPedidos";
 import { ListaPedidos } from "@/components/admin/ListaPedidos";
 import { requerirAdmin } from "@/lib/admin/acceso";
+import { BotonActualizar } from "@/components/admin/BotonActualizar";
 import { PESTANAS, leerFiltros, urlLista } from "@/lib/admin/estado-pedido";
 import {
   POR_PAGINA,
@@ -41,9 +42,10 @@ export default async function PaginaPedidos({
 
   return (
     <>
-      <h1 className="acento mb-6 text-3xl font-bold tracking-tight text-primary">
-        Pedidos
-      </h1>
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
+        <h1 className="acento text-3xl font-bold tracking-tight text-primary">Pedidos</h1>
+        <BotonActualizar />
+      </div>
 
       <nav aria-label="Estado de los pedidos" className="mb-5 overflow-x-auto">
         <ul className="flex gap-1 border-b border-gray-line">

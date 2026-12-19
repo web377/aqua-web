@@ -5,6 +5,7 @@ import { ArrowLeft, Mail, MapPin, MessageCircle } from "lucide-react";
 import { AccionesPedido } from "@/components/admin/AccionesPedido";
 import { BloqueRibi } from "@/components/admin/BloqueRibi";
 import { BotonCopiar } from "@/components/admin/BotonCopiar";
+import { BotonActualizar } from "@/components/admin/BotonActualizar";
 import { ChipEstado } from "@/components/admin/ChipEstado";
 import { requerirAdmin } from "@/lib/admin/acceso";
 import {
@@ -69,6 +70,9 @@ export default async function PaginaDetallePedido({
           </h1>
           <ChipEstado estado={estado} />
           {restante && <span className="font-semibold text-amber-800">{restante}</span>}
+          <div className="sm:ml-auto">
+            <BotonActualizar />
+          </div>
         </div>
         <p className="mt-1 text-sm text-gray-text">
           Creado el {formatFechaHora(pedido.creado_en)}
