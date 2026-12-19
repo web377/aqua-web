@@ -103,7 +103,7 @@ export async function crearOrder(datos: {
         total_amount: total,
         external_reference: datos.numero,
         payer: armarPayer(datos.comprador),
-        // La API exige currency_id en los ítems, pero el tipo del SDK no lo trae.
+        // Sin currency_id: la order de Checkout Pro lo rechaza (400, unsupported_properties).
         items: armarItems({
           numero: datos.numero,
           totalCop: datos.totalCop,

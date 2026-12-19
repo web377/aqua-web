@@ -88,8 +88,8 @@ describe("crearOrder", () => {
     expect(JSON.stringify(body)).not.toContain("notification");
     // Productos reales más domicilio: la suma es igual al total.
     expect(body.items).toEqual([
-      { title: "Cloro - 1 kg", quantity: 2, unit_price: "50000", currency_id: "COP" },
-      { title: "Domicilio", quantity: 1, unit_price: "25000", currency_id: "COP" },
+      { title: "Cloro - 1 kg", quantity: 2, unit_price: "50000" },
+      { title: "Domicilio", quantity: 1, unit_price: "25000" },
     ]);
     expect(requestOptions).toMatchObject({ idempotencyKey: "pedido-uuid-1", timeout: 10_000 });
   });

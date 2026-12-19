@@ -67,9 +67,9 @@ describe("armarItems", () => {
   it("envía los productos y una línea de domicilio cuando cuadra", () => {
     const items = armarItems({ numero: "AQ-1", totalCop: 60000, articulos, domicilioCop: 5000 });
     expect(items).toEqual([
-      { title: "Cloro granulado - 1 kg", quantity: 2, unit_price: "20000", currency_id: "COP" },
-      { title: "Jabón - Galón - Lavanda", quantity: 1, unit_price: "15000", currency_id: "COP" },
-      { title: "Domicilio", quantity: 1, unit_price: "5000", currency_id: "COP" },
+      { title: "Cloro granulado - 1 kg", quantity: 2, unit_price: "20000" },
+      { title: "Jabón - Galón - Lavanda", quantity: 1, unit_price: "15000" },
+      { title: "Domicilio", quantity: 1, unit_price: "5000" },
     ]);
   });
 
@@ -80,12 +80,12 @@ describe("armarItems", () => {
 
   it("si la suma no cuadra con el total, vuelve al ítem único", () => {
     expect(armarItems({ numero: "AQ-1", totalCop: 99999, articulos, domicilioCop: 0 })).toEqual([
-      { title: "Pedido AQ-1", quantity: 1, unit_price: "99999", currency_id: "COP" },
+      { title: "Pedido AQ-1", quantity: 1, unit_price: "99999" },
     ]);
   });
 
   it("sin productos o con datos inválidos vuelve al ítem único", () => {
-    const unico = [{ title: "Pedido AQ-1", quantity: 1, unit_price: "1000", currency_id: "COP" }];
+    const unico = [{ title: "Pedido AQ-1", quantity: 1, unit_price: "1000" }];
     expect(armarItems({ numero: "AQ-1", totalCop: 1000 })).toEqual(unico);
     expect(armarItems({ numero: "AQ-1", totalCop: 1000, articulos: [] })).toEqual(unico);
     const decimal = [{ ...articulos[0], cantidad: 0.5, precioUnitarioCop: 2000 }];

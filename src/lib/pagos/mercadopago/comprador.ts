@@ -39,7 +39,6 @@ export type ItemMp = {
   title: string;
   quantity: number;
   unit_price: string;
-  currency_id: "COP";
 };
 
 const recortar = (texto: string, maximo: number) => texto.trim().slice(0, maximo).trim();
@@ -111,7 +110,6 @@ export function armarItems(datos: {
       title: recortar(`Pedido ${datos.numero}`, MAX_TITULO),
       quantity: 1,
       unit_price: String(datos.totalCop),
-      currency_id: "COP",
     },
   ];
 
@@ -133,10 +131,9 @@ export function armarItems(datos: {
     title: titulo(a),
     quantity: a.cantidad,
     unit_price: String(a.precioUnitarioCop),
-    currency_id: "COP",
   }));
   if (domicilio > 0) {
-    items.push({ title: "Domicilio", quantity: 1, unit_price: String(domicilio), currency_id: "COP" });
+    items.push({ title: "Domicilio", quantity: 1, unit_price: String(domicilio) });
   }
   return items;
 }
