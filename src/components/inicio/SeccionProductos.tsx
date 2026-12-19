@@ -17,6 +17,9 @@ type Props = {
 
 // Sin productos no se muestra nada. En celular es un carrusel horizontal con
 // scroll-snap (la siguiente tarjeta se asoma); desde 1024 px, una grilla de 4.
+// overflow-y-hidden: con overflow-x-auto el eje vertical también se vuelve
+// desplazable y las tarjetas (con sus animaciones) se podían arrastrar hacia
+// arriba y abajo. overscroll-x-contain evita que el gesto empuje la página.
 export function SeccionProductos({
   id,
   titulo,
@@ -48,7 +51,7 @@ export function SeccionProductos({
             </Link>
           )}
         </div>
-        <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 md:scroll-px-6 md:-mx-6 md:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0 [&>li]:w-[70%] [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-[40%] lg:[&>li]:w-auto">
+        <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 pb-4 pt-2 md:scroll-px-6 md:-mx-6 md:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0 lg:pb-0 lg:pt-0 [&>li]:w-[70%] [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-[40%] lg:[&>li]:w-auto">
           {productos.map((producto, i) => (
             <TarjetaProducto
               key={producto.slug}

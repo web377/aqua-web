@@ -23,8 +23,8 @@ export async function BeneficiosFranja() {
       detalle: (
         <>
           En {business.address.city}.{" "}
-          <Link href="/legal/terminos" className={enlace}>
-            Aplican términos
+          <Link href="/legal/terminos#domicilios-en-villavicencio" className={enlace}>
+            Aplican términos y condiciones
           </Link>
           .
         </>

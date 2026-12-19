@@ -116,3 +116,60 @@ export async function leerPreciosRibi(): Promise<{
     ),
   };
 }
+
+/** Un cambio de precio ya aplicado (tabla precio_historial). */
+export type CambioPrecio = {
+  id: string;
+  fecha: string;
+  codigo: string;
+  producto: string;
+  /** Presentación y aroma. */
+  detalle: string;
+  anterior: number | null;
+  nuevo: number | null;
+  variacion: number | null;
+  /** cron, panel (Aplicar ahora), aprobacion (precio retenido aprobado) o script. */
+  origen: "cron" | "panel" | "aprobacion" | "script";
+};
+
+type FilaHistorial = {
+  id: string;
+  fecha: string;
+  precio_anterior: number | null;
+  precio_nuevo: number | null;
+  origen: CambioPrecio["origen"];
+  variantes: {
+    codigo_ribi: string;
+    presentacion: string;
+    aroma: string | null;
+    productos: { nombre: string };
+  };
+};
+
+/** Cuántos cambios muestra el historial, los más recientes primero. */
+export const LIMITE_HISTORIAL = 200;
+
+// Historial de cambios de precio: los del cron y los hechos desde el panel
+// (Aplicar ahora y aprobaciones). Llamar siempre después de requerirAdmin().
+export async function leerHistorialPrecios(): Promise<CambioPrecio[]> {
+  const { data, error } = await crearClienteServidor()
+    .from("precio_historial")
+    .select(
+      "id, fecha, precio_anterior, precio_nuevo, origen, variantes(codigo_ribi, presentacion, aroma, productos(nombre))",
+    )
+    .order("fecha", { ascending: false })
+    .limit(LIMITE_HISTORIAL);
+  if (error) throw new Error("historial_precios_consulta_fallida");
+
+  return (data as unknown as FilaHistorial[]).map((f) => ({
+    id: f.id,
+    fecha: f.fecha,
+    codigo: f.variantes.codigo_ribi,
+    producto: f.variantes.productos.nombre,
+    detalle: [f.variantes.presentacion, f.variantes.aroma].filter(Boolean).join(" · "),
+    anterior: f.precio_anterior,
+    nuevo: f.precio_nuevo,
+    variacion: variacionDe(f.precio_anterior, f.precio_nuevo),
+    origen: f.origen,
+  }));
+}

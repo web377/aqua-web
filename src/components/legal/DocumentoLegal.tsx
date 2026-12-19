@@ -1,4 +1,5 @@
 // Documento legal. El texto sale de content/legal: aquí solo se presenta.
+import Image from "next/image";
 import Link from "next/link";
 import type { BloqueLegal, LegalDoc } from "@content/legal/types";
 import { contenedor } from "@/components/inicio/estilos";
@@ -25,7 +26,25 @@ function Bloque({ bloque }: { bloque: BloqueLegal }) {
 // El margen de desplazamiento evita que el encabezado fijo tape el título.
 const ancla = "scroll-mt-24";
 
-export function DocumentoLegal({ documento }: { documento: LegalDoc }) {
+/**
+ * Imagen de apoyo al final de una sección. Va aparte del texto legal (que vive en
+ * content/legal y se compara con su fuente), así que agregarla no cambia la versión.
+ */
+export type ImagenSeccion = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export function DocumentoLegal({
+  documento,
+  imagenes = {},
+}: {
+  documento: LegalDoc;
+  /** Imágenes por id de sección. */
+  imagenes?: Record<string, ImagenSeccion>;
+}) {
   return (
     <main id="contenido" className="flex-1">
       <article className={`${contenedor} py-8 md:py-12`}>
@@ -71,6 +90,17 @@ export function DocumentoLegal({ documento }: { documento: LegalDoc }) {
                 {s.bloques.map((bloque, i) => (
                   <Bloque key={i} bloque={bloque} />
                 ))}
+                {imagenes[s.id] && (
+                  // Ancho limitado: los banners son verticales (formato historia).
+                  <Image
+                    src={imagenes[s.id].src}
+                    alt={imagenes[s.id].alt}
+                    width={imagenes[s.id].width}
+                    height={imagenes[s.id].height}
+                    sizes="(min-width: 640px) 360px, 100vw"
+                    className="mb-6 h-auto w-full max-w-[360px] rounded-2xl border border-gray-line"
+                  />
+                )}
               </section>
             );
           })}

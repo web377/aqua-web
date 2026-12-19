@@ -91,7 +91,15 @@ export function Portada({
           <p className="mt-4 max-w-xl text-lg text-gray-text">
             Compra en línea los productos de {business.tradeName} y recíbelos en
             tu casa o negocio. Domicilio gratis por compras desde{" "}
-            {formatCOP(business.domicilioGratisDesde)}.
+            {formatCOP(business.domicilioGratisDesde)} (
+            {/* Mismo destino que la barra superior: la sección de domicilios de los términos. */}
+            <Link
+              href="/legal/terminos#domicilios-en-villavicencio"
+              className="underline underline-offset-2 hover:no-underline"
+            >
+              aplican términos y condiciones
+            </Link>
+            ).
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/catalogo" className={botonPrimario}>

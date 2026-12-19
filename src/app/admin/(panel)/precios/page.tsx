@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { HistorialPrecios } from "@/components/admin/HistorialPrecios";
 import { PreciosRibi } from "@/components/admin/PreciosRibi";
 import { requerirAdmin } from "@/lib/admin/acceso";
-import { leerPreciosRibi } from "@/lib/admin/precios";
+import { leerHistorialPrecios, leerPreciosRibi } from "@/lib/admin/precios";
 
 export const metadata: Metadata = { title: "Precios Ribi · Panel" };
 
@@ -9,7 +10,10 @@ export const instant = false;
 
 export default async function PaginaPreciosRibi() {
   await requerirAdmin();
-  const { ultima, retenidos, desactivaciones } = await leerPreciosRibi();
+  const [{ ultima, retenidos, desactivaciones }, historial] = await Promise.all([
+    leerPreciosRibi(),
+    leerHistorialPrecios(),
+  ]);
 
   return (
     <>
@@ -17,6 +21,7 @@ export default async function PaginaPreciosRibi() {
         Precios Ribi
       </h1>
       <PreciosRibi ultima={ultima} retenidos={retenidos} desactivaciones={desactivaciones} />
+      <HistorialPrecios cambios={historial} />
     </>
   );
 }
