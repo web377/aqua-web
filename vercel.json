@@ -4,6 +4,10 @@
     {
       "path": "/api/cron/sincronizar-precios",
       "schedule": "0 11 * * *"
+    },
+    {
+      "path": "/api/cron/cerrar-pagos",
+      "schedule": "*/5 * * * *"
     }
   ]
 }
