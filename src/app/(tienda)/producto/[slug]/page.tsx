@@ -23,6 +23,7 @@ import {
 import { urlFoto } from "@/lib/imagenes/url";
 import { formatCOP } from "@/lib/format";
 import { jsonLd } from "@/lib/datos-negocio";
+import { acotar, descripcionConEjemplos } from "@/lib/seo/descripcion";
 import { metadatosDePagina } from "@/lib/seo/sitio";
 
 async function buscarProducto(slug: string) {
@@ -49,9 +50,13 @@ export async function generateMetadata({
   const presentaciones = [...new Set(producto.variantes.map((v) => v.presentacion))];
   return metadatosDePagina({
     titulo: producto.nombre,
-    descripcion:
-      producto.descripcion ??
-      `${producto.nombre} (${producto.linea.nombre}) en ${business.tradeName}, ${business.address.city}. Presentaciones: ${presentaciones.join(", ")}.`,
+    // Dentro del largo que aceptan los buscadores (Bing marca error si se pasa).
+    descripcion: producto.descripcion
+      ? acotar(producto.descripcion)
+      : descripcionConEjemplos(
+          `${producto.nombre} (${producto.linea.nombre}) en ${business.tradeName}, ${business.address.city}. Presentaciones`,
+          presentaciones,
+        ),
     ruta: `/producto/${producto.slug}`,
     imagen: urlFoto(producto.imagenPath),
   });

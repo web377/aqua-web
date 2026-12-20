@@ -17,6 +17,8 @@ import {
 import { migasDePan } from "@/lib/catalogo/datos-estructurados";
 import { obtenerCatalogo } from "@/lib/catalogo/obtener-catalogo";
 import { jsonLd } from "@/lib/datos-negocio";
+import { formatCOP } from "@/lib/format";
+import { descripcionConEjemplos } from "@/lib/seo/descripcion";
 import { metadatosDePagina } from "@/lib/seo/sitio";
 import type { Linea } from "@/lib/catalogo/tipos";
 
@@ -49,11 +51,13 @@ export async function generateMetadata({
     obtenerCatalogo(),
   ]);
   const { linea, q, pagina } = leerParametros(params, lineas);
-  const titulo = linea?.nombre ?? "Productos";
-  const lugar = `${titulo} en ${business.tradeName}, ${business.address.city}`;
-  // En una línea, la descripción nombra algunos de sus productos.
+  // El título de una línea lleva la ciudad: es como la gente la busca
+  // ("aseo en Villavicencio"). La plantilla del layout agrega "| Aqua Suministros".
+  const ciudad = business.address.city;
+  const titulo = linea ? `${linea.nombre} en ${ciudad}` : `Productos en ${ciudad}`;
+  // En una línea, la descripción nombra algunos de sus productos, los que quepan.
   const ejemplos = linea
-    ? productos.filter((p) => p.linea.slug === linea.slug).slice(0, 4)
+    ? productos.filter((p) => p.linea.slug === linea.slug).map((p) => p.nombre)
     : [];
   // La canónica ignora el orden y la búsqueda; cada página del listado es suya.
   const consulta = new URLSearchParams();
@@ -61,9 +65,10 @@ export async function generateMetadata({
   if (!q && pagina && pagina > 1) consulta.set("pagina", String(pagina));
   return metadatosDePagina({
     titulo,
-    descripcion: ejemplos.length
-      ? `${lugar}: ${ejemplos.map((p) => p.nombre).join(", ")}.`
-      : `${lugar}.`,
+    descripcion: descripcionConEjemplos(
+      `${linea?.nombre ?? "Productos"} en ${business.tradeName}, ${ciudad}, con domicilio o recogida en tienda`,
+      ejemplos,
+    ),
     ruta: consulta.size ? `/catalogo?${consulta}` : "/catalogo",
   });
 }
@@ -117,6 +122,23 @@ async function ContenidoCatalogo({
       <h1 className="acento mb-4 text-3xl font-bold text-primary">
         {linea?.nombre ?? "Productos"}
       </h1>
+      {/* Respuesta directa para quien llega buscando la línea: qué hay, dónde y
+          cómo llega. Solo datos del sistema (conteo, dirección, umbral). */}
+      {linea && !q && (
+        <p className="mb-6 max-w-[70ch] text-gray-text">
+          {resultado.total} {resultado.total === 1 ? "producto" : "productos"} de{" "}
+          {linea.nombre.toLowerCase()} en {business.tradeName}, {business.address.city}.
+          Compra en línea con domicilio en {business.address.city} (gratis desde{" "}
+          {formatCOP(business.domicilioGratisDesde)},{" "}
+          <Link
+            href="/legal/terminos#domicilios-en-villavicencio"
+            className="underline underline-offset-2 hover:no-underline"
+          >
+            aplican términos y condiciones
+          </Link>
+          ), recoge en la tienda de la {business.address.street} o pide envío a otras ciudades.
+        </p>
+      )}
       {q && (
         <p className="mb-4 text-gray-text">
           Resultados para «{q}»: {resultado.total}{" "}
